@@ -71,7 +71,7 @@ namespace NanamiEngine::Module::Asset
         [[serialize(0)]] glm::vec2   destCirclePosition_ = glm::vec2(1395.0f, 372.0f);
         [[serialize(0)]] float       destCircleScale_ = 1.0f;
         [[serialize(0)]] glm::vec2   stampPosition_ = glm::vec2(1272.0f, 300.0f);
-        /** 雲の流れる向き。-1 で左へ、+1 で右へ(飛行船の進む向きの逆) */
+        /** 飛行船の進む向きとは逆の、雲の流れる向き。-1 で左へ、+1 で右へ */
         [[serialize(0)]] float       cloudDirection_ = -1.0f;
         /** マルチプレイの接続を挟むシーンか。ロード画面の進捗の配分が変わる */
         [[serialize(0)]] bool        hasNetworkStep_ = false;

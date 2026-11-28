@@ -34,7 +34,7 @@ namespace GameCore::Network
             : CustomDispatcherBase(defaultDispatchers, playerIdProvider, packetSender)
             , enemyFactory_(enemyFactory)
     {
-        // NOTE: 中継経由ではホストかどうかが接続後に決まるので IsServer() で絞らない (通知はホストにしか来ない)
+        // NOTE: 通知はホストにしか来ないうえ、中継経由ではホストかどうかが接続後に決まるので IsServer() で絞らない
         newPlayerSubscription_ = PacketSender().OnConnectPlayer().Subscribe(
             [this](const Core::Network::PlayerId joined)
             {

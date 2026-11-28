@@ -6,7 +6,7 @@
 
 namespace NanamiEngine::Module
 {
-    // NOTE: C++例外・SEH例外(nullptr参照、0除算等)から保護して関数を実行する
+    // NOTE: C++例外や、nullptr参照・0除算などのSEH例外から保護して関数を実行する
     class NANAMI_API SafeExecutor final
     {
     public:

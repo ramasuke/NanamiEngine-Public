@@ -17,7 +17,7 @@ namespace NanamiEngine::DebugSheet
     class NANAMI_API Sheet final : public SingletonBase<Sheet>
     {
     public:
-        // NOTE: モジュール (exe / DLL) ごとに実体が分かれないよう .cpp で定義する
+        // NOTE: exe や DLL のモジュールごとに実体が分かれないよう .cpp で定義する
         static Sheet& Instance();
 
         friend class SingletonBase<Sheet>;
@@ -32,7 +32,7 @@ namespace NanamiEngine::DebugSheet
         std::size_t UnregisterModule(Core::ModuleHandle module);
 
         // NOTE: F1 で開閉する
-        // NOTE: ゲーム実行中（エディタではプレイ中・一時停止中）だけ。プレイを終えると閉じる
+        // NOTE: 開けるのはゲームの実行中だけで、エディタではプレイ中と一時停止中にあたる。プレイを終えると閉じる
         void Update();
         // NOTE: エディタでは ImGui のフレーム中に呼ばれる前提。ゲームビルドでは ImGui を自前で用意してフレームを回す
         void Render();
@@ -50,7 +50,7 @@ namespace NanamiEngine::DebugSheet
             std::string                        name;
             int                                order = 0;
             DrawPage                           draw;
-            // NOTE: ページ (draw があるノード) の登録元モジュール
+            // NOTE: ページの登録元モジュール。ページは draw があるノード
             Core::ModuleHandle                 module;
             std::vector<std::unique_ptr<Node>> children;
         };

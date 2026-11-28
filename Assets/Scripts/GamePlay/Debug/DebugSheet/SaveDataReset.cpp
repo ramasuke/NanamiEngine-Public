@@ -26,7 +26,7 @@ namespace GamePlay::Debug
 
     namespace
     {
-        // NOTE: 設定なので残す (WindowDisplayMode / RelayServerSettings / GameSettings)
+        // NOTE: WindowDisplayMode / RelayServerSettings / GameSettings は設定なので残す
         constexpr std::array<std::string_view, 3> KEPT_FOLDERS { "Display/", "Network/", "Settings/" };
 
         bool IsPlaying()

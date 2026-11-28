@@ -15,7 +15,7 @@ namespace NanamiEngine::AssetUpdater::Dist
 
     [[nodiscard]] NANAMI_API AssetManifest BuildManifest(const DistScanResult& scan, const std::string& version, const std::string& requiredClientVersion, const std::string& baseUrl);
 
-    // NOTE: UTF-8 / LF / BOM 無し / インデント 2 の JSON (rapidjson がそのまま読める形)
+    // NOTE: rapidjson がそのまま読める、UTF-8 / LF / BOM 無し / インデント 2 の JSON
     [[nodiscard]] NANAMI_API std::string SerializeManifest(const AssetManifest& manifest);
 
     // NOTE: 一時ファイルに書いてから置き換える。失敗したら理由を返す

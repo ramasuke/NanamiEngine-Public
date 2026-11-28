@@ -20,7 +20,7 @@ namespace GamePlay::Ui
     class NpcChatting final : public Component::ComponentBase
     {
     public:
-        // NOTE: followsAdvanceSetting が false なら、設定の送り方によらず自動で送る (戦闘中の台詞・他のピアへの表示)
+        // NOTE: followsAdvanceSetting が false なら、戦闘中の台詞や他のピアへの表示のように設定の送り方によらず自動で送る
         Coroutine::Task<void> OnDisplayChatAsync(
             const std::string & npcName,
             const Asset::NpcChat& npcChat,

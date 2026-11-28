@@ -34,7 +34,7 @@ namespace NanamiEngine::Module::Asset
         [[nodiscard]] const std::vector<std::string>&  DescriptionLines () const { return descriptionLines_; }
         [[nodiscard]] const std::vector<std::string>&  LockedDescriptionLines() const { return lockedDescriptionLines_; }
         [[nodiscard]] bool IsUnlocked(const GameCore::Condition::ConditionContext& context) const;
-        /** @brief 解放されていないあいだ、ステージ選択に行ごと出さない (イベントの期間限定のステージ) */
+        /** @brief イベントの期間限定のステージ用で、解放されていないあいだはステージ選択に行ごと出さない */
         [[nodiscard]] bool HidesWhenLocked() const { return hideWhenLocked_; }
 
     private:

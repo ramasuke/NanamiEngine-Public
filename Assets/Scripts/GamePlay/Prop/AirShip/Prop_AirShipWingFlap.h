@@ -4,7 +4,7 @@
 
 namespace GamePlay::Prop
 {
-    // NOTE: 翼帆を開始時のローカル回転から rotateAxis_ まわりに sin で羽ばたかせる (モデル原点 = 蝶番)
+    // NOTE: 翼帆を開始時のローカル回転から rotateAxis_ まわりに sin で羽ばたかせる。モデル原点が蝶番
     class AirShipWingFlap final : public Component::ComponentBase,
                                   public LifeCycleCallback::IAwakable,
                                   public LifeCycleCallback::IUpdatable
@@ -17,11 +17,11 @@ namespace GamePlay::Prop
         void OnAwake () override;
         void OnUpdate() override;
 
-        glm::vec3 rotateAxis_   = glm::vec3(1.0f, 0.0f, 0.0f); // 船の前後方向 (蝶番の軸)
+        glm::vec3 rotateAxis_   = glm::vec3(1.0f, 0.0f, 0.0f); // 蝶番の軸になる船の前後方向
         float     baseAngleDeg_ = 0.0f;                        // たたむときはここを動かす
         float     amplitudeDeg_ = 15.0f;                       // 反対側の翼は負にして左右をそろえる
         float     period_secs_  = 4.0f;
-        float     phase01_      = 0.0f;                        // 前後の翼をずらす (0..1)
+        float     phase01_      = 0.0f;                        // 前後の翼を 0〜1 の位相でずらす
         bool      isFlapping_   = true;
 
         glm::quat initialLocalRot_ = glm::quat(1.0f, 0.0f, 0.0f, 0.0f);

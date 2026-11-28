@@ -50,7 +50,7 @@ namespace
         return lhs.size() == rhs.size() && ContainsCaseInsensitive(lhs, rhs);
     }
 
-    // NOTE: 同じディレクトリに同名 (大文字小文字無視) のファイルが既にあるか
+    // NOTE: 同じディレクトリに、大文字小文字を無視して同名のファイルが既にあるか
     bool IsStemTaken(
         NanamiEngine::Core::FileSystem::Directory& directory,
         const NanamiEngine::Core::FileSystem::File& file,
@@ -102,7 +102,7 @@ namespace
         return nullptr;
     }
 
-    // NOTE: 区切り文字の違いを無視して祖先 (または同一) か判定する
+    // NOTE: 区切り文字の違いを無視して、祖先か同一かを判定する
     bool IsAncestorOrSame(const std::filesystem::path& ancestor, const std::filesystem::path& target)
     {
         auto ancestorIt = ancestor.begin();
@@ -356,7 +356,7 @@ Core::PopupWindow::PopupWindowState Core::PopupWindow::ProjectWindow::OnDraw(con
     }
     else
     {
-        // NOTE: 左: 名前がマッチするフォルダ / 右: 名前がマッチするファイル（どちらも全階層から）
+        // NOTE: 左: 名前がマッチするフォルダ / 右: 名前がマッチするファイル。どちらも全階層から探す
         OnDrawSearchedDirectoryTree(assetsDirectory, searchText);
         ImGui::NextColumn();
         DrawSearchedFiles(assetsDirectory, context.FileDraggingHand(), searchText, highlightedAssetGuid_, scrollToHighlightPending);
@@ -390,7 +390,7 @@ void Core::PopupWindow::ProjectWindow::OnDrawDirectoryTree(FileSystem::Directory
         ImGuiTreeNodeFlags_NoTreePushOnOpen | ImGuiTreeNodeFlags_OpenOnArrow
     );
 
-    // NOTE: ラベル部分を Selectable として描画（フル幅に拡張）
+    // NOTE: ラベル部分をフル幅に広げた Selectable として描画
     ImGui::SameLine();
     ImGui::SetCursorPosY(cursorY);
 

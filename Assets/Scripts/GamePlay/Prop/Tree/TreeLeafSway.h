@@ -41,7 +41,7 @@ namespace GamePlay::Prop
         FIELD(Asset::HlslPsFile) psFile_;
 
         std::string leafMaterialSuffix_ = "_Leaf"; // .mv1 の材質名は <樹種>_Leaf / <樹種>_Bark
-        float       swayAmplitude_      = 8.0f;    // ワールド単位(1ユニット=1cm)での揺れ幅
+        float       swayAmplitude_      = 8.0f;    // 1ユニットを1cmとするワールド単位での揺れ幅
         float       ambient_            = 0.35f;
 
         int cbHandle_ = -1;

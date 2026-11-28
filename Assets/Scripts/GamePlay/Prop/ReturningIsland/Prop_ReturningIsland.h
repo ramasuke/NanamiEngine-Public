@@ -23,11 +23,11 @@ namespace GamePlay::Prop
         // NOTE: 戻る前の島と階段を隠し、コライダーごと雲の下へ退避させる。シーンに入ったときに一度だけ呼ぶ
         void Sink();
 
-        // NOTE: 戻った島と階段を出し、橋の出口をふさぐ壁をどける(シーンでは島と階段を隠してある)
+        // NOTE: 戻った島と階段を出し、橋の出口をふさぐ壁をどける。シーンでは島と階段を隠してある
         void Show();
 
         // NOTE: Sink で退避させた島が雲の下からせり上がり、階段が手前から1段ずつ架かる
-        // NOTE: canStart が true を返すまで演出を始めない。onReturned は戻りきった瞬間 (中断時はその場) に一度だけ呼ぶ
+        // NOTE: canStart が true を返すまで演出を始めない。onReturned は戻りきった瞬間に一度だけ呼び、中断したときはその場で呼ぶ
         Coroutine::Task<void> PlayReturnAsync(
             std::weak_ptr<GameCore::IPlayerAvatar> playerAvatar, std::function<bool()> canStart, std::function<void()> onReturned);
 
@@ -38,7 +38,7 @@ namespace GamePlay::Prop
         [[serialize(0)]] FIELD(GameObject::IGameObject) stairs_;
         // NOTE: LookAt で島を追うカメラ。シーンに置いた位置から動かない
         [[serialize(0)]] FIELD(CineMachine::CineMachineVirtualCamera) camera_;
-        // NOTE: カメラが見る所。島の子(一緒に上がってくる物)にする
+        // NOTE: カメラが見る所。島と一緒に上がってくるよう、島の子にする
         [[serialize(0)]] FIELD(GameObject::IGameObject) focus_;
         [[serialize(0)]] IslandReturnShot shot_;
         // NOTE: 戻るまで島の縁の橋の出口をふさぐ壁。戻ったら雲の下へどける

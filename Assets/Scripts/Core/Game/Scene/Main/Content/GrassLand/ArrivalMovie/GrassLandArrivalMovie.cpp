@@ -103,7 +103,7 @@ namespace GameCore::Scene::GrassLand
         const glm::vec3 spawnPos = context->PlayerSpawnPoint();
         groundPos_ = glm::vec3(spawnPos.x, ArrivalGroundY(spawnPos, spawnPos.y), spawnPos.z);
 
-        // NOTE: ショットは(横, カメラ直下の地面からの高さ, 前)で持っている
+        // NOTE: ショットは横、カメラ直下の地面からの高さ、前の順で持っている
         const auto shotPos = [this](const glm::vec3& shot)
         {
             glm::vec3 pos = groundPos_ + side_ * shot.x + forward_ * shot.z;
@@ -290,7 +290,7 @@ namespace GameCore::Scene::GrassLand
         if (!context || !self->hasOverview_)
             co_return false;
 
-        // NOTE: 最後のショットのカメラを下ろすと ArrivalCamera (ポータルのショットの始め) へ戻る。その補間で降りる
+        // NOTE: 最後のショットのカメラを下ろすと、ポータルのショットの始めの ArrivalCamera へ戻る。その補間で降りる
         const auto arrivalCamera = context->ArrivalCamera();
         if (arrivalCamera)
             arrivalCamera->SetBlendIn(ArrivalDuring_msecs(context->ArrivalOverviewDescend_msecs()) / 1000.0f, LibCore::EaseType::InOutSine);

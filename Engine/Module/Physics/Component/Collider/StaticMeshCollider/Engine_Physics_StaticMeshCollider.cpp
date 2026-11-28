@@ -52,7 +52,7 @@ static bool ExtractMeshFromDxModel(
         }
     }
 
-    // NOTE: 隣接三角形の辺を共有させる(アクティブエッジ判定と簡略化に必要)ため、近接頂点を溶接してインデックス化する
+    // NOTE: アクティブエッジ判定と簡略化には隣接三角形の辺の共有が必要なので、近接頂点を溶接してインデックス化する
     outVerts.clear();
     outTris .clear();
     JPH::Indexify(triangles, outVerts, outTris);

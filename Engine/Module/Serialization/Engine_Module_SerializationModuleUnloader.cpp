@@ -28,7 +28,7 @@ namespace
         return map.erase(type);
     }
 
-    // NOTE: caster の vtable が module にあるか (実体はヒープにあるので、アドレスではなく vtable で見る)
+    // NOTE: caster の vtable が module にあるか。実体はヒープにあるので、アドレスではなく vtable で見る
     bool IsCasterOf(const cereal::detail::PolymorphicCaster* caster, const NanamiEngine::Core::ModuleHandle module)
     {
         return NanamiEngine::Core::ModuleOfVTable(caster) == module;
@@ -64,7 +64,7 @@ namespace NanamiEngine::Module::Serialization
             report.outputBindings += EraseOutputBinding<cereal::PortableBinaryOutputArchive>(record.type);
         }
 
-        // NOTE: 2. 記録にある型の基底関係を消す (cereal が推移的に足した祖先の項目も含む)
+        // NOTE: 2. cereal が推移的に足した祖先の項目も含め、記録にある型の基底関係を消す
         for (const auto& record : records)
         {
             for (auto& [base, derivedMap] : casters.map)

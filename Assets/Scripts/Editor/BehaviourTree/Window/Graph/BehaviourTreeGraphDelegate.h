@@ -16,7 +16,7 @@ namespace NanamiEngine::Module::Gui::Graph
 
 namespace Editor::Npc::Behaviour
 {
-    // NOTE: BehaviourTree（敵 / 友好 NPC 共通）を ImGuizmo GraphEditor に見せるアダプタ
+    // NOTE: 敵と友好 NPC に共通の BehaviourTree を ImGuizmo GraphEditor に見せるアダプタ
     // NOTE: 切り離したサブツリーは浮きノードとして残す
     class BehaviourTreeGraphDelegate final : public NanamiEngine::Module::Gui::Graph::GraphDelegateBase
     {
@@ -65,7 +65,7 @@ namespace Editor::Npc::Behaviour
             std::string               title;
             std::string               detail;
             ImVec2                    size;
-            // NOTE: リスト表示している子（畳まれた葉だけの Sequence）
+            // NOTE: 葉だけの Sequence を畳んだときにリスト表示している子
             std::vector<std::shared_ptr<NodeBase>> rows;
             GraphEditor::NodeIndex    parent      = INVALID_INDEX;
             std::size_t               childOrder  = 0;
@@ -79,7 +79,7 @@ namespace Editor::Npc::Behaviour
             GraphEditor::NodeIndex child;
         };
 
-        // NOTE: 直前に切り離した子。同じ親へ繋ぎ直したら元の順番（と重み）に戻す
+        // NOTE: 直前に切り離した子。同じ親へ繋ぎ直したら元の順番と重みに戻す
         struct LastDetached
         {
             std::weak_ptr<NodeBase> parent;
@@ -87,10 +87,10 @@ namespace Editor::Npc::Behaviour
             ChildSlot               slot;
         };
 
-        // NOTE: ノードの親子関係からリンク列と親情報を作り直す（ノード列と index は変えない）
+        // NOTE: ノードの親子関係からリンク列と親情報を作り直す。ノード列と index は変えない
         void RebuildLinks();
 
-        // NOTE: child を今の親（または浮きノード一覧）から外して浮きノードにする
+        // NOTE: child を今の親か浮きノード一覧から外して浮きノードにする
         void Detach(const std::shared_ptr<NodeBase>& child);
         // NOTE: 浮きノードの child を parent に繋ぐ。子を 1 つしか持てない親の既存の子は浮きノードへ移す
         void Attach(const std::shared_ptr<NodeBase>& parent, const std::shared_ptr<NodeBase>& child);
@@ -99,15 +99,15 @@ namespace Editor::Npc::Behaviour
         void AddChildNode(const std::shared_ptr<NodeBase>& parent, const std::shared_ptr<NodeBase>& child);
         void AddDetachedNode(const std::shared_ptr<NodeBase>& node, const glm::vec2& position);
 
-        // NOTE: 左→右のツリーに並べ直す（深さ = X、兄弟 = 上から実行順）
+        // NOTE: 左→右のツリーに並べ直す。深さで X を決め、兄弟は上から実行順に並べる
         void AutoLayout();
         // NOTE: node をサブツリーごと (x, y) から並べ、次の兄弟を置ける y を返す
         float LayoutSubtree(const std::shared_ptr<NodeBase>& node, float x, float y, std::unordered_set<const NodeBase*>& visited);
         [[nodiscard]] ImVec2 NodeSize(const NodeBase* node) const;
-        // NOTE: サブツリーの一番下の y（ノードの下端）
+        // NOTE: サブツリーの一番下にあるノードの下端の y
         [[nodiscard]] float SubtreeBottom(const std::shared_ptr<NodeBase>& root) const;
 
-        // NOTE: 子が全部アクションの Sequence（既定で畳んでリスト表示する）
+        // NOTE: 既定で畳んでリスト表示する、子が全部アクションの Sequence
         [[nodiscard]] static bool IsListSequence(const NodeBase& node);
         [[nodiscard]] bool IsFolded(const NodeBase& node) const;
         void ToggleFold(const NodeBase& node);

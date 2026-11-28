@@ -33,7 +33,7 @@ namespace GamePlay::Ui
                               public LifeCycleCallback::IUpdatable
     {
     public:
-        // NOTE: content の item が nullptr なら中身を全部隠す (品が 1 つも無い店)
+        // NOTE: content の item が nullptr なら、品が 1 つも無い店として中身を全部隠す
         void Show(const ShopReceiptContent& content) const;
         // NOTE: 買えたときに朱の「毎度」判を押す
         void PlayPaidStamp();

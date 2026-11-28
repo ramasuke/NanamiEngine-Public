@@ -129,7 +129,7 @@ namespace NanamiEngine::Module::LocalPrefs::Editor
 #define NANAMI_LOCAL_PREF_CONCAT(a, b)  NANAMI_LOCAL_PREF_CONCAT_(a, b)
 
 // NOTE: LocalPrefs の項目をエディタのツールバーへ静的登録する
-// NOTE: .cpp のグローバル / namespace スコープに書く (末尾の ; は不要)
+// NOTE: .cpp のグローバル / namespace スコープに書く。末尾の ; は不要
 #define REGISTER_LOCAL_PREF_WITH_PATH(Type, KeyName, DefaultValue, SubPath)                    \
     static const bool NANAMI_LOCAL_PREF_CONCAT(nanamiLocalPrefRegistered_, __COUNTER__) =      \
         ::NanamiEngine::Module::LocalPrefs::Editor::RegisterLocalPref<Type>(                   \

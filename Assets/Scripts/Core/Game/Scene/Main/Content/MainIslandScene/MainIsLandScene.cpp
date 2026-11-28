@@ -117,7 +117,7 @@ namespace GameCore::Scene::Main
             }
 
             Game::Instance().Scenes().RequestChangeScene(SceneType::DragonNest);
-            // NOTE: ロード画面が覆い切るまで演出のカメラのままにする (シーンが破棄されるとカメラも消える)
+            // NOTE: ロード画面が覆い切るまで演出のカメラのままにする。シーンが破棄されるとカメラも消える
             while (camera && !camera->DestroyCancellationToken().IsCancellationRequested())
                 co_await Coroutine::WaitYield();
         }
@@ -162,7 +162,7 @@ namespace GameCore::Scene::Main
             playsIsland ? island     : nullptr,
             playsLight  ? lightStone : nullptr,
             playerAvatar_,
-            // NOTE: 呼ばれるのはシーンが残っている間だけ(抜けたら石と島が破棄され、演出が先に止まる)
+            // NOTE: 呼ばれるのはシーンが残っている間だけ。抜けたら石と島が破棄され、演出が先に止まる
             [this] { return !LoadingScreen().IsShown(); }));
     }
 

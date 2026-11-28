@@ -35,7 +35,7 @@ void CineMachine::CinemachineCameraBrain::OnStart()
 
 void CineMachine::CinemachineCameraBrain::OnLateUpdate()
 {
-    // NOTE: 切り替え時の補間先が古くならないよう、非アクティブなカメラも更新する (重複は1回だけ)
+    // NOTE: 切り替え時の補間先が古くならないよう、非アクティブなカメラも重複なく1回ずつ更新する
     std::vector<const CineMachineVirtualCamera*> updatedCameras;
     updatedCameras.reserve(virtualCameras_.size());
     for (const auto& virtualCamera : virtualCameras_)
@@ -65,7 +65,7 @@ void CineMachine::CinemachineCameraBrain::OnLateUpdate()
 
     const float dt = Time::DeltaTime();
 
-    // NOTE: カメラが切り替わったら今の姿勢から補間する (最初のカメラは補間しない)
+    // NOTE: カメラが切り替わったら今の姿勢から補間する。最初のカメラは補間しない
     const CineMachineVirtualCamera* targetCamera = currentVirtualCamera_.get().get();
     if (targetCamera != blendTargetCamera_)
     {

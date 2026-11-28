@@ -28,7 +28,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         , successAvoidRollingParticle_(successAvoidRollingParticle)
         , resources_            (resources          )
     {
-        // NOTE: 初期所持品はセーブにポーチが無いとき（初回や旧版のセーブ）だけ入れる
+        // NOTE: 初期所持品は、初回や旧版のセーブでポーチが無いときだけ入れる
         if (const auto resource = resources.lock(); resource && !status->Pouch().IsSetUp())
             status->SetupPouch(resource->InitialItems());
     }

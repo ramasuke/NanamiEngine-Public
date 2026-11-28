@@ -4,12 +4,12 @@
 //       やり取りするバイト列が変わるときは PROTOCOL_VERSION を上げること。
 //
 // どの peer も enet の connect data に PROTOCOL_VERSION を入れて接続し、CHANNEL_CONTROL でリクエストを 1 つ送る:
-//   JoinOrHost : 公開マッチング。中継は Hosted（部屋のホストになった）か Joined（空いている部屋に入った）を返す。
+//   JoinOrHost : 公開マッチング。部屋のホストになったら Hosted、空いている部屋に入ったら Joined を中継が返す。
 //   CreateRoom : 非公開部屋。中継が ROOM_CODE_LENGTH 桁のコードを選び、RoomCreated{code} を返す。
 //   JoinRoom   : そのコードの非公開部屋に入る。Joined か、RoomNotFound / RoomFull / SessionMismatch で切断。
 // 非公開部屋が JoinOrHost で選ばれることはない。
 //
-// ゲームデータ（CHANNEL_RELIABLE / CHANNEL_UNRELIABLE）:
+// CHANNEL_RELIABLE / CHANNEL_UNRELIABLE で送るゲームデータ:
 //   クライアント <-> 中継 : ゲームのパケットそのまま
 //   ホスト       -> 中継  : [宛先 slot:u8 | TARGET_ALL] + ゲームのパケット
 //   中継         -> ホスト: [送り主 slot:u8] + ゲームのパケット
@@ -27,7 +27,7 @@ namespace NanamiRelay
 {
     // 2: CreateRoom / RoomCreated / JoinRoom と、非公開部屋の切断理由を追加
     constexpr std::uint32_t PROTOCOL_VERSION = 2;
-    // 中継はこのバージョンまでのクライアントを受け付ける（古いクライアントは JoinOrHost しか送らない）
+    // 中継はこのバージョンまでのクライアントを受け付ける。古いクライアントは JoinOrHost しか送らない
     constexpr std::uint32_t MIN_PROTOCOL_VERSION = 1;
 
     constexpr std::uint8_t CHANNEL_RELIABLE   = 0;
@@ -66,7 +66,7 @@ namespace NanamiRelay
         ServerShutdown  = 5,
         RoomNotFound    = 6, // JoinRoom: そのコードの非公開部屋が無い
         RoomFull        = 7, // JoinRoom: 部屋に空きが無い
-        SessionMismatch = 8, // JoinRoom: 部屋が別の sessionKey（別のステージ）で作られている
+        SessionMismatch = 8, // JoinRoom: 部屋が別のステージの sessionKey で作られている
     };
 
     struct JoinOrHostRequest

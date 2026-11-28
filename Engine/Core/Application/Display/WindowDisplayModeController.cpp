@@ -96,7 +96,7 @@ namespace NanamiEngine::Core::Application::Display
 
     void WindowDisplayModeController::ApplyBeforeInit()
     {
-        // NOTE: エディタは ProjectConfig の既定値 (ゲーム用) を使わない
+        // NOTE: エディタはゲーム用の ProjectConfig の既定値を使わない
         const WindowDisplayMode defaultMode = Configuration::APPLICATION_MODE == Configuration::ApplicationMode::Game
             ? Configuration::AppConfiguration::GetDefaultWindowMode()
             : WindowDisplayMode::Windowed;

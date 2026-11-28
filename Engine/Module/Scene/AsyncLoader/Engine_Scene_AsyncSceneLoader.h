@@ -11,7 +11,7 @@
 
 namespace NanamiEngine::Scene
 {
-    // NOTE: .scene のデシリアライズと GameObject の生成をワーカースレッドで行う (InitGameObject 以降はメイン)
+    // NOTE: .scene のデシリアライズと GameObject の生成をワーカースレッドで行う。InitGameObject 以降はメインスレッド
     class NANAMI_API AsyncSceneLoader final
     {
     public:

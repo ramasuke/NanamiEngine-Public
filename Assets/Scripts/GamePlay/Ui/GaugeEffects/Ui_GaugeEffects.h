@@ -45,7 +45,7 @@ namespace GamePlay::Ui
         [[serialize(0)]] FIELD(Asset::SpriteFile) tipSprite_;
         [[serialize(0)]] float tipWidth_ = 18.0f;
         [[serialize(0)]] int tickCount_ = 0;
-        // NOTE: 目盛りの線は帯（bandInsetY_）からさらにこの分だけ内側に描く
+        // NOTE: 目盛りの線は bandInsetY_ の帯からさらにこの分だけ内側に描く
         [[serialize(0)]] float tickInsetY_ = 1.5f;
         [[serialize(0)]] int tickShadowAlpha_ = 97;
         [[serialize(0)]] int tickHighlightAlpha_ = 26;
@@ -73,7 +73,7 @@ namespace GamePlay::Ui
         float lastValue_ = 1.0f;
         float trailValue_ = 1.0f;
         float trailFrom_ = 1.0f;
-        // NOTE: trailFrom_ から Slider の値への進み具合(0..1)。値は回復で動くので値そのものではなく割合を補間する
+        // NOTE: trailFrom_ から Slider の値への 0〜1 の進み具合。値は回復で動くので値そのものではなく割合を補間する
         LibCore::Tween::TweenPlayer<float> trailTween_;
         float healFrom_ = 1.0f;
         // NOTE: 0..1。回復の光の下端が healFrom_ から今の値へ寄った割合

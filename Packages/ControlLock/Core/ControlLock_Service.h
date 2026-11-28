@@ -50,7 +50,7 @@ namespace NanamiEngine::ControlLock
     class NANAMI_API Service final
     {
     public:
-        // NOTE: モジュール (exe / DLL) ごとに実体が分かれないよう .cpp で定義する
+        // NOTE: exe や DLL のモジュールごとに実体が分かれないよう .cpp で定義する
         static Service& Instance();
 
         Service(const Service&)            = delete;
@@ -76,7 +76,7 @@ namespace NanamiEngine::ControlLock
 
         // NOTE: 最後の持ち主が返したフレームの間も true。閉じるのに使ったキーをゲーム操作が拾わないようにするため
         [[nodiscard]] bool IsLocked(Channel channel = Channel::PlayerControl) const;
-        // NOTE: いま持ち主がいるか (IsLocked と違い、返したフレームの保持はしない)
+        // NOTE: いま持ち主がいるか。IsLocked と違い、返したフレームの保持はしない
         [[nodiscard]] bool HasHolder(Channel channel = Channel::PlayerControl) const;
         [[nodiscard]] std::vector<Holder> Holders() const;
 

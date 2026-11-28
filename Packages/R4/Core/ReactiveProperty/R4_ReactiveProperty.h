@@ -14,7 +14,7 @@ namespace NanamiEngine::R4
     class ReadOnlyReactiveProperty final
     {
     public:
-        // NOTE: 変化しない値として作る（Null オブジェクト用）
+        // NOTE: Null オブジェクト用に、変化しない値として作る
         explicit ReadOnlyReactiveProperty(T value) : behavior_(std::move(value)) { }
 
         [[nodiscard]] T CurrentValue() const { return behavior_.get_value(); }
@@ -34,7 +34,7 @@ namespace NanamiEngine::R4
         rxcpp::subjects::behavior<T> behavior_;
     };
 
-    // NOTE: 今の値を持ち、変わった時に通知する。同じ値では通知しない (必ず通知するのは ForceNotify)
+    // NOTE: 今の値を持ち、変わった時に通知する。同じ値では通知せず、必ず通知するのは ForceNotify
     // NOTE: コピーは値だけ複製した新しい実体になり、購読者は引き継がない
     template <typename T>
     class ReactiveProperty

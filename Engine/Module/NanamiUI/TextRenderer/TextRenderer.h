@@ -19,7 +19,7 @@ namespace NanamiEngine::Module::NanamiUi
         void SetWorldMode(bool isWorld);
         void SetTextAlign(TextAlign align);
         void SetBlendRate(int blendRate);
-        // NOTE: Transform の拡大率を掛ける前の、最も長い行の幅(px)。フォントが無ければ 0
+        // NOTE: Transform の拡大率を掛ける前の、最も長い行の px 単位の幅。フォントが無ければ 0
         [[nodiscard]] float MeasureTextWidth() const;
 
     private:

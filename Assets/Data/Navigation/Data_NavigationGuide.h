@@ -18,7 +18,7 @@ namespace NanamiEngine::Module::Asset
     {
         [[serialize(0)]] std::string targetId_;
         [[serialize(0)]] std::string title_;
-        /** @brief 目印の横に添える短い名前(「教官」) */
+        /** @brief 「教官」など、目印の横に添える短い名前 */
         [[serialize(0)]] std::string label_;
 
         void OnDrawGui();

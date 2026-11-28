@@ -12,7 +12,7 @@ namespace NanamiEngine::Module::GameObject
 namespace GameCore::Story
 {
     // NOTE: 島の心臓が狩り場から抜けたことを敵へ知らせる。心臓に引かれて集まっていた獣は、これを見て散っていく
-    // NOTE: 心臓の GameObject が破棄される (シーンを抜ける) と、知らせも消える
+    // NOTE: シーンを抜けて心臓の GameObject が破棄されると、知らせも消える
     class IslandHeartDeparture final
     {
     public:

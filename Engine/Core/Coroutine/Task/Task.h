@@ -59,7 +59,7 @@ namespace Coroutine
 
         T await_resume() const noexcept
         {
-            // NOTE: 終わったフレームは破棄されないので、値を残すと shared_ptr が握られ続ける(読み込んだ Scene が消えない)
+            // NOTE: 終わったフレームは破棄されないので、値を残すと shared_ptr が握られ続け、読み込んだ Scene が消えない
             return std::move(handle_.promise().result());
         }
 

@@ -30,7 +30,7 @@ namespace GameCore::Scene::Main
         // NOTE: Init で始めた読み込みと入場の準備が済んだか
         [[nodiscard]] virtual bool IsEntered() const = 0;
 
-        // NOTE: このシーンのコンテキスト(GameManage.scene に常駐)
+        // NOTE: GameManage.scene に常駐している、このシーンのコンテキスト
         [[nodiscard]] virtual std::shared_ptr<SceneContextBase> BaseContext() const = 0;
         
         virtual void OnDrawGui() = 0;

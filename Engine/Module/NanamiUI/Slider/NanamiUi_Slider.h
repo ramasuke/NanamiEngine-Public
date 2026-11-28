@@ -59,7 +59,7 @@ namespace NanamiEngine::Module::NanamiUi
         [[nodiscard]] float GetFillEndInset() const { return fillEndInset_; }
         [[nodiscard]] bool IsRotated() const { return CalcDrawFrame().isRotated; }
         [[nodiscard]] bool IsStretchToDrawSize() const { return isStretchToDrawSize_; }
-        // NOTE: 回転していないときだけ drawSize_ の範囲でクリップする（画面全体に戻すのは呼び出し側）
+        // NOTE: 回転していないときだけ drawSize_ の範囲でクリップする。画面全体に戻すのは呼び出し側
         void ClipToDrawSize() const;
 
     private:
@@ -74,7 +74,7 @@ namespace NanamiEngine::Module::NanamiUi
             [[nodiscard]] glm::vec2 ToScreen(const glm::vec2& local) const { return origin + axisX * local.x + axisY * local.y; }
         };
 
-        // NOTE: drawSize_ 内の座標（左上原点）の矩形
+        // NOTE: drawSize_ 内の左上原点の座標で表した矩形
         struct NANAMI_API LocalRect
         {
             glm::vec2 min;

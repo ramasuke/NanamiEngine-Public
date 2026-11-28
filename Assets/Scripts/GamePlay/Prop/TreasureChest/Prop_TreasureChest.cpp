@@ -53,7 +53,7 @@ namespace GamePlay::Prop
         const float envelope = glm::smoothstep(0.0f, 0.7f, progress) * (1.0f - glm::smoothstep(0.85f, 1.0f, progress));
         const float wave     = std::sin(2.0f * std::numbers::pi_v<float> * shakeFrequency_hz_ * elapsed_secs);
 
-        // NOTE: 箱の底 (ルート原点) を中心に左右へ傾けるので、本体とフタを同じ回転で動かす
+        // NOTE: ルート原点である箱の底を中心に左右へ傾けるので、本体とフタを同じ回転で動かす
         const glm::quat tilt = glm::angleAxis(glm::radians(shakeAngle_deg_ * envelope * wave), glm::vec3(0.0f, 0.0f, 1.0f));
         const glm::vec3 hop  = glm::vec3(0.0f, shakeHop_ * envelope * std::abs(wave), 0.0f);
 

@@ -11,7 +11,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (!particlePrefab_)
             return TickStatus::Success;
 
-        // NOTE: 付いて行く動きは同期しない。序章(シングルプレイ)の演出用
+        // NOTE: 付いて行く動きは同期しない。シングルプレイの序章の演出用
         GamePlay::Spawn::SpawnAttachedPrefab(*particlePrefab_.get(), position_, target_.get(), lifeTime_);
         return TickStatus::Success;
     }

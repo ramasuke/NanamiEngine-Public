@@ -175,7 +175,7 @@ namespace NanamiEngine::Module::Asset
             if (version >= 0) archive(CEREAL_NVP(dashAttack_));
             if (version >= 9) archive(CEREAL_NVP(dashAttackLungeSpeed_));
             if (version >= 10) archive(CEREAL_NVP(comboHitFeel_));
-            // v17 のみ保持していた旧フィールド(HitFeelParam へ移動)を読み捨てる
+            // v17 のみ保持していて HitFeelParam へ移した旧フィールドを読み捨てる
             std::vector<float> comboAttackLungeSpeeds_;
             if (version == 17) archive(CEREAL_NVP(comboAttackLungeSpeeds_));
             if (version >= 10) archive(CEREAL_NVP(dashHitFeel_));

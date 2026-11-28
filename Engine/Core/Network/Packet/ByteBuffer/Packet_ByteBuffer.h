@@ -45,7 +45,7 @@ namespace NanamiEngine::Core::Network
         template<typename T>
         T ReadRaw(size_t& offset) const
         {
-            // NOTE: 受信データは信頼できないので assert ではなく実行時に検証する（Release でも有効）
+            // NOTE: 受信データは信頼できないので、assert ではなく Release でも有効な実行時の検証をする
             EnsureReadable(offset, sizeof(T));
             T value;
             memcpy(&value, data_.data() + offset, sizeof(T));
@@ -84,7 +84,7 @@ namespace NanamiEngine::Core::Network
             (Write(args), ...);
         }
 
-        // WARNING: 左から右の評価順を保証するため波括弧初期化で書く (make_tuple は順序未規定)
+        // WARNING: make_tuple は評価順が未規定なので、左から右の評価順を保証するため波括弧初期化で書く
         template<typename... Args>
         std::tuple<Args...> ReadAll(size_t& offset) const
         {

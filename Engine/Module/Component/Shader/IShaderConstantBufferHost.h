@@ -10,7 +10,7 @@ namespace NanamiEngine::Module::Component
     public:
         virtual ~IShaderConstantBufferHost() = default;
 
-        // NOTE: 定数バッファハンドルを返す(未生成なら生成)。シェーダーが無効なら -1
+        // NOTE: 定数バッファハンドルを返し、未生成なら生成する。シェーダーが無効なら -1
         [[nodiscard]] virtual int GetOrCreateShaderConstantBufferHandle() = 0;
 
         template<class Archive> void save(Archive& archive, const std::uint32_t version) const { }

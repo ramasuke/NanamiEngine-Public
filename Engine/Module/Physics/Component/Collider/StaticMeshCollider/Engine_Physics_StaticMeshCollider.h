@@ -14,7 +14,7 @@ namespace NanamiEngine::Module::Component
     {
     public:
         glm::vec3 scale_ = {1.0f, 1.0f, 1.0f};
-        // NOTE: maxSimplifyError_ はワールド単位の距離、minTriangleRatio_ は残す三角形数の下限(元の数に対する割合)
+        // NOTE: maxSimplifyError_ はワールド単位の距離、minTriangleRatio_ は元の数に対する割合で表した、残す三角形数の下限
         bool  simplifyEnabled_   = true;
         float maxSimplifyError_  = 5.0f;
         float minTriangleRatio_  = 0.05f;

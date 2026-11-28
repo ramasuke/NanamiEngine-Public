@@ -218,7 +218,7 @@ namespace GamePlay::Network
         NanamiEngine::Module::Log("EnetRelayNetworkSystem: 中継サーバーから切断されました (" + std::string(DisconnectReasonText(reason)) + ")");
         relay_ = nullptr;
 
-        // NOTE: PlayerId をもらう前に切れたなら接続失敗(中継サーバーに届かない・バージョン違い・部屋に断られたなど)
+        // NOTE: 中継サーバーに届かない・バージョン違い・部屋に断られたなどで、PlayerId をもらう前に切れたなら接続失敗
         if (state_ == ConnectionState::Connecting)
         {
             state_ = ConnectionState::Failed;
@@ -264,7 +264,7 @@ namespace GamePlay::Network
         slotsByPlayer_.erase(leftId);
         NanamiEngine::Module::Log("EnetRelayNetworkSystem: player " + leftId.ToString() + " left");
 
-        // NOTE: EnetUDPNetworkSystem::NotifyPlayerLeft と同じく、離脱者の所有物はホスト(自分)が引き継ぐ
+        // NOTE: EnetUDPNetworkSystem::NotifyPlayerLeft と同じく、離脱者の所有物はホストである自分が引き継ぐ
         Packet packet = Packet::Create(DefaultPacketType::PlayerLeft);
         packet.Data().Write(leftId);
         packet.Data().Write(playerId_);
@@ -291,7 +291,7 @@ namespace GamePlay::Network
 
     void EnetRelayNetworkSystem::SendEncoded(const Packet& packet, const std::optional<std::uint8_t> target)
     {
-        // NOTE: 未接続(中継サーバー喪失・接続前)のときは送らずに捨てる
+        // NOTE: 中継サーバーを失った後や接続前のように、未接続のときは送らずに捨てる
         if (!relay_ || relay_->state != ENET_PEER_STATE_CONNECTED)
             return;
 

@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<!-- Host exe: WinMain だけを持ち、NanamiEngine.dll を import して、ゲーム DLL (<exe 名>.dll) を LoadLibrary する。
-     Editor モード (NanamiEngineShared=true) でだけ意味がある。ゲームプロジェクトは NanamiEngine.Game.props で
+<!-- Host exe: WinMain だけを持ち、NanamiEngine.dll を import して、<exe 名>.dll のゲーム DLL を LoadLibrary する。
+     NanamiEngineShared=true の Editor モードでだけ意味がある。ゲームプロジェクトは NanamiEngine.Game.props で
      lib/Editor/<Config>/NanamiHost.exe を $(OutDir)$(TargetName).exe にコピーする。Game モードでは何もビルドしない -->
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
@@ -39,7 +39,7 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup>
-    <!-- Game モード (静的 lib) では Host は要らないので、何も出力しない Utility にする -->
+    <!-- 静的 lib の Game モードでは Host は要らないので、何も出力しない Utility にする -->
     <NanamiHostConfigurationType Condition="'$(NanamiEngineShared)'=='true'">Application</NanamiHostConfigurationType>
     <NanamiHostConfigurationType Condition="'$(NanamiEngineShared)'!='true'">Utility</NanamiHostConfigurationType>
   </PropertyGroup>

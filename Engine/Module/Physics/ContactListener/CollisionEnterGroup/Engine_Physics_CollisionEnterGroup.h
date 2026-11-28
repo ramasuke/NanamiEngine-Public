@@ -18,7 +18,7 @@ namespace NanamiEngine::Module::Physics
 
     private:
         std::vector<PendingEnter> pending_;
-        // WARNING: Add() は Jolt のジョブスレッドから同時に呼ばれる (それ以外はメインスレッドのみ)
+        // WARNING: Add() は Jolt のジョブスレッドから同時に呼ばれる。それ以外はメインスレッドのみ
         std::mutex addMutex_;
     };
 }

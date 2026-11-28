@@ -9,7 +9,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         TickStatus DoTick(const TickContext& context) override;
         void DoDrawGui() override;
 
-        int successRate_ = 50; // 0〜100 (%)
+        int successRate_ = 50; // 0〜100 の百分率で表した成功率
 
 #pragma region Serialization Function
     public:

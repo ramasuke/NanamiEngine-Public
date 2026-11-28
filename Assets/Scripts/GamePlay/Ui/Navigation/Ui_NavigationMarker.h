@@ -33,7 +33,7 @@ namespace GamePlay::Ui
         [[serialize(0)]] FIELD(Asset::TtfFontFile)  font_;
         // NOTE: 距離の表示に使う。人の背丈がおよそ 19 ユニット
         [[serialize(0)]] float                      metersPerUnit_ = 0.1f;
-        // NOTE: これより近い(ユニット)と目印を出さない。NPC なら頭上の驚きアイコンで足りる
+        // NOTE: ユニット単位のこの距離より近いと目印を出さない。NPC なら頭上の驚きアイコンで足りる
         [[serialize(0)]] float                      hideDistance_ = 45.0f;
         [[serialize(0)]] float                      fadeDistance_ = 25.0f;
         [[serialize(0)]] float                      orbReferenceDistance_ = 120.0f;
@@ -58,7 +58,7 @@ namespace GamePlay::Ui
         float time_secs_ = 0.0f;
         // NOTE: 出ている度合い 0..1。目的が無い・静かにする間は 0 へ
         float visibility_ = 0.0f;
-        // NOTE: プレイヤーから目的地の足元まで(ユニット)
+        // NOTE: プレイヤーから目的地の足元までのユニット単位の距離
         float distance_ = 0.0f;
 
 #pragma region Serialization Function

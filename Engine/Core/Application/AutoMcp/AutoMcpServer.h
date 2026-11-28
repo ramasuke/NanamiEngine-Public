@@ -36,7 +36,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
 
         // NOTE: ImGui::NewFrame 直後に呼ぶ
         void OnFrameBegin();
-        // NOTE: 3D 描画 (RenderVertex) 後、ImGui 描画前に呼ぶ
+        // NOTE: RenderVertex で 3D を描いた後、ImGui 描画前に呼ぶ
         void OnSceneRendered();
         // NOTE: ImGui 描画後、ScreenFlip 前に呼ぶ
         void OnFrameEnd();

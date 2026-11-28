@@ -25,7 +25,7 @@ namespace GamePlay::Ui
 {
     class SpellSlot;
 
-    // NOTE: 画面左下の魔法陣。2ページを LT+RB（右クリック）で入れ替え、外周の弧が MP
+    // NOTE: 画面左下の魔法陣。2ページを LT+RB か右クリックで入れ替え、外周の弧が MP
     class SpellPalette final : public Component::ComponentBase,
                                public LifeCycleCallback::IUpdatable
     {
@@ -43,7 +43,7 @@ namespace GamePlay::Ui
         void PresentNames(float groupAlpha) const;
         void PresentMana(float groupAlpha) const;
         void FadeOut();
-        // NOTE: 向き（0=上 1=右 2=下 3=左）ごとの手前の置き場所と奥の置き場所
+        // NOTE: 0 が上、1 が右、2 が下、3 が左の向きごとの、手前の置き場所と奥の置き場所
         [[nodiscard]] glm::vec3 FrontAnchorPos(int direction) const;
         [[nodiscard]] glm::vec3 BackAnchorPos (int direction) const;
         [[nodiscard]] int FrontPage() const { return pageSwap_.Value() >= 0.5f ? 1 : 0; }
@@ -86,13 +86,13 @@ namespace GamePlay::Ui
         [[serialize(0)]] FIELD(Asset::SpriteFile) padPageSprite_;
         [[serialize(0)]] FIELD(Asset::SpriteFile) keyPageSprite_;
 
-        // NOTE: MP の弧。manaFill_ の startPercent_ / spanPercent_ と同じ弧を角度で持つ（先端の光を置くのに使う）
+        // NOTE: MP の弧。manaFill_ の startPercent_ / spanPercent_ と同じ弧を、先端の光を置くために角度で持つ
         [[serialize(0)]] float manaArcRadius_ = 138.0f;
         [[serialize(0)]] float manaArcStartDeg_ = 210.0f;
         [[serialize(0)]] float manaArcSpanDeg_ = 300.0f;
         // NOTE: LT を離している間の濃さ
         [[serialize(0)]] float idleAlphaRate_ = 0.75f;
-        // NOTE: 奥のページ（斜め）の大きさと濃さ
+        // NOTE: 斜めの奥のページの大きさと濃さ
         [[serialize(0)]] float backScale_ = 0.56f;
         [[serialize(0)]] float backAlphaRate_ = 0.6f;
         // NOTE: MP が足りない魔法のアイコンの濃さ

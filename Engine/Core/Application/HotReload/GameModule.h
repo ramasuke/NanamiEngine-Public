@@ -5,8 +5,8 @@
 #include <string>
 #include <vector>
 
-// NOTE: ゲーム DLL の読み込みと差し替え (エディタ専用)
-// NOTE: DLL は HotReload/<世代>/ にコピーしてから読む (リンカが元を上書きできるように)
+// NOTE: エディタ専用のゲーム DLL の読み込みと差し替え
+// NOTE: リンカが元を上書きできるよう、DLL は HotReload/<世代>/ にコピーしてから読む
 namespace NanamiEngine::Core::Application::HotReload
 {
     class NANAMI_API GameModule final
@@ -17,7 +17,7 @@ namespace NanamiEngine::Core::Application::HotReload
         // NOTE: source を世代フォルダへコピーして読む。失敗なら false と理由
         bool LoadInitial(const std::filesystem::path& source, std::string& outError);
         void RequestReload();
-        // NOTE: フレームの切れ目 (ScreenFlip の後) に呼ぶ
+        // NOTE: ScreenFlip の後のフレームの切れ目に呼ぶ
         void OnFrameEnd();
 
         [[nodiscard]] bool         IsLoaded     () const { return current_.IsValid(); }
@@ -25,7 +25,7 @@ namespace NanamiEngine::Core::Application::HotReload
         [[nodiscard]] int          Generation   () const { return generation_; }
         [[nodiscard]] const std::filesystem::path& SourcePath() const { return source_; }
         [[nodiscard]] const std::string& LastReport() const { return lastReport_; }
-        // NOTE: true なら古い DLL を FreeLibrary しない (取り残しがあっても落ちない保険モード)。LocalPrefs に保存
+        // NOTE: true なら古い DLL を FreeLibrary しない。取り残しがあっても落ちないための保険で、LocalPrefs に保存する
         [[nodiscard]] bool KeepOldModules() const { return keepOldModules_; }
         void SetKeepOldModules(bool keep);
 

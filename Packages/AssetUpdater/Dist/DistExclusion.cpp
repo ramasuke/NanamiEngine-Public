@@ -10,7 +10,7 @@ namespace NanamiEngine::AssetUpdater::Dist
         // NOTE: exe にコンパイルされるので配る必要が無い
         constexpr std::string_view DIST_EXCLUDED_DIRECTORIES[] = { "assets/scripts" };
 
-        // NOTE: どの階層でもこの名前のディレクトリの下は配信しない (変換前の原本置き場)
+        // NOTE: 変換前の原本置き場なので、どの階層でもこの名前のディレクトリの下は配信しない
         // WARNING: .blend には作業した PC のユーザー名とフルパスが入る
         constexpr std::string_view DIST_EXCLUDED_DIRECTORY_NAMES[] = { "_source" };
 

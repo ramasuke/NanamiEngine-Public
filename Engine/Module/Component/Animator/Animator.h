@@ -60,7 +60,7 @@ namespace NanamiEngine::Module::Component
             if (version >= 0) archive(CEREAL_NVP(animationTreeFile_));
             if (version >= 2 && version < 5)
             {
-                // NOTE: 旧版の animationSyncs_ (今は BoneSync)。保存済みは全て 0 件なので件数だけ読み捨てる
+                // NOTE: 今は BoneSync になった旧版の animationSyncs_。保存済みは全て 0 件なので件数だけ読み捨てる
                 std::size_t animationSyncCount = 0;
                 archive(cereal::make_nvp("animationSyncCount", animationSyncCount));
             }

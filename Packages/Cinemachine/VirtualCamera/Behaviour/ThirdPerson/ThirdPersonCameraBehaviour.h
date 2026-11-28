@@ -40,7 +40,7 @@ namespace NanamiEngine::CineMachine::Behaviour
         // NOTE: Playerからカメラへrayを飛ばし、障害物にめり込まない位置までオフセットを縮める
         [[nodiscard]] glm::vec3 ResolveCameraCollision(const glm::vec3& desiredOffset) const;
 
-        // NOTE: マウスカーソルは1つなので、どのインスタンスが固定したかは問わず全体で共有する(IsMousePinned 用)
+        // NOTE: IsMousePinned 用。マウスカーソルは1つなので、どのインスタンスが固定したかは問わず全体で共有する
         static int lastMousePinnedMs_;
         static bool isCursorReleased_;
 

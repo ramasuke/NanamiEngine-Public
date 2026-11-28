@@ -26,9 +26,9 @@ namespace GameCore::PlayerAvatar::Quest
         virtual void StartQuest(const QuestContext& context) = 0;
         virtual void OnDrawGui() = 0;
         [[nodiscard]] virtual const PlayerAvatar::QuestType& QuestType() const = 0;
-        // NOTE: true なら達成のたびに報酬を出し、達成済みとして残さない(何度でも受けられる)
+        // NOTE: true なら達成のたびに報酬を出し、達成済みとして残さないので何度でも受けられる
         [[nodiscard]] virtual bool IsRepeatable() const { return false; }
-        // NOTE: 達成済みを QuestType で残すか。false なら掲示板の BoardQuest の guid で残す(QuestType を週ごとに使い回す依頼)
+        // NOTE: 達成済みを QuestType で残すか。QuestType を週ごとに使い回す依頼は false にして、掲示板の BoardQuest の guid で残す
         [[nodiscard]] virtual bool RecordsCompletionByType() const { return true; }
 
         [[nodiscard]] std::shared_ptr<ITakeableQuest> Clone() const;

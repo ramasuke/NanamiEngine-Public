@@ -12,7 +12,7 @@ namespace GameCore::Scene::Main
         ~MainIslandScene() override;
 
         // NOTE: 操作中のアバターを、同じ場所に別キャラで作り直す
-        // NOTE: ローカルの再生成だけ (ネットワーク中の切り替えは未対応)
+        // NOTE: ローカルの再生成だけで、ネットワーク中の切り替えは未対応
         void SwitchPlayerAvatar(PlayerAvatar::PlayerAvatarType type);
 
         // NOTE: 島が巣へ引かれていく演出を流して DragonNest へ移る。演出中は何もしない

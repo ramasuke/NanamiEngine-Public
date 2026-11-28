@@ -17,7 +17,7 @@
 
 namespace GamePlay::Ui
 {
-    // NOTE: 種類ごとの絵(札・角印)を AnnouncementKind の順に並べたものから引く。足りなければ nullptr
+    // NOTE: 種類ごとの札や角印の絵を AnnouncementKind の順に並べたものから引く。足りなければ nullptr
     [[nodiscard]] std::shared_ptr<Asset::SpriteFile> FindAnnouncementKindSprite(
         const std::vector<FIELD(Asset::SpriteFile)>& spritesByKind,
         Asset::AnnouncementKind kind);

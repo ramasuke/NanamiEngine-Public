@@ -14,7 +14,7 @@ namespace GameCore::Npc::Enemy
     {
     public:
         [[nodiscard]] EnemyKind Kind() const { return kind_; }
-        // NOTE: 指定がなければ nullptr (種類ごとの既定の prefab が使われる)
+        // NOTE: 指定がなければ nullptr で、種類ごとの既定の prefab が使われる
         [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile> Prefab() const { return prefab_.get(); }
 
     private:

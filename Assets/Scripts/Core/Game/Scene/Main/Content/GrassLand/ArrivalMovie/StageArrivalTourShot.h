@@ -13,7 +13,7 @@ namespace GameCore::Scene::GrassLand
     // NOTE: 到着空撮で見どころを1か所映すショット。startCamera へ切ってから endCamera へ補間する
     struct StageArrivalTourShot
     {
-        // NOTE: 見どころの名前。見出しなので全角スペースで字間を空ける (「村 の 跡」)
+        // NOTE: 見どころの名前。見出しなので「村 の 跡」のように全角スペースで字間を空ける
         std::string title;
         // NOTE: 名前の下に出す一言
         std::string subtitle;

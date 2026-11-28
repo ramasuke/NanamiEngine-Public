@@ -26,7 +26,7 @@ namespace GameCore::PlayerAvatar::Quest
 
         [[nodiscard]] bool Contains(const QuestType& type) const;
         [[nodiscard]] bool ContainsSame(const ITakeableQuest& quest) const;
-        // NOTE: guid が同じ依頼か、guid を持たない同じ QuestType の依頼(古いセーブ)を受注中なら true
+        // NOTE: guid が同じ依頼か、古いセーブにある guid を持たない同じ QuestType の依頼を受注中なら true
         [[nodiscard]] bool ContainsBoardQuest(const std::string& boardQuestGuid, const QuestType& type) const;
         // NOTE: 受注していなければ nullptr
         [[nodiscard]] const ITakeableQuest* Find(const QuestType& type) const;

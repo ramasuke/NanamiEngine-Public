@@ -265,7 +265,7 @@ namespace NanamiEngine::Core::MainWindow
     {
         UpdateAsyncSceneLoad();
 
-        // NOTE: 非同期ロード中はメインシーンが無いのが正常 (差し替えると ResetPhysics が二重に走る)
+        // NOTE: 非同期ロード中はメインシーンが無いのが正常。差し替えると ResetPhysics が二重に走る
         if (!mainScene_.lock() && !IsSceneLoading())
         {
             if (!Scenes().empty())
@@ -413,7 +413,7 @@ namespace NanamiEngine::Core::MainWindow
 
                 const glm::vec3 worldPos  = gameObject->Transform().GetWorldPos();
                 const VECTOR    screenPos = ConvWorldPosToScreenPos(VGet(worldPos.x, worldPos.y, worldPos.z));
-                // NOTE: z が 0..1 の外ならカメラの視界外（背後など）
+                // NOTE: z が 0..1 の外なら、背後などカメラの視界外
                 if (screenPos.z < 0.0f || screenPos.z > 1.0f)
                     return;
 

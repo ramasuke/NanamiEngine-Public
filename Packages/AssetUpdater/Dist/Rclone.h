@@ -48,7 +48,7 @@ namespace NanamiEngine::AssetUpdater::Dist
 
         // NOTE: いま公開中の manifest.json。まだ一度もリリースしていなければ nullopt
         [[nodiscard]] std::optional<AssetManifest> ReadLiveManifest();
-        // NOTE: 同名がすでにあり、中身が違うなら true (rclone の --immutable は copyto では効かないので自前で見る)
+        // NOTE: 同名がすでにあり、中身が違うなら true。rclone の --immutable は copyto では効かないので自前で見る
         [[nodiscard]] bool VersionedConflicts(const std::filesystem::path& local, const std::string& remoteName);
         // NOTE: 一度置いたら中身を変えさせない。同じ中身なら何もせず false、無ければ上げて true
         bool UploadFileOnce(const std::filesystem::path& local, const std::string& remoteName, const std::string& header);

@@ -22,7 +22,7 @@ namespace NanamiEngine::Core::Toolbar
             std::string                           name;
             int                                   order;
             std::unique_ptr<IEditorToolbarWidget> widget;
-            // NOTE: 登録元のモジュール (exe / dll)。ゲーム DLL の差し替え時にその分だけ消す
+            // NOTE: 登録元になった exe か dll のモジュール。ゲーム DLL の差し替え時にその分だけ消す
             ModuleHandle                          module;
         };
 

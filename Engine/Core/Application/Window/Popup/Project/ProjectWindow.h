@@ -14,7 +14,7 @@ namespace NanamiEngine::Core::FileSystem
 
 namespace NanamiEngine::Core::PopupWindow
 {
-    // NOTE: リネーム編集中のファイルの状態 (同時に 1 件のみ)。Reload Assets でツリーが作り直されるのでパスで覚える
+    // NOTE: 同時に 1 件だけ持つ、リネーム編集中のファイルの状態。Reload Assets でツリーが作り直されるのでパスで覚える
     struct NANAMI_API FileRenameState
     {
         std::string targetPath;

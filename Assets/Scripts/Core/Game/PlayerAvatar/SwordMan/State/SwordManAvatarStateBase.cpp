@@ -108,7 +108,7 @@ namespace GameCore::PlayerAvatar::SwordMan
                 bone.armed = true;
                 continue;
             }
-            // NOTE: 閾値を跨いだ瞬間ではなく、浮いてから降りてきて下降が止まったフレーム(最下点)で鳴らす
+            // NOTE: 閾値を跨いだ瞬間ではなく、浮いてから降りてきて下降が止まった最下点のフレームで鳴らす
             if (!bone.armed || !prevHeight || height < *prevHeight)
                 continue;
 
@@ -189,7 +189,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             ramp.current = accelerationTime_secs <= 0.0f
                 ? targetSpeed
                 : (std::min)(ramp.current + targetSpeed / accelerationTime_secs * fixedDeltaTime, targetSpeed);
-            // NOTE: 攻撃などのクリップが残っている間(exit time 待ち・ブレンド中)は、移動クリップの重みの分しか速度を出さない
+            // NOTE: exit time 待ちやブレンド中で攻撃などのクリップが残っている間は、移動クリップの重みの分しか速度を出さない
             ramp.current = (std::min)(ramp.current, targetSpeed * LocomotionBlendRate());
         }
         else if (ramp.current > targetSpeed)
@@ -261,7 +261,7 @@ namespace GameCore::PlayerAvatar::SwordMan
     {
         const glm::vec3 playerPos     = Transform().GetWorldPos();
         const glm::vec3 attackAreaPos = attackArea.Transform().GetWorldPos();
-        // NOTE: 武器の高さで水平に飛ばす (斜めだと頭上の出っ張りを拾う)
+        // NOTE: 斜めだと頭上の出っ張りを拾うので、武器の高さで水平に飛ばす
         const glm::vec3 origin(playerPos.x, attackAreaPos.y, playerPos.z);
         const glm::vec3 direction(attackAreaPos.x - playerPos.x, 0.0f, attackAreaPos.z - playerPos.z);
 
@@ -276,7 +276,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         if (!raycastHit.Hit())
             return false;
 
-        // NOTE: 壁にめり込んで隠れないよう、衝突面から自機側へ少し戻す（面の法線は裏返っていることがある）
+        // NOTE: 壁にめり込んで隠れないよう、衝突面から自機側へ少し戻す。面の法線は裏返っていることがある
         const glm::vec3 blockPos = raycastHit.Position() - direction / reach * WALL_BLOCK_PARTICLE_SURFACE_OFFSET;
 
         if (Resources().HasAttackBlockedParticlePrefab())

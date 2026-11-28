@@ -40,7 +40,7 @@ namespace NanamiEngine::Module::Physics
     struct UserData;
 
     // NOTE: RigidBody と Collider から Jolt の Body を組み立てる。両方の Component を知っているのはここだけ
-    // NOTE: Body は登録時でなく Flush() (Awake フェーズ直後と物理ステップ直前) で作る
+    // NOTE: Body は登録時でなく、Awake フェーズ直後と物理ステップ直前の Flush() で作る
     class NANAMI_API BodyAssembler final
     {
     public:
@@ -60,7 +60,7 @@ namespace NanamiEngine::Module::Physics
 
         void PushTransform(const Component::RigidBody& rigidBody) const;
         void PullTransform(const Component::RigidBody& rigidBody) const;
-        // NOTE: OnUpdatedPhysics より前に全 Body を書き戻す(補間の取り込みが呼び出し順に左右されないように)
+        // NOTE: 補間の取り込みが呼び出し順に左右されないよう、OnUpdatedPhysics より前に全 Body を書き戻す
         void PullTransforms() const;
         // NOTE: RigidBody に付いている Sensor を、自分の Transform の位置へ動かす
         void MoveSensor(const Component::ColliderBase& collider) const;

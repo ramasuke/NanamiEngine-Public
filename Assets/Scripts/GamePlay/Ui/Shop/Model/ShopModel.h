@@ -28,7 +28,7 @@ namespace GamePlay::Ui
     };
 
     // NOTE: 店の品書きと、選んでいる品・個数
-    // NOTE: 財布とポーチは借りているだけ (nullptr なら何も買えない)
+    // NOTE: 財布とポーチは借りているだけ。nullptr なら何も買えない
     class ShopModel final
     {
     public:

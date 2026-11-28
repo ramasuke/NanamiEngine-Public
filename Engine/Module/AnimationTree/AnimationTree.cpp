@@ -175,7 +175,7 @@ void AnimationTree::AnimationTree::OnDrawGraphEditorGui(const bool readOnly)
     if (!graphDelegate_)
         graphDelegate_ = std::make_shared<AnimationTreeGraphDelegate>();
 
-    // NOTE: 見出しはファイル名だけにする（filePath_ は UTF-8 なので std::filesystem を通さず区切り文字で切る）
+    // NOTE: 見出しはファイル名だけにする。filePath_ は UTF-8 なので std::filesystem を通さず区切り文字で切る
     const std::size_t separator = filePath_.find_last_of("/\\");
     const std::string fileName  = separator == std::string::npos ? filePath_ : filePath_.substr(separator + 1);
     const std::string title     = std::string(readOnly ? "AnimationTree [Running] " : "AnimationTree ") + fileName + "##" + guid_.Value();

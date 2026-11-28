@@ -34,7 +34,7 @@ namespace GameCore::Navigation
         [[nodiscard]] virtual std::shared_ptr<NanamiEngine::Module::Asset::HeightGridMap> NavigationGrid() const = 0;
         // NOTE: id の目的地がこのシーンに無ければ空
         [[nodiscard]] virtual std::optional<NavigationTargetRef> FindNavigationTarget(std::string_view id) const = 0;
-        // NOTE: シーンの中だけの一時的な目標(大砲が使えるなど)。保存しない
+        // NOTE: 大砲が使えるなど、シーンの中だけの一時的な目標。保存しない
         [[nodiscard]] virtual bool HasNavigationObjective(std::string_view id) const = 0;
         [[nodiscard]] virtual NanamiEngine::R4::Observable<NanamiEngine::R4::Unit> OnNavigationObjectivesChanged() const = 0;
     };

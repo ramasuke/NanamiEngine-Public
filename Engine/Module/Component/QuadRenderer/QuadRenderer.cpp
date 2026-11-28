@@ -24,7 +24,7 @@ namespace NanamiEngine::Module::Component
             return vert;
         }
 
-        // NOTE: 裏面は巻き順を反転した三角形を積む (カリング方向に依存せず両面から見える)
+        // NOTE: カリング方向に依存せず両面から見えるよう、裏面は巻き順を反転した三角形を積む
         std::vector<VERTEX3D> BuildQuadVertices(const float width, const float height, const bool doubleSided)
         {
             const float hw = width  * 0.5f;

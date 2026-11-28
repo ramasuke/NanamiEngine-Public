@@ -25,8 +25,8 @@ namespace GameCore::PlayerAvatar
         LockOnController(PlayerAvatarCameraGroupBase& cameraGroup,
                          const GamePlay::PlayerAvatar::LockOnDetectionArea& detectionArea);
 
-        // NOTE: 入力に応じたロックオンのトグルと自動解除。新しくロックオンしたら true (切り替えは含まない)
-        // NOTE: switchDirection はロック中の切り替え (-1 = 左、+1 = 右、0 = なし)
+        // NOTE: 入力に応じたロックオンのトグルと自動解除。切り替えではなく新しくロックオンしたときに true
+        // NOTE: switchDirection はロック中の切り替えで、-1 = 左、+1 = 右、0 = なし
         bool Update(const glm::vec3& playerPos, bool isLockOnPressed, int switchDirection) const;
         [[nodiscard]] bool IsTargetInRange() const;
         [[nodiscard]] std::shared_ptr<GameObject::IGameObject> FindNearestTarget(const glm::vec3& playerPos) const;

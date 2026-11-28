@@ -27,7 +27,7 @@ namespace GamePlay::Ui
             const GameCore::PlayerAvatar::Quest::ICompleteQuestGroup* completedQuests,
             const GameCore::Condition::ConditionContext& unlockContext)
         {
-            // NOTE: 依頼は BoardQuest の guid で見分ける。QuestType で達成済みなのはメインストーリー(依頼は型で残さない)
+            // NOTE: 依頼は BoardQuest の guid で見分ける。QuestType で達成済みなのはメインストーリーで、依頼は型で残さない
             const auto& content = quest.Quest();
             const auto& journal = GameCore::PlayerAvatar::Quest::QuestJournal::Instance();
             const auto guid     = quest.GetGuid().Value();

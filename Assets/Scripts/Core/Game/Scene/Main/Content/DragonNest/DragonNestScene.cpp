@@ -44,7 +44,7 @@ namespace GameCore::Scene::Main
             throw std::runtime_error("DragonNestSceneContextが設定されていません。GameManage.sceneにDragonNestSceneContextを追加してください。");
         }
 
-        // NOTE: 記録帳と同じく協力プレイでも各ピアで立つ(物語の進み具合は共有しない)
+        // NOTE: 物語の進み具合は共有しないので、記録帳と同じく協力プレイでも各ピアで立つ
         if (const auto stageClear = Context()->StageClear())
         {
             stageClearWatcher_.Watch(
@@ -180,7 +180,7 @@ namespace GameCore::Scene::Main
                 hearts.push_back(std::move(flying));
             }
 
-            // NOTE: LookAt の的は心臓の1つにして、ずらしで山の上 (心臓が浮き上がる高さ) を見る
+            // NOTE: LookAt の的は心臓の1つにして、ずらしで心臓が浮き上がる高さの山の上を見る
             GameObjectPtr lookTarget = hearts.empty() ? nullptr : hearts.front().heart;
             const glm::vec3 lookOffset = hearts.empty() ? glm::vec3(0.0f) : center + glm::vec3(0.0f, riseHeight, 0.0f) - hearts.front().basePos;
             Movie::CameraScope scope(playerAvatar, camera, lookTarget, lookOffset);
@@ -295,7 +295,7 @@ namespace GameCore::Scene::Main
         }
         playerAvatar_.reset();
 
-        // NOTE: ボスの BT (PlayBGM) が差し替えた BGM も流れているので、シーンの BGM だけでなく全部止める
+        // NOTE: ボスの BT が PlayBGM で差し替えた BGM も流れているので、シーンの BGM だけでなく全部止める
         GamePlay::Sound::SoundPlayer::StopAllBgm();
     }
 

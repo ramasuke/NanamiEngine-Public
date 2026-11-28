@@ -41,7 +41,7 @@ namespace GamePlay::Magic
         [[serialize(0)]] bool  detonateOnEnter_ = false;
         [[serialize(1)]] float hitShakeIntensity_     = 0.6f;
         [[serialize(1)]] float hitShakeDuration_secs_ = 0.18f;
-        // NOTE: 撃ち手が表記のプレハブを持たないとき(剣士が置いた爆弾など)に使う
+        // NOTE: 剣士が置いた爆弾など、撃ち手が表記のプレハブを持たないときに使う
         [[serialize(2)]] FIELD(Asset::PrefabGameObjectFile) dealDamageTextPrefab_;
 
         std::vector<BlastTarget> targets_;

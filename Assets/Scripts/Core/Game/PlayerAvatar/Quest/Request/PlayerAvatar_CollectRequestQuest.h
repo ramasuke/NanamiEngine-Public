@@ -5,7 +5,7 @@
 
 namespace GameCore::PlayerAvatar::Quest::Request
 {
-    // NOTE: 受注後に item_ を requiredCount_ 個拾ったら達成 (納品はしない)
+    // NOTE: 受注後に item_ を requiredCount_ 個拾ったら、納品しなくても達成
     class CollectRequestQuest final : public RequestQuestBase
     {
     private:

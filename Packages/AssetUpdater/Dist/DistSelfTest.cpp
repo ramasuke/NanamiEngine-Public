@@ -169,7 +169,7 @@ namespace NanamiEngine::AssetUpdater::Dist
             out.append(bytes, 4);
         }
 
-        // NOTE: EFKE ヘッダ + 1710 形式の INFO (dependency list) だけの .efkefc
+        // NOTE: EFKE ヘッダ + 1710 形式の INFO だけの .efkefc。INFO は dependency list
         std::string DistSelfTestEfkefc(const std::vector<std::string>& paths)
         {
             std::string info;
@@ -190,7 +190,7 @@ namespace NanamiEngine::AssetUpdater::Dist
             return file + info;
         }
 
-        // NOTE: 圧縮なし (キーバイト 0xFF が本文に現れない) の LZ ストリームを持つ .mv1
+        // NOTE: キーバイト 0xFF が本文に現れない、圧縮なしの LZ ストリームを持つ .mv1
         std::string DistSelfTestMv1(const std::vector<std::string>& paths)
         {
             std::string body("MV1-body\0", 9);
@@ -661,7 +661,7 @@ namespace NanamiEngine::AssetUpdater::Dist
                 DistSelfTestExpect(rows(again) == got && again.unreadable == report.unreadable, "warm run differs");
                 r.Ok("warm run reads no references (cached by content hash, unreadable included)");
 
-                // NOTE: 参照キャッシュを足す前の形式 (パス -> [mtime, size, sha256] の平たいオブジェクト)
+                // NOTE: 参照キャッシュを足す前の、パス -> [mtime, size, sha256] の平たいオブジェクトの形式
                 CEREAL_RAPIDJSON_NAMESPACE::Document saved;
                 const std::string savedText = DistSelfTestRead(cachePath);
                 saved.Parse(savedText.c_str(), savedText.size());
@@ -697,14 +697,14 @@ namespace NanamiEngine::AssetUpdater::Dist
                                    mv1 ? DistSelfTestJoin(*mv1) : std::string("nullopt"));
                 r.Ok(".mv1 texture strings: case-insensitive, deduplicated, at most 259 bytes before the extension");
 
-                // NOTE: キーバイト 0x01 で "abcd" を 4 回 (距離 4 の重なる一致) にしたもの
+                // NOTE: キーバイト 0x01 で、距離 4 の重なる一致を使って "abcd" を 4 回にしたもの
                 std::string lz = "MV11";
                 DistSelfTestAppendI32(lz, 16);
                 DistSelfTestAppendI32(lz, 9 + 7);
                 lz.push_back('\x01');
                 lz += "abcd";
                 lz.push_back('\x01');
-                // NOTE: code: (12 - 4) << 3 = 0x40 (+1 はキーより大きいため)、距離 - 1 = 3
+                // NOTE: code: (12 - 4) << 3 = 0x40 はキーより大きいので +1 する。距離 - 1 = 3
                 lz.push_back(static_cast<char>(0x41));
                 lz.push_back('\x03');
                 const std::optional<std::string> decoded = Mv1Decode(lz);

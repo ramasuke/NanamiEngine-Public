@@ -43,7 +43,7 @@ namespace NanamiEngine::Module::Asset
         Guid guid_;
         int dxLibHandle_ = -1;
         std::unordered_map<int, int> sizedHandles_;
-        // NOTE: AddFontResourceExA に成功したパス (空なら未登録)。Rename 後も同じパスで解除するため別に持つ
+        // NOTE: AddFontResourceExA に成功したパスで、空なら未登録。Rename 後も同じパスで解除するため別に持つ
         std::string addedFontResourcePath_;
 
 #pragma region Serialization Function
@@ -85,7 +85,7 @@ namespace NanamiEngine::Module::Asset
             if (version >= 0) archive(CEREAL_NVP(thickness_));
             if (version >= 0) archive(CEREAL_NVP(fontType_));
             if (version >= 0) archive(CEREAL_NVP(guid_));
-            // NOTE: 旧版のハンドル値。読み捨てる (メンバに入れるとデストラクタで解放してしまう)
+            // NOTE: 旧版のハンドル値。メンバに入れるとデストラクタで解放してしまうので読み捨てる
             int legacyDxLibHandle = -1;
             if (version <= 1) archive(cereal::make_nvp("dxLibHandle_", legacyDxLibHandle));
             if (version >= 3) archive(CEREAL_NVP(contentPath_));

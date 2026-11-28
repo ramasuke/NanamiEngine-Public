@@ -151,7 +151,7 @@ namespace GameCore::PathFinding
             return std::sqrt(dx * dx + dz * dz);
         };
 
-        // NOTE: 作業用配列はセル数が変わったとき(別の HeightGridMap を渡されたとき)だけ確保し直す
+        // NOTE: 作業用配列は、別の HeightGridMap を渡されてセル数が変わったときだけ確保し直す
         const std::size_t cellCount = static_cast<std::size_t>(W) * static_cast<std::size_t>(H);
         if (scratch.gScore.size() != cellCount)
         {
@@ -233,7 +233,7 @@ namespace GameCore::PathFinding
                 if (closedStamp[ni] == stamp)
                     continue;
 
-                // NOTE: openStamp が今回でないセルは gScore が前の探索の値なので、未訪問(コスト無限大)として扱う
+                // NOTE: openStamp が今回でないセルは gScore が前の探索の値なので、コスト無限大の未訪問として扱う
                 const float tentative = curScore + horiz;
                 if (openStamp[ni] != stamp || tentative < gScore[ni])
                 {
@@ -241,7 +241,7 @@ namespace GameCore::PathFinding
                     cameFrom [ni] = ci;
                     openStamp[ni] = stamp;
 
-                    // NOTE: 足りなくなったときだけ倍々に広げる。探索中に vector を触る (Debug ではロックを取る) のはここだけ
+                    // NOTE: 足りなくなったときだけ倍々に広げる。探索中に vector を触るのはここだけで、Debug ではそのたびにロックを取る
                     if (heapSize == heapCapacity)
                     {
                         scratch.heap.resize(heapCapacity * 2);

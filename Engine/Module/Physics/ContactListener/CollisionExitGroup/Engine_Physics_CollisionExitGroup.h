@@ -25,7 +25,7 @@ namespace NanamiEngine::Module::Physics
     private:
         std::vector<PendingExit> pending_;
         const JPH::PhysicsSystem& physicsSystem_;
-        // WARNING: Add() は Jolt のジョブスレッドから同時に呼ばれる (ほかはメインスレッドのみ)
+        // WARNING: Add() は Jolt のジョブスレッドから同時に呼ばれる。ほかはメインスレッドのみ
         std::mutex addMutex_;
     };
 }

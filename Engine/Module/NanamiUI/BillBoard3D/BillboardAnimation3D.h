@@ -15,7 +15,7 @@ namespace NanamiEngine::Module::NanamiUi
         void SetFrame(int frame);
         [[nodiscard]] int GetFrameCount() const;
 
-        // NOTE: 実行時の演出用（シリアライズしない）。0 で描画しない、1 で最大
+        // NOTE: 実行時の演出用で、シリアライズしない。0 で描画しない、1 で最大
         void SetAlpha(float alpha);
         void SetAngle(float angle);
 

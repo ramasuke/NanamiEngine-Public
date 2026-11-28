@@ -15,7 +15,7 @@ namespace GameCore::PlayerAvatar::State
         // NOTE: direction の水平方向へ即座に向ける
         void FaceTowards  (const glm::vec3& direction                       ) const;
         void Jump         (const glm::vec3& direction                       ) const;
-        // NOTE: 入力(x: 右, y: 前)をカメラ基準の水平方向へ変換する。長さは入力のまま
+        // NOTE: x が右、y が前の入力をカメラ基準の水平方向へ変換する。長さは入力のまま
         [[nodiscard]] glm::vec3 CameraRelativeDirection(const glm::vec2& input) const;
         // NOTE: 進行方向に登れないほど急な面があれば、面へ向かう成分を消す
         [[nodiscard]] glm::vec3 LimitToWalkableSlope(const glm::vec3& horizontalVelocity) const;

@@ -26,7 +26,7 @@ namespace NanamiEngine::Module::Network
 
     // NOTE: 以下はすべてスレッドセーフ
 
-    // NOTE: パケットの送受信を記録し、同じ内容をEngineLog（Module::Log）にも流す
+    // NOTE: パケットの送受信を記録し、同じ内容を Module::Log で EngineLog にも流す
     NANAMI_API void LogPacket(PacketDirection direction, Core::Network::PacketType rawType,
                    Core::Network::DeliveryMode delivery, std::size_t byteSize);
 

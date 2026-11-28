@@ -41,7 +41,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         void RotateToPlayer(const TickContext& context) const;
         void RotateTowards (const TickContext& context, const glm::vec3& targetPos) const;
         void TryHitPlayer  (const TickContext& context);
-        // NOTE: 自分の体と地面(上向きの面)は当たっていないものとして扱う
+        // NOTE: 自分の体と、地面とみなす上向きの面は当たっていないものとして扱う
         // NOTE: 刺さった先が倒せる柱なら stuckPillar_ に残す
         [[nodiscard]] CastResult CastForward(const TickContext& context);
         void PlayImpactSound(const TickContext& context) const;

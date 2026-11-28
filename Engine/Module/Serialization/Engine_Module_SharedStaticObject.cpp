@@ -22,7 +22,7 @@ namespace
         std::unordered_map<std::string, Slot>  slots;
     };
 
-    // NOTE: 静的初期化の途中 (DLL の DllMain 中) から呼ばれるので、関数ローカル static で遅延生成する
+    // NOTE: DLL の DllMain で走る静的初期化の途中から呼ばれるので、関数ローカル static で遅延生成する
     Table& GetTable()
     {
         static Table table;

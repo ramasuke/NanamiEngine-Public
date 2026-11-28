@@ -79,7 +79,7 @@ namespace GameCore::Npc
             currentStatus_->Get().ManualUpdate();
             if (behaviour_)
             {
-                // NOTE: ここでは isAuthorityGated が true なら自分が権威 (他ピアは Tick していない)
+                // NOTE: ここでは isAuthorityGated が true なら自分が権威で、他ピアは Tick していない
                 behaviour_->Tick(Entity(), currentStatus_, onDamagedStack_, showHealthGaugeProvider_, GetNetworkObjectId(), isAuthorityGated,
                                 pendingFlinchPower_);
                 // NOTE: Flinch を持たないツリーや届かない枝で、古い怯みが後から効かないよう毎 Tick 捨てる

@@ -13,7 +13,7 @@ namespace GameCore::Scene::GrassLand
 
 namespace GameCore::Scene::Main
 {
-    // NOTE: 古竜の巣 (SceneType::DragonNest)。嵐の目に浮かぶ竜の墓場
+    // NOTE: SceneType::DragonNest の古竜の巣。嵐の目に浮かぶ竜の墓場
     class DragonNestScene final : public GameMainSceneBase<DragonNestSceneContext>
     {
     public:

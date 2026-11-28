@@ -24,7 +24,7 @@ namespace GamePlay::Magic
         constexpr float MAGIC_AIM_GROUND_PROBE_UP   = 40.0f;
         constexpr float MAGIC_AIM_GROUND_PROBE_DOWN = 200.0f;
 
-        // NOTE: 撃ち手をこの画面が持っていて、hitObject の持ち主が攻撃を受ける相手(村人以外)なら、その持ち主を返す
+        // NOTE: 撃ち手をこの画面が持っていて、hitObject の持ち主が村人以外の攻撃を受ける相手なら、その持ち主を返す
         std::shared_ptr<GameObject::IGameObject> FindHitEnemyForLocalCaster(const std::weak_ptr<GameObject::IGameObject>& caster,
                                                                             const std::shared_ptr<GameObject::IGameObject>& hitObject)
         {
@@ -143,7 +143,7 @@ namespace GamePlay::Magic
         if (!FindHitEnemyForLocalCaster(caster, hitObject))
             return;
 
-        // NOTE: 他のピアでは撃ち手の画面から配った分だけを出す(魔法の再実行側は FindHitEnemyForLocalCaster で弾かれる)
+        // NOTE: 他のピアでは撃ち手の画面から配った分だけを出す。魔法の再実行側は FindHitEnemyForLocalCaster で弾かれる
         Ui::SpawnDealDamageTextSynced(prefab, position, power.Value(), *caster.lock());
     }
 

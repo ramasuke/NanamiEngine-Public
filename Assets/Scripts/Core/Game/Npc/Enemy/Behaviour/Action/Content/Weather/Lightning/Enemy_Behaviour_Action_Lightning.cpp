@@ -13,7 +13,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (!weather)
             return TickStatus::Success;
 
-        // WARNING: 単発演出なので、一度だけ実行されるノードの下に置く (毎 Tick 来ると毎フレーム落雷する)
+        // WARNING: 毎 Tick 来ると毎フレーム落雷する単発演出なので、一度だけ実行されるノードの下に置く
         weather->Lightning(intensity_, durationSeconds_);
 
         if (context.IsNetworkAuthority())

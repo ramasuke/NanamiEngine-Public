@@ -18,7 +18,7 @@ namespace NanamiEngine::DebugSheet
         constexpr bool IS_GAME_BUILD =
             Core::Application::Configuration::APPLICATION_MODE == Core::Application::Configuration::ApplicationMode::Game;
 
-        // NOTE: エディタではプレイ中（一時停止中を含む）。ゲームビルドは起動時に Play するので常に true
+        // NOTE: エディタでは一時停止中を含むプレイ中。ゲームビルドは起動時に Play するので常に true
         bool IsGameRunning()
         {
             const auto gameWindow = Core::Application::ApplicationBase::GameWindow();

@@ -35,7 +35,7 @@ namespace NanamiEngine::Core::Network
 
     void SessionDispatcher::ReceivePacket(const Packet& packet)
     {
-        // NOTE: Relay サーバーでも再ブロードキャストしない(ホストは Send + 自分の受信キューで配っている)
+        // NOTE: ホストは Send + 自分の受信キューで配っているので、Relay サーバーでも再ブロードキャストしない
         switch (static_cast<DefaultPacketType>(packet.Type()))
         {
         case DefaultPacketType::PlayerLeft:

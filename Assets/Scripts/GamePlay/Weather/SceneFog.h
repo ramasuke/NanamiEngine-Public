@@ -12,7 +12,7 @@ namespace GamePlay::Weather
                            public LifeCycleCallback::IUpdatable
     {
     public:
-        // NOTE: true の間は自分でフォグを掛けない (使う側が掛ける)
+        // NOTE: true の間は自分でフォグを掛けず、使う側が掛ける
         void SetDrivenExternally(const bool driven) { drivenExternally_ = driven; }
 
         [[nodiscard]] NanamiEngine::Color32 FogColor() const { return fogColor_; }

@@ -29,7 +29,7 @@ namespace NanamiEngine::AssetUpdater::Dist
         constexpr std::size_t    DIST_MV1_MIN_MATCH    = 4;
         constexpr std::size_t    DIST_MV1_MAX_PREFIX   = 259;
         constexpr std::size_t    DIST_MV1_MAX_RESERVE_BYTES = 256u << 20;
-        // NOTE: テクスチャ拡張子を名前順に並べたもの (正規表現の選択肢の順)
+        // NOTE: テクスチャ拡張子を、正規表現の選択肢と同じ名前順に並べたもの
         constexpr std::string_view DIST_MV1_TEXTURE_EXTENSIONS[] = { "bmp", "dds", "jpeg", "jpg", "png", "tga" };
 
         constexpr std::string_view DIST_REFERRING_SUFFIXES[] = { ".efkefc", ".mv1" };
@@ -242,7 +242,7 @@ namespace NanamiEngine::AssetUpdater::Dist
             return bytes;
         }
 
-        // NOTE: 小文字にして区切りを '\' にそろえる (Windows 流のパス正規化)
+        // NOTE: Windows 流のパス正規化として、小文字にして区切りを '\' にそろえる
         std::wstring DistRefsNormCase(std::wstring text)
         {
             std::ranges::replace(text, L'/', L'\\');
@@ -250,7 +250,7 @@ namespace NanamiEngine::AssetUpdater::Dist
             return text;
         }
 
-        // NOTE: child が parent の下にあれば '/' 区切りの相対パス (大文字小文字は区別しない)
+        // NOTE: child が parent の下にあれば '/' 区切りの相対パス。大文字小文字は区別しない
         std::optional<std::string> DistRefsRelativeTo(const std::filesystem::path& child, const std::filesystem::path& parent)
         {
             const std::wstring childText  = child.wstring();
@@ -373,7 +373,7 @@ namespace NanamiEngine::AssetUpdater::Dist
                 if (index + 1 > out.size())
                     return std::nullopt;
                 const std::size_t start = out.size() - (index + 1);
-                // NOTE: 重なる一致 (距離 < 長さ) があるので 1 バイトずつ写す
+                // NOTE: 距離が長さより短い重なる一致があるので 1 バイトずつ写す
                 for (std::size_t i = 0; i < length; ++i)
                     out.push_back(out[start + i]);
                 if (out.size() > destinationSize)

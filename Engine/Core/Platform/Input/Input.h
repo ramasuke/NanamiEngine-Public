@@ -6,10 +6,10 @@
 #include "vec2.hpp"
 
 // NOTE: キーボード / マウス / ゲームパッドの生入力の DxLib を出さない入口
-// NOTE: 列挙の値は DxLib の定数と同じ (.cpp で static_assert)
+// NOTE: 列挙の値は DxLib の定数と同じで、.cpp で static_assert している
 namespace NanamiEngine::Platform::Input
 {
-    // NOTE: DirectInput のキーコード (DxLib の KEY_INPUT_*)
+    // NOTE: DxLib の KEY_INPUT_* と同じ DirectInput のキーコード
     enum class Key : int
     {
         Escape = 0x01,
@@ -30,7 +30,7 @@ namespace NanamiEngine::Platform::Input
         Insert = 0xD2, Delete = 0xD3,
     };
 
-    // NOTE: マウスボタン (DxLib の MOUSE_INPUT_*、ビットマスク)
+    // NOTE: DxLib の MOUSE_INPUT_* と同じビットマスクのマウスボタン
     enum class MouseButton : int
     {
         Left   = 0x0001,
@@ -38,7 +38,7 @@ namespace NanamiEngine::Platform::Input
         Middle = 0x0004,
     };
 
-    // NOTE: XInput のボタン番号 (DxLib の XINPUT_BUTTON_*、GamepadState::buttons の添字)
+    // NOTE: DxLib の XINPUT_BUTTON_* と同じ XInput のボタン番号。GamepadState::buttons の添字に使う
     enum class GamepadButton : int
     {
         DPadUp = 0, DPadDown = 1, DPadLeft = 2, DPadRight = 3,
@@ -56,22 +56,22 @@ namespace NanamiEngine::Platform::Input
         std::int16_t             thumbLX = 0, thumbLY = 0, thumbRX = 0, thumbRY = 0; // -32768..32767
 
         [[nodiscard]] bool IsDown(const GamepadButton button) const { return buttons[static_cast<int>(button)]; }
-        // NOTE: ボタン・トリガー (deadZone 超) ・スティック (deadZone 超) のどれかが触られているか
+        // NOTE: ボタン、deadZone を超えたトリガー、deadZone を超えたスティックのどれかが触られているか
         [[nodiscard]] bool IsAnyDown(std::uint8_t triggerDeadZone = 30, std::int16_t thumbDeadZone = 8000) const;
     };
 
     namespace Keyboard
     {
         [[nodiscard]] NANAMI_API bool IsDown(Key key);
-        // NOTE: キーボードのどれかが押されているか (マウス・パッドは見ない)
+        // NOTE: キーボードのどれかが押されているか。マウス・パッドは見ない
         [[nodiscard]] NANAMI_API bool IsAnyDown();
-        // NOTE: 数字キー (上段 1..0 とテンキー) のどちらかで digit (0..9) が押されているか
+        // NOTE: 上段 1..0 とテンキーの数字キーのどちらかで、0..9 の digit が押されているか
         [[nodiscard]] NANAMI_API bool IsDigitDown(int digit);
     }
 
     namespace Mouse
     {
-        // NOTE: 押されているボタンのビットマスク (MouseButton の値の OR)
+        // NOTE: 押されているボタンの MouseButton の値を OR したビットマスク
         [[nodiscard]] NANAMI_API int        Buttons();
         [[nodiscard]] NANAMI_API bool       IsDown(MouseButton button);
         [[nodiscard]] NANAMI_API glm::ivec2 Position();
@@ -85,7 +85,7 @@ namespace NanamiEngine::Platform::Input
         [[nodiscard]] NANAMI_API GamepadState Get(int index = 0);
     }
 
-    // NOTE: キーボード・マウス・パッドのどれかが押されているか (DxLib の CheckHitKeyAll())
+    // NOTE: DxLib の CheckHitKeyAll() と同じく、キーボード・マウス・パッドのどれかが押されているか
     [[nodiscard]] NANAMI_API bool IsAnyDeviceDown();
     // NOTE: メインウィンドウがアクティブか
     [[nodiscard]] NANAMI_API bool IsWindowActive();

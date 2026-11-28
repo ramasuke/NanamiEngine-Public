@@ -50,7 +50,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         }
         const float absAngle = std::abs(angle);
 
-        // NOTE: 一度歩き出したら向き終わるまで歩き続ける(しきい値付近でアニメが切り替わり続けないように)
+        // NOTE: しきい値付近でアニメが切り替わり続けないように、一度歩き出したら向き終わるまで歩き続ける
         const bool canWalkTurn = turnMoveSpeed_ > 0.0f && turnAnimationNumber_ >= 0;
         if (hasAngle && canWalkTurn && absAngle > turnWalkAngle_)
             isWalkTurning_ = true;

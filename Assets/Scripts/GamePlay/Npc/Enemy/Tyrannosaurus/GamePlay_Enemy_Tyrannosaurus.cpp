@@ -63,7 +63,7 @@ namespace GamePlay::Npc::Enemy
                 latch.armed = true;
                 continue;
             }
-            // NOTE: 閾値を跨いだ瞬間ではなく、浮いてから降りてきて下降が止まったフレーム(最下点)で揺らす
+            // NOTE: 閾値を跨いだ瞬間ではなく、浮いてから降りてきて下降が止まった最下点のフレームで揺らす
             if (!latch.armed || !prevHeight || height < *prevHeight)
                 continue;
 

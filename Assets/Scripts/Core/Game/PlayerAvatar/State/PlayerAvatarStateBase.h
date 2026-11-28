@@ -174,7 +174,7 @@ namespace GameCore::PlayerAvatar
             status.ConsumeJumpStamina();
         }
 
-        // NOTE: 移動入力があればその方向(カメラ基準)へ即座に向く。なければ今の向きのまま転がる
+        // NOTE: 移動入力があればカメラ基準でその方向へ即座に向く。なければ今の向きのまま転がる
         void FaceAvoidRollingDirection() const
         {
             auto& input = Context().Input();

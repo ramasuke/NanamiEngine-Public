@@ -55,7 +55,7 @@ namespace NanamiEngine::Module::Asset
         [[nodiscard]] bool HasFootstepParticlePrefab() const { return static_cast<bool>(footstepParticlePrefab_); }
         /** 接地を見る足ボーンの名前。左右それぞれ1本ずつ入れる想定 */
         [[nodiscard]] const std::vector<std::string>& FootstepBoneNames() const { return footstepBoneNames_; }
-        /** 足ボーンが足元(FeatStep)からこの高さ以下で下降が止まったら接地扱いにする。一度この高さを超えるまで次は出さない */
+        /** 足ボーンが足元の FeatStep からこの高さ以下で下降が止まったら接地扱いにする。一度この高さを超えるまで次は出さない */
         [[nodiscard]] float FootstepContactHeight() const { return footstepContactHeight_; }
 
     private:

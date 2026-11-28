@@ -34,7 +34,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             glm::vec3 direction(pos.x - rootPos.x, 0.0f, pos.z - rootPos.z);
             direction = glm::dot(direction, direction) > 0.0001f ? glm::normalize(direction) : glm::vec3(0.0f, 0.0f, 1.0f);
             flights.push_back({ stone, pos, pos + glm::vec3(0.0f, shot.riseHeight, 0.0f), direction, stone->Transform().GetWorldRot() });
-            // NOTE: 光の尾(シーンでは PlayMode Manual)は飛び立つまで出さない
+            // NOTE: シーンで PlayMode Manual にしてある光の尾は、飛び立つまで出さない
             StoryMovie::SetChildParticlesPlaying(*stone, false);
         }
 

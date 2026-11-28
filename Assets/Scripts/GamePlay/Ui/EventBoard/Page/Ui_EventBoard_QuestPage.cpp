@@ -30,7 +30,7 @@ namespace GamePlay::Ui
             return;
         const int width = size->x, height = size->y;
 
-        // NOTE: 枠からはみ出す分は枠の縁 (10px) が隠すので、隙間が出ないよう大きい方の倍率で覆う
+        // NOTE: 枠からはみ出す分は 10px の枠の縁が隠すので、隙間が出ないよう大きい方の倍率で覆う
         const float scale = std::max(detailPhotoSize_px_.x / static_cast<float>(width),
                                      detailPhotoSize_px_.y / static_cast<float>(height));
         detailPhoto_->Transform().SetLocalScale(glm::vec3(scale, scale, 1.0f));

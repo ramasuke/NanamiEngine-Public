@@ -22,7 +22,7 @@ namespace GamePlay::Ui
         // NOTE: 番号の桁数。枠の数もこれに合わせて prefab を組んである
         [[nodiscard]] int CodeLength() const { return codeLength_; }
 
-        // NOTE: いまの行き方と番号を書く。cursor は入力中の桁 (番号で入る以外は負)、isCodeReady は番号が揃っているか
+        // NOTE: いまの行き方と番号を書く。cursor は入力中の桁で、番号で入るとき以外は負。isCodeReady は番号が揃っているか
         void ShowRoom(Network::RelayRoom::Mode mode, const std::string& code, int cursor, bool isCodeReady);
 
         [[nodiscard]] NanamiEngine::R4::Observable<NanamiUi::MouseState> OnLeftArrowClicked() const { return leftArrowButton_->OnClick(); }
@@ -43,7 +43,7 @@ namespace GamePlay::Ui
         [[serialize(0)]] FIELD(Asset::SpriteFile) digitSprite_;
         [[serialize(0)]] FIELD(Asset::SpriteFile) digitFocusSprite_;
         [[serialize(0)]] int codeLength_ = 6;
-        // NOTE: 行き方ごとの言葉。RelayRoom::Mode の順 (相席する / 部屋を作る / 番号で入る)
+        // NOTE: 行き方ごとの言葉。RelayRoom::Mode と同じく、相席する・部屋を作る・番号で入るの順
         [[serialize(0)]] std::vector<std::string> modeNames_;
         [[serialize(0)]] std::vector<std::string> modeNotes_;
         // NOTE: 操作ヒント。行き方ごと + 番号がまだ揃っていないとき

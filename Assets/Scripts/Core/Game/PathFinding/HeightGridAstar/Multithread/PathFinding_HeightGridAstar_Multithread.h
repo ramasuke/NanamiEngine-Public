@@ -14,7 +14,7 @@
 namespace GameCore::PathFinding
 {
     // NOTE: searchIntervalSec 間隔でバックグラウンド検索し、結果を Path() で返す
-    // NOTE: 探索ループでは STL イテレータを作らない (Debug の MSVC STL はイテレータ毎に共通ロックを取り極端に遅い)
+    // NOTE: Debug の MSVC STL はイテレータ毎に共通ロックを取り極端に遅いので、探索ループでは STL イテレータを作らない
     class HeightGridAstar
     {
     public:
@@ -49,7 +49,7 @@ namespace GameCore::PathFinding
             std::vector<int>           cameFrom;     // 経路を逆にたどるための直前セル。openStamp が今回のときだけ有効
             std::vector<std::uint32_t> openStamp;    // gScore / cameFrom を今回の探索で書いたか
             std::vector<std::uint32_t> closedStamp;  // 今回の探索で確定済みか
-            std::vector<OpenNode>      heap;         // open リストの二分ヒープ(先頭 heapSize 個が有効)
+            std::vector<OpenNode>      heap;         // open リストの二分ヒープ。先頭 heapSize 個が有効
             std::uint32_t              searchStamp = 0;
         };
         

@@ -23,7 +23,7 @@ namespace NanamiEngine::Module::Asset
     using GameCore::Condition::DrawBoardTimeWarning;
 
     /**
-     * @brief 掲示板に貼るイベント告知1件。開始・終了は "YYYY-MM-DD HH:MM"(日本時間)
+     * @brief 掲示板に貼るイベント告知1件。開始・終了は日本時間の "YYYY-MM-DD HH:MM"
      */
     class EventNotice final : public ScriptableObject
     {

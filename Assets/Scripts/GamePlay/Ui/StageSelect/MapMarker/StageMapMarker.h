@@ -13,7 +13,7 @@ namespace GamePlay::Ui
                                  public LifeCycleCallback::IUpdatable
     {
     public:
-        // NOTE: 移動先を新しい浮遊(bobbing)の基準位置としても採用する
+        // NOTE: 移動先を新しい浮遊の基準位置としても採用する
         void MoveTo(const glm::vec2& position);
         void SetCleared(bool isCleared);
 

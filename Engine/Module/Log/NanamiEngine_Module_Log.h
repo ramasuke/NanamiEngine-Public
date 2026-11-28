@@ -19,7 +19,7 @@ namespace NanamiEngine::Module
         std::string text;
     };
     
-    // NOTE: ログの発生元(ファイル名:行番号)が自動的にtextの先頭へ埋め込まれる
+    // NOTE: ログの発生元のファイル名:行番号が自動的にtextの先頭へ埋め込まれる
     NANAMI_API void Log       (const std::string& text, std::source_location location = std::source_location::current());
     NANAMI_API void LogWarning(const std::string& text, std::source_location location = std::source_location::current());
     NANAMI_API void LogError  (const std::string& text, std::source_location location = std::source_location::current());

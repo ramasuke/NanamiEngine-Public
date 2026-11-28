@@ -54,7 +54,7 @@ namespace GamePlay::Prop
         [[serialize(2)]] float shakeDuration_secs_ = 0.55f;
         [[serialize(2)]] float shakeAngle_deg_     = 5.0f;
         [[serialize(2)]] float shakeFrequency_hz_  = 9.0f;
-        // NOTE: 揺れで跳ねる高さ (ローカル)
+        // NOTE: 揺れで跳ねるローカルの高さ
         [[serialize(3)]] float shakeHop_           = 0.12f;
 
         struct ClosedPose

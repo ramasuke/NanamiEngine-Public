@@ -166,7 +166,7 @@ namespace NanamiEngine::Module::AnimationTree
 
         DrawNodeDetail(drawList, rectangle, node->GraphNodeDetail(), K_DETAIL_TEXT_COLOR);
 
-        // NOTE: 実行中の再生状態。末尾が遷移先（メインで再生中）、それ以外はブレンドでフェードアウト中
+        // NOTE: 実行中の再生状態。末尾がメインで再生中の遷移先、それ以外はブレンドでフェードアウト中
         const auto& currentNodes = tree_->currentNodes_;
         const auto  it = std::ranges::find(currentNodes, node);
         if (it == currentNodes.end())

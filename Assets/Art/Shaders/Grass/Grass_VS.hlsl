@@ -1,4 +1,4 @@
-// Grass 用 頂点シェーダー。ユーザー定数バッファは b4 (b0〜b3 は DxLib が使う)
+// Grass 用 頂点シェーダー。b0〜b3 は DxLib が使うので、ユーザー定数バッファは b4
 // NOTE: 行列は float4 の行配列なので dot() で各成分を求める
 
 struct DX_D3D11_VS_CONST_BUFFER_BASE
@@ -23,15 +23,15 @@ cbuffer cbD3D11_CONST_BUFFER_VS_BASE : register(b1)
 cbuffer GrassBuffer : register(b4)
 {
     float4 wind;           // x=time y=strength z=speed w=frequency
-    float4 windDirection;  // xz=向き(正規化済み)
+    float4 windDirection;  // xz=正規化済みの向き
     float4 baseColor;
     float4 tipColor;
     float4 lightDirection;
     float4 lightColor;     // w=ambient
 };
 
-// SubPosition.xyz=葉の根元のワールド座標 w=揺れの位相(0..1)
-// TexCoords0.x=根元からの高さ比率(0..1) y=葉の高さ
+// SubPosition.xyz=葉の根元のワールド座標 w=0〜1 の揺れの位相
+// TexCoords0.x=0〜1 で表した根元からの高さの比率 y=葉の高さ
 struct VS_INPUT
 {
     float3 Position    : POSITION0;

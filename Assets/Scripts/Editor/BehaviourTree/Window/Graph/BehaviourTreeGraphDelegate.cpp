@@ -210,7 +210,7 @@ namespace Editor::Npc::Behaviour
         for (auto& entry : nodes_)
             entry.size = MeasureNodeSize(entry.title, entry.detail, entry.siblingCount > 1);
 
-        // NOTE: Entry まで辿り着けないノードは浮きノード（実行されない）
+        // NOTE: Entry まで辿り着けないノードは実行されない浮きノード
         for (auto& entry : nodes_)
         {
             const NodeEntry* root = &entry;
@@ -220,7 +220,7 @@ namespace Editor::Npc::Behaviour
         }
     }
 
-    // NOTE: from は子（入力スロット側）、to は親（出力スロット側）
+    // NOTE: from は入力スロット側の子、to は出力スロット側の親
     bool BehaviourTreeGraphDelegate::AllowedLink(const GraphEditor::NodeIndex from, const GraphEditor::NodeIndex to)
     {
         if (readOnly_ || from >= nodes_.size() || to >= nodes_.size() || from == to)
@@ -255,7 +255,7 @@ namespace Editor::Npc::Behaviour
             node->PositionRef() += glm::vec2(delta.x, delta.y);
     }
 
-    // NOTE: inputNode は親（出力スロット側）、outputNode は子（入力スロット側）
+    // NOTE: inputNode は出力スロット側の親、outputNode は入力スロット側の子
     void BehaviourTreeGraphDelegate::AddLink(const GraphEditor::NodeIndex inputNodeIndex, GraphEditor::SlotIndex,
                                              const GraphEditor::NodeIndex outputNodeIndex, GraphEditor::SlotIndex)
     {
@@ -350,7 +350,7 @@ namespace Editor::Npc::Behaviour
         if (IsFolded(*parent) && !IsListSequence(*parent))
             ToggleFold(*parent);
 
-        // NOTE: 親の右、既存の子の下に置く（子を 1 つしか持てない親は置き換えるので親の右隣）
+        // NOTE: 親の右で既存の子の下に置く。子を 1 つしか持てない親は置き換えるので親の右隣に置く
         glm::vec2 target = parent->PositionRef() + glm::vec2(NodeSize(parent.get()).x + K_LAYOUT_GAP_X, 0.0f);
         if (parent->MaxChildren() != 1 && !parent->Children().empty())
             target.y = SubtreeBottom(parent->Children().back()) + K_LAYOUT_GAP_Y;
@@ -495,7 +495,7 @@ namespace Editor::Npc::Behaviour
         return nodes_.size();
     }
 
-    // NOTE: テンプレートはノードごとに 1 つ（色と入出力の有無がノードの型で決まるため）
+    // NOTE: 色と入出力の有無がノードの型で決まるため、テンプレートはノードごとに 1 つ
     const GraphEditor::Template BehaviourTreeGraphDelegate::GetTemplate(const GraphEditor::TemplateIndex index)
     {
         if (index >= nodes_.size())

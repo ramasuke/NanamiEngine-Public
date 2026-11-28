@@ -50,7 +50,7 @@ namespace NanamiEngine::CineMachine
         float positionLerpSpeed_secs_  = 5.0f;
         float rotationSlerpSpeed_secs_ = 5.0f;
         float fovLerpSpeed_secs_       = 5.0f;
-        // NOTE: アクティブなVirtualCameraが切り替わったときに、前の姿勢から新しいカメラへ補間する時間(0で補間なし)
+        // NOTE: アクティブなVirtualCameraが切り替わったときに、前の姿勢から新しいカメラへ補間する時間。0で補間しない
         float cameraBlendDuration_secs_ = 0.5f;
         // NOTE: VirtualCameraがFOVを上書きしないときに使う既定FOV
         float fov_                     = 100.0f;
@@ -58,7 +58,7 @@ namespace NanamiEngine::CineMachine
         float cameraFar_               = 100.0f;
         // NOTE: 障害物が近いときに動的に縮めるNearクリップの下限。小さすぎると遠景のZ精度が落ちる
         float minCameraNear_           = 0.5f;
-        // NOTE: コライダーと描画メッシュのズレを吸収するため、空き距離に掛ける安全係数(0～1)
+        // NOTE: コライダーと描画メッシュのズレを吸収するため、空き距離に掛ける0～1の安全係数
         float nearClipMargin_          = 0.9f;
         // NOTE: Nearクリップを縮める判定に使うレイヤー
         Module::Physics::LayerMask nearClipLayerMask_ = Module::Physics::ToMask(Module::Physics::Layer::Default);

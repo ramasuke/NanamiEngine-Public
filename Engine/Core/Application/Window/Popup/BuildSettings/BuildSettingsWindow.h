@@ -7,7 +7,7 @@
 
 namespace NanamiEngine::Core::PopupWindow
 {
-    // NOTE: Game 版のビルド設定 (製品名・起動シーン・構成・出力先) の編集とビルドの実行
+    // NOTE: 製品名・起動シーン・構成・出力先といった Game 版のビルド設定の編集とビルドの実行
     class NANAMI_API BuildSettingsWindow final : public IPopupWindow
     {
     public:

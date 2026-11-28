@@ -5,7 +5,7 @@
 
 namespace NanamiEngine::CineMachine::Behaviour
 {
-    // NOTE: 手持ちカメラのような微小な揺れ (Basic Multi Channel Perlin 相当) を常時加える
+    // NOTE: Basic Multi Channel Perlin に相当する、手持ちカメラのような微小な揺れを常時加える
     class NANAMI_API NoiseCameraBehaviour final : public Component::ComponentBase,
                                        public IVirtualCameraBehaviour
     {

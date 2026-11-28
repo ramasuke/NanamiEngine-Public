@@ -8,7 +8,7 @@
 
 namespace NanamiEngine::Core::Network
 {
-    // NOTE: LAN でセッションを探す問い合わせ/返事を受けるポート(ゲームの待ち受けポートの隣)
+    // NOTE: LAN でセッションを探す問い合わせ/返事を受ける、ゲームの待ち受けポートの隣のポート
     constexpr std::uint16_t LAN_DISCOVERY_PORT = 1235;
     // NOTE: 1 通の上限。セッションキーはこれに収まる長さにする
     constexpr size_t LAN_DISCOVERY_MAX_MESSAGE_SIZE = 512;

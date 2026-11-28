@@ -42,7 +42,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
         [[nodiscard]] Magic::IMagicCaster&                       Caster          () const { return Context().Caster(); }
         [[nodiscard]] int                                        PendingSpellSlot() const { return Context().PendingSpellSlot(); }
         [[nodiscard]] std::shared_ptr<const Magic::IMagicSpell>  PendingSpell    () const { return Context().PendingSpell(); }
-        // NOTE: 枠番号（MagicCasterSpellSlot.h）の魔法。空の枠なら nullptr
+        // NOTE: MagicCasterSpellSlot.h の枠番号の魔法。空の枠なら nullptr
         [[nodiscard]] std::shared_ptr<const Magic::IMagicSpell>  SpellAt(int slot) const;
 
         // NOTE: 足ボーンが接地した瞬間に足元へ土煙を出す。毎フレーム呼ぶ前提

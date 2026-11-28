@@ -6,7 +6,7 @@
 
 namespace GameCore::PlayerAvatar::SwordMan
 {
-    // NOTE: 指示を受けて描く側（操作ガイド）
+    // NOTE: 指示を受けて描く操作ガイドの側
     class IControlGuideFocusPresentation
     {
     public:

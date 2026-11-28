@@ -99,9 +99,9 @@ namespace GamePlay::Ui
         [[serialize(2)]] float stampDelay_secs_ = 0.15f;
         // NOTE: 判を押し込むのにかける時間
         [[serialize(2)]] float stampPress_secs_ = 0.2f;
-        // NOTE: 判が現れた瞬間の大きさ(倍率)
+        // NOTE: 判が現れた瞬間の大きさの倍率
         [[serialize(2)]] float stampStartScale_ = 1.8f;
-        // NOTE: 点線が赤くなった瞬間の大きさ(倍率)
+        // NOTE: 点線が赤くなった瞬間の大きさの倍率
         [[serialize(2)]] float dashPopScale_ = 1.5f;
         [[serialize(2)]] float dashPop_secs_ = 0.25f;
         // NOTE: 飛行船が潰れて裏返るまでの時間

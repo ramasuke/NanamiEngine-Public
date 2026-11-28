@@ -59,7 +59,7 @@ namespace NanamiEngine::Core::Application::Build
             std::filesystem::path solution;
             std::filesystem::path outputRoot;
             std::filesystem::path msBuild;
-            // NOTE: MSBuild の Configuration (Release / Debug)
+            // NOTE: Release か Debug を入れる MSBuild の Configuration
             std::wstring          configuration;
             std::filesystem::path exeFileName;
             bool                  runAfterBuild = false;
@@ -73,7 +73,7 @@ namespace NanamiEngine::Core::Application::Build
             size_t removed = 0;
         };
 
-        // NOTE: プロジェクトルートからの相対パス (区切りは '/') を受け取り、同期対象なら true を返す
+        // NOTE: プロジェクトルートからの '/' 区切りの相対パスを受け取り、同期対象なら true を返す
         using MirrorFilter = std::function<bool(const std::wstring& repositoryRelativePath)>;
 
         GameBuilder() = default;

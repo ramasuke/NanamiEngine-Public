@@ -977,7 +977,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
                 changes.emplace_back(&flag, args.RequireBool(key));
         }
 
-        // NOTE: true/false なら全部、{"名前": bool} なら名前ごと (大文字小文字は区別しない) に切り替える
+        // NOTE: true/false なら全部、{"名前": bool} なら大文字小文字を区別しない名前ごとに切り替える
         template <typename EnumT>
         static void CollectDebugDrawFlags(const JsonArgs& args, const char* key, const std::span<const char* const> names, bool& (*flag)(EnumT), DebugDrawChanges& changes)
         {
@@ -1017,7 +1017,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
             DescribeDebugDraw(result, allocator);
         }
 
-        // NOTE: 既定では ProjectConfig/DebugDraw に保存しない (git 管理下なので)。save で Config 画面の変更と同じく保存する
+        // NOTE: ProjectConfig/DebugDraw は git 管理下なので、既定では保存しない。save で Config 画面の変更と同じく保存する
         static void CommandDebugDrawSet(const JsonArgs& args, JsonValue& result, JsonAllocator& allocator)
         {
             // NOTE: 途中の引数が不正でも一部だけ反映されないよう、全部読んでから書き込む
@@ -1321,7 +1321,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
             if (!IsDxHandleReady(modelHandle))
                 throw AutoMcpError("AnimationView のモデルがまだロードされていません");
 
-            // NOTE: 部分一致(大文字小文字無視)。空なら全フレーム
+            // NOTE: 大文字小文字を無視した部分一致。空なら全フレーム
             const std::string filter = ToLowerAscii(args.OptionalString("nameContains", std::string()));
 
             const auto rowOf = [&](const MATRIX& matrix, const int row)

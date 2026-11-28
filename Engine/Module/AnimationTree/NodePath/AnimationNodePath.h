@@ -52,7 +52,7 @@ namespace NanamiEngine::Module::AnimationTree
         [[serialize(0)]] Guid fromNodeGuid_;
         [[serialize(0)]] Guid nextNodeGuid_;
         [[serialize(1)]] Guid visualFromNodeGuid_;
-        // NOTE: false: クリップの終端を待たず、条件を満たした瞬間に遷移する(怯みなどの割り込み用)
+        // NOTE: false: 怯みなどの割り込み用に、クリップの終端を待たず条件を満たした瞬間に遷移する
         [[serialize(2)]] bool hasExitTime_ = true;
 #pragma region Serialization Function
 public:

@@ -13,21 +13,21 @@ namespace GameCore::Story
         RestorationStarted,
         // NOTE: 草原の大顎を倒し、緑の浮遊石を取り戻した
         GrassLandCleared,
-        // NOTE: 緑の浮遊石が拠点の島の底に戻った(戻ってくる演出を見た)
+        // NOTE: 緑の浮遊石が拠点の島の底に戻り、その演出を見た
         GreenStoneReturned,
-        // NOTE: 緑の浮遊石の力で、噴水の島と階段が拠点の島の横へ戻ってきた(戻ってくる演出を見た)
+        // NOTE: 緑の浮遊石の力で噴水の島と階段が拠点の島の横へ戻ってきて、その演出を見た
         FountainIslandReturned,
-        // NOTE: 砂漠の骸竜 (光の浮遊石に起こされた守り竜の亡骸) を倒し、光の浮遊石を取り戻した
+        // NOTE: 光の浮遊石に起こされた守り竜の亡骸である砂漠の骸竜を倒し、光の浮遊石を取り戻した
         DesertCleared,
         // NOTE: 城塞の手前で座り込んでいた隊商の護衛を見つけ、泉へ帰した
         DesertGuardRescued,
-        // NOTE: 光の浮遊石が拠点の島の底に戻った(戻ってくる演出を見た)
+        // NOTE: 光の浮遊石が拠点の島の底に戻り、その演出を見た
         LightStoneReturned,
-        // NOTE: 教官から、島が古竜の巣へ引かれていると聞いた (巣へ渡れるようになる)
+        // NOTE: 教官から、島が古竜の巣へ引かれていると聞き、巣へ渡れるようになった
         NestVoyageStarted,
         // NOTE: 巣で古竜を倒し、積まれていた心臓が空へ散った
         AncientDragonDefeated,
-        // NOTE: 古竜を倒した後の話 (エピローグ) を教官から聞いた
+        // NOTE: 古竜を倒した後のエピローグを教官から聞いた
         EpilogueHeard,
         
         // NOTE: 草原・砂漠・巣に初めて着いたときの演出を見た

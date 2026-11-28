@@ -162,7 +162,7 @@ namespace NanamiEngine::Module::Physics
                 ToJPHVec3(normalizedDirection * maxDistance));
 
             JPH::ShapeCastSettings settings;
-            // NOTE: 片面メッシュ(地形など)を裏側からすり抜けないよう、裏面にも当てる
+            // NOTE: 地形などの片面メッシュを裏側からすり抜けないよう、裏面にも当てる
             settings.SetBackFaceMode(JPH::EBackFaceMode::CollideWithBackFaces);
             settings.mReturnDeepestPoint = true;
 
@@ -223,7 +223,7 @@ NanamiEngine::Module::Physics::RaycastHit NanamiEngine::Module::Physics::BoxCast
     const float maxDistance,
     const LayerMask layerMask)
 {
-    // NOTE: convex radius 0 = 角を丸めない（デフォルト値だとhalfExtentsが小さい時にassertになる）
+    // NOTE: デフォルト値だとhalfExtentsが小さい時にassertになるので、convex radius を 0 にして角を丸めない
     const JPH::BoxShape box(ToJPHVec3(halfExtents), 0.0f);
     // NOTE: スタック上のShapeを参照カウントで破棄させないためのガード
     box.SetEmbedded();

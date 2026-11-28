@@ -58,7 +58,7 @@ namespace NanamiEngine::Module::Exception
         std::string innerMessage_;
     };
 
-    // NOTE: 書き込みに失敗した（出力ファイルを開けない・rename 失敗・cereal 失敗）
+    // NOTE: 出力ファイルを開けない・rename 失敗・cereal 失敗のどれかで書き込みに失敗した
     class NANAMI_API SerializeException final : public SerializationException
     {
     public:

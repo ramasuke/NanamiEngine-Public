@@ -12,7 +12,7 @@ namespace NanamiEngine::R4
 
     namespace Detail
     {
-        // NOTE: child を parent に積み、child 解除時に parent から外す処理も積む (rxcpp の add は外さない)
+        // NOTE: rxcpp の add は外さないので、child を parent に積み、child 解除時に parent から外す処理も積む
         NANAMI_API void Attach(const rxcpp::composite_subscription& parent, const rxcpp::composite_subscription& child);
     }
 

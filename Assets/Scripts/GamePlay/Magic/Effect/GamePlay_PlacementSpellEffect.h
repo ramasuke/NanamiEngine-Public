@@ -10,7 +10,7 @@
 
 namespace GamePlay::Magic
 {
-    // NOTE: 撃ち手の前（ロックオン中は対象の方向）の地面に、壁や罠をしばらく置く
+    // NOTE: 撃ち手の前の地面に壁や罠をしばらく置く。ロックオン中は対象の方向に置く
     class PlacementSpellEffect final : public GameCore::Magic::IMagicSpellEffect
     {
     public:
@@ -18,7 +18,7 @@ namespace GamePlay::Magic
         void Execute(const GameCore::Magic::IMagicCaster& caster, const GameCore::Magic::MagicCastTarget& target) const override;
 
     private:
-        // NOTE: MagicPlacement を持つプレハブ。罠は MagicBlast（detonateOnEnter_）も持つ
+        // NOTE: MagicPlacement を持つプレハブ。罠は detonateOnEnter_ の MagicBlast も持つ
         [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) placementPrefab_;
         // NOTE: 罠が起爆した時の威力。壁では使わない
         [[serialize(0)]] GameCore::Damage::PhysicsPower power_ = GameCore::Damage::PhysicsPower(0);

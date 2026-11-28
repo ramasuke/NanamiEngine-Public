@@ -39,7 +39,7 @@ void Scene::Scene::Deserialize(
     DeserializedContent& outContent,
     DeserializeProgress* progress)
 {
-    // NOTE: FIELD の初期化待ちは outContent に貯める (共有キューだと未登録の参照が null で確定する)
+    // NOTE: 共有キューだと未登録の参照が null で確定するので、FIELD の初期化待ちは outContent に貯める
     const Core::Application::FieldInitStagingScope stagingScope(outContent.pendingFieldContexts);
 
     // NOTE: 未作成のファイルは空の Scene。破損していれば DeserializeException
@@ -88,7 +88,7 @@ void Scene::Scene::AdoptDeserializedContent(
 {
     name_ = std::move(content.name);
 
-    // NOTE: 貯めた FIELD を InitGameObject より先に共有キューへ戻す (同期読み込みと順序を揃える)
+    // NOTE: 同期読み込みと順序を揃えるため、貯めた FIELD を InitGameObject より先に共有キューへ戻す
     Core::Application::ApplicationBase::ApplicationLifeCycle().AddStagedFieldInittables(content.pendingFieldContexts);
 
     for (const auto& gameObject : content.gameObjects)

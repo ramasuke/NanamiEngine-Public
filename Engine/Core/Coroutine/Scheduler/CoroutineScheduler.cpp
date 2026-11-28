@@ -107,7 +107,7 @@ namespace Coroutine
 
     void CoroutineScheduler::InvokeFixed(const float fixedDeltaTime)
     {
-        // NOTE: resume 中の登録分は pending に入り次のステップから進む (同じ時間を二重に進めない)
+        // NOTE: 同じ時間を二重に進めないよう、resume 中の登録分は pending に入り次のステップから進む
         if (!pendingFixedTickables_.empty())
         {
             fixedTickables_.insert(fixedTickables_.end(),

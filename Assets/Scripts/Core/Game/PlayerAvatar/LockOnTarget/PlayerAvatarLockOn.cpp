@@ -131,7 +131,7 @@ namespace GameCore::PlayerAvatar
         if (candidates.empty())
             return;
 
-        // NOTE: 向かう側で一番近い点。無ければ(端にいる、今の点が画面外)反対側の端へ回る
+        // NOTE: 向かう側で一番近い点。端にいたり今の点が画面外だったりして見つからなければ、反対側の端へ回る
         const AimCandidate* next = nullptr;
         if (const auto currentX = screenXOf(ILockOnTarget::PositionOf(*currentTarget)))
         {

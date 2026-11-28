@@ -28,7 +28,7 @@ namespace GamePlay::Prop
         Coroutine::Task<void> PlayDepartAsync(std::weak_ptr<GameCore::IPlayerAvatar> playerAvatar);
 
         // NOTE: 石が空から飛んできて島の底にはまる。石のシーン上の位置がはまった位置
-        // NOTE: canStart が true を返すまで演出を始めない。onDocked ははまった瞬間 (中断時はその場) に一度だけ呼ぶ
+        // NOTE: canStart が true を返すまで演出を始めない。onDocked ははまった瞬間に一度だけ呼び、中断したときはその場で呼ぶ
         Coroutine::Task<void> PlayReturnAsync(
             std::weak_ptr<GameCore::IPlayerAvatar> playerAvatar, std::function<bool()> canStart, std::function<void()> onDocked);
 

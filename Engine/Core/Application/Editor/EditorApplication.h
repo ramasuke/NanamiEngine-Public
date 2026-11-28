@@ -18,7 +18,7 @@ namespace NanamiEngine::Core::Application
         // NOTE: 選択中 GameObject の Transform ギズモ。全ウィンドウ描画後に 1 フレーム 1 回呼ぶ
         void OnDrawGizmo();
 
-        int   gizmoOperation_     = 7;     // ImGuizmo::TRANSLATE (TRANSLATE_X | _Y | _Z)
+        int   gizmoOperation_     = 7;     // ImGuizmo::TRANSLATE
         int   gizmoMode_          = 0;     // ImGuizmo::LOCAL
         float gizmoSnapTranslate_ = 0.5f;
         float gizmoSnapRotate_    = 15.0f;

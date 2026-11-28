@@ -2832,8 +2832,8 @@
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <PropertyGroup>
-    <!-- Editor モードは DLL、Game モード (出荷) は静的 lib。ConfigurationType は Microsoft.Cpp.props より前に決まるので
-         NanamiEngine.props (後で import) と同じ既定をここでも計算する。-p:NanamiEngineShared=false で Editor モードも静的 lib -->
+    <!-- Editor モードは DLL、出荷用の Game モードは静的 lib。ConfigurationType は Microsoft.Cpp.props より前に決まるので
+         後で import する NanamiEngine.props と同じ既定をここでも計算する。-p:NanamiEngineShared=false で Editor モードも静的 lib -->
     <NanamiEngineShared Condition="'$(NanamiEngineShared)'=='' and '$(NanamiApplicationMode)'!='Game'">true</NanamiEngineShared>
     <NanamiEngineShared Condition="'$(NanamiEngineShared)'==''">false</NanamiEngineShared>
     <NanamiConfigurationType Condition="'$(NanamiEngineShared)'=='true'">DynamicLibrary</NanamiConfigurationType>
@@ -2870,7 +2870,7 @@
     <TargetName>NanamiEngine</TargetName>
   </PropertyGroup>
   <!-- DLL 構成: NANAMI_API / IMGUI_API / cereal の共有スロット API が dllexport になる。
-       ENET_BUILDING_LIB: enet の宣言も dllexport にする (.c 側は自分で定義している。C++ 側の宣言が dllimport になると LNK4217 になるため) -->
+       ENET_BUILDING_LIB: enet の宣言も dllexport にする。.c 側は自分で定義しているので、C++ 側の宣言が dllimport になると LNK4217 になる -->
   <ItemDefinitionGroup Condition="'$(NanamiEngineShared)'=='true'">
     <ClCompile>
       <PreprocessorDefinitions>NANAMI_ENGINE_BUILD_DLL;ENET_BUILDING_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>

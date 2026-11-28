@@ -36,7 +36,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
         const glm::quat currentRot = transform.GetWorldRot();
 
-        // NOTE: 正反対 (180 度) は回転軸が定まらないので Y 軸で回す
+        // NOTE: 正反対は回転軸が定まらないので Y 軸で回す
         if (dot < -0.9999f)
         {
             const glm::quat deltaRot = glm::angleAxis(glm::pi<float>(), glm::vec3(0, 1, 0));

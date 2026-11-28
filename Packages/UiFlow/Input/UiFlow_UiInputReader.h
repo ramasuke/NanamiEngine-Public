@@ -28,7 +28,7 @@ namespace NanamiEngine::UiFlow
 
         // NOTE: キー・マウス・パッドのどれかを押した瞬間
         [[nodiscard]] bool IsAnyPressed();
-        // NOTE: 押した瞬間の数字キー (0-9)。無ければ -1
+        // NOTE: 押した瞬間の 0〜9 の数字キー。無ければ -1
         [[nodiscard]] int  PressedDigit();
 
     private:

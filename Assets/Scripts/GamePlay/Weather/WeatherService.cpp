@@ -102,7 +102,7 @@ namespace GamePlay::Weather
         if (!stormTween_.IsPlaying())
             return;
 
-        // NOTE: 終端は補間の丸めを避けて目標値ちょうどに揃える(ApplyFog が 0 と比較する)
+        // NOTE: ApplyFog が 0 と比較するので、終端は補間の丸めを避けて目標値ちょうどに揃える
         stormIntensity_ = stormTween_.Tick(deltaTime) ? stormTarget_ : stormTween_.Value();
     }
 

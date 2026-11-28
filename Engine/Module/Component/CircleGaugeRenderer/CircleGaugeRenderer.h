@@ -16,7 +16,7 @@ namespace NanamiEngine::Module::NanamiUi
         void SetBlendRate(int blendRate);
         [[nodiscard]] int GetBlendRate() const { return blendRate_; }
         void SetSprite(const std::weak_ptr<Asset::SpriteFile>& sprite);
-        // NOTE: 描く割合（0〜1）
+        // NOTE: 0〜1 で表した描く割合
         void SetFillRate(float fillRate);
         [[nodiscard]] float GetFillRate() const { return fillRate_; }
 
@@ -31,7 +31,7 @@ namespace NanamiEngine::Module::NanamiUi
         [[serialize(0)]] int renderOrder_ = 0;
         // NOTE: 12 時を 0、1周を 100 とした描き始め
         [[serialize(0)]] float startPercent_ = 0.0f;
-        // NOTE: fillRate が 1 のときに描く長さ（1周 = 100）
+        // NOTE: 1周を 100 とした、fillRate が 1 のときに描く長さ
         [[serialize(0)]] float spanPercent_ = 100.0f;
         [[serialize(0)]] float fillRate_ = 1.0f;
 

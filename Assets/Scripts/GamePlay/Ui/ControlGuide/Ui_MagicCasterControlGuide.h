@@ -16,7 +16,7 @@ namespace GamePlay::PlayerAvatar::MagicCaster
 
 namespace GamePlay::Ui
 {
-    // NOTE: State が宣言する遷移と操作から、どの行に何を出すかを決める (魔法の枠はスペルパレットが出す)
+    // NOTE: State が宣言する遷移と操作から、どの行に何を出すかを決める。魔法の枠はスペルパレットが出す
     class MagicCasterControlGuide final : public Component::ComponentBase,
                                           public LifeCycleCallback::IUpdatable
     {

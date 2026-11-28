@@ -20,7 +20,7 @@ namespace NanamiEngine::Core::MainWindow
         static MainWindowFactory& Instance();
 
     public:
-        // NOTE: category はツールバーのメニューでの入れ子 ("A::B")
+        // NOTE: category は "A::B" の形で書くツールバーのメニューでの入れ子
         template <typename T>
         void Register(const std::string& name, const std::string& category)
         {

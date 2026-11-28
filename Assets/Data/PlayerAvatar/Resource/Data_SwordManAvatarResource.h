@@ -42,7 +42,7 @@ namespace NanamiEngine::Module::Asset
         /** カウンター攻撃の空振り/ヒット音。未設定なら attackWhiffSound_ / attackHitSound_ を鳴らす */
         [[nodiscard]] const FIELD(SoundFile)& CounterAttackWhiffSound() const { return counterAttackWhiffSound_; }
         [[nodiscard]] const FIELD(SoundFile)& CounterAttackHitSound  () const { return counterAttackHitSound_;   }
-        /** カウンター攻撃の判定の瞬間にアバターの足元・向きで出す縦の一閃 (空振りでも出す) */
+        /** カウンター攻撃の判定の瞬間にアバターの足元・向きで出す縦の一閃。空振りでも出す */
         [[nodiscard]] PrefabGameObjectFile& CounterSlashParticlePrefab() const { return *counterSlashParticlePrefab_.get(); }
         [[nodiscard]] bool HasCounterSlashParticlePrefab() const { return static_cast<bool>(counterSlashParticlePrefab_); }
         /** カウンター攻撃が当たったとき攻撃判定の位置に出す衝撃 */
@@ -74,7 +74,7 @@ namespace NanamiEngine::Module::Asset
         [[nodiscard]] bool HasFootstepParticlePrefab() const { return static_cast<bool>(footstepParticlePrefab_); }
         /** 接地を見る足ボーンの名前。左右それぞれ1本ずつ入れる想定 */
         [[nodiscard]] const std::vector<std::string>& FootstepBoneNames() const { return footstepBoneNames_; }
-        /** 足ボーンが足元(FeatStep)からこの高さ以下で下降が止まったら接地扱いにする。一度この高さを超えるまで次は鳴らない */
+        /** 足ボーンが足元の FeatStep からこの高さ以下で下降が止まったら接地扱いにする。一度この高さを超えるまで次は鳴らない */
         [[nodiscard]] float FootstepContactHeight() const { return footstepContactHeight_; }
         /** 歩き系クリップの足音候補。鳴らすときに配列からランダムで1つ選択する */
         [[nodiscard]] const std::vector<FIELD(SoundFile)>& WalkFootstepSounds() const { return walkFootstepSounds_; }
@@ -86,7 +86,7 @@ namespace NanamiEngine::Module::Asset
         /** ため攻撃が最大溜めに達した瞬間にプレイヤー位置へ1回生成する */
         [[nodiscard]] PrefabGameObjectFile& ChargeCompleteParticlePrefab() const { return *chargeCompleteParticlePrefab_.get(); }
         [[nodiscard]] bool HasChargeCompleteParticlePrefab() const { return static_cast<bool>(chargeCompleteParticlePrefab_); }
-        /** 最大溜めのまま保持している間だけ出し続けるオーラ（ステート側で破棄する） */
+        /** 最大溜めのまま保持している間だけ出し続けるオーラ。ステート側で破棄する */
         [[nodiscard]] PrefabGameObjectFile& ChargeHoldParticlePrefab() const { return *chargeHoldParticlePrefab_.get(); }
         [[nodiscard]] bool HasChargeHoldParticlePrefab() const { return static_cast<bool>(chargeHoldParticlePrefab_); }
         /** ため攻撃の叩きつけ発生時に、衝突点の地面へ1回生成する */
@@ -127,7 +127,7 @@ namespace NanamiEngine::Module::Asset
         [[nodiscard]] float RunAccelerationTime_secs () const { return runAccelerationTime_secs_;  }
         [[nodiscard]] float WalkDecelerationTime_secs() const { return walkDecelerationTime_secs_; }
         [[nodiscard]] float RunDecelerationTime_secs () const { return runDecelerationTime_secs_;  }
-        /** 移動系とみなす AnimationTree のクリップ名(SwordManAnimation.animTree のノード名)。これらの重みの分しか加速しない */
+        /** 移動系とみなすクリップの、SwordManAnimation.animTree でのノード名。これらの重みの分しか加速しない */
         [[nodiscard]] const std::vector<std::string>& LocomotionClipNames() const { return locomotionClipNames_; }
 
     private:

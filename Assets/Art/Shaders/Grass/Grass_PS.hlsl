@@ -1,5 +1,5 @@
 // Grass 用 ピクセルシェーダー
-// NOTE: ユーザー定数バッファは b4 (b0～b3 は DxLib が使う)。Grass_VS.hlsl と一致させる
+// NOTE: b0～b3 は DxLib が使うので、ユーザー定数バッファは b4。Grass_VS.hlsl と一致させる
 cbuffer GrassBuffer : register(b4)
 {
     float4 wind;

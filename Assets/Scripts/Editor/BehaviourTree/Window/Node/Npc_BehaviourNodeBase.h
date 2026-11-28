@@ -49,30 +49,30 @@ namespace Editor::Npc::Behaviour
         // NOTE: グラフエディタ用
         // NOTE: ノードの見出し。既定は NodeName()
         [[nodiscard]] virtual std::string GraphNodeTitle() const { return NodeName(); }
-        // NOTE: ノード本文に出す補足（アクションの型など）。空なら何も出さない
+        // NOTE: アクションの型など、ノード本文に出す補足。空なら何も出さない
         [[nodiscard]] virtual std::string GraphNodeDetail() const { return {}; }
         [[nodiscard]] virtual ImU32 GraphHeaderColor() const = 0;
         [[nodiscard]] virtual std::size_t MaxChildren() const { return 0; }
         // NOTE: 直接の子 child を外し、繋がっていた位置を返す。child が子でなければ nullopt
         virtual std::optional<ChildSlot> RemoveChild(const NodeBase* child) { return std::nullopt; }
-        // NOTE: RemoveChild で外した子を元の位置に戻す（範囲外なら末尾）。既定は SetConnectToNextNode
+        // NOTE: RemoveChild で外した子を元の位置に戻す。範囲外なら末尾に置く。既定は SetConnectToNextNode
         virtual void InsertChild(std::shared_ptr<NodeBase> child, const ChildSlot&) { SetConnectToNextNode(std::move(child)); }
-        // NOTE: ノードの右クリックメニューに項目を足す（ActionNode のアクション型選択など）
+        // NOTE: ActionNode のアクション型選択など、ノードの右クリックメニューに項目を足す
         virtual void DrawGraphContextMenuItems() {}
 
         [[nodiscard]] glm::vec2&  PositionRef() { return position_; }
         [[nodiscard]] const Guid& GetGuid() const override { return guid_; }
         void ResetGuid();
-        // NOTE: 自身と子孫すべての guid を振り直す（貼り付けで guid が重複しないように）
+        // NOTE: 貼り付けで guid が重複しないよう、自身と子孫すべての guid を振り直す
         void ResetGuidRecursive();
 
         // NOTE: GraphEditor 上で直接ぶら下げている子ノード
         [[nodiscard]] virtual std::vector<std::shared_ptr<NodeBase>> Children() const { return {}; }
 
-        // NOTE: 自身と子孫の実行時状態（WaitSeconds の経過時間など）を初期化する
+        // NOTE: WaitSeconds の経過時間など、自身と子孫の実行時状態を初期化する
         void ResetRuntimeState();
 
-        // NOTE: 直近の Tick の結果（シリアライズ対象外）。グラフ表示の色分け用
+        // NOTE: シリアライズしない直近の Tick の結果。グラフ表示の色分け用
         [[nodiscard]] bool HasBeenTickedAsEnemy() const { return hasBeenTickedAsEnemy_; }
         [[nodiscard]] bool HasBeenTickedAsFriendly() const { return hasBeenTickedAsFriendly_; }
         [[nodiscard]] GameCore::Npc::Enemy::Behaviour::TickStatus LastEnemyTickStatus() const { return lastEnemyTickStatus_; }

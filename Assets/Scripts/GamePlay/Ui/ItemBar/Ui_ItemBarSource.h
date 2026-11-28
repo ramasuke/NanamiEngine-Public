@@ -14,7 +14,7 @@ namespace GamePlay::Ui
         bool isUsable = false;
     };
 
-    // NOTE: アイテム欄が見るアバター。アバターの種類ごとの違い(State の宣言の読み方)はこの実装に閉じ込める
+    // NOTE: アイテム欄が見るアバター。アバターの種類ごとに違う State の宣言の読み方は、この実装に閉じ込める
     class IItemBarSource
     {
     public:

@@ -23,7 +23,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
 
 namespace NanamiEngine::Core::MainWindow
 {
-    // NOTE: モデル 1 体を置いて眺めるプレビュー環境 (GameObject + ModelRenderer とカメラ・グリッド)
+    // NOTE: GameObject + ModelRenderer とカメラ・グリッドで、モデル 1 体を置いて眺めるプレビュー環境
     class NANAMI_API ModelPreviewStage final
     {
         friend class ::NanamiEngine::Core::Application::AutoMcp::AutoMcpEngineAccess;
@@ -31,7 +31,7 @@ namespace NanamiEngine::Core::MainWindow
     public:
         // NOTE: owner をカレント MainWindow にしてから model をプレビュー GameObject の ModelRenderer に設定する
         void SetModel(const std::shared_ptr<IMainWindow>& owner, const std::shared_ptr<Module::Asset::Mv1File>& model);
-        // NOTE: プレビュー用 GameObject ごと破棄する(ModelRenderer::OnDestroy で MV1DeleteModel される)
+        // NOTE: プレビュー用 GameObject ごと破棄する。モデルは ModelRenderer::OnDestroy で MV1DeleteModel される
         void ClearModel();
         // NOTE: 非同期ロード中に設定して handle が -1 のままのモデルを、ロード完了後に取り直す
         void PollModelLoad();
@@ -59,7 +59,7 @@ namespace NanamiEngine::Core::MainWindow
         std::shared_ptr<Scene::SceneGameObject>         previewObject_;
         std::weak_ptr<Module::Component::ModelRenderer> modelRenderer_;
         std::shared_ptr<Module::Asset::Mv1File>         model_;
-        // NOTE: ハンドル取得後に一度だけ FrameCamera する(非同期ロード完了待ち)
+        // NOTE: 非同期ロードの完了を待ち、ハンドル取得後に一度だけ FrameCamera する
         bool  pendingFrame_ = false;
         bool  showGrid_     = true;
         float gridStep_     = 10.0f;

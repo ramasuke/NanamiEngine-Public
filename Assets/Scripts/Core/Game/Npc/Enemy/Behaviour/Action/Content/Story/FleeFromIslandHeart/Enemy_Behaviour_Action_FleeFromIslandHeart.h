@@ -17,7 +17,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         void Face(const TickContext& context, const glm::vec3& direction) const;
         static void Leave(const TickContext& context);
 
-        // NOTE: 振り向くまでの間 (頭数ぶんばらけさせる)
+        // NOTE: 振り向くまでの間を頭数ぶんばらけさせる
         [[serialize(0)]] float reactMin_secs_       = 0.2f;
         [[serialize(0)]] float reactMax_secs_       = 1.2f;
         // NOTE: 心臓の方を向いて立ち止まる長さ

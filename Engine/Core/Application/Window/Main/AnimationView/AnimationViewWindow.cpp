@@ -70,7 +70,7 @@ namespace NanamiEngine::Core::MainWindow
         SyncModelField();
         stage_.PollModelLoad();
 
-        // NOTE: 描画(LifeCycle)より前に、このフレームのアニメーション姿勢を確定させる
+        // NOTE: LifeCycle の描画より前に、このフレームのアニメーション姿勢を確定させる
         const int   modelHandle = stage_.ModelHandle();
         const float deltaSecs   = isPlaying_ ? Time::DeltaTime() : 0.0f;
 

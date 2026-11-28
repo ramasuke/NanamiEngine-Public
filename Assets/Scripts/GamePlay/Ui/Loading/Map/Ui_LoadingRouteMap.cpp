@@ -63,7 +63,7 @@ namespace
         return glm::angleAxis(radians, glm::vec3(0.0f, 0.0f, 1.0f));
     }
 
-    // NOTE: 奥行き(z)は prefab のまま残して、平面の位置だけ動かす
+    // NOTE: 奥行きの z は prefab のまま残して、平面の位置だけ動かす
     void LoadingRouteMapSetLocalPos(NanamiEngine::Module::GameObject::Transform& transform, const glm::vec2& position)
     {
         transform.SetLocalPos(glm::vec3(position, transform.GetLocalPos().z));
@@ -196,7 +196,7 @@ namespace GamePlay::Ui
 
     LoadingRouteMap::RoutePoint LoadingRouteMap::HoverAt(const float clockSecs) const
     {
-        // NOTE: 時計回りに楕円を回る。行き先の島が地図に無い遷移(タイトルへ戻る等)用
+        // NOTE: 時計回りに楕円を回る。タイトルへ戻るなど、行き先の島が地図に無い遷移用
         const float angle = clockSecs / hoverLapSecs_ * 2.0f * std::numbers::pi_v<float>;
         const glm::vec2 position = hoverCenter_ + glm::vec2(std::cos(angle) * hoverRadius_.x, std::sin(angle) * hoverRadius_.y);
         const glm::vec2 tangent  = glm::vec2(-std::sin(angle) * hoverRadius_.x, std::cos(angle) * hoverRadius_.y);
@@ -283,7 +283,7 @@ namespace GamePlay::Ui
             if (dashPassed_[i] != isPassed)
             {
                 // NOTE: 通り過ぎた区間を赤インクでなぞる
-                // NOTE: 航路を出した直後(-1 から)は弾ませない
+                // NOTE: 航路を出した直後で -1 から変わるときは弾ませない
                 if (isPassed && dashPassed_[i] == 0)
                 {
                     pop.Play(tweeny::from(dashPopScale_).to(1.0f)

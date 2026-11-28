@@ -34,7 +34,7 @@ namespace GameCore::PlayerAvatar::SwordMan::State
 
     void SwordManAvatarDashAttackState::DoUpdate()
     {
-        // NOTE: 発生前（予備動作中）だけ攻撃対象へ向く。発生判定は DoFixedUpdate 側の TryDashAttack が行う
+        // NOTE: 発生前の予備動作中だけ攻撃対象へ向く。発生判定は DoFixedUpdate 側の TryDashAttack が行う
         if (!isAttacked_)
             RotateTowardsAttackTarget(attackTurn_, Status().AttackRotateSmoothTime_secs(), Status().LockOnAttackRotateSpeed());
     }

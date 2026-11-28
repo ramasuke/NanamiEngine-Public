@@ -26,7 +26,7 @@ namespace NanamiEngine::Core::Network
         const auto position        = packet.Data().Read<glm::vec3>(offset);
         const auto rotation        = packet.Data().Read<glm::quat>(offset);
 
-        // NOTE: 自分が所有者(送信側)のオブジェクトは自分の送信のエコーなので無視する
+        // NOTE: 自分が所有者のオブジェクトは自分の送信のエコーなので無視する
         if (instanceRegistry_.OwnerOf(networkObjectId) == PlayerId())
             return;
 

@@ -16,11 +16,11 @@ namespace GameCore::Network
             : CustomDispatcherBase(defaultDispatchers, playerIdProvider, packetSender)
             , playerAvatarFactory_(playerAvatarFactory)
     {
-        // NOTE: 中継経由ではホストかどうかが接続後に決まるので IsServer() で絞らない (通知はホストにしか来ない)
+        // NOTE: 通知はホストにしか来ないうえ、中継経由ではホストかどうかが接続後に決まるので IsServer() で絞らない
         newPlayerSubscription_ = PacketSender().OnConnectPlayer().Subscribe(
             [this](const Core::Network::PlayerId joined)
             {
-                // NOTE: 既に破棄されたアバター(離脱者)の履歴は再送せずに捨てる
+                // NOTE: 離脱して既に破棄されたアバターの履歴は再送せずに捨てる
                 for (auto it = spawnPacketHistory_.begin(); it != spawnPacketHistory_.end();)
                 {
                     if (DefaultDispatch().FindNetworkObject(it->rootId).lock())

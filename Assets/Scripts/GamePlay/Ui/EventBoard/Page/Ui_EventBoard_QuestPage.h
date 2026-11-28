@@ -32,7 +32,7 @@ namespace GamePlay::Ui
     private:
         // NOTE: entry が nullptr なら「依頼なし」を出す
         void ShowDetail(const QuestBoardEntry* entry) const;
-        // NOTE: ステージのサムネイル (大きさはまちまち) を写真枠いっぱいに縮める
+        // NOTE: 大きさがまちまちなステージのサムネイルを写真枠いっぱいに縮める
         void FitPhotoToFrame(int photoHandle) const;
 
         [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) rowPrefab_;

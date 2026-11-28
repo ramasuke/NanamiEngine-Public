@@ -4,7 +4,7 @@
 
 namespace NanamiEngine::R4
 {
-    // NOTE: OnNext した値を購読者へ流す（R3 の Subject<T>）
+    // NOTE: R3 の Subject<T> と同じく、OnNext した値を購読者へ流す
     template <typename T>
     class Subject final
     {

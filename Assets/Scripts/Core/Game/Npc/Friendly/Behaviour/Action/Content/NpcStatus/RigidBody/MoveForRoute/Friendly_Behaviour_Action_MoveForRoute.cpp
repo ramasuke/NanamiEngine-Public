@@ -39,7 +39,7 @@ namespace
 
         if (dot < -0.9999f)
         {
-            // NOTE: 正反対 (180 度) は回転軸が定まらないので Y 軸で回す
+            // NOTE: 正反対は回転軸が定まらないので Y 軸で回す
             targetRot =
                 glm::angleAxis(glm::pi<float>(), glm::vec3(0, 1, 0)) *
                 currentRot;

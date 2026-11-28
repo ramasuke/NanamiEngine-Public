@@ -37,7 +37,7 @@ namespace GamePlay::Title
         [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) dipMask_;
         [[serialize(0)]] std::vector<float> shotDurations_secs_;
         [[serialize(0)]] float defaultShotDuration_secs_ = 9.0f;
-        // NOTE: 暗転の全長 (半分で暗くなり、半分で明ける)
+        // NOTE: 暗転の全長。半分で暗くなり、半分で明ける
         [[serialize(0)]] float dipDuration_secs_ = 0.8f;
         [[serialize(0)]] int shotPriority_ = 100;
 

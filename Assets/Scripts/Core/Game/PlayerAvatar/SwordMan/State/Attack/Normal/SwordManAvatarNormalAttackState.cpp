@@ -85,7 +85,7 @@ namespace GameCore::PlayerAvatar::SwordMan::State
 
         if (During_secs() < attackStatus.Duration_secs() && bufferedAttackTimer_secs_ > 0.0f && isAttacked_)
         {
-            // NOTE: 最終段では追加入力を無視（同一スイングの再ヒット防止）
+            // NOTE: 同一スイングの再ヒットを防ぐため、最終段では追加入力を無視
             if (currentCombo_ + 1 >= static_cast<int>(comboNormalAttack.size()))
                 return;
 

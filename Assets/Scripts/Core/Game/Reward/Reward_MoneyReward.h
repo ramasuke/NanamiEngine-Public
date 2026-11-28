@@ -11,7 +11,7 @@ namespace GameCore::Reward
         MoneyReward() = default;
         explicit MoneyReward(StatusParameter::Money amount);
 
-        // NOTE: 報酬がお金だけだったころのデータ(rewardMoney_)を読み替える。0 以下なら空
+        // NOTE: 報酬がお金だけだったころの rewardMoney_ のデータを読み替える。0 以下なら空
         [[nodiscard]] static Rewards FromLegacy(StatusParameter::Money amount);
 
         void Grant(const RewardContext& context) const override;

@@ -17,7 +17,7 @@ namespace GameCore::Damage
 
 #pragma region Serialization Function
     public:
-        // NOTE: 素の int として保存する(元が int だった既存データをそのまま読める)
+        // NOTE: 元が int だった既存データをそのまま読めるように、素の int として保存する
         template<class Archive>
         int save_minimal(const Archive&) const { return value_; }
 

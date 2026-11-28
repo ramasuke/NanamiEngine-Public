@@ -5,7 +5,7 @@
 
 namespace GameCore::Condition
 {
-    // NOTE: startAt_ <= 今 < endAt_ なら満たす。"YYYY-MM-DD HH:MM"(日本時間)
+    // NOTE: startAt_ <= 今 < endAt_ なら満たす。時刻は日本時間の "YYYY-MM-DD HH:MM" で書く
     // NOTE: 空欄の側は制限なし。書式が崩れていれば満たさない
     class PeriodCondition final : public ICondition
     {

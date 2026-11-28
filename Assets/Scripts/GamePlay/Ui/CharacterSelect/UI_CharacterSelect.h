@@ -12,7 +12,7 @@
 
 namespace GamePlay::Ui
 {
-    // NOTE: キャラ選択画面の見た目。キャラの3Dは描かない (展示台のモデルが担当)
+    // NOTE: キャラ選択画面の見た目。キャラの3Dは展示台のモデルが担当するので描かない
     class CharacterSelectUi final : public Component::ComponentBase
     {
     public:

@@ -111,7 +111,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
 
         // NOTE: この敵の NetworkObjectId。ネットワーク生成されていない個体は Invalid()
         [[nodiscard]] Core::Network::NetworkObjectId NetworkObjectId() const { return networkObjectId_; }
-        // NOTE: 権威側だけが Tick している (一回限りの副作用は RPC で他ピアへ複製する)
+        // NOTE: 権威側だけが Tick しているので、一回限りの副作用は RPC で他ピアへ複製する
         [[nodiscard]] bool IsNetworkAuthority() const { return isNetworkAuthority_; }
 
 

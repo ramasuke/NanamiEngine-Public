@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Platform/Input/Input.h"
 
-// NOTE: ゲームコードでの入力の短い書き方 (Keyboard::IsDown(Key::Return) など)
+// NOTE: Keyboard::IsDown(Key::Return) などの、ゲームコードでの入力の短い書き方
 namespace GameCore::InputAliases
 {
     using NanamiEngine::Platform::Input::Key;

@@ -14,7 +14,7 @@ namespace NanamiEngine::Module::Asset
     constexpr auto EVENT_BOARD_EXTENSION_LABEL = ".eventBoard";
 
     /**
-     * @brief 掲示板に貼るもの(催し・依頼・お知らせ・復興)の一覧。期間外のものは表示側で弾く
+     * @brief 掲示板に貼る催し・依頼・お知らせ・復興の一覧。期間外のものは表示側で弾く
      */
     class EventBoardData final : public ScriptableObject
     {

@@ -28,7 +28,7 @@ namespace NanamiEngine::Module::Asset
         [[nodiscard]] int                             Cost            () const { return cost_;             }
         [[nodiscard]] std::optional<GameCore::Story::StoryFlag> RequiredStoryFlag() const;
         [[nodiscard]] std::optional<GameCore::Story::Facility>  RequiredFacility () const;
-        /** @brief 前提を満たしていないときに出す文言 (例: 「草原の大顎を倒してから」) */
+        /** @brief 「草原の大顎を倒してから」など、前提を満たしていないときに出す文言 */
         [[nodiscard]] const std::string&              ConditionText   () const { return conditionText_;    }
 
     private:

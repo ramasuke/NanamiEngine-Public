@@ -65,7 +65,7 @@ namespace GamePlay::Debug
             return notices;
         }
 
-        // NOTE: データと同じ "YYYY-MM-DD HH:MM"(日本時間) で出す
+        // NOTE: データと同じ "YYYY-MM-DD HH:MM" の形の日本時間で出す
         std::string FormatBoardTime(const std::chrono::sys_seconds time)
         {
             const auto local = time + GameCore::Condition::BOARD_TIME_UTC_OFFSET;

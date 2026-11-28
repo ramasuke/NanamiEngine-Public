@@ -12,7 +12,7 @@ namespace GameCore::Story
         GeneralStore,
         HunterLodge,
         Field,
-        // NOTE: 一族の家。噴水の島に草原の狩人の一族が住み、仲間(キャラ選択)を出してくれる
+        // NOTE: 一族の家。噴水の島に草原の狩人の一族が住み、キャラ選択で仲間を出してくれる
         ClanHouse,
     };
 

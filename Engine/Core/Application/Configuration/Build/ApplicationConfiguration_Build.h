@@ -59,14 +59,14 @@ namespace NanamiEngine::Core::Application::Configuration
 
         [[nodiscard]] static const std::string& OutputDirectoryUtf8() { return outputDirectory_; }
         static void SetOutputDirectory(const std::string& outputDirectory);
-        // NOTE: 相対パスは作業ディレクトリ (リポジトリルート) 基準で絶対パスにして返す
+        // NOTE: 相対パスはリポジトリルートである作業ディレクトリを基準に絶対パスにして返す
         [[nodiscard]] static std::filesystem::path OutputDirectory();
 
         // NOTE: 書き出したゲームに installed.json を置き、配信中のアセットへの更新を有効にするか
         [[nodiscard]] static bool AssetUpdatesEnabled() { return assetUpdatesEnabled_; }
         static void SetAssetUpdatesEnabled(bool assetUpdatesEnabled);
 
-        // NOTE: ゲームに同梱する設定のフォルダ (リポジトリルートからの相対パス)
+        // NOTE: ゲームに同梱する設定のフォルダを、リポジトリルートからの相対パスで返す
         [[nodiscard]] static const wchar_t* RuntimeConfigDirectory();
 
     private:

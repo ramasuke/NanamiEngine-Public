@@ -14,7 +14,7 @@ namespace GameCore::PlayerAvatar::Quest
 
 namespace GameCore::PlayerAvatar
 {
-    // NOTE: 職業を問わないクエスト(メインストーリー・依頼)を名前から作る
+    // NOTE: メインストーリーや依頼といった、職業を問わないクエストを名前から作る
     class TakeableQuestFactory final : public SingletonBase<TakeableQuestFactory>
     {
     public:

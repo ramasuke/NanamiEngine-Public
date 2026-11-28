@@ -7,7 +7,7 @@ namespace NanamiEngine::AssetUpdater::Dist
     // NOTE: 配信先。ProjectConfig/Build/AssetDistribution/ に置き、コードにはハードコードしない
     struct NANAMI_API DistConfig
     {
-        // NOTE: rclone の remote とバケット (例 r2:nanami-assets)
+        // NOTE: r2:nanami-assets のような、rclone の remote とバケット
         std::string remote;
         // NOTE: プレイヤーが読みに来る公開 URL
         std::string publicBaseUrl;

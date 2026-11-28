@@ -54,7 +54,7 @@ namespace NanamiEngine::Module::Asset
         archive(cereal::base_class<LifeCycleCallback::IEnablableAsset>(this));
         if (version >= 0) archive(CEREAL_NVP(contentPath_));
         if (version >= 0) archive(CEREAL_NVP(guid_));
-        // NOTE: 旧版のハンドル値。読み捨てる (メンバに入れるとデストラクタで解放してしまう)
+        // NOTE: 旧版のハンドル値。メンバに入れるとデストラクタで解放してしまうので読み捨てる
         int legacyDxLibHandle = -1;
         if (version == 0) archive(cereal::make_nvp("dxLibHandle_", legacyDxLibHandle));
     }

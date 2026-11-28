@@ -28,7 +28,7 @@ namespace GameCore::PlayerAvatar::Quest
 
         void Subscribe(const QuestType& completeQuest);
         [[nodiscard]] bool CheckCompleted(const QuestType& quest) const;
-        // NOTE: 掲示板の依頼は BoardQuest の guid で残す(QuestType は週ごとに使い回すため)
+        // NOTE: QuestType は週ごとに使い回すため、掲示板の依頼は BoardQuest の guid で残す
         void SubscribeBoardQuest(const std::string& boardQuestGuid);
         [[nodiscard]] bool CheckBoardQuestCompleted(const std::string& boardQuestGuid) const;
 

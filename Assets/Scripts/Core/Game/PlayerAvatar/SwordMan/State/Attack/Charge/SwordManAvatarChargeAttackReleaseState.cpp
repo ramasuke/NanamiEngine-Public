@@ -20,7 +20,7 @@ namespace GameCore::PlayerAvatar::SwordMan::State
 
     void SwordManAvatarChargeAttackReleaseState::DoFixedUpdate()
     {
-        // NOTE: 跳躍開始から発生（振り下ろし）までの間だけ前方へ踏み込む。In Place のクリップでも跳びかかって見えるようにする
+        // NOTE: 跳躍開始から振り下ろしが発生するまでの間だけ前方へ踏み込む。In Place のクリップでも跳びかかって見えるようにする
         if (isAttacked_ || During_secs() < Status().ChargeAttackLungeStart_secs())
         {
             HoldHorizontalVelocity();
@@ -38,7 +38,7 @@ namespace GameCore::PlayerAvatar::SwordMan::State
             return;
         }
 
-        // NOTE: 発生前（予備動作中）だけ攻撃対象へ向く
+        // NOTE: 発生前の予備動作中だけ攻撃対象へ向く
         if (!isAttacked_)
             RotateTowardsAttackTarget(attackTurn_, Status().AttackRotateSmoothTime_secs(), Status().LockOnAttackRotateSpeed());
 
@@ -79,7 +79,7 @@ namespace GameCore::PlayerAvatar::SwordMan::State
         if (!isHit && TryBlockAttackByWall(NormalAttackArea()))
             return;
 
-        // NOTE: 空振りでも叩きつけた地面から岩を突き出す（高さは足元に合わせる）
+        // NOTE: 空振りでも、叩きつけた地面から足元の高さに合わせて岩を突き出す
         if (Resources().HasChargeImpactParticlePrefab())
         {
             const glm::vec3 areaPos = NormalAttackArea().Transform().GetWorldPos();

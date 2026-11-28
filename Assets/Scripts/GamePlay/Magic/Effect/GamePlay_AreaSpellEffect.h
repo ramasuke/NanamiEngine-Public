@@ -24,7 +24,7 @@ namespace GamePlay::Magic
         [[serialize(0)]] float delay_secs_ = 0.5f;
         // NOTE: ロックオンしていない時に狙う距離
         [[serialize(0)]] float range_ = 150.0f;
-        // NOTE: 狙いを使わず術者の足元で起こす（カウンター用の衝撃波）
+        // NOTE: カウンター用の衝撃波のように、狙いを使わず術者の足元で起こす
         [[serialize(1)]] bool centerOnCaster_ = false;
 
 #pragma region Serialization Function

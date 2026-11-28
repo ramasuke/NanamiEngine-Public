@@ -118,7 +118,7 @@ namespace GamePlay::Ui
         if (!IsEnable())
             return;
 
-        // NOTE: 対象の位置は全ての Update が終わった描画時点で取る（Update 順による1フレーム遅れを避ける）
+        // NOTE: Update 順による1フレーム遅れを避けるため、対象の位置は全ての Update が終わった描画時点で取る
         if (candidateFade_.Value() > 0.0f)
         {
             if (const auto candidate = candidateTarget_.lock())
@@ -194,7 +194,7 @@ namespace GamePlay::Ui
             return;
 
         const glm::vec3 screenPos = Platform::Render::Camera::WorldToScreen(worldPos);
-        // NOTE: z が 0..1 の外ならカメラの視界外（背後など）
+        // NOTE: z が 0..1 の外なら、背後などカメラの視界外
         if (screenPos.z < 0.0f || screenPos.z > 1.0f)
             return;
 

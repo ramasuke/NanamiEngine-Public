@@ -118,7 +118,7 @@ namespace GamePlay::Ui
         const float slide = slideTween_.Value();
         const float dimRate = static_cast<float>(dimAlpha_) / 255.0f;
         const float lastSlotPos = static_cast<float>(visibleCount_ - 1);
-        // NOTE: 選ばれた瞬間に膨らんで戻る(0 -> 1 -> 0)
+        // NOTE: 選ばれた瞬間に 0 から 1 へ膨らんで 0 へ戻る
         const float pop = selectPopRate_ * std::sin(ITEM_BAR_PI * (1.0f - selectPulse_.Value()));
 
         for (std::size_t i = 0; i < visibleCount_ && i < slotViews_.size(); ++i)
@@ -130,7 +130,7 @@ namespace GamePlay::Ui
             // NOTE: 帯がずれている間は、枠の見た目上の位置と中央との距離で選択中らしさを補間する
             const float slotPos = static_cast<float>(i) + slide;
             const float selectedRate = 1.0f - std::min(std::abs(slotPos - static_cast<float>(CenterSlotIndex())), 1.0f);
-            // NOTE: 帯の端からはみ出している枠(回り込んで入ってくる枠)は薄くする
+            // NOTE: 回り込んで入ってくる、帯の端からはみ出している枠は薄くする
             const float overflow = std::max(-slotPos, slotPos - lastSlotPos);
             const float edgeRate = 1.0f - std::clamp(overflow, 0.0f, 1.0f);
 

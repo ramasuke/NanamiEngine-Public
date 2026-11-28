@@ -30,7 +30,7 @@ namespace NanamiEngine::Core::Application::Process
         [[nodiscard]] bool               WasCanceled () const;
         // NOTE: 実行中、起動失敗、中止のときは空
         [[nodiscard]] std::optional<int> ExitCode    () const;
-        // NOTE: 直近の Start からの経過時間 ("m:ss")。終了後は止まる
+        // NOTE: 直近の Start からの経過時間を "m:ss" の形で返す。終了後は止まる
         [[nodiscard]] std::string        ElapsedLabel() const;
         // NOTE: from 行目以降を out に足し、全体の行数を返す
         size_t                           CopyLines   (std::vector<std::string>& out, size_t from) const;

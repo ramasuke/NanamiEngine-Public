@@ -12,7 +12,7 @@ namespace GameCore::PlayerAvatar::Record
         int  count = 0;
     };
 
-    // NOTE: 記録帳 (敵の撃破数・アイテムの取得数) の読み取り口。職業をまたいで1冊
+    // NOTE: 敵の撃破数やアイテムの取得数を記した記録帳の読み取り口。職業をまたいで1冊
     class IRecordBook
     {
     public:

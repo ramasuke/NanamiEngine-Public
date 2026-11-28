@@ -63,7 +63,7 @@ namespace NanamiEngine::Module::Component
         const int   passed  = static_cast<int>(std::floor(travel / spacing_));
         const int   count   = static_cast<int>(trailLength_ / spacing_);
 
-        // NOTE: 折れ線を前から歩き、distance の点を求める(distance は増える一方なので区間を持ち越す)
+        // NOTE: 折れ線を前から歩き、distance の点を求める。distance は増える一方なので区間を持ち越す
         std::size_t segment      = 1;
         float       segmentStart = 0.0f;
         for (int i = 0; i < count; ++i)

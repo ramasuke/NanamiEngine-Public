@@ -48,7 +48,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
                 bone.armed = true;
                 continue;
             }
-            // NOTE: 閾値を跨いだ瞬間ではなく、浮いてから降りてきて下降が止まったフレーム(最下点)で出す
+            // NOTE: 閾値を跨いだ瞬間ではなく、浮いてから降りてきて下降が止まった最下点のフレームで出す
             if (!bone.armed || !prevHeight || height < *prevHeight)
                 continue;
 

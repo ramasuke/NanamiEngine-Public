@@ -6,7 +6,7 @@
 #include <initializer_list>
 #include <string_view>
 
-// NOTE: ページ実装で使う部品。全部シートのデザイン (全幅のリストセル) で描く
+// NOTE: ページ実装で使う部品。全部シートのデザインに合わせて全幅のリストセルで描く
 namespace NanamiEngine::DebugSheet::Widgets
 {
     // NOTE: 区切り見出し

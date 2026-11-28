@@ -240,7 +240,7 @@ namespace GamePlay::Ui
         const auto quest = source ? source->Clone() : nullptr;
         if (!owner || !quest)
             return;
-        // NOTE: 受注中・達成済みは BoardQuest の guid で見分ける(QuestType は週ごとの依頼で使い回す)
+        // NOTE: QuestType は週ごとの依頼で使い回すので、受注中・達成済みは BoardQuest の guid で見分ける
         quest->SetBoardQuestGuid(boardQuest->GetGuid().Value());
 
         if (!owner->PlayerStatus().Quest().Subscribe(quest))

@@ -62,7 +62,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         [[nodiscard]] std::shared_ptr<GameObject::IGameObject> ResolveAttackTarget(AttackTurn& turn) const;
 
     protected:
-        // NOTE: 派生ステートに Context / Status の部品を渡す窓口（サンドボックスパターン）
+        // NOTE: 派生ステートに Context / Status の部品を渡すサンドボックスパターンの窓口
         [[nodiscard]] State::IStatusEventSubject&            StatusEvent     () const { return Status().Subject                 (); }
         [[nodiscard]] GamePlay::Ui::NpcChatting &            NpcChattingUi   () const { return Context().NpcChattingUi          (); }
         [[nodiscard]] glm::vec3                              FeatStepPos     () const { return Context().PlayerAvatarFeatStepPos(); }

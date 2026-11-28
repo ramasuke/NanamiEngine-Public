@@ -7,6 +7,6 @@
 #else
 #define NANAMI_API
 #endif
-// NOTE: export しないクラスの印 (常に空)
+// NOTE: export しないクラスの印。中身は常に空
 // NOTE: dllexport は暗黙のコピーまで実体化するので、unique_ptr のコンテナを持つ集成体に付ける
 #define NANAMI_NO_API

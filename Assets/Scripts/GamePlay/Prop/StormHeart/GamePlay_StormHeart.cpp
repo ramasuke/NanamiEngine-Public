@@ -142,7 +142,7 @@ namespace GamePlay::Prop
 
     glm::vec3 StormHeart::EffectPosition() const
     {
-        // NOTE: 自分は砂嵐の外で沈めているので、心臓 (親) の位置から測る
+        // NOTE: 自分は砂嵐の外で沈めているので、親である心臓の位置から測る
         const auto parent = Transform().GetParent();
         return (parent ? parent->Transform().GetWorldPos() : Transform().GetWorldPos()) + effectOffset_;
     }

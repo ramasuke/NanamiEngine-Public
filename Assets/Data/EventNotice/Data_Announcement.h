@@ -13,7 +13,7 @@ namespace NanamiEngine::Module::Asset
     constexpr auto ANNOUNCEMENT_EXTENSION_LABEL = ".announcement";
 
     /**
-     * @brief 掲示板の「お知らせ」1件。掲載時刻は "YYYY-MM-DD HH:MM"(日本時間) で書き、それより前は出さない。
+     * @brief 掲示板の「お知らせ」1件。掲載時刻は日本時間の "YYYY-MM-DD HH:MM" で書き、それより前は出さない。
      */
     class Announcement final : public ScriptableObject
     {

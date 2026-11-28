@@ -88,7 +88,7 @@ namespace GamePlay::Debug
             Widgets::Note("掲示板で見たメインストーリーの依頼。未読で受付中のものがあると掲示板に「！」が出る。");
             Widgets::Note("掲示板のアイコンは、近づいて離れたときかシーンに入り直したときに変わる。");
 
-            // NOTE: ゲーム側に手を入れずに済むよう、保存ファイルを直接書き換える (QuestReadLog は作るたびに読み直す)
+            // NOTE: ゲーム側に手を入れずに済むよう、保存ファイルを直接書き換える。QuestReadLog は作るたびに読み直す
             auto readGuids = LocalPrefs::LoadOrDefault<ReadGuids>(Ui::QUEST_READ_LOG_SAVE_KEY, ReadGuids());
             bool changed   = false;
 

@@ -18,13 +18,13 @@ namespace GameCore::PlayerAvatar
 
 namespace GameCore::Reward
 {
-    // NOTE: 依頼を達成したときに出るもの 1 つ。conditions_ を満たさなければ出さない(空なら出す)
+    // NOTE: 依頼を達成したときに出るもの 1 つ。conditions_ が空なら出し、満たさなければ出さない
     class IReward
     {
     public:
         virtual ~IReward() = default;
         virtual void Grant(const RewardContext& context) const = 0;
-        // NOTE: 画面の報酬欄に出す文字（例: "1,500 G"）
+        // NOTE: 画面の報酬欄に出す "1,500 G" のような文字
         [[nodiscard]] virtual std::string DisplayText() const = 0;
         // NOTE: インスペクタの見出し
         [[nodiscard]] virtual std::string Describe() const = 0;

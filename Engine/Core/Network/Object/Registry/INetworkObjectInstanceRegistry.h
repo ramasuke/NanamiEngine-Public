@@ -38,7 +38,7 @@ namespace NanamiEngine::Core::Network
         virtual ~INetworkObjectInstanceRegistry() = default;
 
         // NOTE: owner は初期所有者
-        // NOTE: 所有者が設定済みなら上書きしない (後入りピアには所有権の通知が spawn 履歴より先に届く)
+        // NOTE: 後入りピアには所有権の通知が spawn 履歴より先に届くので、所有者が設定済みなら上書きしない
         virtual void RegisterWithId(
             NetworkObjectId id,
             const std::weak_ptr<Module::GameObject::IGameObject>& object,

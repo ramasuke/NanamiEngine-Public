@@ -19,9 +19,9 @@ namespace NanamiEngine::Core::FileSystem
         void Remove(const Guid& guid);
         void Unregister(const Guid& guid, const Module::Object::IObject& object);
         void RemoveIfExpired(const Guid& guid);
-        // NOTE: 期限切れの weak_ptr を全部捨てる。ゲーム DLL を外す前に呼ぶ (制御ブロックの解放が DLL のコードを呼ぶ)
+        // NOTE: 期限切れの weak_ptr を全部捨てる。制御ブロックの解放が DLL のコードを呼ぶので、ゲーム DLL を外す前に呼ぶ
         std::size_t PurgeExpired();
-        // NOTE: 生きていて vtable が module にあるオブジェクトの数 (アンロード前の取り残し確認用)
+        // NOTE: アンロード前の取り残し確認に使う、生きていて vtable が module にあるオブジェクトの数
         [[nodiscard]] std::size_t CountAliveOfModule(ModuleHandle module) const;
 
         template <typename T>

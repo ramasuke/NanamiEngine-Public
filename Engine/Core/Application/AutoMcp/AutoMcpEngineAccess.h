@@ -46,7 +46,7 @@ namespace NanamiEngine::Core::PopupWindow
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {
-    // NOTE: AutoMCP のコマンド実装がエンジン側クラスの非公開部分に触れるための窓口 (Attorney-Client)
+    // NOTE: AutoMCP のコマンド実装がエンジン側クラスの非公開部分に触れるための Attorney-Client の窓口
     class NANAMI_API AutoMcpEngineAccess final
     {
         friend class AutoMcpCommandHandlers;
@@ -85,7 +85,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
         [[nodiscard]] static std::shared_ptr<Module::Asset::Mv1File> SlotAnimationFile(const MainWindow::AnimationPreviewSlot& slot);
         // NOTE: nullptr ならモデル自身が持つクリップを使う
         static void SetSlotAnimationFile(MainWindow::AnimationPreviewSlot& slot, const std::shared_ptr<Module::Asset::Mv1File>& file);
-        // NOTE: 指定したアニメ元が Sync で反映済みで、ロードも終わっているか(モデル自身のクリップなら反映済みかだけ)
+        // NOTE: 指定したアニメ元が Sync で反映済みで、ロードも終わっているか。モデル自身のクリップなら反映済みかだけを見る
         [[nodiscard]] static bool  IsSlotSourceReady(const MainWindow::AnimationPreviewSlot& slot);
         // NOTE: クリップ一覧を引く DxLib ハンドル。準備できていなければ -1
         [[nodiscard]] static int   SlotClipSourceHandle(const MainWindow::AnimationPreviewSlot& slot, int modelHandle);
@@ -100,7 +100,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
         // NOTE: アタッチ前でも次フレームの Sync で再シークされるよう、時間は直接入れる
         static void SetSlotTime(MainWindow::AnimationPreviewSlot& slot, float time);
 
-        // NOTE: viewDirection の向きから、モデル全体が入る距離にカメラを置き直す(次のフレームで反映)
+        // NOTE: viewDirection の向きから、モデル全体が入る距離にカメラを置き直す。反映されるのは次のフレーム
         static void PreviewFrame(MainWindow::ModelPreviewStage& stage, const glm::vec3& viewDirection);
         [[nodiscard]] static glm::vec3 PreviewCameraPosition(const MainWindow::ModelPreviewStage& stage);
         [[nodiscard]] static glm::quat PreviewCameraRotation(const MainWindow::ModelPreviewStage& stage);

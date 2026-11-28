@@ -23,7 +23,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
         GamePlay::Npc::Enemy::IAttackProjectile::TrySetDamage(projectile, physicsDamage_);
 
-        // NOTE: targetPos は権威側の値で送る (TargetObject は各ピアのローカルプレイヤーを指すため)
+        // NOTE: TargetObject は各ピアのローカルプレイヤーを指すため、targetPos は権威側の値で送る
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::SpawnMovingPrefabRpc::Send(

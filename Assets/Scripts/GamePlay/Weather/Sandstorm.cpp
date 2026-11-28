@@ -114,7 +114,7 @@ namespace GamePlay::Weather
         if (!IsEnable() || intensity_ <= 0.0f)
             return;
 
-        // NOTE: プレイヤーの移動(OnFixedUpdate)が水平速度を上書きした後なので、ここで足した分は必ず残る
+        // NOTE: OnFixedUpdate でのプレイヤーの移動が水平速度を上書きした後なので、ここで足した分は必ず残る
         const glm::vec3 direction  = GetWindDirection();
         const float     deltaTime  = Time::FixedDeltaTime();
         const float     targetSpeed = pushSpeed_ * intensity_;
@@ -161,7 +161,7 @@ namespace GamePlay::Weather
         if (!tween_.IsPlaying())
             return;
 
-        // NOTE: 終端は補間の丸めを避けて目標値ちょうどに揃える(ApplyFog が 0 と比較する)
+        // NOTE: ApplyFog が 0 と比較するので、終端は補間の丸めを避けて目標値ちょうどに揃える
         intensity_ = tween_.Tick(deltaTime) ? target_ : tween_.Value();
     }
 

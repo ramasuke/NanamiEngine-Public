@@ -64,7 +64,7 @@ namespace NanamiEngine::Module
             return base;
         }
 
-        // WARNING: SEH フィルタ式の中 (unwind 前) から呼ぶこと
+        // WARNING: unwind 前の SEH フィルタ式の中から呼ぶこと
         void AppendStackTrace(const CONTEXT& contextAtFault, std::string& outStackTrace)
         {
             std::lock_guard lock(SymMutex());
@@ -134,7 +134,7 @@ namespace NanamiEngine::Module
             __except (GetExceptionCode() == kCxxExceptionCode
                        || !SafeExecutor::IsCrashRecoveryEnabled()
                        || (SafeExecutor::IsDebuggerFailFastEnabled() && IsDebuggerPresent())
-                       ? EXCEPTION_CONTINUE_SEARCH // C++例外、トグルOFF、またはデバッガアタッチ中なら素通り(=fail-fast)
+                       ? EXCEPTION_CONTINUE_SEARCH // C++例外、トグルOFF、またはデバッガアタッチ中なら素通りさせて fail-fast にする
                        : (outSehCode = GetExceptionCode(),
                           AppendStackTrace(*GetExceptionInformation()->ContextRecord, outStackTrace),
                           EXCEPTION_EXECUTE_HANDLER))

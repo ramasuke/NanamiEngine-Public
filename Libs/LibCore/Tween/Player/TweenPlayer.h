@@ -9,7 +9,7 @@
 
 namespace LibCore::Tween
 {
-    // NOTE: 秒を tweeny の区間長(uint16_t の ms)に変換する
+    // NOTE: 秒を uint16_t の ms で表す tweeny の区間長に変換する
     // NOTE: 0ms は NaN になるので最小 1ms
     inline uint16_t Ms(const float secs)
     {
@@ -52,13 +52,13 @@ namespace LibCore::Tween
             return true;
         }
 
-        // NOTE: 今の進行度から順方向へ再生する(終端にいれば何もしない)
+        // NOTE: 今の進行度から順方向へ再生する。終端にいれば何もしない
         void PlayForward()
         {
             SetDirection(true);
         }
 
-        // NOTE: 今の進行度から逆方向へ再生する(始点にいれば何もしない)
+        // NOTE: 今の進行度から逆方向へ再生する。始点にいれば何もしない
         void PlayBackward()
         {
             SetDirection(false);

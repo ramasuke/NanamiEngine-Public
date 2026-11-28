@@ -38,7 +38,7 @@ namespace GamePlay::Ui
             bool wasDown_ = true;
         };
 
-        // NOTE: 先頭から count 文字分のバイト数 (UTF-8 の文字の途中で切らない)
+        // NOTE: 先頭から count 文字分のバイト数。UTF-8 の文字の途中では切らない
         size_t Utf8PrefixBytes(const std::string& text, const size_t count)
         {
             size_t chars = 0;

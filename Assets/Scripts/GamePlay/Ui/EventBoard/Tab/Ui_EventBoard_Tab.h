@@ -14,7 +14,7 @@
 
 namespace GamePlay::Ui
 {
-    // NOTE: 掲示板の上に吊った木札の見出し1枚 (選択表示と未読バッジ)
+    // NOTE: 選択表示と未読バッジの付いた、掲示板の上に吊った木札の見出し1枚
     class EventBoardTab final : public Component::ComponentBase,
                                 public LifeCycleCallback::IAwakable
     {

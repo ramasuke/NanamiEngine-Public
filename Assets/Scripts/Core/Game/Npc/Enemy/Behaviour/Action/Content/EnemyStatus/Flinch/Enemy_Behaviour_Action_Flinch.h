@@ -17,7 +17,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         [[serialize(0)]] Damage::FlinchResistance flinchResistance_;
         [[serialize(0)]] int animatorSetParam_ = 0;
         [[serialize(0)]] float flinch_secs_ = 0.6f;
-        // NOTE: OnDamage のノックバックを使う敵は false にする(同じ Tick で速度を上書きしてしまう)
+        // NOTE: OnDamage のノックバックを使う敵は、同じ Tick で速度を上書きしてしまうので false にする
         [[serialize(0)]] bool isStopHorizontalMove_ = true;
 
         bool  isFlinching_ = false;

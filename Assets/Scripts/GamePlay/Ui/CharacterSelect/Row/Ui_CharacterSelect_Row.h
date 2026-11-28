@@ -13,7 +13,7 @@
 
 namespace GamePlay::Ui
 {
-    // NOTE: キャラクター選択の名簿の1行 (手配書1枚)。中身は Initialize で流し込む
+    // NOTE: キャラクター選択の名簿の1行にあたる手配書1枚。中身は Initialize で流し込む
     class CharacterSelectRow final : public Component::ComponentBase,
                                      public LifeCycleCallback::IAwakable
     {

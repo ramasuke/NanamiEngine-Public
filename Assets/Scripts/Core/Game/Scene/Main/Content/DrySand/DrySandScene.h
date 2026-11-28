@@ -13,7 +13,7 @@ namespace GameCore::Scene::GrassLand
 
 namespace GameCore::Scene::Main
 {
-    // NOTE: 砂漠地帯 (SceneType::Desert)。オアシスの隊商と、砂に沈んだ城塞の骸竜
+    // NOTE: SceneType::Desert の砂漠地帯。オアシスの隊商と、砂に沈んだ城塞の骸竜
     class DrySandScene final : public GameMainSceneBase<DrySandSceneContext>
     {
     public:

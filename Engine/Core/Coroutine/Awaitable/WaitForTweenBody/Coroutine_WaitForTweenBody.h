@@ -35,7 +35,7 @@ namespace Coroutine
         bool stopOnFinish = true;
     };
 
-    // NOTE: tween の位置を RigidBody の速度に変換して物理の固定ステップで動かす (衝突で押し戻される)
+    // NOTE: tween の位置を RigidBody の速度に変換して物理の固定ステップで動かすので、衝突で押し戻される
     // NOTE: Kinematic は Transform に書くので衝突で止まらない。回転は常に Transform に直接書く
     template<typename... Types>
     class WaitForTweenBody final : public ITickableWaitable
@@ -64,7 +64,7 @@ namespace Coroutine
             if (rigidBodyRef_.MotionType() == NanamiEngine::Module::Physics::MotionType::Static)
                 NanamiEngine::Module::LogWarning("WaitForTweenBody: RigidBody が Static のため、Transform に直接書きます(衝突は効きません)");
 
-            // NOTE: 物理と同じ固定ステップで進める(毎フレームの Tick だと1フレーム遅れ、サブステップ数ともずれる)
+            // NOTE: 毎フレームの Tick だと1フレーム遅れ、サブステップ数ともずれるので、物理と同じ固定ステップで進める
             Core::Application::ApplicationBase::GameWindow()
                 ->LifeCycle().Coroutine()
                 ->RegisterFixedTickable(this);

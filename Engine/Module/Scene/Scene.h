@@ -60,7 +60,7 @@ namespace NanamiEngine::Scene
         void OnDrawGui() override { }
         void OnDrawFileDropGui(Core::FileSystem::EditorDraggingHand& fileDraggingHand);
         void OnSave();
-        // NOTE: .scene と同じ JSON を stream に書く (OnSave はこれをファイルへ)
+        // NOTE: .scene と同じ JSON を stream に書く。OnSave はこれをファイルへ書く
         void SaveTo(std::ostream& stream);
         // NOTE: .scene と同じ JSON を stream から読む。label は例外メッセージ用
         static void Deserialize(std::istream& stream, const std::string& label, DeserializedContent& outContent, DeserializeProgress* progress);

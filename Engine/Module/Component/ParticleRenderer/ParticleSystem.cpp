@@ -134,7 +134,7 @@ void Component::ParticleSystem::TryStopPlaying()
 {
     if (playingEffectHandle_ != -1)
     {
-        // WARNING: 再生ハンドルは StopEffekseer3DEffect で止める (DeleteEffekseerEffect はリソースハンドル専用)
+        // WARNING: DeleteEffekseerEffect はリソースハンドル専用なので、再生ハンドルは StopEffekseer3DEffect で止める
         StopEffekseer3DEffect(playingEffectHandle_);
         playingEffectHandle_ = -1;
     }

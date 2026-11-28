@@ -12,7 +12,7 @@ namespace GameCore::Scene::Sub
     {
     public:
         virtual ~IGameSceneStack() = default;
-        // NOTE: サブシーンを積む。既に積まれていれば何もせず true、読み込みに失敗したら false (ログは出し済み)
+        // NOTE: サブシーンを積む。既に積まれていれば何もせず true、読み込みに失敗したらログを出したうえで false
         virtual Coroutine::Task<bool> PushAsync(SceneType type) = 0;
         virtual void Pop (const SceneType& type) = 0;
         virtual void Clear() = 0;

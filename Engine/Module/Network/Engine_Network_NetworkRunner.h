@@ -40,7 +40,7 @@ namespace NanamiEngine::Module::Network
         [[nodiscard]] Core::Network::ConnectionState GetConnectionState() const;
         [[nodiscard]] Core::Network::PlayerId GetPlayerId() const;
         [[nodiscard]] Core::Network::PlayerId OwnerOf(Core::Network::NetworkObjectId id) const;
-        // NOTE: 自分がそのオブジェクトの所有者 (権威) か
+        // NOTE: 自分がそのオブジェクトの権威を持つ所有者か
         [[nodiscard]] bool IsLocallyOwned(Core::Network::NetworkObjectId id) const;
         Core::Network::DefaultPacketDispatcher& DefaultDispatcher();
         void SendNetworkPacket(const Core::Network::Packet& packet);

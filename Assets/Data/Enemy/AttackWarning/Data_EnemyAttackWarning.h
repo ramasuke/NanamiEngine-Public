@@ -13,7 +13,7 @@ namespace NanamiEngine::Module::Asset
 {
     constexpr auto ENEMY_ATTACK_WARNING_EXTENSION_LABEL = ".enemyAttackWarning";
 
-    /** @brief 敵の攻撃予兆 (ボーンに付いて行く閃光 + SE)。種類ごとに1つ作って共有する */
+    /** @brief ボーンに付いて行く閃光と SE で出す敵の攻撃予兆。種類ごとに1つ作って共有する */
     class EnemyAttackWarning final : public ScriptableObject,
                                      public GameCore::Npc::Enemy::IEnemyWarningEffectProvider
     {
@@ -29,7 +29,7 @@ namespace NanamiEngine::Module::Asset
             const glm::vec3& boneOffset) const override;
 
     private:
-        /** ボーンに付いて行かせるプレハブ。寿命はプレハブ側 (ParticleSystem の Destroy) に任せる */
+        /** ボーンに付いて行かせるプレハブ。寿命はプレハブ側の ParticleSystem の Destroy に任せる */
         [[serialize(0)]] FIELD(PrefabGameObjectFile) effectPrefab_;
         [[serialize(0)]] FIELD(SoundFile)            sound_;
         [[serialize(0)]] float                       lead_secs_ = 0.65f;

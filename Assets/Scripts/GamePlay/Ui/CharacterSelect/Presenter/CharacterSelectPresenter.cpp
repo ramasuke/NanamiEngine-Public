@@ -122,7 +122,7 @@ namespace GamePlay::Ui
             model_->MoveSelection(-1);
         if (input.IsPressed(UiAction::Down) || input.IsPressed(UiAction::Right))
             model_->MoveSelection(1);
-        // NOTE: 開いたときの初期選択でも OnSelectionChanged が来るので、音はキー操作でだけ鳴らす (マウスはホバーで鳴る)
+        // NOTE: 開いたときの初期選択でも OnSelectionChanged が来るので、音はキー操作でだけ鳴らす。マウスはホバーで鳴る
         if (model_->SelectedIndex() != previousIndex)
             Sound::UiSoundBank::Play(uiSounds_, Sound::UiSe::Cursor);
         if (input.IsPressed(UiAction::Submit))

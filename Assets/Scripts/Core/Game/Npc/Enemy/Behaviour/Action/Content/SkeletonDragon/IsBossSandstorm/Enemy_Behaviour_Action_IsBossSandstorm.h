@@ -6,7 +6,7 @@
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
-    // NOTE: 骸竜の砂嵐が吹いているか (isActive_ が false なら止んでいるか) を判定する
+    // NOTE: 骸竜の砂嵐が吹いているかを判定する。isActive_ が false なら止んでいるかを見る
     class IsBossSandstorm final : public ActionBase
     {
         TickStatus DoTick(const TickContext& context) override;

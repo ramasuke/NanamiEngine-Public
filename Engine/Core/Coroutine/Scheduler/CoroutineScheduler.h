@@ -14,7 +14,7 @@ namespace Coroutine
     {
     public:
         void Invoke();
-        // NOTE: 物理の固定ステップごと (OnFixedUpdate の後、OnBeginPhysics の前) に呼ぶ
+        // NOTE: 物理の固定ステップごとに、OnFixedUpdate と OnBeginPhysics の間で呼ぶ
         void InvokeFixed(float fixedDeltaTime);
         void AllClear();
 

@@ -23,7 +23,7 @@ namespace NanamiEngine::Core::Application
         static std::vector<std::weak_ptr<Object::IFieldContext>>* FieldInitStaging();
         // NOTE: 貯めておいた FIELD の初期化待ちを共有キューへ移す
         void AddStagedFieldInittables(const std::vector<std::weak_ptr<Object::IFieldContext>>& staged);
-        // NOTE: 呼び出し待ちを全部捨てる (ゲーム DLL を外す前。weak_ptr の制御ブロックが DLL のコードを指しているため)
+        // NOTE: weak_ptr の制御ブロックが DLL のコードを指しているので、ゲーム DLL を外す前に呼び出し待ちを全部捨てる
         void Clear();
 
     private:

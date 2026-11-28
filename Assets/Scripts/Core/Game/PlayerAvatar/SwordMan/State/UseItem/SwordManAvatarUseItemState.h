@@ -5,7 +5,7 @@
 namespace GameCore::PlayerAvatar::SwordMan::State
 {
     // NOTE: その場で止まってアイテムを使うステート。使用タイミングはアイテムが持つ
-    // NOTE: モーションはステートごとに固定（リモートにはステート番号しか届かない）
+    // NOTE: リモートにはステート番号しか届かないので、モーションはステートごとに固定
     class UseItemState final : public SwordManAvatarStateBase
     {
     public:

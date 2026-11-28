@@ -38,7 +38,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             if (version >= 1) archive(animatorSetParam_);
             if (version >= 2) archive(isOnDamagedReturnBehaviour_);
             if (version >= 3) archive(knockbackForcePerDamage_);
-            // NOTE: version 4, 5 はスタン用の値(削除済み)が続くので読み捨てる
+            // NOTE: version 4, 5 は削除済みのスタン用の値が続くので読み捨てる
             if (version == 4 || version == 5)
             {
                 std::string stunStateKeyName;

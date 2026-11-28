@@ -6,7 +6,7 @@
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
-    // NOTE: 前方向(-Z)から一番近いプレイヤーへの水平角度(deg)が [minDegree_, maxDegree_] に入れば Success
+    // NOTE: 前方向の -Z から一番近いプレイヤーへの水平角度が [minDegree_, maxDegree_] 度に入れば Success
     // NOTE: 角度は -180..180 で右が正。useAbsolute_ なら絶対値で判定する
     class ToPlayerAngle final : public ActionBase
     {

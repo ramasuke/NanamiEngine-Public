@@ -23,7 +23,7 @@ namespace
         co_await chattingUIScene->Context().Npc().OnDisplayChatAsync(displayName, *chat);
     }
 
-    // NOTE: 汎用演出RPC: 会話 UI を表示する(各ピアが自分で閉じる)
+    // NOTE: 汎用演出RPC: 会話 UI を表示し、各ピアが自分で閉じる
     struct ChatRpcRegistration
     {
         ChatRpcRegistration()

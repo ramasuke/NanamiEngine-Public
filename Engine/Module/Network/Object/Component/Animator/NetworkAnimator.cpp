@@ -12,7 +12,7 @@ namespace NanamiEngine::Module::Network
         if (!HasStateAuthority())
             return;
 
-        // NOTE: NetworkGameObject を持たない子ノード(NetworkComponent のみ)でも落ちないよう自身の ID を使う
+        // NOTE: NetworkComponent だけで NetworkGameObject を持たない子ノードでも落ちないよう、自身の ID を使う
         const auto id = GetNetworkObjectId();
 
         const auto animator = Components().Catch<Component::Animator>().lock();

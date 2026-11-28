@@ -4,7 +4,7 @@
 
 namespace
 {
-    // NOTE: 権威側で死亡確定した敵を他ピアでもローカル破棄する (OnDeath は非権威側で呼ばれないため)
+    // NOTE: OnDeath は非権威側で呼ばれないため、権威側で死亡確定した敵を他ピアでもローカル破棄する
     struct EnemyDeathRpcRegistration
     {
         EnemyDeathRpcRegistration()

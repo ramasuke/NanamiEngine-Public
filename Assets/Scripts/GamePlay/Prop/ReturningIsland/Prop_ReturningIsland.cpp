@@ -13,7 +13,7 @@ namespace GamePlay::Prop
 {
     namespace
     {
-        // NOTE: 戻る前の島と階段は、雲のずっと下に退避しておく(隠してもコライダーは当たり続けるため)
+        // NOTE: 隠してもコライダーは当たり続けるため、戻る前の島と階段は雲のずっと下に退避しておく
         const glm::vec3 SUNK_OFFSET(0.0f, -3000.0f, 0.0f);
     }
 
@@ -78,11 +78,11 @@ namespace GamePlay::Prop
             wait_secs += Time::DeltaTime();
         }
 
-        // NOTE: Sink で下ろしてあるので、シーン上の位置(戻った位置)はその分だけ上
+        // NOTE: シーンに置いた位置が戻った位置で、Sink で下ろした分だけ今より上にある
         auto& islandTransform = island->Transform();
         const glm::vec3 islandHomePos = islandTransform.GetWorldPos() - SUNK_OFFSET;
         const glm::quat islandHomeRot = islandTransform.GetWorldRot();
-        // NOTE: 傾きは島の見える所(カメラが見る所)を中心にかける。島の原点はモデルの外にある
+        // NOTE: 傾きはカメラが見ている、島の見える所を中心にかける。島の原点はモデルの外にある
         const glm::vec3 pivotHomePos = focus ? focus->Transform().GetWorldPos() - SUNK_OFFSET : islandHomePos;
 
         struct Step

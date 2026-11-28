@@ -306,7 +306,7 @@ namespace GamePlay::Ui
                 if (alongMax <= alongMin)
                     continue;
 
-                // NOTE: 山なりの濃さ（中央 1、両端 0）
+                // NOTE: 中央を 1、両端を 0 とする山なりの濃さ
                 const float offset = (static_cast<float>(i) + 0.5f) / static_cast<float>(sliceCount) * 2.0f - 1.0f;
                 const float weight = 1.0f - offset * offset;
                 Platform::Draw2D::SetBlendMode(LibCore::Dxlib::BlendMode::Add, static_cast<int>(static_cast<float>(std::clamp(fullShineAlpha_, 0, 255)) * weight));

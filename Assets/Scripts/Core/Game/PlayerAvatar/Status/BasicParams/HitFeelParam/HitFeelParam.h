@@ -20,7 +20,7 @@ namespace GameCore::PlayerAvatar
         [[nodiscard]] float ShakeIntensity      () const { return shakeIntensity_;       }
         // NOTE: カメラシェイクの長さ[秒]
         [[nodiscard]] float ShakeDuration_secs  () const { return shakeDuration_secs_;   }
-        // NOTE: ヒットパーティクルの拡大率(1.0が等倍)
+        // NOTE: 1.0 を等倍としたヒットパーティクルの拡大率
         [[nodiscard]] float ParticleScale       () const { return particleScale_;        }
         // NOTE: 被弾した相手モデルの揺れ幅[ワールド単位]。攻撃した本人の画面だけで揺らすローカル演出
         [[nodiscard]] float TargetShakeAmplitude    () const { return targetShakeAmplitude_;     }

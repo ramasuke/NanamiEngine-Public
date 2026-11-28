@@ -54,7 +54,7 @@ namespace GameCore::Network
         Asset::PlayerAvatarFactory& playerAvatarFactory_;
 
     private:
-        // NOTE: 後入りへ再送するスポーン履歴(ホストのみ)。ルートの NetworkObjectId が登録済みのものだけ再送する
+        // NOTE: ホストだけが持つ、後入りへ再送するスポーン履歴。ルートの NetworkObjectId が登録済みのものだけ再送する
         struct HistoryEntry
         {
             Core::Network::NetworkObjectId rootId;

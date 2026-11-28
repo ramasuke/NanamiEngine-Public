@@ -6,7 +6,7 @@
 
 namespace GamePlay::Magic
 {
-    // NOTE: 設置の魔法（壁・罠）のプレハブに付ける。寿命が来たら消える
+    // NOTE: 壁や罠を置く魔法のプレハブに付ける。寿命が来たら消える
     class MagicPlacement final : public Component::ComponentBase,
                                  public LifeCycleCallback::IUpdatable
     {

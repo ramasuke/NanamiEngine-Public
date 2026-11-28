@@ -85,7 +85,7 @@ namespace NanamiEngine::Module::Physics
     private:
         struct Table;
 
-        // NOTE: 静的初期化中 (既定値の NameToLayer 等) にも使えるよう関数内 static で持つ
+        // NOTE: 既定値の NameToLayer など、静的初期化中にも使えるよう関数内 static で持つ
         [[nodiscard]] static Table& GetTable();
         [[nodiscard]] static bool IsValidIndex(int index);
     };

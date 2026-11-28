@@ -40,12 +40,12 @@ namespace NanamiEngine::Core::PopupWindow
                 if (!node)
                     continue;
 
-                // NOTE: 末尾が遷移先（メインで再生中）、それ以外はブレンドでフェードアウト中
+                // NOTE: 末尾がメインで再生中の遷移先、それ以外はブレンドでフェードアウト中
                 const bool isPlaying = i + 1 == currentNodes.size();
                 const auto* clip = dynamic_cast<AnimationTree::AnimationClipNode*>(node.get());
                 if (!clip)
                 {
-                    // NOTE: AnimatorEntryNode（開始直後で、まだどのクリップにも遷移していない）
+                    // NOTE: 開始直後で、まだどのクリップにも遷移していない AnimatorEntryNode
                     ImGui::BulletText("Entry");
                     continue;
                 }
@@ -64,7 +64,7 @@ namespace NanamiEngine::Core::PopupWindow
 
         if (tree)
         {
-            // NOTE: 実行中のインスタンスなので読み取り専用（選択・Inspector 表示のみ）
+            // NOTE: 実行中のインスタンスなので読み取り専用にし、選択と Inspector 表示だけを許す
             tree->OnDrawGraphEditorGui(true);
             tree->OnDrawGui();
         }

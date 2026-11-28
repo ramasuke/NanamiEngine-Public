@@ -107,7 +107,7 @@ namespace NanamiEngine::CineMachine::Behaviour
             lastMousePinnedMs_ = GetNowCount();
         }
 
-        // NOTE: 無効の間はカーソルが自由に動くので、戻った最初の差分は捨てる(カメラが跳ねる)
+        // NOTE: 無効の間はカーソルが自由に動き、戻った最初の差分でカメラが跳ねるので捨てる
         if (isMouseDeltaStale_)
         {
             isMouseDeltaStale_ = false;

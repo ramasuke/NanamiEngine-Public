@@ -11,7 +11,7 @@
 
 namespace NanamiEngine::Core::Network
 {
-    // NOTE: セッションキーが一致するホストを LAN から探す (同一 PC と各サブネットへブロードキャスト)
+    // NOTE: 同一 PC と各サブネットへブロードキャストし、セッションキーが一致するホストを LAN から探す
     class NANAMI_API LanSessionFinder final
     {
     public:

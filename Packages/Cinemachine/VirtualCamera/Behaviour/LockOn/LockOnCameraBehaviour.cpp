@@ -118,7 +118,7 @@ namespace NanamiEngine::CineMachine::Behaviour
         const glm::vec2 projectedCenter = (projectedMin + projectedMax) * 0.5f;
         const glm::vec3 lookAtPos = playerPos + right * projectedCenter.x + up * projectedCenter.y;
 
-        // NOTE: 全ての点が画角(余白込み)に入る、注視点からの最小距離を求める
+        // NOTE: 全ての点が余白込みの画角に入る、注視点からの最小距離を求める
         float requiredDistance = minDistance_;
         if (const auto* brain = CinemachineCameraBrain::Instance())
         {

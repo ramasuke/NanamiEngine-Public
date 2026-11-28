@@ -48,7 +48,7 @@ namespace NanamiEngine::Module::GameObject
 
     private:
         void MoveAdd(const std::shared_ptr<Component::ComponentBase>& move);
-        // NOTE: Component を破棄する時の共通処理（OnDestroy / トークンのキャンセル / Registry からの登録解除）
+        // NOTE: Component を破棄する時の共通処理。OnDestroy、トークンのキャンセル、Registry からの登録解除を行う
         void DestroyComponent(const std::shared_ptr<Component::ComponentBase>& component);
 
         std::vector<std::shared_ptr<Component::ComponentBase>> components_;

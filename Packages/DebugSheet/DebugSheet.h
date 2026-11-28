@@ -5,7 +5,7 @@
 #include "Core/DebugSheetStyle.h"
 #include "Core/DebugSheetWidgets.h"
 
-// NOTE: ページを登録する。.cpp の最後 (グローバルスコープ) に書く
+// NOTE: ページを登録する。.cpp の最後のグローバルスコープに書く
 // NOTE: ID は翻訳単位内で一意な識別子、PATH は "カテゴリ/ページ名"、ORDER は小さい方が上
 #if NANAMI_DEBUG_SHEET_ENABLED
 #define REGISTER_DEBUG_SHEET_PAGE(ID, PATH, ORDER, DRAW)                                  \

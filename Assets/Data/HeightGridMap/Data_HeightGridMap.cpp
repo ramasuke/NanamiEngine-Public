@@ -67,7 +67,7 @@ namespace NanamiEngine::Module::Asset
 
         map_.assign(static_cast<size_t>(divisionsX_) * divisionsZ_, Data::HeightGridMap::HeightGridCell{});
 
-        // セルのXZ範囲を覆う薄い箱を真下へ流し、セル内で最初に当たる(=最も高い)面の高さを取る
+        // セルのXZ範囲を覆う薄い箱を真下へ流し、セル内で最初に当たる最も高い面の高さを取る
         constexpr float BOX_HALF_HEIGHT = 0.05f;
         const glm::vec2 cellSize = CellSize();
         const glm::vec3 halfExtents(

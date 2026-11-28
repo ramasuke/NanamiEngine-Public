@@ -9,7 +9,7 @@
 
 namespace GameCore::Condition::Clock
 {
-    // NOTE: 開催判定に使う今の時刻(UTC)。system_clock を直接読まずにこれを使う
+    // NOTE: 開催判定に使う UTC の今の時刻。system_clock を直接読まずにこれを使う
     [[nodiscard]] std::chrono::sys_seconds Now();
 
 #if NANAMI_DEBUG_SHEET_ENABLED

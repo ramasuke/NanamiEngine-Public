@@ -66,7 +66,7 @@ namespace NanamiEngine::Module::Serialization
         Detail::ReadWith<cereal::JSONInputArchive>(ifStream, filePath, std::forward<ReadFn>(read));
     }
 
-    // NOTE: ファイルが無い(または 0 byte)ときは何もせず false を返す。破損は DeserializeException を投げる
+    // NOTE: ファイルが無いか 0 byte のときは何もせず false を返す。破損は DeserializeException を投げる
     // NOTE: 0 byte も未作成扱いにするのは cereal が空ストリームで例外を投げるため
     template <class ReadFn>
     bool LoadJsonFileIfExists(const std::string& filePath, ReadFn&& read)
@@ -92,7 +92,7 @@ namespace NanamiEngine::Module::Serialization
         Detail::WriteWith<cereal::JSONOutputArchive>(ofStream, filePath, std::forward<WriteFn>(write));
     }
 
-    // NOTE: in-memory バイナリ（stringstream など）からの読み込み。label は例外メッセージ用の識別子
+    // NOTE: stringstream などの in-memory バイナリからの読み込み。label は例外メッセージ用の識別子
     template <class ReadFn>
     void LoadPortableBinary(std::istream& stream, const std::string& label, ReadFn&& read)
     {

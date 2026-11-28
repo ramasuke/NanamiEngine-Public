@@ -9,7 +9,7 @@ namespace GamePlay::Prop
     {
         // NOTE: ボスを倒した直後は攻撃ボタンを連打しているので、始まってしばらくはスキップを受け付けない
         float skipGrace_secs    = 1.5f;
-        // NOTE: 石のモデルの結晶の中ほど(モデルの単位)。LookAt と光の尾はここに合わせる
+        // NOTE: モデルの単位で表した、石のモデルの結晶の中ほど。LookAt と光の尾はここに合わせる
         float stoneCenterHeight = 8.5f;
         // NOTE: ボスが倒れきるのを待つ時間
         float delay_secs        = 2.5f;
@@ -21,7 +21,7 @@ namespace GamePlay::Prop
         float riseHeight        = 70.0f;
         float riseTurnDegrees   = 120.0f;
         float flyTurnDegrees    = 540.0f;
-        // NOTE: 浮き上がった所から飛び去る先。拠点の島の方角(空の高いところ)へ向ける
+        // NOTE: 浮き上がった所から飛び去る先。拠点の島の方角の、空の高いところへ向ける
         glm::vec3 flyOffset     = glm::vec3(-500.0f, 900.0f, -700.0f);
 
         void OnDrawGui();

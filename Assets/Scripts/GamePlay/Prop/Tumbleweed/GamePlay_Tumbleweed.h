@@ -12,7 +12,7 @@ namespace NanamiEngine::Module::Component
 
 namespace GamePlay::Prop
 {
-    // NOTE: 砂漠の枝玉。砂嵐(Weather::Sandstorm)の間は風下へ転がり、ときどき跳ねる。凪では減速して止まる
+    // NOTE: 砂漠の枝玉。Weather::Sandstorm の砂嵐の間は風下へ転がり、ときどき跳ねる。凪では減速して止まる
     // NOTE: 同じ GameObject の Dynamic な RigidBody と、Sensor でない球の Collider が要る。離れすぎたら風上へ戻る
     class Tumbleweed final : public Component::ComponentBase,
                              public LifeCycleCallback::IAwakable,

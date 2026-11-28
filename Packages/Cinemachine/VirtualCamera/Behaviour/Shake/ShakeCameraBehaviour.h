@@ -32,7 +32,7 @@ namespace NanamiEngine::CineMachine::Behaviour
         void OnUpdate() override;
         void MainCameraCallback() override;
 
-        // NOTE: Shake() は生存中の全インスタンスへ送る (揺れはアクティブなカメラの実体にだけ乗る)
+        // NOTE: Shake() は生存中の全インスタンスへ送るが、揺れはアクティブなカメラの実体にだけ乗る
         static std::vector<ShakeCameraBehaviour*> instances_;
 
         LibCore::Tween::TweenPlayer<float> trauma_;

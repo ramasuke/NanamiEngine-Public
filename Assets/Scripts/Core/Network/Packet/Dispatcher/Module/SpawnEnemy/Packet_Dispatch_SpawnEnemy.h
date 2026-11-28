@@ -38,7 +38,7 @@ namespace GameCore::Network
         void OnReceive(const Core::Network::Packet& packet) override;
 
     private:
-        // NOTE: 後入りへ再送するスポーン履歴(ホストのみ保持)。ルートの NetworkObjectId がまだ登録されているものだけ再送する
+        // NOTE: ホストだけが持つ、後入りへ再送するスポーン履歴。ルートの NetworkObjectId がまだ登録されているものだけ再送する
         struct HistoryEntry
         {
             Core::Network::NetworkObjectId rootId;

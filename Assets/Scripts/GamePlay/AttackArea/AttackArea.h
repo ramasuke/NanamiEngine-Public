@@ -22,7 +22,7 @@ namespace GameCore
 namespace GamePlay
 {
     // NOTE: センサーコライダーに入っている AttackTargetT へダメージを与える攻撃範囲
-    // NOTE: ダメージは対象をこのピアが所有しているときだけ (ネットワーク生成でない対象には常に) 入る
+    // NOTE: ダメージは対象をこのピアが所有しているときだけ入る。ネットワーク生成でない対象には常に入る
     template<typename AttackTargetT>
     class AttackArea : public NanamiEngine::Module::Network::NetworkComponent,
                        public Physics::Callback::ISensorEnterable,
@@ -65,7 +65,7 @@ namespace GamePlay
         private:
             std::weak_ptr<GameObject::IGameObject> gameObject_;
             std::weak_ptr<AttackTargetT>           target_;
-            // NOTE: 範囲に入っている Body の GameObject。手足(isPartOfParent_)ごとに出入りするので、全部出た時に対象から外す
+            // NOTE: 範囲に入っている Body の GameObject。isPartOfParent_ が立った手足ごとに出入りするので、全部出た時に対象から外す
             std::vector<std::weak_ptr<GameObject::IGameObject>> parts_;
         };
 

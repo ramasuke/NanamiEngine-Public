@@ -38,7 +38,7 @@ namespace GameCore::Scene::Main
             throw std::runtime_error("GrassLandSceneContextが設定されていません。GameManage.sceneにGrassLandSceneContextを追加してください。");
         }
 
-        // NOTE: 記録帳と同じく協力プレイでも各ピアで立つ(物語の進み具合は共有しない)
+        // NOTE: 物語の進み具合は共有しないので、記録帳と同じく協力プレイでも各ピアで立つ
         if (const auto stageClear = Context()->StageClear())
         {
             stageClearWatcher_.Watch(
@@ -143,7 +143,7 @@ namespace GameCore::Scene::Main
         }
         playerAvatar_.reset();
 
-        // NOTE: ボスの BT (PlayBGM) が差し替えた BGM も流れているので、シーンの BGM だけでなく全部止める
+        // NOTE: ボスの BT が PlayBGM で差し替えた BGM も流れているので、シーンの BGM だけでなく全部止める
         GamePlay::Sound::SoundPlayer::StopAllBgm();
     }
 

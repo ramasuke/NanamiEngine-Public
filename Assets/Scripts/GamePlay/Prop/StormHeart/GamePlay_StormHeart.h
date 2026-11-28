@@ -22,7 +22,7 @@ namespace GamePlay::Prop
     public:
         // NOTE: 揺らいでいたら true を返し、揺らぎを消す。ホスト側で読む
         [[nodiscard]] static bool ConsumeShaken();
-        // NOTE: 他のピアで揺らいだ心臓を、このピア (ホスト) でも揺らいだことにする
+        // NOTE: 他のピアで揺らいだ心臓を、ホストであるこのピアでも揺らいだことにする
         static void ShakeByRemote();
         // NOTE: 揺らいで砂嵐が止んだときの演出。全ピアで流す
         static void PlayShakenBurst();

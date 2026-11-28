@@ -8,7 +8,7 @@
 
 namespace NanamiEngine::Module::Render3D::Shapes
 {
-    // NOTE: 3D 空間の線 (デバッグ描画用)
+    // NOTE: デバッグ描画用の 3D 空間の線
     NANAMI_API void DrawLine3D(const glm::vec3& from, const glm::vec3& to, const Color32& color);
     NANAMI_API void DrawCube3DFromVertices(const std::array<glm::vec3, 8>& vertices, const int& edgeColor);
     // NOTE: カプセルのワイヤーフレーム描画

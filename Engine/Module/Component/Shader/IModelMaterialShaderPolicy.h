@@ -24,7 +24,7 @@ namespace NanamiEngine::Module::Component
     public:
         virtual ~IModelMaterialShaderPolicy() = default;
 
-        // NOTE: 引き受けるなら outPass を埋めて true を返す。定数バッファもここで更新する (通常パス専用)
+        // NOTE: 引き受けるなら outPass を埋めて true を返す。通常パス専用で、定数バッファもここで更新する
         [[nodiscard]] virtual bool TryGetMaterialShaderPass(const std::string& materialName, MaterialShaderPass& outPass) = 0;
 
         // WARNING: 影パス専用。定数バッファの更新が二重に走らないよう、副作用を持たせない

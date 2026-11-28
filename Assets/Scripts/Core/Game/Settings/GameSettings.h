@@ -38,7 +38,7 @@ namespace GameCore
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            // NOTE: enum は int にして書く (cereal の enum 対応を持ち込まない)
+            // NOTE: cereal の enum 対応を持ち込まないよう、enum は int にして書く
             const int chatAdvanceMode = static_cast<int>(chatAdvanceMode_);
             archive(
                 CEREAL_NVP(chatTextCharInterval_secs_),

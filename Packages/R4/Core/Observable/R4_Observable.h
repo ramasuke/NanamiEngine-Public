@@ -9,7 +9,7 @@
 
 namespace NanamiEngine::R4
 {
-    // NOTE: 購読できる値の流れ（R3 の Observable<T>）。コピーしても同じ流れを指す
+    // NOTE: R3 の Observable<T> にあたる、購読できる値の流れ。コピーしても同じ流れを指す
     template <typename T>
     class Observable final
     {
@@ -103,14 +103,14 @@ namespace NanamiEngine::R4
             return Observable(source_.start_with(std::move(value)).as_dynamic());
         }
 
-        // NOTE: 値を流す前に action を挟む（値は変えない）
+        // NOTE: 値を流す前に action を挟む。値は変えない
         template <typename ActionF>
         [[nodiscard]] Observable Do(ActionF action) const
         {
             return Observable(source_.tap(std::move(action)).as_dynamic());
         }
 
-        // NOTE: (一つ前の値, 今の値)
+        // NOTE: 一つ前の値と今の値の組
         [[nodiscard]] Observable<std::tuple<T, T>> Pairwise() const
         {
             return Observable<std::tuple<T, T>>(source_.pairwise().as_dynamic());

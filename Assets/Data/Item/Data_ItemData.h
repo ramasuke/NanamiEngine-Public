@@ -43,7 +43,7 @@ namespace NanamiEngine::Module::Asset
         [[nodiscard]] bool                        HasEffect           () const { return !effects_.empty();     }
         /** @brief 店の勘定書きなどに出す説明。1要素が1行 */
         [[nodiscard]] const std::vector<std::string>& DescriptionLines() const { return descriptionLines_; }
-        /** 地面に落ちたときの拾い物(ItemPickup 付き)。中身は生成側が渡すので、プレハブはこのアイテムを参照しない */
+        /** 地面に落ちたときの、ItemPickup 付きの拾い物。中身は生成側が渡すので、プレハブはこのアイテムを参照しない */
         [[nodiscard]] std::shared_ptr<PrefabGameObjectFile> PickupPrefab() const { return pickupPrefab_.get(); }
         void ApplyEffects(GameCore::PlayerAvatar::Item::IItemEffectTarget& target, const std::shared_ptr<GameObject::IGameObject>& user) const;
 

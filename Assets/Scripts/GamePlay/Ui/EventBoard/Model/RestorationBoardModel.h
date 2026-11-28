@@ -40,7 +40,7 @@ namespace GamePlay::Ui
     class RestorationBoardModel final
     {
     public:
-        // NOTE: wallet はプレイヤーがいなければ nullptr (所持金 0 として出し、直せない)
+        // NOTE: wallet はプレイヤーがいなければ nullptr。そのときは所持金 0 として出し、直せない
         RestorationBoardModel(
             const std::vector<std::shared_ptr<Asset::RestorationFacility>>& facilities,
             GameCore::PlayerAvatar::Wallet* wallet,

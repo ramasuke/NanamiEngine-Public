@@ -66,7 +66,7 @@ namespace GameCore::Scene::Main
         bool isEntered_ = false;
 
     protected:
-        // NOTE: 派生シーンが埋める部分（テンプレートメソッドパターン）
+        // NOTE: テンプレートメソッドパターンで派生シーンが埋める部分
         virtual void DoExit() = 0;
         virtual void OnInit() {}
         [[nodiscard]] virtual std::vector<Sub::SceneType> SubScenes() const = 0;
@@ -77,7 +77,7 @@ namespace GameCore::Scene::Main
         // NOTE: 入場に失敗したときの逃がし先。空なら逃がさずそのまま
         [[nodiscard]] virtual std::optional<SceneType> FallbackSceneOnFailure() const { return SceneType::MainIsland; }
 
-        // NOTE: 派生シーンに渡す部品の窓口（サンドボックスパターン）
+        // NOTE: 派生シーンに部品を渡すサンドボックスパターンの窓口
         [[nodiscard]] std::shared_ptr<ContextT>   Context()                    const { return context_; }
         [[nodiscard]] GameProgresion              MainScenarioProgression()    const { return LoadGameProgression();   }
         [[nodiscard]] Sub::IGameSceneStack&       SubScene() const { return baseContext_.SubSceneStack(); }

@@ -60,7 +60,7 @@ namespace GamePlay::Weather
         [[serialize(0)]] FIELD(Asset::SoundFile)             thunderNearSound_;
         [[serialize(0)]] FIELD(Asset::SoundFile)             thunderFarSound1_;
         [[serialize(0)]] FIELD(Asset::SoundFile)             thunderFarSound2_;
-        // NOTE: シーン固有の雲 (巣の嵐の壁など)。空のドームと同じく嵐の強さで回転を速める
+        // NOTE: 巣の嵐の壁など、シーン固有の雲。空のドームと同じく嵐の強さで回転を速める
         [[serialize(0)]] FIELD(Component::Rotator)           wallRotator_;
         // NOTE: 晴れのフォグ。あれば晴れの間もフォグを掛け、嵐へはこの値から補間する
         [[serialize(0)]] FIELD(SceneFog)                     clearFog_;
@@ -94,7 +94,7 @@ namespace GamePlay::Weather
         [[serialize(0)]] float distantThunderThreshold_        = 0.5f;
         [[serialize(0)]] float distantThunderMinInterval_secs_ = 6.0f;
         [[serialize(0)]] float distantThunderMaxInterval_secs_ = 10.0f;
-        // NOTE: シーンを開いた時点の嵐の強さ(0..1)。0 なら晴れで始まる
+        // NOTE: シーンを開いた時点の 0〜1 の嵐の強さ。0 なら晴れで始まる
         [[serialize(0)]] float initialStormIntensity_   = 0.0f;
         [[serialize(0)]] float clearWallRotateSpeedDeg_ = 1.5f;
         [[serialize(0)]] float stormWallRotateSpeedDeg_ = 6.0f;

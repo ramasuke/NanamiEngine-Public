@@ -4,7 +4,7 @@
 
 namespace GameCore::PlayerAvatar::MagicCaster::State
 {
-    // NOTE: その場で止まってアイテムを使う。モーションはステートごとに固定 (リモートにはステート番号しか届かない)
+    // NOTE: その場で止まってアイテムを使う。リモートにはステート番号しか届かないので、モーションはステートごとに固定
     class UseItemState final : public MagicCasterAvatarStateBase
     {
     public:

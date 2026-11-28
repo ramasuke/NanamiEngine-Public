@@ -16,7 +16,7 @@ namespace NanamiEngine::Platform::Render
         Pixel  = 1,
     };
 
-    // NOTE: 頂点色 (DxLib の COLOR_U8 と同じ b, g, r, a の順)
+    // NOTE: DxLib の COLOR_U8 と同じ b, g, r, a の順に並べた頂点色
     struct NANAMI_API VertexColor8
     {
         std::uint8_t b = 255, g = 255, r = 255, a = 255;
@@ -25,7 +25,7 @@ namespace NanamiEngine::Platform::Render
         [[nodiscard]] static VertexColor8 Gray(const std::uint8_t value, const std::uint8_t alpha = 255) { return { value, value, value, alpha }; }
     };
 
-    // NOTE: シェーダー用 3D 頂点 (DxLib の VERTEX3DSHADER)
+    // NOTE: DxLib の VERTEX3DSHADER に当たるシェーダー用 3D 頂点
     struct NANAMI_API ShaderVertex3D
     {
         glm::vec3    position{};
@@ -41,7 +41,7 @@ namespace NanamiEngine::Platform::Render
 
     namespace ConstantBuffer
     {
-        // NOTE: 定数バッファを同期で作る (非同期読み込みが有効でも完了待ちにならない)。失敗で -1
+        // NOTE: 非同期読み込みが有効でも完了待ちにならないよう、定数バッファを同期で作る。失敗で -1
         [[nodiscard]] NANAMI_API int   Create(int sizeInBytes);
         // NOTE: CPU 側の書き込み先。書いたら Update を呼ぶ
         [[nodiscard]] NANAMI_API void* Map(int handle);

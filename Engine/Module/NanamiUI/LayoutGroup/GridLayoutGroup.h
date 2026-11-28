@@ -31,7 +31,7 @@ namespace NanamiEngine::Module::NanamiUi
         return "Unknown";
     }
 
-    // NOTE: グリッドがどの角を起点(1番目の子の位置)にして広がっていくか
+    // NOTE: グリッドがどの角を起点にして広がっていくか。起点に1番目の子を置く
     enum class GridStartCorner : int
     {
         UpperLeft = 0,
@@ -60,7 +60,7 @@ namespace NanamiEngine::Module::NanamiUi
         return "Unknown";
     }
 
-    // NOTE: 子 GameObject を cellSize_ の格子状に並べる (子の実サイズは変えない)
+    // NOTE: 子 GameObject を cellSize_ の格子状に並べる。子の実サイズは変えない
     class NANAMI_API GridLayoutGroup final : public Component::ComponentBase,
                                   public LifeCycleCallback::ILateUpdatable
     {

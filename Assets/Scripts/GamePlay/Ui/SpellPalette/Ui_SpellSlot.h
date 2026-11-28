@@ -52,7 +52,7 @@ namespace GamePlay::Ui
         [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) glyph_;
         [[serialize(0)]] Color32 costColor_ = Color32(214, 192, 255);
         [[serialize(0)]] Color32 costLackColor_ = Color32(255, 120, 104);
-        // NOTE: 枠の中心からボタン表示までの距離（菱形の頂点）
+        // NOTE: 枠の中心から、菱形の頂点に置くボタン表示までの距離
         [[serialize(0)]] float glyphDistance_ = 33.3f;
 
         bool isPartsCaught_ = false;

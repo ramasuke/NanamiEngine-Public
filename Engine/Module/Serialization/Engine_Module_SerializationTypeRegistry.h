@@ -15,7 +15,7 @@ namespace NanamiEngine::Module::Serialization
     {
         // NOTE: 登録した型
         std::type_index type;
-        // NOTE: その基底 (CEREAL_REGISTER_POLYMORPHIC_RELATION の Base)
+        // NOTE: その基底で、CEREAL_REGISTER_POLYMORPHIC_RELATION の Base に当たる
         std::type_index base;
         // NOTE: 保存ファイルに入る polymorphic_name。関係だけの登録では空
         std::string name;

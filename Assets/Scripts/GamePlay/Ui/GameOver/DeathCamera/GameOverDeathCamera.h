@@ -36,7 +36,7 @@ namespace GamePlay::Ui
         float startPitch_rad_ = 0.0f;
         float startDistance_ = 0.0f;
         glm::vec3 startLookAtOffset_ = glm::vec3(0.0f);
-        // NOTE: 0..1 の進行度(OutQuad)。終わった後も 1 のまま毎フレーム当て続ける
+        // NOTE: OutQuad で進む 0〜1 の進行度。終わった後も 1 のまま毎フレーム当て続ける
         LibCore::Tween::TweenPlayer<float> shotTween_;
         bool isPlaying_ = false;
 

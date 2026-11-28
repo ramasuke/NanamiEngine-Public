@@ -106,7 +106,7 @@ namespace NanamiEngine::Module::GameObject
             glm::length(glm::vec3(localMatrix[2]))
         };
 
-        // NOTE: スケール成分を除去してから回転を抽出する（非等倍スケールで quat が歪むのを防ぐ）
+        // NOTE: 非等倍スケールで quat が歪むのを防ぐため、スケール成分を除去してから回転を抽出する
         glm::mat3 rotationBasis(localMatrix);
         rotationBasis[0] = localScale_.x > 1e-8f ? rotationBasis[0] / localScale_.x : glm::vec3(1.0f, 0.0f, 0.0f);
         rotationBasis[1] = localScale_.y > 1e-8f ? rotationBasis[1] / localScale_.y : glm::vec3(0.0f, 1.0f, 0.0f);

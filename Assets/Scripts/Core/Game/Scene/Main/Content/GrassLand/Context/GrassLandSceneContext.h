@@ -53,7 +53,7 @@ namespace GameCore::Scene
         [[nodiscard]] float ArrivalWalkStartBehind() const { return arrivalWalkStartBehind_; }
         // NOTE: 歩き出す位置から立ち止まる位置までの距離。尺で割った速さが歩行速度に近いと足が滑らない
         [[nodiscard]] float ArrivalWalkDistance   () const { return arrivalWalkDistance_;    }
-        // NOTE: カメラの始点。ポータルの足元から見た(横, カメラ直下の地面からの高さ, 歩く向き)
+        // NOTE: カメラの始点。ポータルの足元から見た横、カメラ直下の地面からの高さ、歩く向きの順で持つ
         [[nodiscard]] const glm::vec3& ArrivalCameraStart() const { return arrivalCameraStart_; }
         // NOTE: カメラの終点。プレイヤーが横を通り過ぎたあと、斜め後ろから見送る位置に置くと三人称への戻りが短い
         [[nodiscard]] const glm::vec3& ArrivalCameraEnd  () const { return arrivalCameraEnd_;   }
@@ -72,12 +72,12 @@ namespace GameCore::Scene
         [[nodiscard]] const std::string& ArrivalIslandSubtitle() const { return arrivalIslandSubtitle_; }
         // NOTE: 空撮のあとに巡る島の見どころ。最後の見どころからポータルへ降りるので、ポータルに近いものを最後に並べる
         [[nodiscard]] const std::vector<GrassLand::StageArrivalTourShot>& ArrivalTourShots() const { return arrivalTourShots_; }
-        // NOTE: 空撮の字幕 (StageArrivalCaption を持つプレハブ)
+        // NOTE: StageArrivalCaption を持つ空撮の字幕のプレハブ
         [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile> ArrivalCaptionPrefab() const { return arrivalCaptionPrefab_.get(); }
         // NOTE: このステージのクリア条件。どちらかが -1 なら無し
         [[nodiscard]] std::optional<Story::StageClearCondition> StageClear() const;
 
-        // NOTE: この context を使う SceneType。同じ草原のシーンをイベント用のステージ (GrassLandEvent) でも使う
+        // NOTE: この context を使う SceneType。同じ草原のシーンをイベント用の GrassLandEvent ステージでも使う
         [[nodiscard]] Main::SceneType SceneType() const { return static_cast<Main::SceneType>(sceneType_); }
         // NOTE: kind の敵を湧かせるときに使う prefab。差し替えがなければ nullptr
         [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile> EnemyPrefabOverride(Npc::Enemy::EnemyKind kind) const;
@@ -118,7 +118,7 @@ namespace GameCore::Scene
         [[serialize(17)]] FIELD(CineMachine::CineMachineVirtualCamera) arrivalOverviewEndCamera_;
         // NOTE: 外部ツールから設定できるよう SceneType / EnemyKind を int で持つ
         [[serialize(18)]] int sceneType_ = static_cast<int>(Main::SceneType::GrassLand);
-        // NOTE: この種別の敵を enemyOverridePrefab_ で湧かせる (イベントの強い個体)。-1 なら差し替えない
+        // NOTE: この種別の敵を、イベントの強い個体の enemyOverridePrefab_ で湧かせる。-1 なら差し替えない
         [[serialize(18)]] int enemyOverrideKind_ = -1;
         [[serialize(18)]] FIELD(Asset::PrefabGameObjectFile) enemyOverridePrefab_;
 

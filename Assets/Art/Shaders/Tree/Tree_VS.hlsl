@@ -1,5 +1,5 @@
-// Tree 用頂点シェーダー (葉マテリアル専用 / MV1 剛体メッシュ)
-// ユーザー定数バッファは b4 (b0〜b3 は DxLib が使う)。行列は float4 の行配列なので dot() で成分を求める
+// Tree 用頂点シェーダー。MV1 剛体メッシュの葉マテリアル専用
+// b0〜b3 は DxLib が使うので、ユーザー定数バッファは b4。行列は float4 の行配列なので dot() で成分を求める
 
 struct DX_D3D11_VS_CONST_BUFFER_BASE
 {
@@ -23,12 +23,12 @@ cbuffer cbD3D11_CONST_BUFFER_VS_BASE : register(b1)
 cbuffer TreeWindBuffer : register(b4)
 {
     float4 wind;           // x=time y=振幅 z=speed w=frequency
-    float4 windDirection;  // xz=向き(正規化済み)
+    float4 windDirection;  // xz=正規化済みの向き
     float4 lightDirection;
     float4 lightColor;     // w=ambient
 };
 
-// TexCoords1 は揺れマスク (x=揺れの重み 0..1 / 樹皮は0、y=葉カードごとのランダム位相 0..1)
+// TexCoords1 は揺れマスク。x は 0〜1 の揺れの重みで樹皮は 0、y は葉カードごとの 0〜1 のランダム位相
 struct VS_INPUT
 {
     float3 Position   : POSITION;

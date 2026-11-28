@@ -10,7 +10,7 @@ namespace NanamiEngine
         static void Update();
         static float DeltaTime();
         static float CurrentTime();
-        // NOTE: 起動からの経過ミリ秒 (壁時計。DeltaTime が止まるロード中の待ちに使う)。int なのでいつか折り返す
+        // NOTE: 壁時計で測った起動からの経過ミリ秒。DeltaTime が止まるロード中の待ちに使う。int なのでいつか折り返す
         static int   NowMilliseconds();
         // NOTE: Update() が呼ばれた回数。同じフレームかどうかの判定に使う
         static std::uint64_t FrameCount();
@@ -19,7 +19,7 @@ namespace NanamiEngine
         static float GetTimeScale();
         static float GetFixedAlpha();
         static void  SetFixedAlpha(float alpha);
-        // NOTE: 物理の固定ステップ1回分の秒数(OnFixedUpdate / OnBeginPhysics 中はこちらを使う)
+        // NOTE: 物理の固定ステップ1回分の秒数。OnFixedUpdate / OnBeginPhysics 中はこちらを使う
         static float FixedDeltaTime();
         static void  SetFixedDeltaTime(float fixedDeltaTime);
 

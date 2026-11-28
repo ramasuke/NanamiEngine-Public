@@ -12,7 +12,7 @@
 namespace GamePlay::Prop
 {
     // NOTE: facility_ が直っているかどうかで、壊れた見た目と直った見た目の GameObject を切り替える
-    // NOTE: restoredPrefab_ は建った時だけ子に生成する (隠すだけだとコライダーが残るため)
+    // NOTE: 隠すだけだとコライダーが残るため、restoredPrefab_ は建った時だけ子に生成する
     class RestorationGate final : public Component::ComponentBase,
                                   public LifeCycleCallback::IStartable
     {

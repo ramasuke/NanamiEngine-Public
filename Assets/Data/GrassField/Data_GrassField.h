@@ -32,7 +32,7 @@ namespace Data::GrassField
         std::vector<QuantizedBlade> blades;
     };
 
-    // 保存用。blades は (qx, qz, qy) を u16 リトルエンディアンで並べたバイト列の base64
+    // 保存用。blades は qx, qz, qy の順に u16 リトルエンディアンで並べたバイト列の base64
     struct GrassChunkRecord final
     {
         int           cx    = 0;
@@ -70,7 +70,7 @@ namespace NanamiEngine::Module::Asset
 {
     constexpr auto GRASS_FIELD_EXTENSION_LABEL = ".grassField";
 
-    /** 草の見た目・風の設定と、配置モードで生やした草の位置(量子化済み)を持つ */
+    /** 草の見た目・風の設定と、配置モードで生やした草の量子化済みの位置を持つ */
     class GrassField final : public ScriptableObject
     {
     public:

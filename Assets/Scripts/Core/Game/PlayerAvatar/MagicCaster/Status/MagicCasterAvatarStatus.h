@@ -176,7 +176,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
 
         float attackBuffRate_ = 1.0f;
         float attackBuffRemaining_secs_ = 0.0f;
-        // NOTE: 被ダメージ(ApplyDamage)から数える。無敵中のダメージはスタックに積まずに捨てる
+        // NOTE: ApplyDamage の被ダメージから数える。無敵中のダメージはスタックに積まずに捨てる
         float invincibleDuration_secs_  = 2.0f;
         float invincibleRemaining_secs_ = 0.0f;
 

@@ -11,7 +11,7 @@
 
 namespace GamePlay::Ui
 {
-    // NOTE: 非公開の部屋にいる間、画面の隅に部屋番号を出す (変わったときだけ書き直す)
+    // NOTE: 非公開の部屋にいる間、画面の隅に部屋番号を出し、変わったときだけ書き直す
     class RoomCodeHud final : public Component::ComponentBase,
                               public LifeCycleCallback::IStartable,
                               public LifeCycleCallback::IUpdatable
@@ -26,7 +26,7 @@ namespace GamePlay::Ui
 
         [[serialize(0)]] FIELD(GameObject::IGameObject) visualRoot_;
         [[serialize(0)]] FIELD(NanamiUi::TextRenderer) codeText_;
-        // NOTE: 何桁ごとに区切って読みやすくするか (0 で区切らない)
+        // NOTE: 何桁ごとに区切って読みやすくするか。0 なら区切らない
         [[serialize(0)]] int codeGroupSize_ = 3;
         [[serialize(0)]] std::string codeGroupSeparator_ = " ";
 

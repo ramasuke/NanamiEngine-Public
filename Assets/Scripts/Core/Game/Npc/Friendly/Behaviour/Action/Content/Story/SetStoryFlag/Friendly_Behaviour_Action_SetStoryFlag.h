@@ -6,7 +6,7 @@
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {
-    // NOTE: StoryProgress のフラグを立てる(その場で保存される)。手元の PC にだけ残る
+    // NOTE: StoryProgress のフラグを立ててその場で保存する。手元の PC にだけ残る
     class SetStoryFlag final : public ActionBase
     {
         TickStatus DoTick(const TickContext& context) override;

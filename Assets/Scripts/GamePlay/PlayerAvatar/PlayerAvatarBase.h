@@ -258,7 +258,7 @@ namespace GamePlay::PlayerAvatar
         if (status_->IsDeath())
             return;
 
-        // NOTE: 所持金とクエスト記録は同時に保存する (間で落ちたら報酬が消える側に倒す)
+        // NOTE: 所持金とクエスト記録は同時に保存する。間で落ちたら報酬が消える側に倒す
         GameCore::PlayerAvatar::Quest::QuestJournal::Instance().Save();
         GameCore::PlayerAvatar::SaveStatus<Status, TraitsT>(status_);
     }

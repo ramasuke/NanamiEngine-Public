@@ -10,13 +10,13 @@
 
 namespace NanamiEngine::Module::Component
 {
-    // NOTE: ローカルXY平面の板ポリゴンをシェーダー付きで描画する (.mv1 を使わない)
+    // NOTE: .mv1 を使わず、ローカルXY平面の板ポリゴンをシェーダー付きで描画する
     class NANAMI_API QuadRenderer final : public ComponentBase,
                                public LifeCycleCallback::IRenderable,
                                public IShaderConstantBufferHost
     {
     public:
-        // NOTE: 定数バッファハンドル (未生成なら生成)。vsFile_ / psFile_ が無効なら -1
+        // NOTE: 定数バッファハンドルを返し、未生成なら生成する。vsFile_ / psFile_ が無効なら -1
         [[nodiscard]] int GetOrCreateShaderConstantBufferHandle() override;
 
     private:

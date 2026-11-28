@@ -7,7 +7,7 @@ struct _ENetPeer;
 
 namespace NanamiEngine::Core::Network
 {
-    // NOTE: ENet の既定タイムアウト(5s/30s)は切断検知が遅いので短くする
+    // NOTE: ENet の既定タイムアウトの 5s/30s は切断検知が遅いので短くする
     constexpr enet_uint32 PEER_TIMEOUT_MIN_MS         = 1500;
     constexpr enet_uint32 PEER_TIMEOUT_MAX_MS         = 4000;
     // NOTE: クライアントが自ら切断するとき、相手へ通知が届くのを待つ上限

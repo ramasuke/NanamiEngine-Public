@@ -16,7 +16,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             return TickStatus::Abort;
         isRequested_ = true;
 
-        // NOTE: 権威側限定Tickなら、他ピアも同じシーンへ遷移させる(自分の遷移要求より先に送っておく)
+        // NOTE: 権威側限定Tickなら、自分の遷移要求より先に送って他ピアも同じシーンへ遷移させる
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::ChangeMainSceneRpc::Send(

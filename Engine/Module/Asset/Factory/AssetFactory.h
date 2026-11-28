@@ -28,7 +28,7 @@ namespace NanamiEngine::Module::Asset
     {
         std::string name;
         std::string extension;
-        // NOTE: 「+」メニューでの入れ子 ("A::B")
+        // NOTE: "A::B" の形で書く「+」メニューでの入れ子
         std::string category;
     };
 

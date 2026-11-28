@@ -15,7 +15,7 @@ namespace NanamiEngine::Module::AnimationTree
     struct NANAMI_API ClipProgress final
     {
         float duringSecs    = 0.0f; // 再生経過秒
-        float durationSecs   = 0.0f; // クリップ全長（秒）
+        float durationSecs   = 0.0f; // 秒単位のクリップ全長
         float normalizedTime = 0.0f; // duringSecs / durationSecs を [0,1] にクランプした値
     };
 
@@ -55,13 +55,13 @@ namespace NanamiEngine::Module::AnimationTree
         
         virtual R4::Observable<UpdateCallbackContext> OnUpdated() = 0;
         [[nodiscard]] virtual glm::vec2 Position()         const = 0;
-        // NOTE: グラフエディタ上の位置（ノード左上）。表示専用でゲームプレイには影響しない
+        // NOTE: グラフエディタ上のノード左上の位置。表示専用でゲームプレイには影響しない
         virtual void SetPosition(const glm::vec2& position) = 0;
         [[nodiscard]] virtual float GetAnimDuration_secs() const = 0;
 
         // NOTE: グラフエディタのノード見出しに出す名前
         [[nodiscard]] virtual std::string GraphNodeName() const = 0;
-        // NOTE: グラフエディタのノード本文に出す補足（1 行）。空なら何も出さない
+        // NOTE: グラフエディタのノード本文に出す 1 行の補足。空なら何も出さない
         [[nodiscard]] virtual std::string GraphNodeDetail() const { return {}; }
     };
 }

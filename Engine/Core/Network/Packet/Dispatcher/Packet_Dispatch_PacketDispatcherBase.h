@@ -33,16 +33,16 @@ namespace NanamiEngine::Core::Network
         virtual void ReceivePacket(const Packet& packet);
 
     protected:
-        // NOTE: 派生クラス向けの補助 (サンドボックスパターン)
+        // NOTE: サンドボックスパターンでの派生クラス向けの補助
         void SendPacket(const Packet& packet) const;
         [[nodiscard]] PrefabObjectRegistry& NetworkObjectRegistry() const;
         [[nodiscard]] PlayerId PlayerId() const;
         [[nodiscard]] bool IsServer() const;
 
-        // NOTE: Relay モード時のサーバー側受信。既定は SendPacket (broadcast) + OnReceive
+        // NOTE: Relay モード時のサーバー側受信。既定は SendPacket で broadcast して OnReceive
         virtual void OnServerRelayReceive(const Packet& packet);
 
-        // NOTE: Authoritative モード時のサーバー側受信。既定は OnReceive のみ (broadcast しない)
+        // NOTE: Authoritative モード時のサーバー側受信。既定は broadcast せず OnReceive のみ
         virtual void OnServerAuthoritativeReceive(const Packet& packet);
 
         // NOTE: クライアント受信とサーバー共通のゲームロジック。派生クラスで Packet を受け取った処理を書く

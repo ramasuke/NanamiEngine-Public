@@ -36,7 +36,7 @@ namespace NanamiEngine::Core::Toolbar
             return count == 1 ? found : std::filesystem::path();
         }
 
-        // NOTE: .sln 内のエンジン (NanamiEngine / NanamiHost) 以外の .vcxproj がちょうど 1 つなら、それがゲームプロジェクト
+        // NOTE: .sln 内でエンジンの NanamiEngine / NanamiHost 以外の .vcxproj がちょうど 1 つなら、それがゲームプロジェクト
         std::filesystem::path FindGameProject(const std::filesystem::path& solution)
         {
             std::ifstream stream(solution);

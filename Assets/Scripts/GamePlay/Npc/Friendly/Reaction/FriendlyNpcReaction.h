@@ -29,7 +29,7 @@ namespace GamePlay::Npc::Friendly
     class FriendlyNpc;
 
     // NOTE: 友好 NPC が近くのプレイヤーを目で追い、攻撃やぶつかりに驚いて振り向く
-    // NOTE: リアクション中 (IsReacting) は使う側が BehaviourTree を止める
+    // NOTE: IsReacting が true のリアクション中は、使う側が BehaviourTree を止める
     class FriendlyNpcReaction final : public Component::ComponentBase,
                                       public LifeCycleCallback::IUpdatable,
                                       public Physics::Callback::ICollisionEnterable,

@@ -57,7 +57,7 @@ namespace GamePlay::Ui
     class QuestBoardModel final
     {
     public:
-        // NOTE: takingQuests / completedQuests はプレイヤーがいなければ nullptr (解放条件も見ず、全部受付中として出す)
+        // NOTE: takingQuests / completedQuests はプレイヤーがいなければ nullptr。そのときは解放条件も見ず、全部受付中として出す
         QuestBoardModel(
             const std::vector<std::shared_ptr<Asset::BoardQuest>>& quests,
             std::chrono::sys_seconds now,

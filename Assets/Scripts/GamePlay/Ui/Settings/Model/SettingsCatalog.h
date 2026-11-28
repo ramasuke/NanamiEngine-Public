@@ -14,7 +14,7 @@ namespace GamePlay::Ui
         std::vector<std::string> descriptions;
         std::function<int()> get;
         std::function<void(int)> set;
-        // NOTE: 端で反対側へ回すか。音量のように大小がある値は false (端で止める)
+        // NOTE: 端で反対側へ回すか。音量のように大小がある値は false にして端で止める
         bool wrap = true;
     };
 

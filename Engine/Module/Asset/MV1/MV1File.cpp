@@ -68,7 +68,7 @@ namespace NanamiEngine::Module::Asset
     bool Mv1File::IsLoadCompleted() const
     {
         RequestLoad();
-        // NOTE: 非同期ロード中は dxLibHandle_ が -1 ではないので CheckHandleASyncLoad で完了を判定する(TRUE: まだロード中)
+        // NOTE: 非同期ロード中は dxLibHandle_ が -1 ではないので CheckHandleASyncLoad で完了を判定する。TRUE ならまだロード中
         return dxLibHandle_ != -1 && CheckHandleASyncLoad(dxLibHandle_) == FALSE;
     }
 

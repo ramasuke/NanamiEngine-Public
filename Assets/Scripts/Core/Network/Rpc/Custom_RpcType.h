@@ -109,7 +109,7 @@ namespace GameCore::Network
     using PlayerAttackDamageRpc  = Module::Network::RpcDef<ERpcType::PlayerAttackDamage, Core::Network::NetworkObjectId, Damage::PhysicsPower>;
     // NOTE: ダメージ表記のプレハブ guid と位置と値
     using DealDamageTextRpc      = Module::Network::RpcDef<ERpcType::DealDamageText, Guid, glm::vec3, int>;
-    // NOTE: プレハブ guid と位置、向きと拡大率(無ければプレハブのまま)
+    // NOTE: プレハブ guid と位置、向きと拡大率。向きと拡大率が無ければプレハブのまま
     using SpawnOrientedPrefabRpc = Module::Network::RpcDef<ERpcType::SpawnOrientedPrefab, Guid, glm::vec3, std::optional<glm::quat>, std::optional<float>>;
     // NOTE: 送り先の敵のボーンに出す攻撃予兆。IEnemyWarningEffectProvider の guid とボーン名、ボーン空間のオフセット
     using PlayAttackWarningRpc = Module::Network::RpcDef<ERpcType::PlayAttackWarning, Guid, std::string, glm::vec3>;
@@ -122,13 +122,13 @@ namespace GameCore::Network
     // NOTE: 演出中に各ピアの Owner の操作を止めるか戻すか。敵の NetworkObjectId 宛て
     using PlayerControlLockRpc = Module::Network::RpcDef<ERpcType::PlayerControlLock, bool>;
 
-    // NOTE: 敵の HP 同期(SyncParam)が届かないので、ホストが減った HP を敵の NetworkObjectId 宛てに全ピアへ送る
+    // NOTE: SyncParam による敵の HP 同期が届かないので、ホストが減った HP を敵の NetworkObjectId 宛てに全ピアへ送る
     // NOTE: ホストでの現在 HP
     using EnemyHealthRpc = Module::Network::RpcDef<ERpcType::EnemyHealth, int>;
 
     // NOTE: ボスHPゲージの表示開始。ボスの NetworkObjectId 宛て
     using ShowBossHealthGaugeRpc = Module::Network::RpcDef<ERpcType::ShowBossHealthGauge>;
 
-    // NOTE: 次に流す BGM (無ければ無音にするだけ)、今の BGM を下げる秒数、次の BGM を上げる秒数
+    // NOTE: 次に流す BGM、今の BGM を下げる秒数、次の BGM を上げる秒数。次の BGM が無ければ無音にするだけ
     using FadeBgmRpc = Module::Network::RpcDef<ERpcType::FadeBgm, std::optional<Guid>, float, float>;
 }

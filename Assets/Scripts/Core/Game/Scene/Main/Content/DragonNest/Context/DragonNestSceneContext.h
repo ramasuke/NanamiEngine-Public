@@ -60,14 +60,14 @@ namespace GameCore::Scene
         [[nodiscard]] const std::string& ArrivalIslandSubtitle() const { return arrivalIslandSubtitle_; }
         // NOTE: 空撮のあとに巡る島の見どころ。最後の見どころからポータルへ降りるので、ポータルに近いものを最後に並べる
         [[nodiscard]] const std::vector<GrassLand::StageArrivalTourShot>& ArrivalTourShots() const { return arrivalTourShots_; }
-        // NOTE: 空撮の字幕 (StageArrivalCaption を持つプレハブ)
+        // NOTE: StageArrivalCaption を持つ空撮の字幕のプレハブ
         [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile> ArrivalCaptionPrefab() const { return arrivalCaptionPrefab_.get(); }
         // NOTE: このステージのクリア条件。どちらかが -1 なら無し
         [[nodiscard]] std::optional<Story::StageClearCondition> StageClear() const;
 
         // NOTE: 古竜を倒した後に空へ散る心臓。heartsRoot_ の子と、floatingRoot_ の子のうち名前が NestHeart で始まるもの
         [[nodiscard]] std::vector<std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>> ScatterHearts() const;
-        // NOTE: 心臓の山を映すカメラ (LookAt で山の上を見る)
+        // NOTE: LookAt で山の上を見て、心臓の山を映すカメラ
         [[nodiscard]] std::shared_ptr<CineMachine::CineMachineVirtualCamera> EndingCamera() const { return endingCamera_.get(); }
         // NOTE: 心臓の色ごとの光の尾。潮・宵は光のものを使う
         [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile> HeartTrail(const std::string& heartName) const;

@@ -6,7 +6,7 @@
 
 namespace GameCore::PlayerAvatar::SwordMan
 {
-    // NOTE: 操作ガイドに「次に押させたい操作」を指示する側（チュートリアル）
+    // NOTE: 操作ガイドに「次に押させたい操作」を指示するチュートリアルの側
     class IControlGuideFocusRequest
     {
     public:

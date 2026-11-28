@@ -25,7 +25,7 @@ namespace GamePlay::Prop::StoryMovie
     // NOTE: 子の ParticleSystem をまとめて再生/停止する
     void SetChildParticlesPlaying(NanamiEngine::Module::GameObject::IGameObject& root, bool isPlaying);
 
-    // NOTE: 動かした物のコライダーを、次の Flush で今の位置に作り直させる(Static の Body は Transform に付いてこない)
+    // NOTE: 動かした物のコライダーを、次の Flush で今の位置に作り直させる。Static の Body は Transform に付いてこない
     void RebuildColliders(NanamiEngine::Module::GameObject::IGameObject& root);
 
     void MoveBy(NanamiEngine::Module::GameObject::IGameObject& gameObject, const glm::vec3& offset);

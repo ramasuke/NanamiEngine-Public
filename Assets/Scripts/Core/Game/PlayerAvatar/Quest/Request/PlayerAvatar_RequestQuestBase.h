@@ -30,7 +30,7 @@ namespace GameCore::PlayerAvatar::Quest::Request
         [[nodiscard]] int Progress() const;
 
     protected:
-        // NOTE: 今の記録帳の数(受注からの差ではなく通算)
+        // NOTE: 受注からの差ではなく、通算で数えた今の記録帳の数
         [[nodiscard]] virtual int CurrentRecord(const Record::IRecordBook& records) const = 0;
         // NOTE: 対象の数が増えたときに、増えたあとの通算を流す
         [[nodiscard]] virtual NanamiEngine::R4::Observable<int> ObserveRecord(const Record::IRecordBook& records) const = 0;
@@ -41,7 +41,7 @@ namespace GameCore::PlayerAvatar::Quest::Request
 
         [[serialize(0)]] PlayerAvatar::QuestType questType_ = PlayerAvatar::QuestType::GrasslandHyenaCull;
         [[serialize(0)]] int                     requiredCount_ = 1;
-        // NOTE: 受注した時点の通算。空なら未受注(掲示板の原本など)
+        // NOTE: 受注した時点の通算。掲示板の原本など、未受注なら空
         [[serialize(0)]] std::optional<int>      startRecord_;
         [[serialize(1)]] bool                    repeatable_ = true;
         const Record::IRecordBook*               records_ = nullptr;

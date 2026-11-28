@@ -19,7 +19,7 @@ namespace NanamiEngine::Module::GameObject
 
 namespace GamePlay::Spawn
 {
-    // NOTE: プレハブを生成し、lifeTime_secs 秒後に破棄する(<= 0 なら破棄しない)
+    // NOTE: プレハブを生成し、lifeTime_secs 秒後に破棄する。0 以下なら破棄しない
     std::weak_ptr<GameObject::IGameObject> SpawnPrefab(
         Asset::PrefabGameObjectFile& prefab,
         const glm::vec3& position,
@@ -39,7 +39,7 @@ namespace GamePlay::Spawn
         const std::string& boneName,
         const glm::vec3& localOffset);
 
-    // NOTE: プレハブを position に生成し、target からの相対位置を保って追従させる(向きは変えない)
+    // NOTE: プレハブを position に生成し、target からの相対位置を保って追従させる。向きは変えない
     std::weak_ptr<GameObject::IGameObject> SpawnAttachedPrefab(
         Asset::PrefabGameObjectFile& prefab,
         const glm::vec3& position,

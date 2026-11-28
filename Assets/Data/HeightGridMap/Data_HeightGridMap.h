@@ -59,7 +59,7 @@ namespace NanamiEngine::Module::Asset
         int   divisionsZ_     = 10;
         float samplingHeight_ = 50.0f;
         float rayDistance_    = 100.0f;
-        // BoxCastする箱のXZサイズのセルサイズに対する倍率（1.0 = セル1個）
+        // BoxCastする箱のXZサイズのセルサイズに対する倍率。1.0 でセル1個分
         float boxScale_       = 1.0f;
         Physics::LayerMask layerMask_ = Physics::ToMask(Physics::Layer::Default);
 
@@ -83,7 +83,7 @@ namespace NanamiEngine::Module::Asset
             archive(CEREAL_NVP(layerMask_));
             archive(CEREAL_NVP(boxScale_));
 
-            // map_ はデータ量が多く、同一高さ（床なしセンチネルや平坦地）が連続するため
+            // map_ はデータ量が多く、床なしセンチネルや平坦地で同一高さが連続するため
             const std::uint32_t cellCount = static_cast<std::uint32_t>(map_.size());
             archive(cereal::make_nvp("cellCount", cellCount));
 

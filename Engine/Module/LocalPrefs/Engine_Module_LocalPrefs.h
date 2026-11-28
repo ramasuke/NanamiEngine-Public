@@ -61,7 +61,7 @@ namespace NanamiEngine::Module::LocalPrefs
         }
         catch (const std::exception& exception)
         {
-            // NOTE: rename 失敗（filesystem_error）なども SerializeException に揃える
+            // NOTE: filesystem_error になる rename 失敗なども SerializeException に揃える
             std::filesystem::remove(tmpPath);
             throw Exception::SerializeException(fullPath, exception.what());
         }

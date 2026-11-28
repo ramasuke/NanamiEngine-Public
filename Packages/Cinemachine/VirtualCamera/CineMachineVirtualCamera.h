@@ -56,7 +56,7 @@ namespace NanamiEngine::CineMachine
         bool              overrideBlendIn_ = false;
         float             blendIn_secs_    = 0.5f;
         LibCore::EaseType blendInEase_     = LibCore::EaseType::SmoothStep;
-        // NOTE: Behaviour に関係なく追従補間をスキップする (非シリアライズ)
+        // NOTE: Behaviour に関係なく追従補間をスキップする。シリアライズしない
         bool  isImmediateApply_ = false;
         std::vector<std::weak_ptr<IVirtualCameraBehaviour>> cameraBehaviours_;
     

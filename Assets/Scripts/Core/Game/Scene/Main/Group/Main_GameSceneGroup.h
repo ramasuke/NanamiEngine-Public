@@ -31,7 +31,7 @@ namespace GameCore::Scene::Main
         [[nodiscard]] std::optional<SceneType> CurrentSceneType() const { return currentSceneType_; }
         // NOTE: 最後の切り替えのオプション。出ていくシーンの Exit からも、入るシーンの Init からも同じものが読める
         [[nodiscard]] const SceneTransitionOptions& TransitionOptions() const { return transitionOptions_; }
-        // NOTE: 切り替えの要求が残っているか、切り替えの途中(ロード画面が覆っている間)か
+        // NOTE: 切り替えの要求が残っているか、ロード画面が覆っている切り替えの途中か
         [[nodiscard]] bool HasPendingChange() const { return pendingRequest_.has_value() || phase_ != Phase::Idle; }
         // NOTE: 入場を終えた今のシーンのコンテキスト。切り替えの途中や入場前は nullptr
         [[nodiscard]] std::shared_ptr<SceneContextBase> CurrentContext() const;
@@ -61,7 +61,7 @@ namespace GameCore::Scene::Main
             Idle,
             // NOTE: ロード画面が覆い切るのを待っている
             Covering,
-            // NOTE: 新シーンの入場(読み込み)を待っている
+            // NOTE: 新シーンの読み込みと入場を待っている
             Entering,
         };
 

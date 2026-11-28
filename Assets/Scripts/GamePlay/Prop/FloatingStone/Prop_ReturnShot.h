@@ -8,7 +8,7 @@ namespace GamePlay::Prop
     struct ReturnShot
     {
         float skipGrace_secs    = 1.5f;
-        // NOTE: 石のモデルの結晶の中ほど(モデルの単位)。LookAt と光の尾はここに合わせる
+        // NOTE: モデルの単位で表した、石のモデルの結晶の中ほど。LookAt と光の尾はここに合わせる
         float stoneCenterHeight = 8.5f;
         // NOTE: 読み込みが明けてから飛んでくるまでの時間
         float delay_secs        = 1.0f;
@@ -18,7 +18,7 @@ namespace GamePlay::Prop
         float flyTurnDegrees    = 540.0f;
         // NOTE: はまる位置から見た飛び始めの位置
         glm::vec3 startOffset    = glm::vec3(900.0f, -350.0f, 900.0f);
-        // NOTE: はまる位置から見た、減速し始める位置(底の真下)
+        // NOTE: はまる位置から見た、減速し始める底の真下の位置
         glm::vec3 approachOffset = glm::vec3(0.0f, -90.0f, 0.0f);
 
         void OnDrawGui();

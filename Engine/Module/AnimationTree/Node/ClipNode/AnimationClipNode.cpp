@@ -56,7 +56,7 @@ void AnimationTree::AnimationClipNode::OnUpdateAnimation(const int modelHandle, 
 {
     const float clipEndTime = ClipEndTime();
 
-    // NOTE: ノード進入直後（OnExitNode で 0 に戻っている）は再生区間の開始位置から始める
+    // NOTE: OnExitNode で 0 に戻っているノード進入直後は、再生区間の開始位置から始める
     if (during_secs_ < clipStartTime_)
         during_secs_ = clipStartTime_;
 

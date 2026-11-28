@@ -1,5 +1,5 @@
-// Tree 用 ピクセルシェーダー (葉のマテリアル専用)
-// NOTE: ユーザー定数バッファは b4 (b0～b3 は DxLib が使う)。Tree_VS.hlsl と一致させる
+// Tree の葉のマテリアル専用のピクセルシェーダー
+// NOTE: b0～b3 は DxLib が使うので、ユーザー定数バッファは b4。Tree_VS.hlsl と一致させる
 cbuffer TreeWindBuffer : register(b4)
 {
     float4 wind;
