@@ -25,7 +25,6 @@ namespace Editor::Npc::Behaviour
         constexpr ImU32 K_ROW_HOVER_COLOR     = IM_COL32(255, 255, 255, 24);
         constexpr ImU32 K_ROW_STATUS_ALPHA    = 0x60;
 
-        // NOTE: tools/bt/layout.py と同じ値にする
         constexpr float K_LAYOUT_GAP_X = 40.0f;
         constexpr float K_LAYOUT_GAP_Y = 16.0f;
 
