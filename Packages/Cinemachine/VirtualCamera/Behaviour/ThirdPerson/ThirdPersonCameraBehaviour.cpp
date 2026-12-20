@@ -2,6 +2,7 @@
 #include "../../../Brain/CinemachineCameraBrain.h"
 #include "DxLib.h"
 #include "../../../../../Engine/Core/Application/Configuration/ApplicationConfiguration.h"
+#include "../../../../../Engine/Core/Application/Time/Time.h"
 #include "../../../../../Engine/Module/GameObject/Transform/Transform.h"
 #include "../../../../../Engine/Module/Physics/Engine_Physics_Physics.h"
 #include "../../../../../Engine/Module/Physics/RaycastHit/Engine_Physics_RaycastHit.h"
@@ -15,13 +16,13 @@ namespace
     constexpr float STICK_MAX       = 32767.0f;
     constexpr int   STICK_DEAD_ZONE = 8000;
     // NOTE: カメラが止まったら数フレームで固定が外れた扱いにする
-    constexpr int   MOUSE_PIN_HOLD_MS = 100;
+    constexpr double MOUSE_PIN_HOLD_SECS = 0.1;
 }
 
 namespace NanamiEngine::CineMachine::Behaviour
 {
     // NOTE: 初回の差分が大きくても固定していない扱いになるよう、十分昔にしておく
-    int ThirdPersonCameraBehaviour::lastMousePinnedMs_ = -MOUSE_PIN_HOLD_MS * 100;
+    double ThirdPersonCameraBehaviour::lastMousePinnedSecs_ = -MOUSE_PIN_HOLD_SECS * 100.0;
     bool ThirdPersonCameraBehaviour::isCursorReleased_ = false;
 
     void ThirdPersonCameraBehaviour::SetTarget(const std::shared_ptr<GameObject::IGameObject>& target)
@@ -49,7 +50,7 @@ namespace NanamiEngine::CineMachine::Behaviour
 
     bool ThirdPersonCameraBehaviour::IsMousePinned()
     {
-        return GetNowCount() - lastMousePinnedMs_ < MOUSE_PIN_HOLD_MS;
+        return Time::RealtimeSinceStartup() - lastMousePinnedSecs_ < MOUSE_PIN_HOLD_SECS;
     }
 
     void ThirdPersonCameraBehaviour::OnAwake()
@@ -104,7 +105,7 @@ namespace NanamiEngine::CineMachine::Behaviour
         if (isLockMousePos_)
         {
             SetMousePoint(centerX, centerY);
-            lastMousePinnedMs_ = GetNowCount();
+            lastMousePinnedSecs_ = Time::RealtimeSinceStartup();
         }
 
         // NOTE: 無効の間はカーソルが自由に動き、戻った最初の差分でカメラが跳ねるので捨てる

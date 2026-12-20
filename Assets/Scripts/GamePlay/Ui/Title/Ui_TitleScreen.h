@@ -46,7 +46,6 @@ namespace GamePlay::Ui
 
         void OnStart () override;
         void OnUpdate() override;
-        [[nodiscard]] float TickWallClockSeconds();
 
         void ApplyIntro() const;
         void ApplyPress(float deltaSecs);
@@ -98,7 +97,6 @@ namespace GamePlay::Ui
         float bandOffsetY_ = 0.0f;
         
         float bandY_ = 0.0f;
-        int lastTickMs_ = 0;
         bool isCovered_ = false;
         
         float coverRate_ = 0.0f;

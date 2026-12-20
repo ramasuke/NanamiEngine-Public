@@ -13,9 +13,9 @@ namespace NanamiEngine::UiFlow
     namespace
     {
         // NOTE: 更新順に依存しないよう、数フレーム分はカーソルを出したままにする
-        constexpr int CURSOR_HOLD_MS = 100;
+        constexpr double CURSOR_HOLD_SECS = 0.1;
 
-        int lastFocusedButtonMs = -CURSOR_HOLD_MS * 100;
+        double lastFocusedButtonSecs = -CURSOR_HOLD_SECS * 100.0;
 
         // NOTE: UiScreen の下にある Button は、その画面が最前面のときだけ押せる。UiScreen の下に無い Button は常に押せる
         bool IsButtonOnFocusedScreen(const Module::NanamiUi::Button& button)
@@ -28,7 +28,7 @@ namespace NanamiEngine::UiFlow
                     if (!screen->IsFocused())
                         return false;
 
-                    lastFocusedButtonMs = Time::NowMilliseconds();
+                    lastFocusedButtonSecs = Time::RealtimeSinceStartup();
                     return true;
                 }
                 gameObject = gameObject->Transform().GetParent();
@@ -64,7 +64,7 @@ namespace NanamiEngine::UiFlow
 
     bool ScreenStack::WantsCursor() const
     {
-        return Time::NowMilliseconds() - lastFocusedButtonMs < CURSOR_HOLD_MS;
+        return Time::RealtimeSinceStartup() - lastFocusedButtonSecs < CURSOR_HOLD_SECS;
     }
 
     std::vector<std::string> ScreenStack::ScreenIds() const
@@ -81,7 +81,7 @@ namespace NanamiEngine::UiFlow
     void ScreenStack::Clear()
     {
         screens_.clear();
-        lastFocusedButtonMs = -CURSOR_HOLD_MS * 100;
+        lastFocusedButtonSecs = -CURSOR_HOLD_SECS * 100.0;
     }
 
     void ScreenStack::Push(UiScreen& screen)

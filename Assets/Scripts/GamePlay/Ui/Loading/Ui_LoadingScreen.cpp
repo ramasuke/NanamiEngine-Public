@@ -95,7 +95,6 @@ namespace GamePlay::Ui
         switch (phase_)
         {
         case Phase::Hidden:
-            lastTickMs_ = Time::NowMilliseconds();
             PlayCover(0.0f, 255.0f, fadeInSecs_);
             phase_ = Phase::CoveringGame;
             break;
@@ -174,7 +173,6 @@ namespace GamePlay::Ui
     void LoadingScreenUi::OnStart()
     {
         // NOTE: 起動時のタイトル読み込みでは OnStart より先に Show されるので、そのときは畳まない
-        lastTickMs_ = Time::NowMilliseconds();
         if (phase_ != Phase::Hidden)
             return;
 
@@ -184,10 +182,11 @@ namespace GamePlay::Ui
 
     void LoadingScreenUi::OnUpdate()
     {
-        const float deltaSecs = TickWallClockSeconds();
         if (phase_ == Phase::Hidden)
             return;
 
+        // NOTE: 重いフレームで一気に進みすぎないよう上限を掛ける
+        const float deltaSecs = std::min(Time::UnscaledDeltaTime(), 0.25f);
         stepElapsedSecs_ += deltaSecs;
         shownElapsedSecs_ += deltaSecs;
         animationSecs_ += deltaSecs;
@@ -197,16 +196,6 @@ namespace GamePlay::Ui
 
         if (const auto routeMap = routeMap_.get())
             routeMap->Tick(displayedProgress_, animationSecs_, deltaSecs);
-    }
-
-    float LoadingScreenUi::TickWallClockSeconds()
-    {
-        const int nowMs = Time::NowMilliseconds();
-        const float deltaSecs = static_cast<float>(nowMs - lastTickMs_) / 1000.0f;
-        lastTickMs_ = nowMs;
-
-        // NOTE: ミリ秒カウンタの折り返しと重いフレームでの飛びを防ぐ
-        return std::clamp(deltaSecs, 0.0f, 0.25f);
     }
 
     std::shared_ptr<Asset::LoadingRouteData> LoadingScreenUi::FindRoute(

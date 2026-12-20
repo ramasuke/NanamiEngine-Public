@@ -54,7 +54,6 @@ namespace GamePlay::Ui
         bandOffsetY_ = bandBasePos_.y - menuBasePos_[START_INDEX].y;
         bandY_ = menuBasePos_[START_INDEX].y;
 
-        lastTickMs_ = Time::NowMilliseconds();
         ApplyIntro();
         ApplyMenu(0.0f);
     }
@@ -128,7 +127,7 @@ namespace GamePlay::Ui
 
     void TitleScreenUi::OnUpdate()
     {
-        const float deltaSecs = TickWallClockSeconds();
+        const float deltaSecs = std::min(Time::UnscaledDeltaTime(), 0.25f);
         const float coverStep = deltaSecs / std::max(coverFade_secs_, 0.01f);
         coverRate_ = std::clamp(coverRate_ + (isCovered_ ? coverStep : -coverStep), 0.0f, 1.0f);
 
@@ -148,14 +147,6 @@ namespace GamePlay::Ui
         }
 
         ApplyMenu(deltaSecs);
-    }
-
-    float TitleScreenUi::TickWallClockSeconds()
-    {
-        const int nowMs = Time::NowMilliseconds();
-        const float deltaSecs = static_cast<float>(nowMs - lastTickMs_) / 1000.0f;
-        lastTickMs_ = nowMs;
-        return std::clamp(deltaSecs, 0.0f, 0.25f);
     }
 
     void TitleScreenUi::ApplyIntro() const

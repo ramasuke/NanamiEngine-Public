@@ -74,7 +74,7 @@ namespace NanamiEngine::AssetUpdater
         checkResult_  = updater_->CheckForUpdates();
         errorMessage_ = checkResult_.error;
 
-        AssetUpdateState next = AssetUpdateState::CheckFailed;
+        auto next = AssetUpdateState::CheckFailed;
         switch (checkResult_.status)
         {
         case UpdateCheckStatus::UpToDate:        next = AssetUpdateState::UpToDate;        break;

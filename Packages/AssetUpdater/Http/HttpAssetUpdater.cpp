@@ -59,7 +59,7 @@ namespace NanamiEngine::AssetUpdater
         AssetManifest installed;
         if (std::filesystem::exists(settings_.paths.installedState))
         {
-            // NOTE: 壊れた installed.json は「何も入っていない」扱いに倒して、全件を更新対象として出す
+            // NOTE: 壊れた installed.json は何も入っていない扱いにで、全件を更新対象として出す
             std::string installedError;
             if (!AssetManifest::TryLoadFile(settings_.paths.installedState, installed, installedError))
                 installed = AssetManifest();
@@ -70,7 +70,10 @@ namespace NanamiEngine::AssetUpdater
         return result;
     }
 
-    DownloadResult HttpAssetUpdater::Download(const UpdateCheckResult& update, DownloadProgress& progress, const std::stop_token& stopToken)
+    DownloadResult HttpAssetUpdater::Download(
+        const UpdateCheckResult& update,
+        DownloadProgress& progress,
+        const std::stop_token& stopToken)
     {
         DownloadResult result;
         const std::vector<ManifestBlob> blobs = update.diff.BlobsToInstall();
@@ -78,10 +81,11 @@ namespace NanamiEngine::AssetUpdater
         std::uint64_t totalBytes = 0;
         for (const ManifestBlob& blob : blobs)
             totalBytes += blob.size;
+        
         progress.receivedBytes.store(0);
-        progress.totalBytes.store(totalBytes);
+        progress.totalBytes   .store(totalBytes);
         progress.finishedFiles.store(0);
-        progress.totalFiles.store(static_cast<std::uint32_t>(blobs.size()));
+        progress.totalFiles   .store(static_cast<std::uint32_t>(blobs.size()));
 
         const std::filesystem::path filesDirectory = settings_.paths.StagedBlobDirectory();
         std::error_code error;
@@ -101,7 +105,7 @@ namespace NanamiEngine::AssetUpdater
         }
 
         WinHttpClient client(HTTP_ASSET_UPDATER_USER_AGENT, settings_.timeoutMilliSeconds);
-        for (const ManifestBlob& blob : blobs)
+        for (const auto& [hash, size, path] : blobs)
         {
             if (stopToken.stop_requested())
             {
@@ -110,8 +114,8 @@ namespace NanamiEngine::AssetUpdater
             }
 
             // NOTE: 前回途中で止まっていても、照合済みのものはそのまま使う
-            const std::filesystem::path staged = settings_.paths.StagedBlobPath(blob.hash);
-            if (Sha256OfFile(staged) != blob.hash)
+            const std::filesystem::path staged = settings_.paths.StagedBlobPath(hash);
+            if (Sha256OfFile(staged) != hash)
             {
                 std::filesystem::path part = staged;
                 part += L".part";
@@ -124,7 +128,7 @@ namespace NanamiEngine::AssetUpdater
                         std::this_thread::sleep_for(std::chrono::milliseconds(HTTP_ASSET_UPDATER_RETRY_WAIT_MSEC * attempt));
 
                     std::uint64_t received = 0;
-                    const HttpDownloadResult response = client.DownloadToFile(update.remote.baseUrl + blob.hash, part, stopToken,
+                    const HttpDownloadResult response = client.DownloadToFile(update.remote.baseUrl + hash, part, stopToken,
                         [&](const std::uint64_t bytes)
                         {
                             received += bytes;
@@ -143,7 +147,7 @@ namespace NanamiEngine::AssetUpdater
                         lastError = response.error;
                         continue;
                     }
-                    if (Sha256OfFile(part) != blob.hash)
+                    if (Sha256OfFile(part) != hash)
                     {
                         lastError = "中身がマニフェストと一致しません";
                         continue;
@@ -160,12 +164,12 @@ namespace NanamiEngine::AssetUpdater
                 std::filesystem::remove(part, error);
                 if (!fetched)
                 {
-                    result.error = blob.path + " を取得できませんでした: " + lastError;
+                    result.error = path + " を取得できませんでした: " + lastError;
                     return result;
                 }
             }
 
-            progress.receivedBytes.fetch_add(blob.size);
+            progress.receivedBytes.fetch_add(size);
             progress.finishedFiles.fetch_add(1);
         }
 

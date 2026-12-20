@@ -21,7 +21,6 @@ namespace NanamiEngine::AssetUpdater
 
     struct NANAMI_API AssetManifest
     {
-        int                        schema = 0;
         std::string                version;
         std::string                requiredClientVersion;
         std::string                baseUrl;

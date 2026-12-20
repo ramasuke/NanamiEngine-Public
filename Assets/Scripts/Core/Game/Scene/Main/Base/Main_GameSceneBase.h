@@ -206,8 +206,8 @@ namespace GameCore::Scene::Main
         const NanamiEngine::R4::CancellationToken token, 
         const SceneType fallback)
     {
-        const int startedMs = Time::NowMilliseconds();
-        co_await Coroutine::WaitUntil([startedMs] { return Time::NowMilliseconds() - startedMs >= 2000; });
+        const double startedSecs = Time::RealtimeSinceStartup();
+        co_await Coroutine::WaitUntil([startedSecs] { return Time::RealtimeSinceStartup() - startedSecs >= 2.0; });
         if (token.IsCancellationRequested())
             co_return;
 

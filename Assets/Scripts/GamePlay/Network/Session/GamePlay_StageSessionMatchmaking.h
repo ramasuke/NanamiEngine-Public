@@ -22,7 +22,7 @@ namespace GamePlay::Network
     private:
         // WARNING: コルーチンに this を持ち込まない。部屋は呼んだ時点で取り出して渡す
         static Coroutine::Task<std::optional<std::string>> JoinOrHostAsync(std::weak_ptr<CustomNetworkRunner> runner, std::string stageKey, RelayRoom room);
-        [[nodiscard]] static bool IsConnectAttemptSettled(const std::weak_ptr<CustomNetworkRunner>& runner, int startedMs);
+        [[nodiscard]] static bool IsConnectAttemptSettled(const std::weak_ptr<CustomNetworkRunner>& runner, double startedSecs);
 
         RelayRoom nextRoom_;
     };

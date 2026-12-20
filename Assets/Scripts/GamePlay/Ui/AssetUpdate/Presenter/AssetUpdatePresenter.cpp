@@ -42,16 +42,16 @@ namespace GamePlay::Ui
         view_->SubscribeHintClicks([this] { Confirm(); }, [this] { Cancel(); });
 
         const std::filesystem::path           gameRoot = std::filesystem::current_path();
-        const AssetUpdater::AssetUpdaterPaths paths{gameRoot, gameRoot / "installed.json", gameRoot / ".update"};
+        const AssetUpdater::AssetUpdaterPaths paths{.gameRoot = gameRoot, .installedState = gameRoot / "installed.json", .stagingDirectory = gameRoot / ".update"};
         task_ = std::make_unique<AssetUpdater::AssetUpdateTask>(CreateAssetUpdater(paths), paths);
         task_->BeginCheck();
     }
 
     std::unique_ptr<AssetUpdater::IAssetUpdater> AssetUpdatePresenter::CreateAssetUpdater(const AssetUpdater::AssetUpdaterPaths& paths) const
     {
-        using NanamiEngine::Core::Application::Configuration::APPLICATION_MODE;
-        using NanamiEngine::Core::Application::Configuration::ApplicationMode;
-        using NanamiEngine::Core::Application::Configuration::BuildConfiguration;
+        using Core::Application::Configuration::APPLICATION_MODE;
+        using Core::Application::Configuration::ApplicationMode;
+        using Core::Application::Configuration::BuildConfiguration;
 
         if constexpr (APPLICATION_MODE == ApplicationMode::Game)
         {
@@ -86,16 +86,17 @@ namespace GamePlay::Ui
                 OnStateChanged(state);
             }
             if (state == AssetUpdater::AssetUpdateState::Downloading)
+            {
                 ShowProgress();
+            }
         }
 
         SyncScreen();
 
-        using UiFlow::UiAction;
         auto& input = screen_->Input();
-        if (input.IsPressed(UiAction::Submit))
+        if (input.IsPressed(UiFlow::UiAction::Submit))
             Confirm();
-        else if (input.IsPressed(UiAction::Cancel))
+        else if (input.IsPressed(UiFlow::UiAction::Cancel))
             Cancel();
     }
 
@@ -241,14 +242,13 @@ namespace GamePlay::Ui
             break;
         }
 
-        using AssetUpdater::AssetUpdateState;
         switch (task_->State())
         {
-        case AssetUpdateState::UpdateAvailable:
-        case AssetUpdateState::Failed:
+        case AssetUpdater::AssetUpdateState::UpdateAvailable:
+        case AssetUpdater::AssetUpdateState::Failed:
             task_->BeginInstall();
             return;
-        case AssetUpdateState::ReadyToRestart:
+        case AssetUpdater::AssetUpdateState::ReadyToRestart:
             Quit();
             return;
         default:

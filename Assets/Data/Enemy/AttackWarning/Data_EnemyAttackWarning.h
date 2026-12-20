@@ -29,7 +29,6 @@ namespace NanamiEngine::Module::Asset
             const glm::vec3& boneOffset) const override;
 
     private:
-        /** ボーンに付いて行かせるプレハブ。寿命はプレハブ側の ParticleSystem の Destroy に任せる */
         [[serialize(0)]] FIELD(PrefabGameObjectFile) effectPrefab_;
         [[serialize(0)]] FIELD(SoundFile)            sound_;
         [[serialize(0)]] float                       lead_secs_ = 0.65f;

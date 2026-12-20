@@ -83,10 +83,14 @@ namespace NanamiEngine::Core::Toolbar
         return Application::HotReload::GameModule::Instance().IsLoaded() || buildPending_;
     }
 
+    void HotReloadToolbarWidget::OnUpdate()
+    {
+        PollBuild();
+    }
+
     void HotReloadToolbarWidget::OnDraw(EditorToolbarWidgetContext&)
     {
         auto& gameModule = Application::HotReload::GameModule::Instance();
-        PollBuild();
 
         if (buildPending_)
         {

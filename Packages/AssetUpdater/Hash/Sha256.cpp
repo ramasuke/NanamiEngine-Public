@@ -68,11 +68,14 @@ namespace NanamiEngine::AssetUpdater
         return Sha256OfFileCopyingTo(filePath, {});
     }
 
-    std::optional<std::string> Sha256OfFileCopyingTo(const std::filesystem::path& filePath, const std::filesystem::path& copyTo)
+    std::optional<std::string> Sha256OfFileCopyingTo(
+        const std::filesystem::path& filePath,
+        const std::filesystem::path& copyTo)
     {
         std::ifstream stream(filePath, std::ios::binary);
         if (!stream)
             return std::nullopt;
+        
         std::ofstream output;
         if (!copyTo.empty())
         {
@@ -84,6 +87,7 @@ namespace NanamiEngine::AssetUpdater
         const Sha256Algorithm algorithm;
         if (algorithm.Get() == nullptr)
             return std::nullopt;
+        
         const Sha256Hash hash(algorithm.Get());
         if (hash.Get() == nullptr)
             return std::nullopt;
@@ -102,6 +106,7 @@ namespace NanamiEngine::AssetUpdater
         }
         if (stream.bad())
             return std::nullopt;
+        
         if (output.is_open())
         {
             output.close();
@@ -113,11 +118,11 @@ namespace NanamiEngine::AssetUpdater
         if (!BCRYPT_SUCCESS(BCryptFinishHash(hash.Get(), digest.data(), static_cast<ULONG>(digest.size()), 0)))
             return std::nullopt;
 
-        constexpr char HEX_DIGITS[] = "0123456789abcdef";
         std::string text;
         text.reserve(digest.size() * 2);
         for (const UCHAR byte : digest)
         {
+            constexpr char HEX_DIGITS[] = "0123456789abcdef";
             text.push_back(HEX_DIGITS[byte >> 4]);
             text.push_back(HEX_DIGITS[byte & 0x0F]);
         }

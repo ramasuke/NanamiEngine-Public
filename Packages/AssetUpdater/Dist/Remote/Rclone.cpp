@@ -1,4 +1,5 @@
-﻿#include "Rclone.h"
+﻿#ifndef NANAMI_GAME_BUILD
+#include "Rclone.h"
 
 #include <fstream>
 #include <iterator>
@@ -8,7 +9,7 @@
 #include <windows.h>
 
 #include "DistUpload.h"
-#include "../Text/Utf8.h"
+#include "../../Text/Utf8.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {
@@ -328,3 +329,4 @@ namespace NanamiEngine::AssetUpdater::Dist
         return true;
     }
 }
+#endif

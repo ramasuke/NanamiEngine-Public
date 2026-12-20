@@ -8,11 +8,15 @@ namespace NanamiEngine::Core
     {
         if (address == nullptr)
             return {};
+        
         HMODULE module = nullptr;
         // NOTE: 参照カウントを増やすと FreeLibrary で外れなくなるので、UNCHANGED_REFCOUNT で増やさない
         if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
                                 reinterpret_cast<LPCWSTR>(address), &module))
+        {
             return {};
+        }
+        
         return ModuleHandle(module);
     }
 

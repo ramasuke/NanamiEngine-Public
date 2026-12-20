@@ -35,7 +35,7 @@ namespace NanamiEngine::Module::Network
         {
             std::lock_guard lock(PacketLogMutex());
             auto& history = PacketLogHistoryBuffer();
-            history.push_back(PacketLogRecord{ direction, rawType, typeName, delivery, byteSize, Time::CurrentTime() });
+            history.push_back(PacketLogRecord{ direction, rawType, typeName, delivery, byteSize, Time::RealtimeSinceStartup() });
             if (history.size() > kMaxPacketLogHistory)
                 history.pop_front();
         }

@@ -12,6 +12,7 @@ namespace NanamiEngine::Core::Toolbar
     {
     public:
         [[nodiscard]] bool IsVisible() const override;
+        void OnUpdate() override;
         void OnDraw(EditorToolbarWidgetContext& context) override;
 
     private:

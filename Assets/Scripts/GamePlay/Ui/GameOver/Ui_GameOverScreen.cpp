@@ -36,7 +36,6 @@ namespace GamePlay::Ui
 
         // NOTE: 起動直後から出ていないように、常駐しているぶんを自分で畳んでおく
         SetVisualEnabled(false);
-        lastTickMs_ = Time::NowMilliseconds();
     }
 
     void GameOverScreenUi::Show()
@@ -46,7 +45,6 @@ namespace GamePlay::Ui
         PlayIntroTweens();
         isStingPlayed_ = false;
         isSlabLanded_ = false;
-        lastTickMs_ = Time::NowMilliseconds();
 
         SetVisualEnabled(true);
         SetSelection(RETRY_INDEX);
@@ -96,10 +94,11 @@ namespace GamePlay::Ui
 
     void GameOverScreenUi::OnUpdate()
     {
-        const float deltaSecs = TickWallClockSeconds();
         if (phase_ == Phase::Hidden)
             return;
 
+        // NOTE: 重いフレームで一気に進みすぎないよう上限を掛ける
+        const float deltaSecs = std::min(Time::UnscaledDeltaTime(), 0.25f);
         elapsedSecs_ += deltaSecs;
         TickContentTweens(deltaSecs);
         TickButtons(deltaSecs);
@@ -111,16 +110,6 @@ namespace GamePlay::Ui
         }
 
         UpdateCurtain(deltaSecs);
-    }
-
-    float GameOverScreenUi::TickWallClockSeconds()
-    {
-        const int nowMs = Time::NowMilliseconds();
-        const float deltaSecs = static_cast<float>(nowMs - lastTickMs_) / 1000.0f;
-        lastTickMs_ = nowMs;
-
-        // NOTE: ミリ秒は int なのでいつか折り返す。重いフレームで一気に進みすぎないよう上限も掛ける
-        return std::clamp(deltaSecs, 0.0f, 0.25f);
     }
 
     void GameOverScreenUi::PlayIntroTweens()

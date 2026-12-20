@@ -21,7 +21,6 @@ namespace GamePlay::Ui
     void GameOverPresenter::OnStart()
     {
         view_ = RequireComponent<GameOverScreenUi>();
-        lastTickMs_ = Time::NowMilliseconds();
 
         screen_ = RequireComponent<UiFlow::UiScreen>();
         screen_->Input().Map().AddKey(UiFlow::UiAction::Submit, Platform::Input::Key::Space);
@@ -47,14 +46,13 @@ namespace GamePlay::Ui
 
     void GameOverPresenter::OnUpdate()
     {
-        const float deltaSecs = TickWallClockSeconds();
         if (!view_)
             return;
 
         switch (phase_)
         {
         case Phase::Watching:
-            UpdateWatching(deltaSecs);
+            UpdateWatching(std::min(Time::UnscaledDeltaTime(), 0.25f));
             break;
 
         case Phase::Presenting:
@@ -82,14 +80,6 @@ namespace GamePlay::Ui
             phase_ = Phase::Watching;
             break;
         }
-    }
-
-    float GameOverPresenter::TickWallClockSeconds()
-    {
-        const int nowMs = Time::NowMilliseconds();
-        const float deltaSecs = static_cast<float>(nowMs - lastTickMs_) / 1000.0f;
-        lastTickMs_ = nowMs;
-        return std::clamp(deltaSecs, 0.0f, 0.25f);
     }
 
     void GameOverPresenter::UpdateWatching(const float deltaSecs)

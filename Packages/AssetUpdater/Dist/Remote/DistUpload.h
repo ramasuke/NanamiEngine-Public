@@ -8,7 +8,7 @@
 #include <unordered_set>
 #include <vector>
 
-#include "../Manifest/AssetManifest.h"
+#include "../../Manifest/AssetManifest.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

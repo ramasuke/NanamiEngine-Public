@@ -1,7 +1,10 @@
-﻿#include "DistExclusion.h"
+﻿#ifndef NANAMI_GAME_BUILD
+#include "DistExclusion.h"
 
 #include <algorithm>
 #include <string_view>
+
+#include "../../Text/Ascii.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {
@@ -27,12 +30,6 @@ namespace NanamiEngine::AssetUpdater::Dist
         };
 
         constexpr std::string_view DIST_EXCLUDED_NAMES[] = { "desktop.ini", "thumbs.db", ".ds_store" };
-    }
-
-    std::string AsciiLower(std::string text)
-    {
-        std::ranges::transform(text, text.begin(), [](const char c) { return (c >= 'A' && c <= 'Z') ? static_cast<char>(c - 'A' + 'a') : c; });
-        return text;
     }
 
     bool IsExcludedFromDistribution(const std::string& relPosix)
@@ -72,3 +69,4 @@ namespace NanamiEngine::AssetUpdater::Dist
         return false;
     }
 }
+#endif

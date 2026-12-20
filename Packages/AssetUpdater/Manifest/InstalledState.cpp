@@ -19,7 +19,6 @@ namespace NanamiEngine::AssetUpdater
 {
     namespace
     {
-        constexpr int     INSTALLED_STATE_SCHEMA        = 1;
         constexpr char    INSTALLED_STATE_VERSION[]     = "local";
         constexpr wchar_t INSTALLED_STATE_META_SUFFIX[] = L".meta";
         constexpr wchar_t INSTALLED_STATE_TEMP_SUFFIX[] = L".tmp";
@@ -47,8 +46,6 @@ namespace NanamiEngine::AssetUpdater
             writer.SetIndent(' ', 2);
 
             writer.StartObject();
-            writer.Key("schema");
-            writer.Int(INSTALLED_STATE_SCHEMA);
             writer.Key("version");
             writer.String(INSTALLED_STATE_VERSION);
             writer.Key("entries");

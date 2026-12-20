@@ -41,7 +41,7 @@ namespace NanamiEngine::CineMachine::Behaviour
         [[nodiscard]] glm::vec3 ResolveCameraCollision(const glm::vec3& desiredOffset) const;
 
         // NOTE: IsMousePinned 用。マウスカーソルは1つなので、どのインスタンスが固定したかは問わず全体で共有する
-        static int lastMousePinnedMs_;
+        static double lastMousePinnedSecs_;
         static bool isCursorReleased_;
 
         bool isLockMousePos_ = true;

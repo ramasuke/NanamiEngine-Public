@@ -50,8 +50,6 @@ namespace GamePlay::Ui
 
         void OnStart() override;
         void OnUpdate() override;
-        // NOTE: timeScale にも SkipNextFrame にも影響されない壁時計の差分を返す
-        [[nodiscard]] float TickWallClockSeconds();
 
         void PlayIntroTweens();
         void TickContentTweens(float deltaSecs);
@@ -115,7 +113,6 @@ namespace GamePlay::Ui
         glm::vec3 slabBasePos_ = glm::vec3(0.0f);
         glm::vec3 retryBasePos_ = glm::vec3(0.0f);
         glm::vec3 titleBasePos_ = glm::vec3(0.0f);
-        int lastTickMs_ = 0;
 
 #pragma region Serialization Function
     public:

@@ -14,10 +14,10 @@ namespace GamePlay::Network
 {
     namespace
     {
-        constexpr int STAGE_SESSION_SEARCH_MSECS          = 1000;
+        constexpr double STAGE_SESSION_SEARCH_SECS          = 1.0;
         // NOTE: 同時に入った 2 人が揃ってホストにならないよう、探す長さを人ごとにずらす
-        constexpr int STAGE_SESSION_SEARCH_JITTER_MSECS   = 500;
-        constexpr int STAGE_SESSION_CONNECT_TIMEOUT_MSECS = 5000;
+        constexpr double STAGE_SESSION_SEARCH_JITTER_SECS   = 0.5;
+        constexpr double STAGE_SESSION_CONNECT_TIMEOUT_SECS = 5.0;
     }
 
     void StageMatchmaker::SetNextRoom(
@@ -33,12 +33,12 @@ namespace GamePlay::Network
         return JoinOrHostAsync(std::move(runner), std::move(stageKey), std::exchange(nextRoom_, RelayRoom{}));
     }
 
-    bool StageMatchmaker::IsConnectAttemptSettled(const std::weak_ptr<CustomNetworkRunner>& runner, const int startedMs)
+    bool StageMatchmaker::IsConnectAttemptSettled(const std::weak_ptr<CustomNetworkRunner>& runner, const double startedSecs)
     {
         const auto locked = runner.lock();
         return !locked
             || locked->GetConnectionState() != Core::Network::ConnectionState::Connecting
-            || Time::NowMilliseconds() - startedMs >= STAGE_SESSION_CONNECT_TIMEOUT_MSECS;
+            || Time::RealtimeSinceStartup() - startedSecs >= STAGE_SESSION_CONNECT_TIMEOUT_SECS;
     }
 
     Coroutine::Task<std::optional<std::string>> StageMatchmaker::JoinOrHostAsync(
@@ -59,8 +59,8 @@ namespace GamePlay::Network
                 locked->StartRelay(stageKey, relay, room);
             }
 
-            const int relayStartedMs = Time::NowMilliseconds();
-            co_await Coroutine::WaitUntil([runner, relayStartedMs] { return IsConnectAttemptSettled(runner, relayStartedMs); });
+            const double relayStartedSecs = Time::RealtimeSinceStartup();
+            co_await Coroutine::WaitUntil([runner, relayStartedSecs] { return IsConnectAttemptSettled(runner, relayStartedSecs); });
 
             const auto locked = runner.lock();
             if (!locked || locked->GetConnectionState() == Core::Network::ConnectionState::Connected)
@@ -84,12 +84,12 @@ namespace GamePlay::Network
         {
             Core::Network::LanSessionFinder finder(stageKey);
             static std::mt19937 jitterEngine{ std::random_device{}() };
-            const int searchMsecs = STAGE_SESSION_SEARCH_MSECS + std::uniform_int_distribution<int>(0, STAGE_SESSION_SEARCH_JITTER_MSECS)(jitterEngine);
-            const int startedMs   = Time::NowMilliseconds();
+            const double searchSecs  = STAGE_SESSION_SEARCH_SECS + std::uniform_real_distribution<double>(0.0, STAGE_SESSION_SEARCH_JITTER_SECS)(jitterEngine);
+            const double startedSecs = Time::RealtimeSinceStartup();
             while (true)
             {
                 finder.Update();
-                if (finder.Found() || Time::NowMilliseconds() - startedMs >= searchMsecs)
+                if (finder.Found() || Time::RealtimeSinceStartup() - startedSecs >= searchSecs)
                     break;
                 
                 co_await Coroutine::WaitYield();
@@ -106,8 +106,8 @@ namespace GamePlay::Network
                 locked->StartClient(*host);
             }
 
-            const int connectStartedMs = Time::NowMilliseconds();
-            co_await Coroutine::WaitUntil([runner, connectStartedMs] { return IsConnectAttemptSettled(runner, connectStartedMs); });
+            const double connectStartedSecs = Time::RealtimeSinceStartup();
+            co_await Coroutine::WaitUntil([runner, connectStartedSecs] { return IsConnectAttemptSettled(runner, connectStartedSecs); });
 
             const auto locked = runner.lock();
             if (!locked || locked->GetConnectionState() == Core::Network::ConnectionState::Connected)

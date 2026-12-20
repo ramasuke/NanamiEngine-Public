@@ -1219,34 +1219,43 @@
     <ClCompile Include="Packages\AssetUpdater\Text\VersionString.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Packages\AssetUpdater\Text\Ascii.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Packages\AssetUpdater\Text\ByteSize.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Packages\AssetUpdater\Dist\DistConfig.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Packages\AssetUpdater\Dist\DistExclusion.cpp">
+    <ClCompile Include="Packages\AssetUpdater\Dist\Build\DistExclusion.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Packages\AssetUpdater\Dist\DistHashCache.cpp">
+    <ClCompile Include="Packages\AssetUpdater\Dist\Build\DistScan.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Packages\AssetUpdater\Dist\DistScan.cpp">
+    <ClCompile Include="Packages\AssetUpdater\Dist\Build\DistManifestBuilder.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Packages\AssetUpdater\Dist\DistReferences.cpp">
+    <ClCompile Include="Packages\AssetUpdater\Dist\Remote\DistUpload.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Packages\AssetUpdater\Dist\DistManifestBuilder.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Packages\AssetUpdater\Dist\DistUpload.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Packages\AssetUpdater\Dist\Rclone.cpp">
+    <ClCompile Include="Packages\AssetUpdater\Dist\Remote\Rclone.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Packages\AssetUpdater\Dist\DistJob.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Packages\AssetUpdater\Dist\DistSelfTest.cpp">
+    <ClCompile Include="Packages\AssetUpdater\Dist\DistStepContext.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Packages\AssetUpdater\Dist\Build\DistBuildStep.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Packages\AssetUpdater\Dist\Remote\DistUploadStep.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Packages\AssetUpdater\Dist\Remote\DistDiffLiveStep.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Packages\DebugSheet\Core\DebugSheet.cpp">
@@ -5138,34 +5147,46 @@
     <ClInclude Include="Packages\AssetUpdater\Text\VersionString.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Packages\AssetUpdater\Text\Ascii.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Packages\AssetUpdater\Text\ByteSize.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Packages\AssetUpdater\Dist\DistConfig.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Packages\AssetUpdater\Dist\DistExclusion.h">
+    <ClInclude Include="Packages\AssetUpdater\Dist\Build\DistExclusion.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Packages\AssetUpdater\Dist\DistHashCache.h">
+    <ClInclude Include="Packages\AssetUpdater\Dist\Build\DistScan.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Packages\AssetUpdater\Dist\DistScan.h">
+    <ClInclude Include="Packages\AssetUpdater\Dist\Build\DistManifestBuilder.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Packages\AssetUpdater\Dist\DistReferences.h">
+    <ClInclude Include="Packages\AssetUpdater\Dist\Remote\DistUpload.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Packages\AssetUpdater\Dist\DistManifestBuilder.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Packages\AssetUpdater\Dist\DistUpload.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Packages\AssetUpdater\Dist\Rclone.h">
+    <ClInclude Include="Packages\AssetUpdater\Dist\Remote\Rclone.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Packages\AssetUpdater\Dist\DistJob.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Packages\AssetUpdater\Dist\DistSelfTest.h">
+    <ClInclude Include="Packages\AssetUpdater\Dist\DistRequest.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Packages\AssetUpdater\Dist\DistStepContext.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Packages\AssetUpdater\Dist\Build\DistBuildStep.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Packages\AssetUpdater\Dist\Remote\DistUploadStep.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Packages\AssetUpdater\Dist\Remote\DistDiffLiveStep.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Core\Object\Field\CreateField.h">

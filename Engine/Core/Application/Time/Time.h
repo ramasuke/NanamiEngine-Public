@@ -9,9 +9,11 @@ namespace NanamiEngine
     public:
         static void Update();
         static float DeltaTime();
+        // NOTE: 前のフレームからの実際の秒数。timeScale も SkipNextFrame もかからないので、ロード中や時間を止めている間に動かす UI に使う
+        static float UnscaledDeltaTime();
         static float CurrentTime();
-        // NOTE: 壁時計で測った起動からの経過ミリ秒。DeltaTime が止まるロード中の待ちに使う。int なのでいつか折り返す
-        static int   NowMilliseconds();
+        // NOTE: 起動してからの実際の経過秒。timeScale にもフレームにも縛られず、呼んだ瞬間の値を返す。スレッドセーフ
+        static double RealtimeSinceStartup();
         // NOTE: Update() が呼ばれた回数。同じフレームかどうかの判定に使う
         static std::uint64_t FrameCount();
         static void SetTimeScale(float scale);
@@ -26,6 +28,7 @@ namespace NanamiEngine
     private:
         static long long lastTime_;
         static float deltaTime_;
+        static float unscaledDeltaTime_;
         static float timeScale_;
         static float currentTime_;
         static int   isSkipNextFrame_;

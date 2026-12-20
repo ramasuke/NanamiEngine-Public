@@ -31,4 +31,9 @@ namespace NanamiEngine::AssetUpdater
         WideCharToMultiByte(CP_UTF8, 0, wide.data(), static_cast<int>(wide.size()), utf8.data(), length, nullptr, nullptr);
         return utf8;
     }
+
+    std::filesystem::path Utf8ToPath(const std::string& utf8)
+    {
+        return std::filesystem::path(Utf8ToWide(utf8));
+    }
 }

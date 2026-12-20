@@ -1,4 +1,5 @@
-﻿#include "DistConfig.h"
+﻿#ifndef NANAMI_GAME_BUILD
+#include "DistConfig.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {
@@ -26,3 +27,4 @@ namespace NanamiEngine::AssetUpdater::Dist
         return DistConfigTrimSlashes(publicBaseUrl) + "/manifest.json";
     }
 }
+#endif

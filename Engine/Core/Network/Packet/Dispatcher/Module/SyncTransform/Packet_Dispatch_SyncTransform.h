@@ -33,7 +33,7 @@ namespace NanamiEngine::Core::Network
     private:
         struct NANAMI_API Snapshot
         {
-            float     receiveTime;
+            double    receiveTime;
             glm::vec3 position;
             glm::quat rotation;
         };

@@ -65,8 +65,6 @@ namespace GamePlay::Ui
 
         void OnStart() override;
         void OnUpdate() override;
-        // NOTE: timeScale にも SkipNextFrame にも影響されない壁時計の差分を返す
-        [[nodiscard]] float TickWallClockSeconds();
         [[nodiscard]] std::shared_ptr<Asset::LoadingRouteData> FindRoute(
             std::optional<GameCore::Scene::Main::SceneType> from,
             GameCore::Scene::Main::SceneType to) const;
@@ -112,7 +110,6 @@ namespace GamePlay::Ui
         LibCore::Tween::TweenPlayer<float> coverTween_;
         float displayedProgress_ = 0.0f;
         int lastShownPercent_ = -1;
-        int lastTickMs_ = 0;
         bool isVisualEnabled_ = false;
         bool isHideRequested_ = false;
         bool isStatusDirty_ = true;

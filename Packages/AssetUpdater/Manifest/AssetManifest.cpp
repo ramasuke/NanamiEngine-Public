@@ -29,15 +29,6 @@ namespace NanamiEngine::AssetUpdater
 
             return member->value.GetUint64();
         }
-
-        int ManifestReadInt(const CEREAL_RAPIDJSON_NAMESPACE::Value& object, const char* key)
-        {
-            const auto member = object.FindMember(key);
-            if (member == object.MemberEnd() || !member->value.IsInt())
-                return 0;
-
-            return member->value.GetInt();
-        }
     }
 
     bool AssetManifest::TryParse(const std::string& json, AssetManifest& outManifest, std::string& outError)
@@ -57,7 +48,6 @@ namespace NanamiEngine::AssetUpdater
         }
 
         AssetManifest parsed;
-        parsed.schema = ManifestReadInt(document, "schema");
         ManifestReadString(document, "version",               parsed.version);
         ManifestReadString(document, "requiredClientVersion", parsed.requiredClientVersion);
         ManifestReadString(document, "baseUrl",               parsed.baseUrl);
@@ -105,7 +95,7 @@ namespace NanamiEngine::AssetUpdater
 
     bool AssetManifest::TryLoadFile(const std::filesystem::path& filePath, AssetManifest& outManifest, std::string& outError)
     {
-        std::ifstream stream(filePath, std::ios::binary);
+        const std::ifstream stream(filePath, std::ios::binary);
         if (!stream)
         {
             outError = "ファイルを開けません: " + filePath.string();
@@ -178,7 +168,7 @@ namespace NanamiEngine::AssetUpdater
         {
             if (hash.empty() || !seen.insert(hash).second)
                 return;
-            blobs.push_back({hash, size, path});
+            blobs.push_back({.hash = hash, .size = size, .path = path});
         };
 
         for (const std::vector<ManifestEntry>* group : {&added, &changed})

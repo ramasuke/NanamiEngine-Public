@@ -21,7 +21,7 @@ namespace NanamiEngine::Module::Network
         std::string typeName;
         Core::Network::DeliveryMode delivery;
         std::size_t byteSize;
-        float timestamp;
+        double timestamp;
     };
 
     // NOTE: 以下はすべてスレッドセーフ

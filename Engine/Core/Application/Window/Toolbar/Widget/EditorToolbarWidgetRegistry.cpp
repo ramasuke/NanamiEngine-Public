@@ -6,6 +6,12 @@
 
 namespace NanamiEngine::Core::Toolbar
 {
+    void EditorToolbarWidgetRegistry::UpdateAll() const
+    {
+        for (const auto& entry : entries_)
+            entry.widget->OnUpdate();
+    }
+
     void EditorToolbarWidgetRegistry::DrawAll(EditorToolbarWidgetContext& context) const
     {
         for (const auto& entry : entries_)

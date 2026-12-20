@@ -36,6 +36,7 @@ namespace NanamiEngine::Core::Toolbar
 
         [[nodiscard]] const std::vector<Entry>& GetWidgets() const { return entries_; }
 
+        void UpdateAll() const;
         void DrawAll(EditorToolbarWidgetContext& context) const;
         // NOTE: module が登録したウィジェットを消す。戻り値は消した数
         std::size_t UnregisterModule(ModuleHandle module);

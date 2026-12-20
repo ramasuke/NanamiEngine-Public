@@ -30,8 +30,9 @@ namespace NanamiEngine::Core::Network
         if (instanceRegistry_.OwnerOf(networkObjectId) == PlayerId())
             return;
 
+        // NOTE: 送り手は実時間の間隔で送ってくるので、timeScale のかかるゲーム時間ではなく実時間で刻む
         auto& buffer = snapshotBuffer_[networkObjectId.Value()];
-        buffer.push_back({.receiveTime = Time::CurrentTime(), .position = position, .rotation = rotation });
+        buffer.push_back({.receiveTime = Time::RealtimeSinceStartup(), .position = position, .rotation = rotation });
         if (buffer.size() > kMaxBufferSize)
             buffer.pop_front();
     }
@@ -45,10 +46,10 @@ namespace NanamiEngine::Core::Network
     {
         using Configuration = Application::Configuration::NetworkConfiguration;
 
-        constexpr float LATENCY_ESTIMATE_SECS = 0.01f;
-        const float sendInterval       = 1.0f / static_cast<float>(Configuration::GetUnreliableSendRate());
-        const float interpolationDelay = sendInterval * 2.0f + LATENCY_ESTIMATE_SECS;
-        const float renderTime         = Time::CurrentTime() - interpolationDelay;
+        constexpr double LATENCY_ESTIMATE_SECS = 0.01;
+        const double sendInterval       = 1.0 / static_cast<double>(Configuration::GetUnreliableSendRate());
+        const double interpolationDelay = sendInterval * 2.0 + LATENCY_ESTIMATE_SECS;
+        const double renderTime         = Time::RealtimeSinceStartup() - interpolationDelay;
 
         for (auto& [id, buffer] : snapshotBuffer_)
         {
@@ -82,8 +83,8 @@ namespace NanamiEngine::Core::Network
                 continue;
             }
 
-            const float span = to->receiveTime - from->receiveTime;
-            const float t    = span > 0.0f ? (renderTime - from->receiveTime) / span : 1.0f;
+            const double span = to->receiveTime - from->receiveTime;
+            const float  t    = span > 0.0 ? static_cast<float>((renderTime - from->receiveTime) / span) : 1.0f;
 
             gameObject->Transform().SetWorldPos(glm::mix(from->position, to->position, t));
             gameObject->Transform().SetWorldRot(glm::slerp(from->rotation, to->rotation, t));

@@ -1,4 +1,5 @@
-﻿#include "DistUpload.h"
+﻿#ifndef NANAMI_GAME_BUILD
+#include "DistUpload.h"
 
 #include <algorithm>
 #include <optional>
@@ -7,10 +8,9 @@
 
 #include <windows.h>
 
-#include "DistExclusion.h"
-#include "DistScan.h"
-#include "../Hash/Sha256.h"
-#include "../Text/Utf8.h"
+#include "../../Hash/Sha256.h"
+#include "../../Text/Ascii.h"
+#include "../../Text/Utf8.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {
@@ -104,3 +104,4 @@ namespace NanamiEngine::AssetUpdater::Dist
         return changed;
     }
 }
+#endif

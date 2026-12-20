@@ -1,4 +1,5 @@
-﻿#include "DistScan.h"
+﻿#ifndef NANAMI_GAME_BUILD
+#include "DistScan.h"
 
 #include <algorithm>
 #include <fstream>
@@ -9,8 +10,9 @@
 #include <windows.h>
 
 #include "DistExclusion.h"
-#include "DistHashCache.h"
-#include "../Text/Utf8.h"
+#include "../../Hash/Sha256.h"
+#include "../../Text/Ascii.h"
+#include "../../Text/Utf8.h"
 #include "../cereal/include/cereal/external/rapidjson/document.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
@@ -68,6 +70,36 @@ namespace NanamiEngine::AssetUpdater::Dist
         {
             return std::ranges::all_of(text, [](const char c) { return static_cast<unsigned char>(c) < 0x80; });
         }
+
+        struct DistScanMetaGuid
+        {
+            std::string guid;
+            std::string encoding;
+        };
+
+        DistScanMetaGuid DistScanReadMetaGuid(const std::filesystem::path& metaPath)
+        {
+            std::ifstream stream(metaPath, std::ios::binary);
+            if (!stream)
+                return {};
+            std::string bytes((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
+            if (bytes.starts_with(DIST_SCAN_UTF8_BOM))
+                bytes.erase(0, 3);
+
+            bool wasCp932 = false;
+            const std::string text = DecodeUtf8OrCp932(bytes, &wasCp932);
+
+            CEREAL_RAPIDJSON_NAMESPACE::Document document;
+            document.Parse<CEREAL_RAPIDJSON_NAMESPACE::kParseNanAndInfFlag>(text.c_str(), text.size());
+            // NOTE: 壊れた .meta 1 個でビルド全体を止めない
+            if (document.HasParseError())
+                return {};
+
+            DistScanMetaGuid result;
+            result.guid     = DistScanFindGuid(document).value_or(std::string());
+            result.encoding = wasCp932 ? "cp932" : "utf-8";
+            return result;
+        }
     }
 
     std::size_t DistScanResult::AssetCount() const
@@ -107,41 +139,12 @@ namespace NanamiEngine::AssetUpdater::Dist
         return WideToUtf8(wide);
     }
 
-    DistMetaGuid ReadMetaGuid(const std::filesystem::path& metaPath)
-    {
-        std::ifstream stream(metaPath, std::ios::binary);
-        if (!stream)
-            return {};
-        std::string bytes((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
-        if (bytes.starts_with(DIST_SCAN_UTF8_BOM))
-            bytes.erase(0, 3);
-
-        bool wasCp932 = false;
-        const std::string text = DecodeUtf8OrCp932(bytes, &wasCp932);
-
-        CEREAL_RAPIDJSON_NAMESPACE::Document document;
-        document.Parse<CEREAL_RAPIDJSON_NAMESPACE::kParseNanAndInfFlag>(text.c_str(), text.size());
-        // NOTE: 壊れた .meta 1 個でビルド全体を止めない
-        if (document.HasParseError())
-            return {};
-
-        DistMetaGuid result;
-        result.guid     = DistScanFindGuid(document).value_or(std::string());
-        result.encoding = wasCp932 ? "cp932" : "utf-8";
-        return result;
-    }
-
-    std::filesystem::path Utf8ToPath(const std::string& utf8)
-    {
-        return std::filesystem::path(Utf8ToWide(utf8));
-    }
-
     std::string ToRelPosix(const std::filesystem::path& path, const std::filesystem::path& repoRoot)
     {
         return WideToUtf8(path.lexically_relative(repoRoot).generic_wstring());
     }
 
-    DistScanResult ScanAssets(const std::filesystem::path& assetsRoot, const std::filesystem::path& repoRoot, DistHashCache& cache, const std::function<bool()>& isCanceled)
+    DistScanResult ScanAssets(const std::filesystem::path& assetsRoot, const std::filesystem::path& repoRoot, const std::function<bool()>& isCanceled)
     {
         DistScanResult result;
         std::error_code error;
@@ -193,32 +196,30 @@ namespace NanamiEngine::AssetUpdater::Dist
 
             ManifestEntry entry;
             entry.path = rel;
-            const std::optional<std::string> hash = cache.HashOf(path, rel);
-            const std::optional<DistFileStat> stat = StatFile(path);
-            if (!hash || !stat)
+            const std::optional<std::string> hash = Sha256OfFile(path);
+            entry.size = std::filesystem::file_size(path, error);
+            if (!hash || error)
             {
                 result.error = "読めませんでした: " + rel;
                 return result;
             }
             entry.hash = *hash;
-            entry.size = stat->size;
 
             std::filesystem::path metaPath = path;
             metaPath += DIST_SCAN_META_SUFFIX;
             if (std::filesystem::exists(metaPath, error))
             {
                 const std::string metaRel = ToRelPosix(metaPath, repoRoot);
-                const std::optional<std::string> metaHash = cache.HashOf(metaPath, metaRel);
-                const std::optional<DistFileStat> metaStat = StatFile(metaPath);
-                if (!metaHash || !metaStat)
+                const std::optional<std::string> metaHash = Sha256OfFile(metaPath);
+                entry.metaSize = std::filesystem::file_size(metaPath, error);
+                if (!metaHash || error)
                 {
                     result.error = "読めませんでした: " + metaRel;
                     return result;
                 }
                 entry.metaHash = *metaHash;
-                entry.metaSize = metaStat->size;
 
-                const DistMetaGuid guid = ReadMetaGuid(metaPath);
+                const DistScanMetaGuid guid = DistScanReadMetaGuid(metaPath);
                 entry.guid = guid.guid;
                 if (entry.guid.empty())
                     result.missingGuid.push_back(rel);
@@ -234,3 +235,4 @@ namespace NanamiEngine::AssetUpdater::Dist
         return result;
     }
 }
+#endif

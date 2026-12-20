@@ -33,7 +33,6 @@ namespace GamePlay::Ui
 
         void OnStart() override;
         void OnUpdate() override;
-        [[nodiscard]] float TickWallClockSeconds();
 
         void UpdateWatching(float deltaSecs);
         void UpdateInput();
@@ -59,7 +58,6 @@ namespace GamePlay::Ui
         Phase phase_ = Phase::Watching;
         float fallenSecs_ = 0.0f;
         int selection_ = 0;
-        int lastTickMs_ = 0;
 
 #pragma region Serialization Function
     public:

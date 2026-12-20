@@ -8,6 +8,7 @@
 #include "ImGuizmo.h"
 #include "gtc/type_ptr.hpp"
 #include "../Window/Toolbar/EditorToolbarWindow.h"
+#include "../Window/Toolbar/Widget/EditorToolbarWidgetRegistry.h"
 #include "../Window/Popup/Inspector/InspectorWindow.h"
 #include "../../../Module/GameObject/Transform/Transform.h"
 #include "EffekseerForDXLib.h"
@@ -36,6 +37,7 @@ void Core::Application::EditorApplication::OnFrame()
     ImGuizmo::BeginFrame();
     AutoMcp::AutoMcpServer::Instance().OnFrameBegin();
     Build::GameBuilder::Instance().Update();
+    Toolbar::EditorToolbarWidgetRegistry::Instance().UpdateAll();
     
     std::string frameErrorMessage;
     if (!Module::SafeExecutor::Execute([this]()

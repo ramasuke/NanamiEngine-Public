@@ -1,4 +1,5 @@
-﻿#include "AssetDistributionToolbarWidget.h"
+﻿#ifndef NANAMI_GAME_BUILD
+#include "AssetDistributionToolbarWidget.h"
 
 #include <utility>
 #include <cstring>
@@ -6,7 +7,6 @@
 
 #include "ImGuiHelper.h"
 #include "../Text/VersionString.h"
-#include "../../../Engine/Core/Application/Configuration/ApplicationConfiguration.h"
 #include "../../../Engine/Core/Application/Configuration/Build/ApplicationConfiguration_Build.h"
 #include "../../../Engine/Core/Application/Window/Toolbar/Widget/EditorToolbarWidgetRegistry.h"
 #include "../../../Engine/Module/Exception/Engine_Module_Exception.h"
@@ -39,26 +39,25 @@ namespace NanamiEngine::AssetUpdater::Editor
 
     bool AssetDistributionToolbarWidget::IsVisible() const
     {
-        if constexpr (Core::Application::Configuration::APPLICATION_MODE != Core::Application::Configuration::ApplicationMode::Editor)
+        if (!configAvailable_)
         {
-            return false;
+            std::error_code ec;
+            configAvailable_ = std::filesystem::is_directory(ASSET_DIST_CONFIG_DIRECTORY, ec);
         }
-        else
-        {
-            if (!configAvailable_)
-            {
-                std::error_code ec;
-                configAvailable_ = std::filesystem::is_directory(ASSET_DIST_CONFIG_DIRECTORY, ec);
-            }
-            return *configAvailable_;
-        }
+        return *configAvailable_;
+    }
+
+    void AssetDistributionToolbarWidget::OnUpdate()
+    {
+        PollFinished();
     }
 
     void AssetDistributionToolbarWidget::OnDraw(Core::Toolbar::EditorToolbarWidgetContext&)
     {
         if (!settingsLoaded_)
+        {
             LoadSettings();
-        PollFinished();
+        }
 
         if (ImGui::Button("Asset Dist"))
         {
@@ -133,7 +132,9 @@ namespace NanamiEngine::AssetUpdater::Editor
             ImGui::Text("Running: %s %s", StepLabel(runningStep_), job_.ElapsedLabel().c_str());
             ImGui::SameLine();
             if (ImGui::Button("Cancel"))
+            {
                 job_.Cancel();
+            }
         }
         else
         {
@@ -157,20 +158,23 @@ namespace NanamiEngine::AssetUpdater::Editor
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("What players would download: the live manifest.json on R2 vs the local one");
             ImGui::EndDisabled();
-            ImGui::SameLine();
-            if (ImGui::Button("Self Test"))
-                Begin(Step::SelfTest);
         }
         OnDrawReleaseConfirm();
 
         if (lastStep_ != Step::None && !running)
         {
-            if (lastCanceled_)
-                ImGui::Text("Last: %s canceled (%s)", StepLabel(lastStep_), lastElapsed_.c_str());
-            else if (lastExitCode_ == 0)
+            switch (lastResult_)
+            {
+            case Result::Succeeded:
                 ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), "Last: %s succeeded (%s)", StepLabel(lastStep_), lastElapsed_.c_str());
-            else
-                ImGui::TextColored(ImVec4(1.0f, 0.4f, 0.4f, 1.0f), "Last: %s failed (exit %d, %s)", StepLabel(lastStep_), lastExitCode_.value_or(-1), lastElapsed_.c_str());
+                break;
+            case Result::Failed:
+                ImGui::TextColored(ImVec4(1.0f, 0.4f, 0.4f, 1.0f), "Last: %s failed (%s)", StepLabel(lastStep_), lastElapsed_.c_str());
+                break;
+            case Result::Canceled:
+                ImGui::Text("Last: %s canceled (%s)", StepLabel(lastStep_), lastElapsed_.c_str());
+                break;
+            }
         }
 
         ImGui::Separator();
@@ -265,8 +269,10 @@ namespace NanamiEngine::AssetUpdater::Editor
     {
         if (job_.IsRunning() || step == Step::None)
             return;
-        if (step != Step::SelfTest && !ValidateInputs().empty())
+        
+        if (!ValidateInputs().empty())
             return;
+        
         SaveSettings();
 
         Dist::DistRequest request;
@@ -291,26 +297,25 @@ namespace NanamiEngine::AssetUpdater::Editor
         if (runningStep_ == Step::None || job_.IsRunning())
             return;
 
-        lastStep_     = runningStep_;
-        lastExitCode_ = job_.ExitCode();
-        lastCanceled_ = job_.WasCanceled();
-        lastElapsed_  = job_.ElapsedLabel();
-        runningStep_  = Step::None;
+        lastStep_    = runningStep_;
+        lastResult_  = job_.Result().value_or(Result::Failed);
+        lastElapsed_ = job_.ElapsedLabel();
+        runningStep_ = Step::None;
 
         const std::string label = std::string("AssetDistribution: ") + StepLabel(lastStep_);
-        if (lastCanceled_)
+        switch (lastResult_)
         {
-            Module::Log(label + " を中止しました");
-        }
-        else if (lastExitCode_ == 0)
-        {
+        case Result::Succeeded:
             if (lastStep_ == Step::Build)
                 builtVersion_ = runningVersion_;
             Module::Log(label + " が完了しました (" + runningVersion_ + ", " + lastElapsed_ + ")");
-        }
-        else
-        {
+            break;
+        case Result::Failed:
             Module::LogError(label + " に失敗しました。Asset Dist のログを確認してください");
+            break;
+        case Result::Canceled:
+            Module::Log(label + " を中止しました");
+            break;
         }
     }
 
@@ -339,7 +344,6 @@ namespace NanamiEngine::AssetUpdater::Editor
         case Step::DryRun:   return "dry run";
         case Step::Release:  return "release";
         case Step::DiffLive: return "diff vs live";
-        case Step::SelfTest: return "self test";
         case Step::None:     break;
         }
         return "";
@@ -347,3 +351,4 @@ namespace NanamiEngine::AssetUpdater::Editor
 
     REGISTER_EDITOR_TOOLBAR_WIDGET(AssetDistributionToolbarWidget, 350)
 }
+#endif

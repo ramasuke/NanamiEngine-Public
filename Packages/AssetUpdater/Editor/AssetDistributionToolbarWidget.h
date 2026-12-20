@@ -14,10 +14,12 @@ namespace NanamiEngine::AssetUpdater::Editor
     {
     public:
         [[nodiscard]] bool IsVisible() const override;
+        void OnUpdate() override;
         void OnDraw(Core::Toolbar::EditorToolbarWidgetContext& context) override;
 
     private:
-        using Step = Dist::DistStep;
+        using Step   = Dist::DistStep;
+        using Result = Dist::DistStepResult;
 
         void LoadSettings();
         void SaveSettings() const;
@@ -46,8 +48,7 @@ namespace NanamiEngine::AssetUpdater::Editor
         std::string              runningVersion_;
         
         std::string              builtVersion_;
-        std::optional<int>       lastExitCode_;
-        bool                     lastCanceled_ = false;
+        Result                   lastResult_ = Result::Failed;
         std::string              lastElapsed_;
         std::vector<std::string> logLines_;
         size_t                   copiedLineCount_ = 0;

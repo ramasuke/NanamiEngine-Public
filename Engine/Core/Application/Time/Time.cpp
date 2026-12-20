@@ -1,10 +1,17 @@
 ﻿#include "Time.h"
+#include <chrono>
 #include "DxLib.h"
 
 namespace NanamiEngine
 {
+    namespace
+    {
+        const std::chrono::steady_clock::time_point STARTUP_TIME = std::chrono::steady_clock::now();
+    }
+
     long long Time::lastTime_    = 0;
     float Time::deltaTime_       = 0.0f;
+    float Time::unscaledDeltaTime_ = 0.0f;
     float Time::timeScale_       = 1.0f;
     float Time::currentTime_     = 0.0f;
     int   Time::isSkipNextFrame_ = 0;
@@ -33,6 +40,7 @@ namespace NanamiEngine
 
         const float rawDelta = static_cast<float>(static_cast<double>(now - lastTime_) / 1'000'000.0);
 
+        unscaledDeltaTime_ = rawDelta;
         deltaTime_ = rawDelta * timeScale_;
         currentTime_ += deltaTime_;
 
@@ -47,14 +55,19 @@ namespace NanamiEngine
         return deltaTime_;
     }
 
+    float Time::UnscaledDeltaTime()
+    {
+        return unscaledDeltaTime_;
+    }
+
     float Time::CurrentTime()
     {
         return currentTime_;
     }
 
-    int Time::NowMilliseconds()
+    double Time::RealtimeSinceStartup()
     {
-        return GetNowCount();
+        return std::chrono::duration<double>(std::chrono::steady_clock::now() - STARTUP_TIME).count();
     }
 
     std::uint64_t Time::FrameCount()
