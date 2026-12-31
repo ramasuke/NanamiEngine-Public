@@ -4,13 +4,13 @@
 #include <cfloat>
 #include <cmath>
 
-#include "../../../ApplicationBase.h"
-#include "../../../../Object/Registry/ObjectRegistry.h"
-#include "../../../../../Module/Asset/Asset.h"
-#include "../../../../../Module/Component/ModelRenderer/ModelRenderer.h"
-#include "../../../../../Module/GameObject/Transform/Transform.h"
-#include "../../../../../Module/Scene/GameObject/SceneGameObject/SceneGameObject.h"
-#include "../../../../../../Libs/LibCore/DxLib/DxMath.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Object/Registry/ObjectRegistry.h"
+#include "Engine/Module/Asset/Asset.h"
+#include "Engine/Module/Component/ModelRenderer/ModelRenderer.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Scene/GameObject/SceneGameObject/SceneGameObject.h"
+#include "Engine/LibCore/DxLib/DxMath.h"
 
 namespace NanamiEngine::Core::MainWindow
 {
@@ -45,13 +45,13 @@ namespace NanamiEngine::Core::MainWindow
             return;
 
         // NOTE: 非同期ロード中に SetMv1File すると -1 になるので、ロード完了後に取り直す
-        if (renderer->modelDxLibHandle_ == -1 && model_->IsLoadCompleted())
+        if (!renderer->modelDxLibHandle_.IsValid() && model_->IsLoadCompleted())
             renderer->SetMv1File(model_);
     }
 
     void ModelPreviewStage::UpdateViewport()
     {
-        if (pendingFrame_ && model_ && ModelHandle() != -1)
+        if (pendingFrame_ && model_ && ModelHandle().IsValid())
         {
             FrameCamera();
             pendingFrame_ = false;
@@ -73,11 +73,11 @@ namespace NanamiEngine::Core::MainWindow
         ImGui::SameLine();
         ImGui::Checkbox("Grid", &showGrid_);
 
-        const int handle = ModelHandle();
-        if (model_ && handle == -1)
+        const Platform::ModelHandle handle = ModelHandle();
+        if (model_ && !handle.IsValid())
             ImGui::Text("handle: -1 (not loaded)");
         else
-            ImGui::Text("handle: %d", handle);
+            ImGui::Text("handle: %d", handle.AsPrimitive());
         ImGui::Text("LoadingResource Count: %d", Module::Asset::Asset::GetLoadingResourceCount());
         ImGui::TextDisabled("Right-drag: look / WASD+Space: move / LShift: fast");
     }
@@ -94,10 +94,10 @@ namespace NanamiEngine::Core::MainWindow
         }
     }
 
-    int ModelPreviewStage::ModelHandle() const
+    Platform::ModelHandle ModelPreviewStage::ModelHandle() const
     {
         const auto renderer = modelRenderer_.lock();
-        return renderer ? renderer->modelDxLibHandle_ : -1;
+        return renderer ? renderer->modelDxLibHandle_ : Platform::ModelHandle::Invalid();
     }
 
     glm::mat4 ModelPreviewStage::PreviewWorldMatrix() const
@@ -125,28 +125,28 @@ namespace NanamiEngine::Core::MainWindow
     void ModelPreviewStage::FrameCamera()
     {
         const auto renderer = modelRenderer_.lock();
-        if (!renderer || renderer->modelDxLibHandle_ == -1 || !previewObject_)
+        if (!renderer || !renderer->modelDxLibHandle_.IsValid() || !previewObject_)
         {
             camera_ = Module::Component::Editor3DCamera();
             return;
         }
 
-        const int handle = renderer->modelDxLibHandle_;
+        const Platform::ModelHandle handle = renderer->modelDxLibHandle_;
         // NOTE: フレームのローカル→ワールド行列にプレビュー Transform を含めるため、先に行列を設定しておく
-        MV1SetMatrix(handle, LibCore::Dxlib::ToDxMatrix(previewObject_->Transform().GetWorldMatrix()));
+        MV1SetMatrix(handle.AsPrimitive(), LibCore::Dxlib::ToDxMatrix(previewObject_->Transform().GetWorldMatrix()));
 
         glm::vec3 minPos( FLT_MAX);
         glm::vec3 maxPos(-FLT_MAX);
         bool      hasVertex = false;
-        const int frameNum  = MV1GetFrameNum(handle);
+        const int frameNum  = MV1GetFrameNum(handle.AsPrimitive());
         for (int frame = 0; frame < frameNum; ++frame)
         {
-            if (MV1GetFrameVertexNum(handle, frame) <= 0)
+            if (MV1GetFrameVertexNum(handle.AsPrimitive(), frame) <= 0)
                 continue;
 
-            const VECTOR localMin     = MV1GetFrameMinVertexLocalPosition(handle, frame);
-            const VECTOR localMax     = MV1GetFrameMaxVertexLocalPosition(handle, frame);
-            const MATRIX localToWorld = MV1GetFrameLocalWorldMatrix(handle, frame);
+            const VECTOR localMin     = MV1GetFrameMinVertexLocalPosition(handle.AsPrimitive(), frame);
+            const VECTOR localMax     = MV1GetFrameMaxVertexLocalPosition(handle.AsPrimitive(), frame);
+            const MATRIX localToWorld = MV1GetFrameLocalWorldMatrix(handle.AsPrimitive(), frame);
             for (int corner = 0; corner < 8; ++corner)
             {
                 const VECTOR local = VGet(

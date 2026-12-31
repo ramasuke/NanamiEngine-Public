@@ -1,24 +1,24 @@
 ﻿#include "GamePlay_PrefabSpawner.h"
 
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForSeconds/Coroutine_WaitForSeconds.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForTween/Coroutine_WaitForTween.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "Engine/Module/Component/BoneSync/BoneSync.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "../../Core/Network/Rpc/Custom_RpcType.h"
-#include "../Network/GamePlay_NetworkObjectIdOf.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitForSeconds/Coroutine_WaitForSeconds.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitForTween/Coroutine_WaitForTween.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include <Engine/Module/Component/BoneSync/BoneSync.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include "Scripts/GamePlay/Network/GamePlay_NetworkObjectIdOf.h"
 
 namespace GamePlay::Spawn
 {
     namespace
     {
         Coroutine::Task<void> DestroyAfterTimeAsync(
-            std::weak_ptr<GameObject::IGameObject> gameObject,
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> gameObject,
             const float lifeTime_secs)
         {
             co_await Coroutine::WaitForSeconds(lifeTime_secs);
@@ -31,8 +31,8 @@ namespace GamePlay::Spawn
         }
 
         Coroutine::Task<void> FollowAsync(
-            std::weak_ptr<GameObject::IGameObject> gameObject,
-            std::weak_ptr<GameObject::IGameObject> target)
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> gameObject,
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> target)
         {
             while (true)
             {
@@ -47,7 +47,7 @@ namespace GamePlay::Spawn
             }
         }
 
-        glm::vec3 BoneWorldPos(GameObject::IGameObject& owner, const std::string& boneName, const glm::vec3& localOffset)
+        glm::vec3 BoneWorldPos(NanamiEngine::Module::GameObject::IGameObject& owner, const std::string& boneName, const glm::vec3& localOffset)
         {
             const auto boneSync = owner.Components().Catch<NanamiEngine::Module::Component::BoneSync>().lock();
             if (boneSync)
@@ -59,8 +59,8 @@ namespace GamePlay::Spawn
         }
 
         Coroutine::Task<void> FollowBoneAsync(
-            std::weak_ptr<GameObject::IGameObject> gameObject,
-            std::weak_ptr<GameObject::IGameObject> owner,
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> gameObject,
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> owner,
             const std::string boneName,
             const glm::vec3 localOffset)
         {
@@ -78,8 +78,8 @@ namespace GamePlay::Spawn
         }
 
         Coroutine::Task<void> AttachAsync(
-            std::weak_ptr<GameObject::IGameObject> gameObject,
-            std::weak_ptr<GameObject::IGameObject> target)
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> gameObject,
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> target)
         {
             glm::vec3 localPos{};
             {
@@ -108,7 +108,7 @@ namespace GamePlay::Spawn
         }
 
         Coroutine::Task<void> MoveAsync(
-            std::weak_ptr<GameObject::IGameObject> gameObject,
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> gameObject,
             const glm::vec3 targetPos,
             const float moveSpeed,
             const bool destroyOnFinish)
@@ -126,7 +126,7 @@ namespace GamePlay::Spawn
             const auto tween = tweeny::from(startPos)
                 .to(targetPos)
                 .during(static_cast<int>(durationSec * 1000.0f))
-                .via(Tween::Ease(EaseType::Linear));
+                .via(LibCore::Tween::Ease(LibCore::EaseType::Linear));
 
             co_await Coroutine::WaitForTween(transform, tween);
 
@@ -135,12 +135,12 @@ namespace GamePlay::Spawn
         }
     }
 
-    std::weak_ptr<GameObject::IGameObject> SpawnPrefab(
-        Asset::PrefabGameObjectFile& prefab,
+    std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> SpawnPrefab(
+        NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab,
         const glm::vec3& position,
         const float lifeTime_secs)
     {
-        const auto spawned = Scene::GameObject::Instantiate(prefab, position);
+        const auto spawned = NanamiEngine::Scene::GameObject::Instantiate(prefab, position);
 
         if (lifeTime_secs > 0.0f)
             Coroutine::StartCoroutine(DestroyAfterTimeAsync(spawned, lifeTime_secs));
@@ -148,10 +148,10 @@ namespace GamePlay::Spawn
         return spawned;
     }
 
-    std::weak_ptr<GameObject::IGameObject> SpawnAttachedPrefab(
-        Asset::PrefabGameObjectFile& prefab,
+    std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> SpawnAttachedPrefab(
+        NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab,
         const glm::vec3& position,
-        const std::shared_ptr<GameObject::IGameObject>& target,
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& target,
         const float lifeTime_secs)
     {
         const auto spawned = SpawnPrefab(prefab, position, lifeTime_secs);
@@ -161,56 +161,56 @@ namespace GamePlay::Spawn
         return spawned;
     }
 
-    std::weak_ptr<GameObject::IGameObject> SpawnFollowingPrefab(
-        Asset::PrefabGameObjectFile& prefab,
-        const std::shared_ptr<GameObject::IGameObject>& target)
+    std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> SpawnFollowingPrefab(
+        NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab,
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& target)
     {
         if (!target)
             return {};
 
-        const auto spawned = Scene::GameObject::Instantiate(prefab, target->Transform().GetWorldPos());
+        const auto spawned = NanamiEngine::Scene::GameObject::Instantiate(prefab, target->Transform().GetWorldPos());
         Coroutine::StartCoroutine(FollowAsync(spawned, target));
         return spawned;
     }
 
-    std::weak_ptr<GameObject::IGameObject> SpawnBoneFollowingPrefab(
-        Asset::PrefabGameObjectFile& prefab,
-        const std::shared_ptr<GameObject::IGameObject>& owner,
+    std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> SpawnBoneFollowingPrefab(
+        NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab,
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& owner,
         const std::string& boneName,
         const glm::vec3& localOffset)
     {
         if (!owner)
             return {};
 
-        const auto spawned = Scene::GameObject::Instantiate(prefab, BoneWorldPos(*owner, boneName, localOffset));
+        const auto spawned = NanamiEngine::Scene::GameObject::Instantiate(prefab, BoneWorldPos(*owner, boneName, localOffset));
         Coroutine::StartCoroutine(FollowBoneAsync(spawned, owner, boneName, localOffset));
         return spawned;
     }
 
-    std::weak_ptr<GameObject::IGameObject> SpawnMovingPrefab(
-        Asset::PrefabGameObjectFile& prefab,
+    std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> SpawnMovingPrefab(
+        NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab,
         const glm::vec3& spawnPos,
         const glm::quat& rotation,
         const glm::vec3& targetPos,
         const float moveSpeed,
         const bool destroyOnFinish)
     {
-        const auto spawned = Scene::GameObject::Instantiate(prefab, spawnPos, rotation);
+        const auto spawned = NanamiEngine::Scene::GameObject::Instantiate(prefab, spawnPos, rotation);
 
         Coroutine::StartCoroutine(MoveAsync(spawned, targetPos, moveSpeed, destroyOnFinish));
 
         return spawned;
     }
 
-    std::weak_ptr<GameObject::IGameObject> SpawnOrientedPrefab(
-        Asset::PrefabGameObjectFile& prefab,
+    std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> SpawnOrientedPrefab(
+        NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab,
         const glm::vec3& position,
         const std::optional<glm::quat>& rotation,
         const std::optional<float> scale)
     {
         const auto spawned = rotation
-            ? Scene::GameObject::Instantiate(prefab, position, *rotation)
-            : Scene::GameObject::Instantiate(prefab, position);
+            ? NanamiEngine::Scene::GameObject::Instantiate(prefab, position, *rotation)
+            : NanamiEngine::Scene::GameObject::Instantiate(prefab, position);
 
         if (scale)
         {
@@ -220,18 +220,18 @@ namespace GamePlay::Spawn
         return spawned;
     }
 
-    std::weak_ptr<GameObject::IGameObject> SpawnOrientedPrefabSynced(
-        Asset::PrefabGameObjectFile& prefab,
+    std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> SpawnOrientedPrefabSynced(
+        NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab,
         const glm::vec3& position,
         const std::optional<glm::quat>& rotation,
         const std::optional<float> scale,
-        GameObject::IGameObject& sender)
+        NanamiEngine::Module::GameObject::IGameObject& sender)
     {
         const auto spawned = SpawnOrientedPrefab(prefab, position, rotation, scale);
 
         const auto senderId = Network::NetworkObjectIdOf(sender);
-        if (senderId != Core::Network::NetworkObjectId::Invalid())
-            GameCore::Network::SpawnOrientedPrefabRpc::Send(senderId, Core::Network::DeliveryMode::Reliable, prefab.GetGuid(), position, rotation, scale);
+        if (senderId != NanamiEngine::Core::Network::NetworkObjectId::Invalid())
+            GameCore::Network::SpawnOrientedPrefabRpc::Send(senderId, NanamiEngine::Core::Network::DeliveryMode::Reliable, prefab.GetGuid(), position, rotation, scale);
 
         return spawned;
     }

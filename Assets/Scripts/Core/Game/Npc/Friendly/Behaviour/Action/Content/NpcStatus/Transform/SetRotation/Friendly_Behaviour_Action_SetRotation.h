@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../../../../Friendly_Behaviour_ActionBase.h"
-#include "../../../../../../../../../../Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
-#include "../LibCore/cereal/glm/GlmHelper.h"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
+#include "Scripts/Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {

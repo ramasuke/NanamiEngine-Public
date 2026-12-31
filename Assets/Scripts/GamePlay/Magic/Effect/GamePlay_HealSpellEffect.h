@@ -1,11 +1,13 @@
 ﻿#pragma once
-#include "cereal/archives/json.hpp"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../Core/Game/Magic/IMagicSpellEffect.h"
-#include "../../../Core/Game/Magic/MagicSpellEffectFactory.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Core/Game/Magic/IMagicSpellEffect.h"
+#include "Scripts/Core/Game/Magic/MagicSpellEffectFactory.h"
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace GamePlay::Magic
 {
@@ -17,9 +19,9 @@ namespace GamePlay::Magic
         void Execute(const GameCore::Magic::IMagicCaster& caster, const GameCore::Magic::MagicCastTarget& target) const override;
 
     private:
-        [[serialize(0)]] int   amount_ = 30;
+        [[serialize(0)]] GameCore::StatusParameter::Health amount_ = GameCore::StatusParameter::Health(30);
         [[serialize(0)]] float radius_ = 60.0f;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) effectPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) effectPrefab_;
         [[serialize(0)]] float effectLifeTime_secs_ = 2.0f;
 
 #pragma region Serialization Function
@@ -30,7 +32,7 @@ namespace GamePlay::Magic
         void save(Archive& archive, const std::uint32_t version) const
         {
             archive(cereal::base_class<IMagicSpellEffect>(this));
-            archive(CEREAL_NVP(amount_));
+            archive(PRIMITIVE_NVP(amount_));
             archive(CEREAL_NVP(radius_));
             archive(CEREAL_NVP(effectPrefab_));
             archive(CEREAL_NVP(effectLifeTime_secs_));
@@ -40,7 +42,7 @@ namespace GamePlay::Magic
         void load(Archive& archive, const std::uint32_t version)
         {
             archive(cereal::base_class<IMagicSpellEffect>(this));
-            if (version >= 0) archive(CEREAL_NVP(amount_));
+            if (version >= 0) archive(PRIMITIVE_NVP(amount_));
             if (version >= 0) archive(CEREAL_NVP(radius_));
             if (version >= 0) archive(CEREAL_NVP(effectPrefab_));
             if (version >= 0) archive(CEREAL_NVP(effectLifeTime_secs_));

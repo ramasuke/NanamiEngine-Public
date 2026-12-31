@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "rx.hpp"
-#include "../Observable/R4_Observable.h"
+#include <rx.hpp>
+#include "Packages/R4/Core/Observable/R4_Observable.h"
 
 namespace NanamiEngine::R4
 {

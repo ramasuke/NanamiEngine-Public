@@ -1,6 +1,6 @@
 ﻿#include "Friendly_Behaviour_ActionFactory.h"
 
-#include "../../../../../Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
 
 namespace Editor::Npc::Friendly::Behaviour
 {

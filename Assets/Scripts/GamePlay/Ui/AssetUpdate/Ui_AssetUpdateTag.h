@@ -5,20 +5,20 @@
 #include <string>
 #include <vector>
 
-#include "vec3.hpp"
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ImageRenderer/ImageRenderer.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/LifeCycleCallback/Start/IStartable.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/NanamiUI/Button/NanamiUi_Button.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
-#include "../../Sound/UiSoundBank.h"
+#include <glm/vec3.hpp>
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ImageRenderer/ImageRenderer.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/LifeCycleCallback/Start/IStartable.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/NanamiUI/Button/NanamiUi_Button.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
@@ -31,9 +31,9 @@ namespace GamePlay::Ui
 
     [[nodiscard]] std::string FormatAssetUpdateBytes(std::uint64_t bytes);
 
-    class AssetUpdateTagUi final : public Component::ComponentBase,
-                                   public LifeCycleCallback::IStartable,
-                                   public LifeCycleCallback::IUpdatable
+    class AssetUpdateTagUi final : public NanamiEngine::Module::Component::ComponentBase,
+                                   public NanamiEngine::Module::LifeCycleCallback::IStartable,
+                                   public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         // NOTE: 更新があることを知らせ、受け取るか尋ねる
@@ -76,7 +76,7 @@ namespace GamePlay::Ui
         void SetHints(const std::string& confirmLabel, const std::string& cancelLabel);
         void WriteParcel(const AssetUpdateParcel& parcel) const;
         void WriteFailure(const std::string& warning, const std::string& error) const;
-        void PressStamp(const FIELD(NanamiUi::BlendImageRenderer)& stamp);
+        void PressStamp(const FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer)& stamp);
         void HideStamps();
         void ApplyHoofPrints(int litCount);
         void UpdateMotion(float deltaSecs);
@@ -85,40 +85,40 @@ namespace GamePlay::Ui
         void UpdateHoofPops(float deltaSecs);
         void ApplyVeil(float rate) const;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) visualRoot_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) tagRoot_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) veilBlack_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) veil_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) headlineText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) visualRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) tagRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) veilBlack_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) veil_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) headlineText_;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) detailsRoot_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) fileCountText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) sizeText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) versionText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) noteText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) detailsRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) fileCountText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) sizeText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) versionText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) noteText_;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) progressRoot_;
-        [[serialize(0)]] std::vector<FIELD(Component::ImageRenderer)> hoofPrints_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) hoofFilledSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) hoofEmptySprite_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) percentText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) amountText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) waitText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) progressRoot_;
+        [[serialize(0)]] std::vector<FIELD(NanamiEngine::Module::Component::ImageRenderer)> hoofPrints_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) hoofFilledSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) hoofEmptySprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) percentText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) amountText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) waitText_;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) failureRoot_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) warningText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) errorText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) failureRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) warningText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) errorText_;
 
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) receivedStamp_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) undeliveredStamp_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) wrongVersionStamp_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) receivedStamp_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) undeliveredStamp_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) wrongVersionStamp_;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) confirmHint_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) confirmLabel_;
-        [[serialize(0)]] FIELD(NanamiUi::Button) confirmButton_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) cancelHint_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) cancelLabel_;
-        [[serialize(0)]] FIELD(NanamiUi::Button) cancelButton_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) confirmHint_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) confirmLabel_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::Button) confirmButton_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) cancelHint_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) cancelLabel_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::Button) cancelButton_;
 
         [[serialize(0)]] int   veilBlendRate_        = 235;
         [[serialize(0)]] int   veilBlackBlendRate_   = 120;
@@ -131,7 +131,7 @@ namespace GamePlay::Ui
         [[serialize(0)]] float progressFollowRate_   = 6.0f;
         [[serialize(0)]] int   errorLineUnits_       = 34;
         [[serialize(0)]] int   errorMaxLines_        = 3;
-        [[serialize(1)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
         
         [[serialize(2)]] float dropOvershoot_ = 1.4f;
         [[serialize(3)]] std::string offerNoteText_     = "受け取ったあと、ゲームを起動し直します";
@@ -155,7 +155,7 @@ namespace GamePlay::Ui
         int   litHoofCount_      = 0;
         std::vector<LibCore::Tween::TweenPlayer<float>> hoofPopTweens_;
 
-        std::weak_ptr<NanamiUi::BlendImageRenderer> pressingStamp_;
+        std::weak_ptr<NanamiEngine::Module::NanamiUi::BlendImageRenderer> pressingStamp_;
         glm::vec3 stampBaseScale_ = glm::vec3(1.0f);
         
         // NOTE: 押している途中だけ再生中
@@ -169,7 +169,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(visualRoot_));
             archive(CEREAL_NVP(tagRoot_));
             archive(CEREAL_NVP(veilBlack_));
@@ -223,7 +223,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(visualRoot_));
             if (version >= 0) archive(CEREAL_NVP(tagRoot_));
             if (version >= 0) archive(CEREAL_NVP(veilBlack_));

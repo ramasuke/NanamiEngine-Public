@@ -2,9 +2,9 @@
 #include <memory>
 #include <vector>
 
-#include "../Npc_BehaviourNodeBase.h"
-#include "../../../../../Core/Game/Npc/Friendly/Behaviour/TickStatus/Friendly_Behaviour_TickStatus.h"
-#include "../../../../../Core/Game/Npc/Enemy/Behaviour/TickStatus/TickStatus.h"
+#include "Scripts/Editor/BehaviourTree/Window/Node/Npc_BehaviourNodeBase.h"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/TickStatus/Friendly_Behaviour_TickStatus.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/TickStatus/TickStatus.h"
 
 namespace Editor::Npc::Behaviour
 {

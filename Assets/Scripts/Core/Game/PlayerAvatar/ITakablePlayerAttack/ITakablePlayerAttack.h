@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <memory>
 
-#include "../../Damage/Game_Damage_IDamage.h"
+#include "Scripts/Core/Game/Damage/Game_Damage_IDamage.h"
 
 namespace GameCore::PlayerAvatar
 {

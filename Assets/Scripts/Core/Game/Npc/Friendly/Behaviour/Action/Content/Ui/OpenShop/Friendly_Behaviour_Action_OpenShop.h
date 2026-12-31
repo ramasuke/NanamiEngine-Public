@@ -1,11 +1,11 @@
 ﻿#pragma once
-#include "../../../Friendly_Behaviour_ActionBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../../../../../../../Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
-#include "../../../../../../../../../GamePlay/Prop/MerchantStall/Prop_MerchantStall.h"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
+#include "Scripts/GamePlay/Prop/MerchantStall/Prop_MerchantStall.h"
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {
@@ -15,7 +15,7 @@ namespace GameCore::Npc::Friendly::Behaviour::Action
         TickStatus DoTick(const TickContext& context) override;
         void DoDrawGui() override;
 
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) prefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) prefab_;
         [[serialize(0)]] FIELD(GamePlay::Prop::MerchantStall) stall_;
 
     public:

@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "PlayerAvatar_RequestQuestBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "../../../../../../Data/Item/Data_ItemData.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include "Data/Item/Data_ItemData.h"
 
 namespace GameCore::PlayerAvatar::Quest::Request
 {

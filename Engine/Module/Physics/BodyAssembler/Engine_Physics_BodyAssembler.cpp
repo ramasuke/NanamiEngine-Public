@@ -3,22 +3,22 @@
 #include <ranges>
 #include <string>
 
-#include "../../../Core/Application/ApplicationBase.h"
-#include "../../../Core/Application/Time/Time.h"
-#include "../../../Core/Physics/Physics.h"
-#include "../../GameObject/Interface/IGameObject.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Log/NanamiEngine_Module_Log.h"
-#include "../Component/Collider/Engine_Physics_ColliderBodyAccess.h"
-#include "../Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../GroupFilter/Engine_Physics_RigidBodyGroupFilter.h"
-#include "../JoltUtility/Engine_Physics_JoltUtility.h"
-#include "../UserData/Engine_Physics_UserData.h"
-#include "Jolt/Physics/Body/AllowedDOFs.h"
-#include "Jolt/Physics/Body/BodyInterface.h"
-#include "Jolt/Physics/Collision/Shape/RotatedTranslatedShape.h"
-#include "Jolt/Physics/Collision/Shape/StaticCompoundShape.h"
-#include "gtc/quaternion.hpp"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Core/Physics/Physics.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Physics/Component/Collider/Engine_Physics_ColliderBodyAccess.h"
+#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
+#include "Engine/Module/Physics/GroupFilter/Engine_Physics_RigidBodyGroupFilter.h"
+#include "Engine/Module/Physics/JoltUtility/Engine_Physics_JoltUtility.h"
+#include "Engine/Module/Physics/UserData/Engine_Physics_UserData.h"
+#include <Jolt/Physics/Body/AllowedDOFs.h>
+#include <Jolt/Physics/Body/BodyInterface.h>
+#include <Jolt/Physics/Collision/Shape/RotatedTranslatedShape.h>
+#include <Jolt/Physics/Collision/Shape/StaticCompoundShape.h>
+#include <glm/gtc/quaternion.hpp>
 
 namespace NanamiEngine::Module::Physics
 {

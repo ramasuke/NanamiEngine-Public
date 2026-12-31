@@ -15,9 +15,9 @@
 
 #include <Windows.h>
 
-#include "../Configuration/Build/ApplicationConfiguration_Build.h"
-#include "../../../Module/Log/NanamiEngine_Module_Log.h"
-#include "../../../../Packages/AssetUpdater/Manifest/InstalledState.h"
+#include "Engine/Core/Application/Configuration/Build/ApplicationConfiguration_Build.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Packages/AssetUpdater/Manifest/InstalledState.h"
 
 namespace NanamiEngine::Core::Application::Build
 {

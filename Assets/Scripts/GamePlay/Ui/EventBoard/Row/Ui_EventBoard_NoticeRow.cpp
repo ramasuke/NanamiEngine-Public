@@ -1,14 +1,14 @@
 ﻿#include "Ui_EventBoard_NoticeRow.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../Sound/UiSoundBank.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
-    std::shared_ptr<Asset::SpriteFile> FindAnnouncementKindSprite(
-        const std::vector<FIELD(Asset::SpriteFile)>& spritesByKind,
-        const Asset::AnnouncementKind kind)
+    std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile> FindAnnouncementKindSprite(
+        const std::vector<FIELD(NanamiEngine::Module::Asset::SpriteFile)>& spritesByKind,
+        const NanamiEngine::Module::Asset::AnnouncementKind kind)
     {
         const auto index = static_cast<size_t>(kind);
         if (index >= spritesByKind.size())
@@ -22,8 +22,8 @@ namespace GamePlay::Ui
         if (selectButton_ && ticketRenderer_)
             return;
 
-        selectButton_   = RequireComponent<NanamiUi::Button>();
-        ticketRenderer_ = RequireComponent<Component::ImageRenderer>();
+        selectButton_   = RequireComponent<NanamiEngine::Module::NanamiUi::Button>();
+        ticketRenderer_ = RequireComponent<NanamiEngine::Module::Component::ImageRenderer>();
         baseScale_      = Transform().GetLocalScale();
     }
 
@@ -60,7 +60,7 @@ namespace GamePlay::Ui
     void EventBoardNoticeRow::SubscribeOnClickSelectButton(std::function<void()> onClick)
     {
         EnsureComponents();
-        selectButton_->OnClick().Subscribe([onClick](NanamiUi::MouseState)
+        selectButton_->OnClick().Subscribe([onClick](NanamiEngine::Module::NanamiUi::MouseState)
         {
             onClick();
         }).AddTo(this);
@@ -81,23 +81,23 @@ namespace GamePlay::Ui
 
     void EventBoardNoticeRow::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("kindChip_", kindChip_);
-        ImGuiHelper::OnDrawInputField("dateText_", dateText_);
-        ImGuiHelper::OnDrawInputField("titleText_", titleText_);
-        ImGuiHelper::OnDrawInputField("unreadSeal_", unreadSeal_);
-        ImGuiHelper::OnDrawInputField("waxSeal_", waxSeal_);
-        ImGuiHelper::OnDrawInputField("kindChipSprites_", kindChipSprites_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("kindChip_", kindChip_);
+        LibCore::ImGuiHelper::OnDrawInputField("dateText_", dateText_);
+        LibCore::ImGuiHelper::OnDrawInputField("titleText_", titleText_);
+        LibCore::ImGuiHelper::OnDrawInputField("unreadSeal_", unreadSeal_);
+        LibCore::ImGuiHelper::OnDrawInputField("waxSeal_", waxSeal_);
+        LibCore::ImGuiHelper::OnDrawInputField("kindChipSprites_", kindChipSprites_, [this]
         {
             if (ImGui::Button("Add Sprite"))
             {
                 kindChipSprites_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("selectedTicketSprite_", selectedTicketSprite_);
-        ImGuiHelper::OnDrawInputField("unselectedTicketSprite_", unselectedTicketSprite_);
-        ImGuiHelper::OnDrawInputField("hoverSound_", hoverSound_);
-        ImGuiHelper::OnDrawInputField("selectedScale_", selectedScale_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedTicketSprite_", selectedTicketSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedTicketSprite_", unselectedTicketSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("hoverSound_", hoverSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedScale_", selectedScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

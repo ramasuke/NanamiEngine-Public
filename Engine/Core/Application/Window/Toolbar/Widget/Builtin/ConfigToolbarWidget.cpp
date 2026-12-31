@@ -2,18 +2,18 @@
 
 #include <string>
 
-#include "ImGuiHelper.h"
-#include "../EditorToolbarWidgetRegistry.h"
-#include "../../../../ApplicationBase.h"
-#include "../../../../Configuration/ApplicationConfiguration.h"
-#include "../../../../Configuration/AutoMcp/ApplicationConfiguration_AutoMcp.h"
-#include "../../../../Configuration/CodeEditor/ApplicationConfiguration_CodeEditor.h"
-#include "../../../../Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
-#include "../../../../Configuration/GameWindow/ApplicationConfiguration_GameWindow.h"
-#include "../../../../Configuration/Network/ApplicationConfiguration_Network.h"
-#include "../../../../Configuration/Physics/ApplicationConfiguration_Physics.h"
-#include "../../../../../../Module/Exception/Engine_Module_Exception.h"
-#include "../../../../../../Module/Log/NanamiEngine_Module_Log.h"
+#include <imgui.h>
+#include "Engine/Core/Application/Window/Toolbar/Widget/EditorToolbarWidgetRegistry.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
+#include "Engine/Core/Application/Configuration/AutoMcp/ApplicationConfiguration_AutoMcp.h"
+#include "Engine/Core/Application/Configuration/CodeEditor/ApplicationConfiguration_CodeEditor.h"
+#include "Engine/Core/Application/Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
+#include "Engine/Core/Application/Configuration/GameWindow/ApplicationConfiguration_GameWindow.h"
+#include "Engine/Core/Application/Configuration/Network/ApplicationConfiguration_Network.h"
+#include "Engine/Core/Application/Configuration/Physics/ApplicationConfiguration_Physics.h"
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Core::Toolbar
 {

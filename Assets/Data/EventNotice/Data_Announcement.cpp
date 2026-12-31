@@ -1,7 +1,7 @@
 ﻿#include "Data_Announcement.h"
 
 #include "Data_EventNotice.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {

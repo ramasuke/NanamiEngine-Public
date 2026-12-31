@@ -1,11 +1,11 @@
 ﻿#pragma once
 #include <cstdint>
 
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "../TickStatus/Friendly_Behaviour_TickStatus.h"
-#include "../cereal/include/cereal/cereal.hpp"
-#include "../cereal/include/cereal/types/polymorphic.hpp"
-#include "TickContext/Friendly_Behaviour_TickContext.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/TickStatus/Friendly_Behaviour_TickStatus.h"
+#include <cereal/cereal.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/TickContext/Friendly_Behaviour_TickContext.h"
 
 namespace GameCore
 {

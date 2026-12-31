@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../../Base/Main_GameSceneBase.h"
-#include "Context/TitleSceneContext.h"
+#include "Scripts/Core/Game/Scene/Main/Base/Main_GameSceneBase.h"
+#include "Scripts/Core/Game/Scene/Main/Content/Title/Context/TitleSceneContext.h"
 
 namespace GameCore::Scene::Main
 {

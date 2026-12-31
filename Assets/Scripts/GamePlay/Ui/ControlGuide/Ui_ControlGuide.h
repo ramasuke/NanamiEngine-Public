@@ -5,26 +5,26 @@
 #include <string>
 #include <string_view>
 #include <vector>
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 
 namespace GamePlay::Ui
 {
     class ControlGuideRow;
 
     // NOTE: 操作ガイドの表示
-    class ControlGuide final : public Component::ComponentBase
+    class ControlGuide final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         struct RowRequest
         {
             bool isShown  = false;
             bool isUsable = false;
-            std::shared_ptr<Asset::SpriteFile> glyph;
+            std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile> glyph;
             std::string_view label;
         };
 
@@ -36,7 +36,7 @@ namespace GamePlay::Ui
     private:
         struct RowState
         {
-            std::shared_ptr<Asset::SpriteFile> glyph;
+            std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile> glyph;
             std::string label;
             LibCore::Tween::TweenPlayer<float> visibility;
             LibCore::Tween::TweenPlayer<float> usableRate;
@@ -51,8 +51,8 @@ namespace GamePlay::Ui
         void AnimateRow(RowState& row, const RowRequest& request, bool isFocused, float deltaTime) const;
         void PresentRow(ControlGuideRow& view, RowState& row, const RowRequest& request, bool isCleared) const;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) rows_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) rowPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) rows_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) rowPrefab_;
 
         [[serialize(0)]] float slideDistance_px_ = 14.0f;
         [[serialize(0)]] float guideFadeDuration_secs_ = 0.3f;

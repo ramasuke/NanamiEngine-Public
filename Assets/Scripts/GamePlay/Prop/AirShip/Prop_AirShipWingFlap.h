@@ -1,13 +1,13 @@
 ﻿#pragma once
-#include "gtc/quaternion.hpp"
-#include "Engine/Module/Component/ComponentBase.h"
+#include <glm/gtc/quaternion.hpp>
+#include <Engine/Module/Component/ComponentBase.h>
 
 namespace GamePlay::Prop
 {
     // NOTE: 翼帆を開始時のローカル回転から rotateAxis_ まわりに sin で羽ばたかせる。モデル原点が蝶番
-    class AirShipWingFlap final : public Component::ComponentBase,
-                                  public LifeCycleCallback::IAwakable,
-                                  public LifeCycleCallback::IUpdatable
+    class AirShipWingFlap final : public NanamiEngine::Module::Component::ComponentBase,
+                                  public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                                  public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void SetFlapping    (const bool  isFlapping) { isFlapping_ = isFlapping; }

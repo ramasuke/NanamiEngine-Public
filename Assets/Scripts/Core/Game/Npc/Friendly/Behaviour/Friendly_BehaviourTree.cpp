@@ -2,20 +2,20 @@
 
 #include <fstream>
 
-#include "Engine/Module/Gui/Graph/Editor/GraphEditorHost.h"
-#include "Engine/Module/Serialization/Engine_Module_Serialization.h"
-#include "Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "../../../../../Editor/BehaviourTree/Window/Node/Entry/Npc_BehaviourEntryNode.h"
-#include "../../../../../Editor/BehaviourTree/Window/Graph/BehaviourTreeGraphDelegate.h"
-#include "../cereal/include/cereal/archives/json.hpp"
-#include "../cereal/include/cereal/types/vector.hpp"
+#include <Engine/Module/Gui/Graph/Editor/GraphEditorHost.h>
+#include <Engine/Module/Serialization/Engine_Module_Serialization.h>
+#include <Engine/LibCore/BlackBoard/Group/ParameterGroup.h>
+#include "Scripts/Editor/BehaviourTree/Window/Node/Entry/Npc_BehaviourEntryNode.h"
+#include "Scripts/Editor/BehaviourTree/Window/Graph/BehaviourTreeGraphDelegate.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/types/vector.hpp>
 
 namespace GameCore::Npc::Friendly
 {
     BehaviourTree::BehaviourTree(std::string filePath)
         : filePath_  (std::move(filePath))
         , entryNode_ (std::make_unique<Editor::Npc::Behaviour::EntryNode>())
-        , parameters_(std::make_unique<BlackBoard::ParameterGroup       >())
+        , parameters_(std::make_unique<NanamiEngine::Module::BlackBoard::ParameterGroup       >())
     {
         NanamiEngine::Module::Serialization::LoadJsonFileIfExists(filePath_, [this](cereal::JSONInputArchive& archive)
         {
@@ -36,7 +36,7 @@ namespace GameCore::Npc::Friendly
 
     void BehaviourTree::Tick(
         const std::string& npcName,
-        const std::weak_ptr<GameObject::IGameObject>& ownGameObject,
+        const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& ownGameObject,
         const std::weak_ptr<GamePlay::Ui::BillBoardNpcChatIcon>& ownChatIcon,
         bool& isChatting) const
     {

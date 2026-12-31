@@ -5,16 +5,16 @@
 #include <cmath>
 #include <limits>
 
-#include "DxLib.h"
-#include "../../../Brain/CinemachineCameraBrain.h"
-#include "../ILockOnCameraTarget.h"
-#include "../IVirtualCameraTarget.h"
-#include "../../../../../Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../../../Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "../../../../../Engine/Module/Physics/Component/Collider/Engine_Physics_ICollider.h"
-#include "../../../../../Engine/Module/Physics/RaycastHit/Engine_Physics_RaycastHit.h"
-#include "../../../../../Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
-#include "../../../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <DxLib.h>
+#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/ILockOnCameraTarget.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/IVirtualCameraTarget.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Physics/Engine_Physics_Physics.h"
+#include "Engine/Module/Physics/Component/Collider/Engine_Physics_ICollider.h"
+#include "Engine/Module/Physics/RaycastHit/Engine_Physics_RaycastHit.h"
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace
 {
@@ -36,15 +36,15 @@ namespace
 
 namespace NanamiEngine::CineMachine::Behaviour
 {
-    void LockOnCameraBehaviour::SetFollowTarget(const std::shared_ptr<GameObject::IGameObject>& followTarget)
+    void LockOnCameraBehaviour::SetFollowTarget(const std::shared_ptr<Module::GameObject::IGameObject>& followTarget)
     {
         followTarget_ = followTarget;
         RequireComponent<VirtualCameraFollowBehaviour>()->SetTarget(followTarget);
         RequireComponent<VirtualCameraLookAtBehaviour>()->SetTarget(followTarget);
     }
 
-    void LockOnCameraBehaviour::SetLockOnTarget(const std::shared_ptr<GameObject::IGameObject>& lockOnTarget,
-                                                const std::shared_ptr<GameObject::IGameObject>& aim)
+    void LockOnCameraBehaviour::SetLockOnTarget(const std::shared_ptr<Module::GameObject::IGameObject>& lockOnTarget,
+                                                const std::shared_ptr<Module::GameObject::IGameObject>& aim)
     {
         lockOnTarget_ = lockOnTarget;
         lockOnAim_ = aim;
@@ -72,7 +72,7 @@ namespace NanamiEngine::CineMachine::Behaviour
         UpdateFraming(lockOnTarget);
     }
 
-    void LockOnCameraBehaviour::UpdateFraming(const std::shared_ptr<GameObject::IGameObject>& lockOnTarget)
+    void LockOnCameraBehaviour::UpdateFraming(const std::shared_ptr<Module::GameObject::IGameObject>& lockOnTarget)
     {
         const auto followTarget = followTarget_.get();
         if (!followTarget)
@@ -178,17 +178,17 @@ namespace NanamiEngine::CineMachine::Behaviour
 
     void LockOnCameraBehaviour::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("isImmediateApply_", isImmediateApply_);
-        ImGuiHelper::OnDrawInputField("pitchAngle_deg_", pitchAngle_deg_);
-        ImGuiHelper::OnDrawInputField("minDistance_", minDistance_);
-        ImGuiHelper::OnDrawInputField("maxDistance_", maxDistance_);
-        ImGuiHelper::OnDrawInputField("framingMargin_", framingMargin_);
-        ImGuiHelper::OnDrawInputField("fallbackBoundsRadius_", fallbackBoundsRadius_);
-        ImGuiHelper::OnDrawInputField("collisionBuffer_", collisionBuffer_);
-        ImGuiHelper::OnDrawInputField("collisionRadius_", collisionRadius_);
-        ImGuiHelper::OnDrawInputField("followTarget_", followTarget_);
-        ImGuiHelper::OnDrawInputField("follow_", follow_);
-        ImGuiHelper::OnDrawInputField("lookAt_", lookAt_);
+        LibCore::ImGuiHelper::OnDrawInputField("isImmediateApply_", isImmediateApply_);
+        LibCore::ImGuiHelper::OnDrawInputField("pitchAngle_deg_", pitchAngle_deg_);
+        LibCore::ImGuiHelper::OnDrawInputField("minDistance_", minDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxDistance_", maxDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("framingMargin_", framingMargin_);
+        LibCore::ImGuiHelper::OnDrawInputField("fallbackBoundsRadius_", fallbackBoundsRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("collisionBuffer_", collisionBuffer_);
+        LibCore::ImGuiHelper::OnDrawInputField("collisionRadius_", collisionRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("followTarget_", followTarget_);
+        LibCore::ImGuiHelper::OnDrawInputField("follow_", follow_);
+        LibCore::ImGuiHelper::OnDrawInputField("lookAt_", lookAt_);
     }
 }
 

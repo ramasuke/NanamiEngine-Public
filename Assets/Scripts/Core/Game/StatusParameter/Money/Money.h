@@ -1,30 +1,20 @@
 ﻿#pragma once
 #include <cstdint>
 
-#include "../cereal/include/cereal/cereal.hpp"
+#include <auto_unit/marker.h>
+#include <cereal/cereal.hpp>
 
 namespace GameCore::StatusParameter
 {
     // NOTE: 値オブジェクト
     struct Money final
     {
-        explicit Money(int value = 0);
-
-        [[nodiscard]] int Value() const { return value_; }
-
-        Money  operator+ (const Money& other) const { return Money(value_ + other.value_); }
-        Money  operator- (const Money& other) const { return Money(value_ - other.value_); }
-        Money& operator+=(const Money& other) { value_ += other.value_; return *this; }
-        Money& operator-=(const Money& other) { value_ -= other.value_; return *this; }
-        auto operator<=>(const Money&) const = default;
+        // NOTE: Money 同士の割り算は、何個買えるかの整数割りになる
+        AUTO_UNIT_OF(Money, int, Additive | Scalable | Comparable)
 
         void OnDrawGui();
 
-    private:
-        [[serialize(0)]] int value_;
-
 #pragma region Serialization Function
-    public:
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const {
             archive(CEREAL_NVP(value_));

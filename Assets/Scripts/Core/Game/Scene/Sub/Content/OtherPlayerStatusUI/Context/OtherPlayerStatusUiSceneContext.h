@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../../../Context/Sub_SceneContextBase.h"
+#include "Scripts/Core/Game/Scene/Sub/Context/Sub_SceneContextBase.h"
 
 namespace GameCore::Scene::Sub
 {

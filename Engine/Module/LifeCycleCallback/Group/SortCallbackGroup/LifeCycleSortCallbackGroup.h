@@ -8,9 +8,9 @@
 #include <typeinfo>
 #include <unordered_map>
 #include <vector>
-#include "../LifeCycle_CallbackableType.h"
-#include "../../../SafeExecute/Engine_Module_SafeExecute.h"
-#include "../../../Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/LifeCycleCallback/Group/LifeCycle_CallbackableType.h"
+#include "Engine/Module/SafeExecute/Engine_Module_SafeExecute.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Core::Application
 {

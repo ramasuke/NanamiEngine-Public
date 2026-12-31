@@ -1,7 +1,7 @@
 ﻿#include "Enemy_Behaviour_Action_ConditionArriveDuration.h"
 
-#include "../../../../../../Status/EnemyStatus.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Npc/Enemy/Status/EnemyStatus.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -17,7 +17,7 @@ namespace GameCore::Npc::Enemy::Behaviour
     
     void Action::ConditionArriveDuration::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("arriveDuration_secs_", arriveDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("arriveDuration_secs_", arriveDuration_secs_);
     }
 }
 

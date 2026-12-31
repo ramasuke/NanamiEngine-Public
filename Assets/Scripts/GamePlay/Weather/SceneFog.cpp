@@ -1,7 +1,7 @@
 ﻿#include "SceneFog.h"
 
-#include "Engine/Core/Platform/Render/Environment.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Platform/Render/Environment.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Weather
 {
@@ -17,7 +17,7 @@ namespace GamePlay::Weather
 
     void SceneFog::OnDestroy()
     {
-        Platform::Render::Environment::SetFogEnabled(false);
+        NanamiEngine::Platform::Render::Environment::SetFogEnabled(false);
     }
 
     void SceneFog::Apply() const
@@ -26,16 +26,16 @@ namespace GamePlay::Weather
         if (drivenExternally_)
             return;
 
-        Platform::Render::Environment::SetFogEnabled(true);
-        Platform::Render::Environment::SetFogColor(fogColor_);
-        Platform::Render::Environment::SetFogStartEnd(fogStart_, fogEnd_);
+        NanamiEngine::Platform::Render::Environment::SetFogEnabled(true);
+        NanamiEngine::Platform::Render::Environment::SetFogColor(fogColor_);
+        NanamiEngine::Platform::Render::Environment::SetFogStartEnd(fogStart_, fogEnd_);
     }
 
     void SceneFog::OnDrawGui()
     {
         fogColor_.DrawColorEdit("fogColor_");
-        ImGuiHelper::OnDrawInputField("fogStart_", fogStart_);
-        ImGuiHelper::OnDrawInputField("fogEnd_", fogEnd_);
+        LibCore::ImGuiHelper::OnDrawInputField("fogStart_", fogStart_);
+        LibCore::ImGuiHelper::OnDrawInputField("fogEnd_", fogEnd_);
     }
 }
 

@@ -4,12 +4,12 @@
 #include <string>
 #include <vector>
 
-#include "cereal/cereal.hpp"
-#include "cereal/types/memory.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "cereal/types/vector.hpp"
+#include <cereal/cereal.hpp>
+#include <cereal/types/memory.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <cereal/types/vector.hpp>
 #include "Reward_RewardContext.h"
-#include "../Condition/Condition_ICondition.h"
+#include "Scripts/Core/Game/Condition/Condition_ICondition.h"
 
 namespace GameCore::PlayerAvatar
 {

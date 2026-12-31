@@ -1,6 +1,6 @@
 ﻿#include "UiFlow_UiInputReader.h"
 
-#include "../Screen/UiFlow_UiScreen.h"
+#include "Packages/UiFlow/Screen/UiFlow_UiScreen.h"
 #include "Engine/Core/Application/Time/Time.h"
 
 namespace NanamiEngine::UiFlow

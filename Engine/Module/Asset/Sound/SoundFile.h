@@ -1,10 +1,11 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../AssetBase.h"
-#include "../Factory/AssetFactory.h"
-#include "../cereal/include/cereal/types/polymorphic.hpp"
-#include "vec3.hpp"
+#include "Engine/Module/Asset/AssetBase.h"
+#include "Engine/Module/Asset/Factory/AssetFactory.h"
+#include <cereal/types/polymorphic.hpp>
+#include <glm/vec3.hpp>
 #include "Engine/Module/Audio/AudioVolume.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -17,7 +18,7 @@ namespace NanamiEngine::Module::Asset
         SoundFile& operator=(const SoundFile&) = delete;
         void OnEnableAsset() override;
         [[nodiscard]] const Guid& GetGuid       () const override { return guid_;         }
-        [[nodiscard]] int         GetDxLibHandle() const          { return dxLibHandle_;  }
+        [[nodiscard]] Platform::SoundHandle GetDxLibHandle() const          { return dxLibHandle_;  }
         [[nodiscard]] std::string GetContentPath() const override;
 
         // NOTE: バックグラウンドで再生する。loop でループ、restart で再生中でも頭から
@@ -41,7 +42,7 @@ namespace NanamiEngine::Module::Asset
 
         std::string contentPath_;
         Guid guid_;
-        int dxLibHandle_ = -1;
+        Platform::SoundHandle dxLibHandle_ = Platform::SoundHandle::Invalid();
 
         int volume_ = 0;
         // NOTE: 倍率を掛ける前の、最後に指定された素の音量。実行時のみ

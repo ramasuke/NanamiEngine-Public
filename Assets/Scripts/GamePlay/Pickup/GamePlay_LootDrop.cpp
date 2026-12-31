@@ -5,10 +5,10 @@
 #include <numbers>
 #include <random>
 
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../Data/Drop/Data_DropTable.h"
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Data/Drop/Data_DropTable.h"
 #include "GamePlay_ItemPickup.h"
 #include "GamePlay_MoneyPickup.h"
 
@@ -28,17 +28,17 @@ namespace GamePlay::Pickup
         }
 
         // NOTE: total を count 枚のコインに分け、origin から周りへ飛び散らせる。枚数は total 枚を超えない
-        void DropMoney(Asset::PrefabGameObjectFile& prefab,
+        void DropMoney(NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab,
                        const GameCore::StatusParameter::Money total,
                        const int count,
                        const glm::vec3& origin)
         {
-            if (total.Value() <= 0)
+            if (total.AsPrimitive() <= 0)
                 return;
 
-            const int   coinCount = std::clamp(count, 1, total.Value());
-            const int   baseValue = total.Value() / coinCount;
-            const int   remainder = total.Value() % coinCount;
+            const int   coinCount = std::clamp(count, 1, total.AsPrimitive());
+            const int   baseValue = total.AsPrimitive() / coinCount;
+            const int   remainder = total.AsPrimitive() % coinCount;
             const float step      = 2.0f * std::numbers::pi_v<float> / static_cast<float>(coinCount);
 
             // NOTE: 円周を等分した向きへ少しずつずらして散らす。固まって落ちないように
@@ -48,7 +48,7 @@ namespace GamePlay::Pickup
 
             for (int i = 0; i < coinCount; ++i)
             {
-                const auto coin = Scene::GameObject::Instantiate(prefab, origin).lock();
+                const auto coin = NanamiEngine::Scene::GameObject::Instantiate(prefab, origin).lock();
                 if (!coin)
                     continue;
 
@@ -63,7 +63,7 @@ namespace GamePlay::Pickup
         }
     }
 
-    void DropLoot(const Asset::DropTable& table, const glm::vec3& origin)
+    void DropLoot(const NanamiEngine::Module::Asset::DropTable& table, const glm::vec3& origin)
     {
         if (const auto moneyPrefab = table.MoneyPickupPrefab())
             DropMoney(*moneyPrefab, table.TotalMoney(), table.MoneyPickupCount(), origin);
@@ -76,7 +76,7 @@ namespace GamePlay::Pickup
         }
     }
 
-    void DropItem(const std::shared_ptr<Asset::ItemData>& item, const int count, const glm::vec3& origin)
+    void DropItem(const std::shared_ptr<NanamiEngine::Module::Asset::ItemData>& item, const int count, const glm::vec3& origin)
     {
         if (!item || count <= 0)
             return;
@@ -85,7 +85,7 @@ namespace GamePlay::Pickup
         if (!prefab)
             return;
 
-        const auto pickupObject = Scene::GameObject::Instantiate(*prefab, origin).lock();
+        const auto pickupObject = NanamiEngine::Scene::GameObject::Instantiate(*prefab, origin).lock();
         if (!pickupObject)
             return;
 

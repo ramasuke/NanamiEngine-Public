@@ -8,9 +8,10 @@
 #include <vector>
 
 #define GLM_ENABLE_EXPERIMENTAL
-#include "glm.hpp"
-#include "gtc/quaternion.hpp"
-#include "../../../Module/Guid/Guid.h"
+#include <glm/glm.hpp>
+#include <glm/gtc/quaternion.hpp>
+#include "Engine/Module/Guid/Guid.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Scene
 {
@@ -88,7 +89,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
         // NOTE: 指定したアニメ元が Sync で反映済みで、ロードも終わっているか。モデル自身のクリップなら反映済みかだけを見る
         [[nodiscard]] static bool  IsSlotSourceReady(const MainWindow::AnimationPreviewSlot& slot);
         // NOTE: クリップ一覧を引く DxLib ハンドル。準備できていなければ -1
-        [[nodiscard]] static int   SlotClipSourceHandle(const MainWindow::AnimationPreviewSlot& slot, int modelHandle);
+        [[nodiscard]] static Platform::ModelHandle SlotClipSourceHandle(const MainWindow::AnimationPreviewSlot& slot, Platform::ModelHandle modelHandle);
         static void SelectSlotClip(MainWindow::AnimationPreviewSlot& slot, int clipIndex);
         [[nodiscard]] static bool  IsSlotAttached(const MainWindow::AnimationPreviewSlot& slot);
         [[nodiscard]] static int   SlotClipIndex (const MainWindow::AnimationPreviewSlot& slot);

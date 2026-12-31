@@ -1,14 +1,14 @@
 ﻿#pragma once
-#include "../IDestructibleObject.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "../../../../Data/Drop/Data_DropTable.h"
-#include "../../../Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/GamePlay/Prop/IDestructibleObject.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include "Data/Drop/Data_DropTable.h"
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
 
 namespace GamePlay::Prop
 {
-    class DestructibleObject final : public Component::ComponentBase,
+    class DestructibleObject final : public NanamiEngine::Module::Component::ComponentBase,
                                      public IDestructibleObject
     {
     public:
@@ -21,10 +21,10 @@ namespace GamePlay::Prop
 
         const static GameCore::StatusParameter::Health MIN_HEALTH;
         [[serialize(0)]] GameCore::StatusParameter::Health currentHealth_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) onDamageParticle_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) destroyParticle_;
-        [[serialize(1)]] FIELD(GameObject::IGameObject) particlePos_;
-        [[serialize(4)]] FIELD(Asset::DropTable) dropTable_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) onDamageParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) destroyParticle_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) particlePos_;
+        [[serialize(4)]] FIELD(NanamiEngine::Module::Asset::DropTable) dropTable_;
         // NOTE: 破棄はフレーム末なので、同じフレームの2発目で二重に壊れないようにする
         bool isBroken_ = false;
 

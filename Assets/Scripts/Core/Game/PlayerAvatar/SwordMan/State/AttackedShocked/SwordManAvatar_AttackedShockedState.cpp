@@ -1,6 +1,6 @@
 ﻿#include "SwordManAvatar_AttackedShockedState.h"
 
-#include "../../../Input/PlayerAvatarInput_void.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 void GameCore::PlayerAvatar::SwordMan::State::AttackedShockedState::DoEnter()
 {

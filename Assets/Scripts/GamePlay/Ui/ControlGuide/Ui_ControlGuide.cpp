@@ -5,12 +5,12 @@
 #include <numbers>
 
 #include "Ui_ControlGuideRow.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/ComponentGroup/ComponentGroup.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -54,7 +54,7 @@ namespace GamePlay::Ui
         // NOTE: 生成順を行の添字として使うので、生成に失敗した行も詰めずに残す
         for (std::size_t i = 0; i < count; ++i)
         {
-            const auto rowObject = Scene::GameObject::Instantiate(*rowPrefab_.get(), rowsObject).lock();
+            const auto rowObject = NanamiEngine::Scene::GameObject::Instantiate(*rowPrefab_.get(), rowsObject).lock();
             rowViews_.push_back(rowObject ? rowObject->Components().Catch<ControlGuideRow>() : std::weak_ptr<ControlGuideRow>{});
         }
         rowStates_.assign(count, RowState{});
@@ -74,7 +74,7 @@ namespace GamePlay::Ui
         const std::optional<std::size_t> focusedRow,
         const bool isFocusCleared)
     {
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         ControlGuideFade(guideFade_, isShown, deltaTime);
         focusElapsed_secs_ = focusedRow ? focusElapsed_secs_ + deltaTime : 0.0f;
 
@@ -196,21 +196,21 @@ namespace GamePlay::Ui
     {
         ImGui::Text("guideAlpha_: %.2f", guideFade_.Value());
 
-        ImGuiHelper::OnDrawInputField("rows_", rows_);
-        ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
-        ImGuiHelper::OnDrawInputField("slideDistance_px_", slideDistance_px_);
-        ImGuiHelper::OnDrawInputField("guideFadeDuration_secs_", guideFadeDuration_secs_);
-        ImGuiHelper::OnDrawInputField("rowFadeDuration_secs_", rowFadeDuration_secs_);
-        ImGuiHelper::OnDrawInputField("pulseDuration_secs_", pulseDuration_secs_);
-        ImGuiHelper::OnDrawInputField("accentGlowMaxAlpha_", accentGlowMaxAlpha_);
-        ImGuiHelper::OnDrawInputField("glyphFlashMaxAlpha_", glyphFlashMaxAlpha_);
-        ImGuiHelper::OnDrawInputField("dimAlpha_", dimAlpha_);
-        ImGuiHelper::OnDrawInputField("labelShadowAlphaRate_", labelShadowAlphaRate_);
-        ImGuiHelper::OnDrawInputField("focusFadeDuration_secs_", focusFadeDuration_secs_);
-        ImGuiHelper::OnDrawInputField("focusPulsePeriod_secs_", focusPulsePeriod_secs_);
-        ImGuiHelper::OnDrawInputField("focusArrowSwing_px_", focusArrowSwing_px_);
-        ImGuiHelper::OnDrawInputField("focusGlyphFlashMaxAlpha_", focusGlyphFlashMaxAlpha_);
-        ImGuiHelper::OnDrawInputField("unfocusedDimRate_", unfocusedDimRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("rows_", rows_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("slideDistance_px_", slideDistance_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("guideFadeDuration_secs_", guideFadeDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowFadeDuration_secs_", rowFadeDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("pulseDuration_secs_", pulseDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("accentGlowMaxAlpha_", accentGlowMaxAlpha_);
+        LibCore::ImGuiHelper::OnDrawInputField("glyphFlashMaxAlpha_", glyphFlashMaxAlpha_);
+        LibCore::ImGuiHelper::OnDrawInputField("dimAlpha_", dimAlpha_);
+        LibCore::ImGuiHelper::OnDrawInputField("labelShadowAlphaRate_", labelShadowAlphaRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("focusFadeDuration_secs_", focusFadeDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("focusPulsePeriod_secs_", focusPulsePeriod_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("focusArrowSwing_px_", focusArrowSwing_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("focusGlyphFlashMaxAlpha_", focusGlyphFlashMaxAlpha_);
+        LibCore::ImGuiHelper::OnDrawInputField("unfocusedDimRate_", unfocusedDimRate_);
     }
 }
 

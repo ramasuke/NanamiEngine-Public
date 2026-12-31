@@ -3,7 +3,7 @@
 #if NANAMI_DEBUG_SHEET_ENABLED
 #include <format>
 
-#include "../../Ui/Navigation/Ui_NavigationMemory.h"
+#include "Scripts/GamePlay/Ui/Navigation/Ui_NavigationMemory.h"
 
 namespace GamePlay::Debug
 {

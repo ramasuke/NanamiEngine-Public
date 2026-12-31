@@ -2,9 +2,9 @@
 
 #include <vector>
 
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../../../Libs/LibCore/DxLib/DxMath.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/LibCore/DxLib/DxMath.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -66,21 +66,21 @@ namespace NanamiEngine::Module::Component
     bool QuadRenderer::HasCustomShader() const
     {
         return vsFile_ && psFile_
-            && vsFile_->GetVsHandle() != -1
-            && psFile_->GetPsHandle() != -1;
+            && vsFile_->GetVsHandle().IsValid()
+            && psFile_->GetPsHandle().IsValid();
     }
 
-    int QuadRenderer::GetOrCreateShaderConstantBufferHandle()
+    Platform::ConstantBufferHandle QuadRenderer::GetOrCreateShaderConstantBufferHandle()
     {
         if (!HasCustomShader())
-            return -1;
+            return Platform::ConstantBufferHandle::Invalid();
 
-        if (cbHandle_ == -1)
+        if (!cbHandle_.IsValid())
         {
             // WARNING: 非同期読み込みのまま作ると GetBuffer/Set で完了待ちに入って固まるので、同期で作る
             const int useASyncLoad = GetUseASyncLoadFlag();
             SetUseASyncLoadFlag(FALSE);
-            cbHandle_ = CreateShaderConstantBuffer(CUSTOM_SHADER_CB_SIZE);
+            cbHandle_ = Platform::ConstantBufferHandle(CreateShaderConstantBuffer(CUSTOM_SHADER_CB_SIZE));
             SetUseASyncLoadFlag(useASyncLoad);
         }
 
@@ -95,14 +95,14 @@ namespace NanamiEngine::Module::Component
         const MATRIX worldMat = LibCore::Dxlib::ToDxMatrix(Transform().GetWorldMatrix());
         SetTransformToWorld(&worldMat);
 
-        const int cbHandle = GetOrCreateShaderConstantBufferHandle();
+        const Platform::ConstantBufferHandle cbHandle = GetOrCreateShaderConstantBufferHandle();
 
-        SetUseVertexShader(vsFile_->GetVsHandle());
-        SetUsePixelShader (psFile_->GetPsHandle());
-        if (cbHandle != -1)
+        SetUseVertexShader(vsFile_->GetVsHandle().AsPrimitive());
+        SetUsePixelShader (psFile_->GetPsHandle().AsPrimitive());
+        if (cbHandle.IsValid())
         {
-            SetShaderConstantBuffer(cbHandle, DX_SHADERTYPE_VERTEX, CUSTOM_SHADER_CB_SLOT);
-            SetShaderConstantBuffer(cbHandle, DX_SHADERTYPE_PIXEL,  CUSTOM_SHADER_CB_SLOT);
+            SetShaderConstantBuffer(cbHandle.AsPrimitive(), DX_SHADERTYPE_VERTEX, CUSTOM_SHADER_CB_SLOT);
+            SetShaderConstantBuffer(cbHandle.AsPrimitive(), DX_SHADERTYPE_PIXEL,  CUSTOM_SHADER_CB_SLOT);
         }
 
         SetDrawBlendMode (DX_BLENDMODE_ALPHA, 255);
@@ -120,30 +120,30 @@ namespace NanamiEngine::Module::Component
 
     void QuadRenderer::OnDestroy()
     {
-        if (cbHandle_ != -1)
+        if (cbHandle_.IsValid())
         {
-            DeleteShaderConstantBuffer(cbHandle_);
-            cbHandle_ = -1;
+            DeleteShaderConstantBuffer(cbHandle_.AsPrimitive());
+            cbHandle_ = Platform::ConstantBufferHandle::Invalid();
         }
     }
 
     void QuadRenderer::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("width_",       width_);
-        ImGuiHelper::OnDrawInputField("height_",      height_);
-        ImGuiHelper::OnDrawInputField("doubleSided_", doubleSided_);
-        ImGuiHelper::OnDrawInputField("vsFile_",      vsFile_);
-        ImGuiHelper::OnDrawInputField("psFile_",      psFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("width_",       width_);
+        LibCore::ImGuiHelper::OnDrawInputField("height_",      height_);
+        LibCore::ImGuiHelper::OnDrawInputField("doubleSided_", doubleSided_);
+        LibCore::ImGuiHelper::OnDrawInputField("vsFile_",      vsFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("psFile_",      psFile_);
         if (ImGui::Button("OnUpdateShaderConstantBuffer"))
         {
-            if (cbHandle_ != -1)
+            if (cbHandle_.IsValid())
             {
-                DeleteShaderConstantBuffer(cbHandle_);
-                cbHandle_ = -1;
+                DeleteShaderConstantBuffer(cbHandle_.AsPrimitive());
+                cbHandle_ = Platform::ConstantBufferHandle::Invalid();
             }
             GetOrCreateShaderConstantBufferHandle();
         }
-        ImGui::Text("cbHandle_: %d  (slot b%d)", cbHandle_, CUSTOM_SHADER_CB_SLOT);
+        ImGui::Text("cbHandle_: %d  (slot b%d)", cbHandle_.AsPrimitive(), CUSTOM_SHADER_CB_SLOT);
     }
 }
 

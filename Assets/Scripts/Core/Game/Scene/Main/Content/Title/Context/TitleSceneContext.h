@@ -1,14 +1,14 @@
 #pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Scene/SceneFile.h"
-#include "../../../Context/Main_SceneContextBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Scene/SceneFile.h>
+#include "Scripts/Core/Game/Scene/Main/Context/Main_SceneContextBase.h"
 
 namespace GameCore::Scene
 {
     class TitleSceneContext final : public SceneContextBase
     {
     public:
-        std::shared_ptr<Asset::SceneFile> SceneFile() { return titleSceneFile_.get(); }
+        std::shared_ptr<NanamiEngine::Module::Asset::SceneFile> SceneFile() { return titleSceneFile_.get(); }
         
     private:
         [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SceneFile) titleSceneFile_;

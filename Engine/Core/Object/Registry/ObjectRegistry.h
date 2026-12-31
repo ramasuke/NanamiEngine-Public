@@ -3,7 +3,7 @@
 #include "Engine/Core/Api/NanamiModule.h"
 #include <memory>
 #include <unordered_map>
-#include "../../../Module/Guid/Guid.h"
+#include "Engine/Module/Guid/Guid.h"
 
 namespace NanamiEngine::Module::Object
 {

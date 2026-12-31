@@ -2,23 +2,23 @@
 
 #include <algorithm>
 #include <cmath>
-#include "gtc/quaternion.hpp"
+#include <glm/gtc/quaternion.hpp>
 #include "WindZone.h"
-#include "../Prop/Tumbleweed/GamePlay_Tumbleweed.h"
-#include "../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "Engine/Core/Platform/Render/Camera.h"
-#include "Engine/Core/Platform/Render/Environment.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Prop/Tumbleweed/GamePlay_Tumbleweed.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Configuration/ApplicationConfiguration.h>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include <Engine/Core/Platform/Render/Camera.h>
+#include <Engine/Core/Platform/Render/Environment.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Weather
 {
@@ -92,7 +92,7 @@ namespace GamePlay::Weather
         if (!IsEnable())
             return;
 
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         UpdateCycle    (deltaTime);
         UpdateIntensity(deltaTime);
 
@@ -116,12 +116,12 @@ namespace GamePlay::Weather
 
         // NOTE: OnFixedUpdate でのプレイヤーの移動が水平速度を上書きした後なので、ここで足した分は必ず残る
         const glm::vec3 direction  = GetWindDirection();
-        const float     deltaTime  = Time::FixedDeltaTime();
+        const float     deltaTime  = NanamiEngine::Time::FixedDeltaTime();
         const float     targetSpeed = pushSpeed_ * intensity_;
         for (const auto& target : targets_)
         {
             const auto rigidBody = target.rigidBody.lock();
-            if (!rigidBody || rigidBody->MotionType() != Physics::MotionType::Dynamic)
+            if (!rigidBody || rigidBody->MotionType() != NanamiEngine::Module::Physics::MotionType::Dynamic)
                 continue;
 
             const float along   = glm::dot(rigidBody->LinearVelocity(), direction);
@@ -191,7 +191,7 @@ namespace GamePlay::Weather
 
         targets_.clear();
         NanamiEngine::Core::Application::ApplicationBase::GameWindow()->MainScene().ForEachGameObject(
-            [this, &ownedPlayers, &otherPlayers](const std::shared_ptr<GameObject::IGameObject>& gameObject)
+            [this, &ownedPlayers, &otherPlayers](const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
             {
                 auto rigidBody = gameObject->Components().Catch<NanamiEngine::Module::Component::RigidBody>().lock();
                 if (!rigidBody)
@@ -217,20 +217,20 @@ namespace GamePlay::Weather
     {
         if (intensity_ <= 0.0f)
         {
-            Platform::Render::Environment::SetFogEnabled(false);
+            NanamiEngine::Platform::Render::Environment::SetFogEnabled(false);
             return;
         }
 
-        Platform::Render::Environment::SetFogEnabled(true);
-        Platform::Render::Environment::SetFogColor(stormFogColor_);
-        Platform::Render::Environment::SetFogStartEnd(
+        NanamiEngine::Platform::Render::Environment::SetFogEnabled(true);
+        NanamiEngine::Platform::Render::Environment::SetFogColor(stormFogColor_);
+        NanamiEngine::Platform::Render::Environment::SetFogStartEnd(
             Lerp(clearFogStart_, stormFogStart_, intensity_),
             Lerp(clearFogEnd_,   stormFogEnd_,   intensity_));
     }
 
     void Sandstorm::ApplyLight() const
     {
-        Platform::Render::Environment::SetLightDiffuseColor(Lerp(clearLightColor_, stormLightColor_.ToVec3(), intensity_));
+        NanamiEngine::Platform::Render::Environment::SetLightDiffuseColor(Lerp(clearLightColor_, stormLightColor_.ToVec3(), intensity_));
     }
 
     void Sandstorm::ApplyShake() const
@@ -238,7 +238,7 @@ namespace GamePlay::Weather
         if (intensity_ <= 0.0f || maxSustainShake_ <= 0.0f)
             return;
 
-        CineMachine::Behaviour::ShakeCameraBehaviour::SustainShakeMainCamera(intensity_ * maxSustainShake_);
+        NanamiEngine::CineMachine::Behaviour::ShakeCameraBehaviour::SustainShakeMainCamera(intensity_ * maxSustainShake_);
     }
 
     void Sandstorm::ApplyParticles()
@@ -251,7 +251,7 @@ namespace GamePlay::Weather
         {
             const glm::vec3 direction = GetWindDirection();
             const float     yaw       = std::atan2(direction.x, direction.z) + glm::radians(particleYawOffsetDeg_);
-            sandParticle_->Transform().SetWorldPos(Platform::Render::Camera::Position());
+            sandParticle_->Transform().SetWorldPos(NanamiEngine::Platform::Render::Camera::Position());
             sandParticle_->Transform().SetWorldRot(glm::angleAxis(yaw, glm::vec3(0.0f, 1.0f, 0.0f)));
         }
 
@@ -275,8 +275,8 @@ namespace GamePlay::Weather
 
     void Sandstorm::RestoreClear() const
     {
-        Platform::Render::Environment::SetFogEnabled(false);
-        Platform::Render::Environment::SetLightDiffuseColor(clearLightColor_);
+        NanamiEngine::Platform::Render::Environment::SetFogEnabled(false);
+        NanamiEngine::Platform::Render::Environment::SetLightDiffuseColor(clearLightColor_);
     }
 
     float Sandstorm::RandomRange(const float min, const float max)
@@ -286,28 +286,28 @@ namespace GamePlay::Weather
 
     void Sandstorm::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("sandParticle_",   sandParticle_  );
-        ImGuiHelper::OnDrawInputField("calmMin_secs_",   calmMin_secs_  );
-        ImGuiHelper::OnDrawInputField("calmMax_secs_",   calmMax_secs_  );
-        ImGuiHelper::OnDrawInputField("stormMin_secs_",  stormMin_secs_ );
-        ImGuiHelper::OnDrawInputField("stormMax_secs_",  stormMax_secs_ );
-        ImGuiHelper::OnDrawInputField("blend_secs_",     blend_secs_    );
-        ImGuiHelper::OnDrawInputField("firstCalm_secs_", firstCalm_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("sandParticle_",   sandParticle_  );
+        LibCore::ImGuiHelper::OnDrawInputField("calmMin_secs_",   calmMin_secs_  );
+        LibCore::ImGuiHelper::OnDrawInputField("calmMax_secs_",   calmMax_secs_  );
+        LibCore::ImGuiHelper::OnDrawInputField("stormMin_secs_",  stormMin_secs_ );
+        LibCore::ImGuiHelper::OnDrawInputField("stormMax_secs_",  stormMax_secs_ );
+        LibCore::ImGuiHelper::OnDrawInputField("blend_secs_",     blend_secs_    );
+        LibCore::ImGuiHelper::OnDrawInputField("firstCalm_secs_", firstCalm_secs_);
         stormFogColor_.DrawColorEdit("stormFogColor_");
-        ImGuiHelper::OnDrawInputField("stormFogStart_",  stormFogStart_ );
-        ImGuiHelper::OnDrawInputField("stormFogEnd_",    stormFogEnd_   );
-        ImGuiHelper::OnDrawInputField("clearFogStart_",  clearFogStart_ );
-        ImGuiHelper::OnDrawInputField("clearFogEnd_",    clearFogEnd_   );
+        LibCore::ImGuiHelper::OnDrawInputField("stormFogStart_",  stormFogStart_ );
+        LibCore::ImGuiHelper::OnDrawInputField("stormFogEnd_",    stormFogEnd_   );
+        LibCore::ImGuiHelper::OnDrawInputField("clearFogStart_",  clearFogStart_ );
+        LibCore::ImGuiHelper::OnDrawInputField("clearFogEnd_",    clearFogEnd_   );
         stormLightColor_.DrawColorEdit("stormLightColor_");
-        ImGuiHelper::OnDrawInputField("maxSustainShake_",       maxSustainShake_      );
-        ImGuiHelper::OnDrawInputField("particlePlayThreshold_", particlePlayThreshold_);
-        ImGuiHelper::OnDrawInputField("particleYawOffsetDeg_",  particleYawOffsetDeg_ );
-        ImGuiHelper::OnDrawInputField("pushSpeed_",        pushSpeed_       );
-        ImGuiHelper::OnDrawInputField("pushAcceleration_", pushAcceleration_);
-        ImGuiHelper::OnDrawInputField("playerPushSpeed_",  playerPushSpeed_ );
-        ImGuiHelper::OnDrawInputField("rescan_secs_",      rescan_secs_     );
-        ImGuiHelper::OnDrawInputField("summonBlend_secs_", summonBlend_secs_);
-        ImGuiHelper::OnDrawInputField("summonedMax_secs_", summonedMax_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxSustainShake_",       maxSustainShake_      );
+        LibCore::ImGuiHelper::OnDrawInputField("particlePlayThreshold_", particlePlayThreshold_);
+        LibCore::ImGuiHelper::OnDrawInputField("particleYawOffsetDeg_",  particleYawOffsetDeg_ );
+        LibCore::ImGuiHelper::OnDrawInputField("pushSpeed_",        pushSpeed_       );
+        LibCore::ImGuiHelper::OnDrawInputField("pushAcceleration_", pushAcceleration_);
+        LibCore::ImGuiHelper::OnDrawInputField("playerPushSpeed_",  playerPushSpeed_ );
+        LibCore::ImGuiHelper::OnDrawInputField("rescan_secs_",      rescan_secs_     );
+        LibCore::ImGuiHelper::OnDrawInputField("summonBlend_secs_", summonBlend_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("summonedMax_secs_", summonedMax_secs_);
 
         ImGui::Separator();
         ImGui::Text("intensity_: %.3f -> %.3f  (next %.1f s, %zu bodies)%s",

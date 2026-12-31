@@ -1,11 +1,11 @@
 ﻿#include "Engine_Physics_BoxCollider.h"
 
-#include "../../../../3DRender/Shapes/Shapes.h"
-#include "../../../../GameObject/Transform/Transform.h"
-#include "../../../JoltUtility/Engine_Physics_JoltUtility.h"
-#include "../../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/3DRender/Shapes/Shapes.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Physics/JoltUtility/Engine_Physics_JoltUtility.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-void Component::BoxCollider::OnDrawGui()
+void NanamiEngine::Module::Component::BoxCollider::OnDrawGui()
 {
     ImGui::Checkbox("isTrigger_", &isSensor_);
     glm::vec3 size = size_;
@@ -24,13 +24,13 @@ void Component::BoxCollider::OnDrawGui()
         offsetRotation_ = offsetRot;
     }
 
-    int layerIndex = Physics::ToIndex(layer_);
-    if (ImGui::Combo("Layer", &layerIndex, Physics::PhysicsLayers::Names(), Physics::PhysicsLayers::Count()))
-        SetLayer(Physics::PhysicsLayers::ToLayer(layerIndex));
+    int layerIndex = NanamiEngine::Module::Physics::ToIndex(layer_);
+    if (ImGui::Combo("Layer", &layerIndex, NanamiEngine::Module::Physics::PhysicsLayers::Names(), NanamiEngine::Module::Physics::PhysicsLayers::Count()))
+        SetLayer(NanamiEngine::Module::Physics::PhysicsLayers::ToLayer(layerIndex));
     OnDebugDraw();
 }
 
-void Component::BoxCollider::OnDebugDraw() const
+void NanamiEngine::Module::Component::BoxCollider::OnDebugDraw() const
 {
     const glm::vec3 worldPos  = Transform().GetWorldPos() + Transform().GetWorldRot() * offset_ * Transform().GetWorldScale();
     const glm::quat offsetRot = glm::quat(glm::radians(offsetRotation_));
@@ -53,16 +53,16 @@ void Component::BoxCollider::OnDebugDraw() const
         v = worldPos + worldRot * v;
     }
 
-    Render3D::Shapes::DrawCube3DFromVertices(localVertices, DebugDrawColor(GetColor(0,200,0)));
+    NanamiEngine::Module::Render3D::Shapes::DrawCube3DFromVertices(localVertices, DebugDrawColor(GetColor(0,200,0)));
 }
 
-JPH::RefConst<JPH::Shape> Component::BoxCollider::CreateColliderShape() const
+JPH::RefConst<JPH::Shape> NanamiEngine::Module::Component::BoxCollider::CreateColliderShape() const
 {
     const auto transformScale = Transform().GetWorldScale();
     const auto colliderScale = size_ * transformScale * 0.5f;
     const auto colliderShapeScale = JPH::Vec3(colliderScale.x, colliderScale.y, colliderScale.z);
     
-    return Physics::CreateBoxShape(colliderShapeScale);
+    return NanamiEngine::Module::Physics::CreateBoxShape(colliderShapeScale);
 }
 
 #pragma region SerializationMacro

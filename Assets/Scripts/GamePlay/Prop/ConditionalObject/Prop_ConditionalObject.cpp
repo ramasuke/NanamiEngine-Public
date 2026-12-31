@@ -1,13 +1,13 @@
 ﻿#include "Prop_ConditionalObject.h"
 
-#include "../../../Core/Game/Condition/Condition_Clock.h"
-#include "../../../Core/Game/Decoration/Decoration_DecorationCollection.h"
-#include "../../../Core/Game/Condition/Condition_ConditionList.h"
-#include "../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
-#include "../../../Core/Game/Story/Story_StoryProgress.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Condition/Condition_Clock.h"
+#include "Scripts/Core/Game/Decoration/Decoration_DecorationCollection.h"
+#include "Scripts/Core/Game/Condition/Condition_ConditionList.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Prop
 {
@@ -48,7 +48,7 @@ namespace GamePlay::Prop
         const auto spawned = spawned_.lock();
         if (isShown && !spawned && prefab_)
         {
-            if (const auto shown = Scene::GameObject::Instantiate(*prefab_.get(), Entity().lock()).lock())
+            if (const auto shown = NanamiEngine::Scene::GameObject::Instantiate(*prefab_.get(), Entity().lock()).lock())
             {
                 shown->Transform().SetLocalPos(glm::vec3(0.0f));
                 shown->Transform().SetLocalRot(glm::quat(1.0f, 0.0f, 0.0f, 0.0f));
@@ -65,8 +65,8 @@ namespace GamePlay::Prop
     void ConditionalObject::OnDrawGui()
     {
         GameCore::Condition::ConditionList::DrawListGui("conditions_", conditions_);
-        ImGuiHelper::OnDrawInputField("target_", target_);
-        ImGuiHelper::OnDrawInputField("prefab_", prefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("target_", target_);
+        LibCore::ImGuiHelper::OnDrawInputField("prefab_", prefab_);
     }
 }
 

@@ -1,7 +1,7 @@
 ﻿#include "BossEnemyBase.h"
 
-#include "../../../../../GamePlay/Ui/BossHealthGauge/Ui_BossHealthGaugePresenter.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Ui/BossHealthGauge/Ui_BossHealthGaugePresenter.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc
 {
@@ -20,7 +20,7 @@ namespace GameCore::Npc
     void BossEnemyBase::BasedOnDrawgui()
     {
         EnemyBase::BasedOnDrawgui();
-        ImGuiHelper::OnDrawInputField("bossName_", bossName_);
+        LibCore::ImGuiHelper::OnDrawInputField("bossName_", bossName_);
     }
 }
 

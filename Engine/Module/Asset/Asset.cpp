@@ -1,6 +1,6 @@
 ﻿#include "Asset.h"
 
-#include "DxLib.h"
+#include <DxLib.h>
 
 namespace NanamiEngine::Module::Asset
 {

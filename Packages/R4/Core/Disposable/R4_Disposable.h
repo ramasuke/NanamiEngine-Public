@@ -3,8 +3,8 @@
 #include <concepts>
 #include <functional>
 
-#include "rx.hpp"
-#include "../CancellationToken/R4_CancellationToken.h"
+#include <rx.hpp>
+#include "Packages/R4/Core/CancellationToken/R4_CancellationToken.h"
 
 namespace NanamiEngine::R4
 {

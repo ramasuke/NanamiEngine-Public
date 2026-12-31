@@ -4,8 +4,8 @@
 #include <string>
 #include <unordered_map>
 
-#include "../../../Libs/Singleton/LibCore_SingletonBase.h"
-#include "../../Core/Network/Packet/NetworkSystem_Packet.h"
+#include "Engine/LibCore/Singleton/LibCore_SingletonBase.h"
+#include "Engine/Core/Network/Packet/NetworkSystem_Packet.h"
 
 namespace NanamiEngine::Module::Network
 {

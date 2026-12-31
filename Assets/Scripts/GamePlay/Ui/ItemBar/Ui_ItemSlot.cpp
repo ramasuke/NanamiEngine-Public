@@ -1,8 +1,8 @@
 ﻿#include "Ui_ItemSlot.h"
 
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -16,7 +16,7 @@ namespace GamePlay::Ui
             contentBaseScale_ = content_->Transform().GetLocalScale();
     }
 
-    void ItemSlot::SetContent(const std::weak_ptr<Asset::SpriteFile>& icon, const std::string& countText)
+    void ItemSlot::SetContent(const std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>& icon, const std::string& countText)
     {
         CatchParts();
 
@@ -50,14 +50,14 @@ namespace GamePlay::Ui
 
     void ItemSlot::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("content_", content_);
-        ImGuiHelper::OnDrawInputField("backing_", backing_);
-        ImGuiHelper::OnDrawInputField("icon_", icon_);
-        ImGuiHelper::OnDrawInputField("frame_", frame_);
-        ImGuiHelper::OnDrawInputField("selectedFrame_", selectedFrame_);
-        ImGuiHelper::OnDrawInputField("selectGlow_", selectGlow_);
-        ImGuiHelper::OnDrawInputField("countPill_", countPill_);
-        ImGuiHelper::OnDrawInputField("countText_", countText_);
+        LibCore::ImGuiHelper::OnDrawInputField("content_", content_);
+        LibCore::ImGuiHelper::OnDrawInputField("backing_", backing_);
+        LibCore::ImGuiHelper::OnDrawInputField("icon_", icon_);
+        LibCore::ImGuiHelper::OnDrawInputField("frame_", frame_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedFrame_", selectedFrame_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectGlow_", selectGlow_);
+        LibCore::ImGuiHelper::OnDrawInputField("countPill_", countPill_);
+        LibCore::ImGuiHelper::OnDrawInputField("countText_", countText_);
         countColor_.OnDrawGui();
         countSelectedColor_.OnDrawGui();
     }

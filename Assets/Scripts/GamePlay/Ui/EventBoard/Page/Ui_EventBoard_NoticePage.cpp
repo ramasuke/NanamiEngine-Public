@@ -1,6 +1,6 @@
 ﻿#include "Ui_EventBoard_NoticePage.h"
 
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -53,25 +53,25 @@ namespace GamePlay::Ui
 
     void EventBoardNoticePage::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
-        ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
-        ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
-        ImGuiHelper::OnDrawInputField("maxVisibleRows_", maxVisibleRows_);
-        ImGuiHelper::OnDrawInputField("moreAboveMark_", moreAboveMark_);
-        ImGuiHelper::OnDrawInputField("moreBelowMark_", moreBelowMark_);
-        ImGuiHelper::OnDrawInputField("detailRoot_", detailRoot_);
-        ImGuiHelper::OnDrawInputField("detailKindHanko_", detailKindHanko_);
-        ImGuiHelper::OnDrawInputField("detailDateText_", detailDateText_);
-        ImGuiHelper::OnDrawInputField("detailTitleText_", detailTitleText_);
-        ImGuiHelper::OnDrawInputField("detailBodyLines_", detailBodyLines_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxVisibleRows_", maxVisibleRows_);
+        LibCore::ImGuiHelper::OnDrawInputField("moreAboveMark_", moreAboveMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("moreBelowMark_", moreBelowMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailRoot_", detailRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailKindHanko_", detailKindHanko_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailDateText_", detailDateText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailTitleText_", detailTitleText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailBodyLines_", detailBodyLines_, [this]
         {
             if (ImGui::Button("Add Line"))
             {
                 detailBodyLines_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("emptyText_", emptyText_);
-        ImGuiHelper::OnDrawInputField("kindHankoSprites_", kindHankoSprites_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("emptyText_", emptyText_);
+        LibCore::ImGuiHelper::OnDrawInputField("kindHankoSprites_", kindHankoSprites_, [this]
         {
             if (ImGui::Button("Add Sprite"))
             {

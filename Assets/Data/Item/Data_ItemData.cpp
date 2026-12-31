@@ -1,7 +1,7 @@
 ﻿#include "Data_ItemData.h"
 
-#include "../../Scripts/Core/Game/PlayerAvatar/Item/Effect/ItemEffectFactory.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/Effect/ItemEffectFactory.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {

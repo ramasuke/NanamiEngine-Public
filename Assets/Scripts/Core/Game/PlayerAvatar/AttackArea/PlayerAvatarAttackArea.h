@@ -1,13 +1,13 @@
 ﻿#pragma once
-#include "../../../../GamePlay/AttackArea/AttackArea.h"
-#include "../ITakablePlayerAttack/ITakablePlayerAttack.h"
+#include "Scripts/GamePlay/AttackArea/AttackArea.h"
+#include "Scripts/Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
 
 namespace GameCore::PlayerAvatar
 {
     class PlayerAttackArea final : public GamePlay::AttackArea<ITakablePlayerAttack>
     {
         void DoAttack(AttackTarget attackTarget, std::unique_ptr<IDamage> context) override;
-        void OnRemoteOwnedTarget(AttackTarget& attackTarget, GameObject::IGameObject& fromObject, Damage::PhysicsPower damagePower) override;
+        void OnRemoteOwnedTarget(AttackTarget& attackTarget, NanamiEngine::Module::GameObject::IGameObject& fromObject, Damage::PhysicsPower damagePower) override;
     };
 }
 

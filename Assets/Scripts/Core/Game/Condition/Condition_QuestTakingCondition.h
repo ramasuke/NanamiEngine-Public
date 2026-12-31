@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Condition_ICondition.h"
-#include "cereal/types/polymorphic.hpp"
-#include "../PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
+#include <cereal/types/polymorphic.hpp>
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
 
 namespace GameCore::Condition
 {

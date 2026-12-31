@@ -1,7 +1,7 @@
 ﻿#include "HlslPsFile.h"
 #include <DxLib.h>
-#include "../../Log/NanamiEngine_Module_Log.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -12,28 +12,28 @@ namespace NanamiEngine::Module::Asset
 
     HlslPsFile::~HlslPsFile()
     {
-        if (psHandle_ == -1)
+        if (!psHandle_.IsValid())
             return;
 
-        DeleteShader(psHandle_);
+        DeleteShader(psHandle_.AsPrimitive());
     }
 
     void HlslPsFile::OnEnableAsset()
     {
-        psHandle_ = LoadPixelShader(contentPath_.c_str());
-        if (psHandle_ == -1)
+        psHandle_ = Platform::PixelShaderHandle(LoadPixelShader(contentPath_.c_str()));
+        if (!psHandle_.IsValid())
             LogError("HlslPsFile: ピクセルシェーダーの読み込みに失敗しました: " + contentPath_);
     }
 
     const Guid& HlslPsFile::GetGuid       () const { return guid_; }
-    int         HlslPsFile::GetPsHandle    () const { return psHandle_; }
+    Platform::PixelShaderHandle HlslPsFile::GetPsHandle    () const { return psHandle_; }
     std::string HlslPsFile::GetContentPath () const { return contentPath_; }
 
     void HlslPsFile::OnDrawGui()
     {
         LibCore::ImGuiHelper::OnDrawInputField("contentPath_", contentPath_);
         LibCore::ImGuiHelper::OnDrawInputField("guid_",        guid_);
-        LibCore::ImGuiHelper::OnDrawInputField("psHandle_",    psHandle_);
+        ImGui::Text("psHandle_: %d", psHandle_.AsPrimitive());
     }
 }
 

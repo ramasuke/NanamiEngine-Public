@@ -2,9 +2,9 @@
 
 #include <algorithm>
 
-#include "../../../../../../../../PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../../../AttackArea/Enemy_AttackArea.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/Npc/Enemy/AttackArea/Enemy_AttackArea.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -21,8 +21,8 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::IsTargetInAttackArea::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("attackAreaName_", attackAreaName_);
-        ImGuiHelper::OnDrawInputField("isInner_", isInner_);
+        LibCore::ImGuiHelper::OnDrawInputField("attackAreaName_", attackAreaName_);
+        LibCore::ImGuiHelper::OnDrawInputField("isInner_", isInner_);
     }
 }
 

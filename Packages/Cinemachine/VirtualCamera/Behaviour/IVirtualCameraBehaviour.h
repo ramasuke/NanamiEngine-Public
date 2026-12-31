@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../glm/fwd.hpp"
+#include <glm/fwd.hpp>
 
 namespace NanamiEngine::CineMachine
 {

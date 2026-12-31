@@ -2,9 +2,9 @@
 
 #include <optional>
 
-#include "../../../../../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -19,7 +19,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         {
             const std::optional<Guid> bgmGuid = bgm_ ? std::optional<Guid>(bgm_->GetGuid()) : std::nullopt;
             GameCore::Network::FadeBgmRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, bgmGuid, fadeOut_secs_, fadeIn_secs_);
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, bgmGuid, fadeOut_secs_, fadeIn_secs_);
         }
 
         return TickStatus::Success;
@@ -27,9 +27,9 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::FadeBGM::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("bgm_", bgm_);
-        ImGuiHelper::OnDrawInputField("fadeOut_secs_", fadeOut_secs_);
-        ImGuiHelper::OnDrawInputField("fadeIn_secs_", fadeIn_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("bgm_", bgm_);
+        LibCore::ImGuiHelper::OnDrawInputField("fadeOut_secs_", fadeOut_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("fadeIn_secs_", fadeIn_secs_);
     }
 }
 

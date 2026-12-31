@@ -1,12 +1,12 @@
 ﻿#include "EnetUDPNetworkSystem.h"
 
-#include "../../Module/Exception/Engine_Module_Exception.h"
-#include "../../Module/GameObject/PrefabGameObject/PrefabGameObject.h"
-#include "../../Module/Log/NanamiEngine_Module_Log.h"
-#include "../../Module/Network/Engine_Network_PacketLog.h"
-#include "../Application/ApplicationBase.h"
-#include "../Application/Configuration/Network/ApplicationConfiguration_Network.h"
-#include "Packet/Codec/Packet_Codec.h"
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
+#include "Engine/Module/GameObject/PrefabGameObject/PrefabGameObject.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Network/Engine_Network_PacketLog.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Configuration/Network/ApplicationConfiguration_Network.h"
+#include "Engine/Core/Network/Packet/Codec/Packet_Codec.h"
 
 namespace NanamiEngine::Core::Network
 {

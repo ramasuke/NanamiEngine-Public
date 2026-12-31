@@ -3,28 +3,28 @@
 #include <memory>
 #include <vector>
 
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ImageRenderer/ImageRenderer.h"
-#include "Engine/Module/LifeCycleCallback/Awake/IAwakable.h"
-#include "Engine/Module/NanamiUI/Button/NanamiUi_Button.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "../Model/NoticeBoardModel.h"
-#include "../../../Sound/UiSoundBank.h"
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ImageRenderer/ImageRenderer.h>
+#include <Engine/Module/LifeCycleCallback/Awake/IAwakable.h>
+#include <Engine/Module/NanamiUI/Button/NanamiUi_Button.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include "Scripts/GamePlay/Ui/EventBoard/Model/NoticeBoardModel.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: 種類ごとの札や角印の絵を AnnouncementKind の順に並べたものから引く。足りなければ nullptr
-    [[nodiscard]] std::shared_ptr<Asset::SpriteFile> FindAnnouncementKindSprite(
-        const std::vector<FIELD(Asset::SpriteFile)>& spritesByKind,
-        Asset::AnnouncementKind kind);
+    [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile> FindAnnouncementKindSprite(
+        const std::vector<FIELD(NanamiEngine::Module::Asset::SpriteFile)>& spritesByKind,
+        NanamiEngine::Module::Asset::AnnouncementKind kind);
 
     // NOTE: 掲示板に貼ったお知らせの札1枚。行は表示窓の分だけ作って使い回すので、中身は Bind のたびに差し替える
-    class EventBoardNoticeRow final : public Component::ComponentBase,
-                                      public LifeCycleCallback::IAwakable
+    class EventBoardNoticeRow final : public NanamiEngine::Module::Component::ComponentBase,
+                                      public NanamiEngine::Module::LifeCycleCallback::IAwakable
     {
     public:
         void Bind(const NoticeBoardEntry& entry);
@@ -37,20 +37,20 @@ namespace GamePlay::Ui
         void EnsureComponents();
         void RefreshAppearance() const;
 
-        FIELD(NanamiUi::Button) selectButton_;
-        FIELD(Component::ImageRenderer) ticketRenderer_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) kindChip_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) dateText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) titleText_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) unreadSeal_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) waxSeal_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) selectedTicketSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) unselectedTicketSprite_;
+        FIELD(NanamiEngine::Module::NanamiUi::Button) selectButton_;
+        FIELD(NanamiEngine::Module::Component::ImageRenderer) ticketRenderer_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) kindChip_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) dateText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) titleText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) unreadSeal_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) waxSeal_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) selectedTicketSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) unselectedTicketSprite_;
         // NOTE: AnnouncementKind の順
-        [[serialize(0)]] std::vector<FIELD(Asset::SpriteFile)> kindChipSprites_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) hoverSound_;
+        [[serialize(0)]] std::vector<FIELD(NanamiEngine::Module::Asset::SpriteFile)> kindChipSprites_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) hoverSound_;
         [[serialize(0)]] float selectedScale_ = 1.05f;
-        [[serialize(1)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
 
         glm::vec3 baseScale_ = glm::vec3(1.0f);
         bool isHighlighted_ = false;
@@ -63,7 +63,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(kindChip_));
             archive(CEREAL_NVP(dateText_));
             archive(CEREAL_NVP(titleText_));
@@ -80,7 +80,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(kindChip_));
             if (version >= 0) archive(CEREAL_NVP(dateText_));
             if (version >= 0) archive(CEREAL_NVP(titleText_));

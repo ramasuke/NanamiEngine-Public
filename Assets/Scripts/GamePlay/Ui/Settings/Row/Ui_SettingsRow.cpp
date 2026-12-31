@@ -1,6 +1,6 @@
 ﻿#include "Ui_SettingsRow.h"
 
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -14,7 +14,7 @@ namespace GamePlay::Ui
 
     void SettingsRowUi::SetSelected(const bool isSelected)
     {
-        const Color32 color = isSelected ? selectedColor_ : unselectedColor_;
+        const NanamiEngine::Color32 color = isSelected ? selectedColor_ : unselectedColor_;
         if (const auto text = labelText_.get())
             text->SetTextColor(color);
         if (const auto text = valueText_.get())
@@ -29,13 +29,13 @@ namespace GamePlay::Ui
 
     void SettingsRowUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("labelText_", labelText_);
-        ImGuiHelper::OnDrawInputField("valueText_", valueText_);
-        ImGuiHelper::OnDrawInputField("band_", band_);
-        ImGuiHelper::OnDrawInputField("leftArrow_", leftArrow_);
-        ImGuiHelper::OnDrawInputField("rightArrow_", rightArrow_);
-        ImGuiHelper::OnDrawInputField("selectedColor_", selectedColor_);
-        ImGuiHelper::OnDrawInputField("unselectedColor_", unselectedColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("labelText_", labelText_);
+        LibCore::ImGuiHelper::OnDrawInputField("valueText_", valueText_);
+        LibCore::ImGuiHelper::OnDrawInputField("band_", band_);
+        LibCore::ImGuiHelper::OnDrawInputField("leftArrow_", leftArrow_);
+        LibCore::ImGuiHelper::OnDrawInputField("rightArrow_", rightArrow_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedColor_", selectedColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedColor_", unselectedColor_);
     }
 }
 

@@ -2,9 +2,9 @@
 
 #include <filesystem>
 
-#include "../MainProgression/MainProgression.h"
-#include "Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h"
-#include "Engine/Module/LocalPrefs/Editor/Engine_Module_LocalPrefs_Editor_ToolBar.h"
+#include "Scripts/Core/Game/MainProgression/MainProgression.h"
+#include <Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h>
+#include <Engine/Module/LocalPrefs/Editor/Engine_Module_LocalPrefs_Editor_ToolBar.h>
 
 namespace GameCore::Story
 {

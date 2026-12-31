@@ -1,7 +1,7 @@
 ﻿#include "UI_SampleTitleLogo.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -15,7 +15,7 @@ namespace GamePlay::Ui
             Entity().lock()->SetEnable(false);
         }
         
-        titleLogoDuring_secs_ += Time::DeltaTime();
+        titleLogoDuring_secs_ += NanamiEngine::Time::DeltaTime();
     }
 
     void SampleTitleLogo::OnDrawGui()
@@ -24,8 +24,8 @@ namespace GamePlay::Ui
         {
             Entity().lock()->SetEnable(!IsEnable());
         }
-        ImGuiHelper::OnDrawInputField("titleLogoDuration_secs_", titleLogoDuration_secs_);
-        ImGuiHelper::OnDrawInputField("titleLogoDuring_secs_", titleLogoDuring_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("titleLogoDuration_secs_", titleLogoDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("titleLogoDuring_secs_", titleLogoDuring_secs_);
     }
 }
 

@@ -3,16 +3,16 @@
 #include <coroutine>
 #include <tuple>
 
-#include "../Engine_Coroutine_ITickableWaitable.h"
-#include "../TweenClock/Coroutine_TweenClock.h"
-#include "../../../../Module/GameObject/Transform/Transform.h"
-#include "../../../../Module/Log/NanamiEngine_Module_Log.h"
-#include "../../../../Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../../../Application/ApplicationBase.h"
-#include "../../../Application/Window/Main/Game/GameWindow.h"
-#include "../../Scheduler/CoroutineScheduler.h"
-#include "../glm/gtx/quaternion.hpp"
-#include "../tweeny/Tweeny/tween.h"
+#include "Engine/Core/Coroutine/Awaitable/Engine_Coroutine_ITickableWaitable.h"
+#include "Engine/Core/Coroutine/Awaitable/TweenClock/Coroutine_TweenClock.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Core/Coroutine/Scheduler/CoroutineScheduler.h"
+#include <glm/gtx/quaternion.hpp>
+#include <Tweeny/tween.h>
 
 namespace Coroutine
 {
@@ -42,7 +42,7 @@ namespace Coroutine
     {
     public:
         WaitForTweenBody(NanamiEngine::Module::Component::RigidBody& rigidBodyRef,
-                         GameObject::Transform& transformRef,
+                         NanamiEngine::Module::GameObject::Transform& transformRef,
                          tweeny::tween<Types...> tween,
                          const TweenBodyOptions& options = {})
             : tween_(std::move(tween))
@@ -65,7 +65,7 @@ namespace Coroutine
                 NanamiEngine::Module::LogWarning("WaitForTweenBody: RigidBody が Static のため、Transform に直接書きます(衝突は効きません)");
 
             // NOTE: 毎フレームの Tick だと1フレーム遅れ、サブステップ数ともずれるので、物理と同じ固定ステップで進める
-            Core::Application::ApplicationBase::GameWindow()
+            NanamiEngine::Core::Application::ApplicationBase::GameWindow()
                 ->LifeCycle().Coroutine()
                 ->RegisterFixedTickable(this);
         }
@@ -125,7 +125,7 @@ namespace Coroutine
         TweenClock clock_;
         std::coroutine_handle<> parentHandle_{};
         NanamiEngine::Module::Component::RigidBody& rigidBodyRef_;
-        GameObject::Transform& transformRef_;
+        NanamiEngine::Module::GameObject::Transform& transformRef_;
         TweenBodyOptions options_;
         glm::vec3 prevTarget_;
         bool isStopped_ = false;

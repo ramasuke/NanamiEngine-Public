@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "Packages/DebugSheet/DebugSheetConfig.h"
+#include <Packages/DebugSheet/DebugSheetConfig.h>
 
 #if NANAMI_DEBUG_SHEET_ENABLED
 namespace GamePlay::Debug

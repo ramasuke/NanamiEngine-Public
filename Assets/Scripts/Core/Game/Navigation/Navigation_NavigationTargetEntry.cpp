@@ -1,6 +1,6 @@
 ﻿#include "Navigation_NavigationTargetEntry.h"
 
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
 
 namespace GameCore::Navigation
 {

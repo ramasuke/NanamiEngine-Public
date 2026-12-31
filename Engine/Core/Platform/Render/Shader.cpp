@@ -2,9 +2,9 @@
 
 #include <cstddef>
 
-#include "DxLib.h"
-#include "../../../../Libs/LibCore/DxLib/DxMath.h"
-#include "../AsyncLoad/AsyncLoad.h"
+#include <DxLib.h>
+#include "Engine/LibCore/DxLib/DxMath.h"
+#include "Engine/Core/Platform/AsyncLoad/AsyncLoad.h"
 
 namespace NanamiEngine::Platform::Render
 {
@@ -33,82 +33,82 @@ namespace NanamiEngine::Platform::Render
         static_assert(offsetof(VertexColor8, a) == offsetof(COLOR_U8, a));
     }
 
-    int ConstantBuffer::Create(const int sizeInBytes)
+    ConstantBufferHandle ConstantBuffer::Create(const int sizeInBytes)
     {
         // WARNING: 非同期読み込みが有効なまま作ると読み込み中のハンドルになり、Map / Update で完了待ちに入って固まる
         const AsyncLoad::SyncLoadScope sync;
-        return CreateShaderConstantBuffer(sizeInBytes);
+        return ConstantBufferHandle(CreateShaderConstantBuffer(sizeInBytes));
     }
 
-    void* ConstantBuffer::Map(const int handle)
+    void* ConstantBuffer::Map(const ConstantBufferHandle handle)
     {
-        return GetBufferShaderConstantBuffer(handle);
+        return GetBufferShaderConstantBuffer(handle.AsPrimitive());
     }
 
-    void ConstantBuffer::Update(const int handle)
+    void ConstantBuffer::Update(const ConstantBufferHandle handle)
     {
-        UpdateShaderConstantBuffer(handle);
+        UpdateShaderConstantBuffer(handle.AsPrimitive());
     }
 
-    void ConstantBuffer::Delete(const int handle)
+    void ConstantBuffer::Delete(const ConstantBufferHandle handle)
     {
-        DeleteShaderConstantBuffer(handle);
+        DeleteShaderConstantBuffer(handle.AsPrimitive());
     }
 
-    void ConstantBuffer::Bind(const int handle, const ShaderStage stage, const int slot)
+    void ConstantBuffer::Bind(const ConstantBufferHandle handle, const ShaderStage stage, const int slot)
     {
-        SetShaderConstantBuffer(handle, static_cast<int>(stage), slot);
+        SetShaderConstantBuffer(handle.AsPrimitive(), static_cast<int>(stage), slot);
     }
 
-    int VertexBuffer::Create(const int vertexCount)
+    VertexBufferHandle VertexBuffer::Create(const int vertexCount)
     {
         const AsyncLoad::SyncLoadScope sync;
-        return CreateVertexBuffer(vertexCount, DX_VERTEX_TYPE_SHADER_3D);
+        return VertexBufferHandle(CreateVertexBuffer(vertexCount, DX_VERTEX_TYPE_SHADER_3D));
     }
 
     bool VertexBuffer::SetData(
-        const int handle, 
+        const VertexBufferHandle handle, 
         const ShaderVertex3D* vertices,
         const int count,
         const int offset)
     {
-        return SetVertexBufferData(offset, vertices, count, handle) == 0;
+        return SetVertexBufferData(offset, vertices, count, handle.AsPrimitive()) == 0;
     }
 
-    void VertexBuffer::Delete(const int handle)
+    void VertexBuffer::Delete(const VertexBufferHandle handle)
     {
-        DeleteVertexBuffer(handle);
+        DeleteVertexBuffer(handle.AsPrimitive());
     }
 
-    int IndexBuffer::Create(const int indexCount)
+    IndexBufferHandle IndexBuffer::Create(const int indexCount)
     {
         const AsyncLoad::SyncLoadScope sync;
-        return CreateIndexBuffer(indexCount, DX_INDEX_TYPE_32BIT);
+        return IndexBufferHandle(CreateIndexBuffer(indexCount, DX_INDEX_TYPE_32BIT));
     }
 
-    bool IndexBuffer::SetData(const int handle, const std::uint32_t* indices, const int count, const int offset)
+    bool IndexBuffer::SetData(const IndexBufferHandle handle, const std::uint32_t* indices, const int count, const int offset)
     {
-        return SetIndexBufferData(offset, indices, count, handle) == 0;
+        return SetIndexBufferData(offset, indices, count, handle.AsPrimitive()) == 0;
     }
 
-    void IndexBuffer::Delete(const int handle)
+    void IndexBuffer::Delete(const IndexBufferHandle handle)
     {
-        DeleteIndexBuffer(handle);
+        DeleteIndexBuffer(handle.AsPrimitive());
     }
 
-    void SetVertexShader(const int handle)
+    void SetVertexShader(const VertexShaderHandle handle)
     {
-        SetUseVertexShader(handle);
+        SetUseVertexShader(handle.AsPrimitive());
     }
 
-    void SetPixelShader(const int handle)
+    void SetPixelShader(const PixelShaderHandle handle)
     {
-        SetUsePixelShader(handle);
+        SetUsePixelShader(handle.AsPrimitive());
     }
 
-    void DrawIndexedTriangles(const int vertexBufferHandle, const int indexBufferHandle)
+    void DrawIndexedTriangles(const VertexBufferHandle vertexBufferHandle, const IndexBufferHandle indexBufferHandle)
     {
-        DrawPrimitiveIndexed3DToShader_UseVertexBuffer(vertexBufferHandle, indexBufferHandle, DX_PRIMTYPE_TRIANGLELIST);
+        DrawPrimitiveIndexed3DToShader_UseVertexBuffer(vertexBufferHandle.AsPrimitive(), indexBufferHandle.AsPrimitive(), DX_PRIMTYPE_TRIANGLELIST);
     }
 
     bool RenderState::GetBackCulling()

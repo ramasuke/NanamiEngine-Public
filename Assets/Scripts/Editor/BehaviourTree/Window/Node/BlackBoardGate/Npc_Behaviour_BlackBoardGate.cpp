@@ -2,11 +2,11 @@
 
 #include <format>
 
-#include "cereal/archives/json.hpp"
-#include "cereal/archives/portable_binary.hpp"
-#include "Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../../../../Core/Game/Npc/Friendly/Behaviour/Action/TickContext/Friendly_Behaviour_TickContext.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/archives/portable_binary.hpp>
+#include <Engine/LibCore/BlackBoard/Group/ParameterGroup.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/TickContext/Friendly_Behaviour_TickContext.h"
 
 namespace Editor::Npc::Behaviour
 {

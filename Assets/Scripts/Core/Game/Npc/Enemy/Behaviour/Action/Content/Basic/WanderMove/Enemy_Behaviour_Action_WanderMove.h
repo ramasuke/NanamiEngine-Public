@@ -1,17 +1,19 @@
 ﻿#pragma once
-#include "../../../../../../../PathFinding/HeightGridAstar/Multithread/PathFinding_HeightGridAstar_Multithread.h"
-#include "../../../../../../../PathFinding/PathFinding_GridDirections.h"
+#include "Scripts/Core/Game/PathFinding/HeightGridAstar/Multithread/PathFinding_HeightGridAstar_Multithread.h"
+#include "Scripts/Core/Game/PathFinding/PathFinding_GridDirections.h"
 
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
-#include "../../../../../../../../../../Data/HeightGridMap/Data_HeightGridMap.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "cereal/types/vector.hpp"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Data/HeightGridMap/Data_HeightGridMap.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <cereal/types/vector.hpp>
 
 #include <random>
+#include "Scripts/Core/Game/StatusParameter/MoveSpeed/MoveSpeed.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -30,7 +32,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         [[serialize(0)]] float wanderRadius_        = 10.0f;
         [[serialize(0)]] float waitTimeMin_         = 1.0f;
         [[serialize(0)]] float waitTimeMax_         = 3.0f;
-        [[serialize(0)]] float moveSpeed_           = 2.0f;
+        [[serialize(0)]] StatusParameter::MoveSpeed moveSpeed_ = StatusParameter::MoveSpeed(2.0f);
         [[serialize(0)]] float rotateSpeed_         = 360.0f;
         [[serialize(0)]] float rotateToleranceDeg_  = 5.0f;
         [[serialize(0)]] int   maxPathCellRange_    = 16;
@@ -61,7 +63,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             archive(CEREAL_NVP(wanderRadius_));
             archive(CEREAL_NVP(waitTimeMin_));
             archive(CEREAL_NVP(waitTimeMax_));
-            archive(CEREAL_NVP(moveSpeed_));
+            archive(PRIMITIVE_NVP(moveSpeed_));
             archive(CEREAL_NVP(rotateSpeed_));
             archive(CEREAL_NVP(rotateToleranceDeg_));
             archive(CEREAL_NVP(maxPathCellRange_));
@@ -80,7 +82,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             if (version >= 0) archive(CEREAL_NVP(wanderRadius_));
             if (version >= 0) archive(CEREAL_NVP(waitTimeMin_));
             if (version >= 0) archive(CEREAL_NVP(waitTimeMax_));
-            if (version >= 0) archive(CEREAL_NVP(moveSpeed_));
+            if (version >= 0) archive(PRIMITIVE_NVP(moveSpeed_));
             if (version >= 0) archive(CEREAL_NVP(rotateSpeed_));
             if (version >= 0) archive(CEREAL_NVP(rotateToleranceDeg_));
             if (version >= 0) archive(CEREAL_NVP(maxPathCellRange_));

@@ -1,20 +1,20 @@
 ﻿#include "AnimatorEntryNode.h"
-#include "../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-void AnimationTree::AnimatorEntryNode::InitForGamePlay(int modelHandle)
+void NanamiEngine::Module::AnimationTree::AnimatorEntryNode::InitForGamePlay(Platform::ModelHandle modelHandle)
 {
 }
 
-void AnimationTree::AnimatorEntryNode::OnUpdateBlendRate(float blendRate)
+void NanamiEngine::Module::AnimationTree::AnimatorEntryNode::OnUpdateBlendRate(float blendRate)
 {
 }
 
-void AnimationTree::AnimatorEntryNode::OnUpdateAnimation(int modelHandle, float timeScale)
+void NanamiEngine::Module::AnimationTree::AnimatorEntryNode::OnUpdateAnimation(Platform::ModelHandle modelHandle, float timeScale)
 {
     onUpdate_.OnNext(UpdateCallbackContext(999, 0, timeScale));
 }
 
-void AnimationTree::AnimatorEntryNode::OnExitNode(int modelHandle)
+void NanamiEngine::Module::AnimationTree::AnimatorEntryNode::OnExitNode(Platform::ModelHandle modelHandle)
 {
 }
 

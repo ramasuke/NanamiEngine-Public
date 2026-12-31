@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "vec3.hpp"
-#include "../../../Module/Color/Color32.h"
+#include <glm/vec3.hpp>
+#include "Engine/Module/Color/Color32.h"
 
 // NOTE: フォグと標準ライトの設定。DxLib の SetFog* / SetLightDifColor などの、DxLib を出さない入口
 namespace NanamiEngine::Platform::Render::Environment

@@ -5,10 +5,10 @@
 #include <iterator>
 #include <numbers>
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "../../../Sound/UiSoundBank.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace
 {
@@ -49,7 +49,7 @@ namespace
         return tween.IsPlaying() ? tween.Value() : 1.0f;
     }
 
-    glm::vec2 LoadingRouteMapBezier(const Asset::LoadingRouteData& route, const float t)
+    glm::vec2 LoadingRouteMapBezier(const NanamiEngine::Module::Asset::LoadingRouteData& route, const float t)
     {
         const float u = 1.0f - t;
         return u * u * u * route.P0()
@@ -72,7 +72,7 @@ namespace
 
 namespace GamePlay::Ui
 {
-    void LoadingRouteMap::Begin(const Asset::LoadingRouteData& route, const bool isStageCleared)
+    void LoadingRouteMap::Begin(const NanamiEngine::Module::Asset::LoadingRouteData& route, const bool isStageCleared)
     {
         CapturePrefabBases();
         StartSways();
@@ -95,7 +95,7 @@ namespace GamePlay::Ui
         if (const auto title = titleText_.get())
             title->SetText(route.TitleText());
 
-        const auto applyCaption = [](const std::shared_ptr<NanamiUi::TextRenderer>& caption, const std::string& text, const glm::vec2& position)
+        const auto applyCaption = [](const std::shared_ptr<NanamiEngine::Module::NanamiUi::TextRenderer>& caption, const std::string& text, const glm::vec2& position)
         {
             if (!caption || text.empty())
                 return;
@@ -159,7 +159,7 @@ namespace GamePlay::Ui
         UpdateStamp(deltaSecs);
     }
 
-    void LoadingRouteMap::BuildRouteSamples(const Asset::LoadingRouteData& route)
+    void LoadingRouteMap::BuildRouteSamples(const NanamiEngine::Module::Asset::LoadingRouteData& route)
     {
         routeSamples_.clear();
         routeLengths_.clear();
@@ -222,7 +222,7 @@ namespace GamePlay::Ui
             dashBaseScales_.push_back(dash ? dash->Transform().GetLocalScale() : glm::vec3(1.0f));
         }
 
-        const auto capture = [](const std::vector<FIELD(NanamiUi::BlendImageRenderer)>& clouds, std::vector<glm::vec2>& bases)
+        const auto capture = [](const std::vector<FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer)>& clouds, std::vector<glm::vec2>& bases)
         {
             bases.clear();
             for (const auto& cloud : clouds)
@@ -404,7 +404,7 @@ namespace GamePlay::Ui
     {
         const float wrapWidth = std::max(cloudWrapRangeX_.y - cloudWrapRangeX_.x, 1.0f);
         const auto drift = [this, clockSecs, wrapWidth](
-            const std::vector<FIELD(NanamiUi::BlendImageRenderer)>& clouds,
+            const std::vector<FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer)>& clouds,
             const std::vector<glm::vec2>& bases,
             const float speed)
         {
@@ -500,66 +500,66 @@ namespace GamePlay::Ui
 
     void LoadingRouteMap::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("camera_", camera_);
-        ImGuiHelper::OnDrawInputField("ship_", ship_);
-        ImGuiHelper::OnDrawInputField("shipRightSprite_", shipRightSprite_);
-        ImGuiHelper::OnDrawInputField("shipLeftSprite_", shipLeftSprite_);
-        ImGuiHelper::OnDrawInputField("shipShadow_", shipShadow_);
-        ImGuiHelper::OnDrawInputField("trail_", trail_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("camera_", camera_);
+        LibCore::ImGuiHelper::OnDrawInputField("ship_", ship_);
+        LibCore::ImGuiHelper::OnDrawInputField("shipRightSprite_", shipRightSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("shipLeftSprite_", shipLeftSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("shipShadow_", shipShadow_);
+        LibCore::ImGuiHelper::OnDrawInputField("trail_", trail_, [this]
         {
             if (ImGui::Button("Add##trail_"))
                 trail_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("routeDashes_", routeDashes_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("routeDashes_", routeDashes_, [this]
         {
             if (ImGui::Button("Add##routeDashes_"))
                 routeDashes_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("dashSprite_", dashSprite_);
-        ImGuiHelper::OnDrawInputField("dashPassedSprite_", dashPassedSprite_);
-        ImGuiHelper::OnDrawInputField("destCircle_", destCircle_);
-        ImGuiHelper::OnDrawInputField("clearedStamp_", clearedStamp_);
-        ImGuiHelper::OnDrawInputField("cloudShadows_", cloudShadows_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("dashSprite_", dashSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("dashPassedSprite_", dashPassedSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("destCircle_", destCircle_);
+        LibCore::ImGuiHelper::OnDrawInputField("clearedStamp_", clearedStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("cloudShadows_", cloudShadows_, [this]
         {
             if (ImGui::Button("Add##cloudShadows_"))
                 cloudShadows_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("frontClouds_", frontClouds_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("frontClouds_", frontClouds_, [this]
         {
             if (ImGui::Button("Add##frontClouds_"))
                 frontClouds_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("kickerText_", kickerText_);
-        ImGuiHelper::OnDrawInputField("titleText_", titleText_);
-        ImGuiHelper::OnDrawInputField("fromCaptionText_", fromCaptionText_);
-        ImGuiHelper::OnDrawInputField("toCaptionText_", toCaptionText_);
-        ImGuiHelper::OnDrawInputField("cameraZoom_", cameraZoom_);
-        ImGuiHelper::OnDrawInputField("cameraZoomWobble_", cameraZoomWobble_);
-        ImGuiHelper::OnDrawInputField("cameraFollow_", cameraFollow_);
-        ImGuiHelper::OnDrawInputField("cameraLag_", cameraLag_);
-        ImGuiHelper::OnDrawInputField("cameraMaxPan_", cameraMaxPan_);
-        ImGuiHelper::OnDrawInputField("shipLiftPx_", shipLiftPx_);
-        ImGuiHelper::OnDrawInputField("shipBobPx_", shipBobPx_);
-        ImGuiHelper::OnDrawInputField("shipTiltLimitDeg_", shipTiltLimitDeg_);
-        ImGuiHelper::OnDrawInputField("shadowOffset_", shadowOffset_);
-        ImGuiHelper::OnDrawInputField("cloudShadowSpeed_", cloudShadowSpeed_);
-        ImGuiHelper::OnDrawInputField("frontCloudSpeed_", frontCloudSpeed_);
-        ImGuiHelper::OnDrawInputField("cloudWrapRangeX_", cloudWrapRangeX_);
-        ImGuiHelper::OnDrawInputField("destCircleDelay_secs_", destCircleDelay_secs_);
-        ImGuiHelper::OnDrawInputField("destCircleDraw_secs_", destCircleDraw_secs_);
-        ImGuiHelper::OnDrawInputField("stampDelay_secs_", stampDelay_secs_);
-        ImGuiHelper::OnDrawInputField("stampPress_secs_", stampPress_secs_);
-        ImGuiHelper::OnDrawInputField("stampStartScale_", stampStartScale_);
-        ImGuiHelper::OnDrawInputField("dashPopScale_", dashPopScale_);
-        ImGuiHelper::OnDrawInputField("dashPop_secs_", dashPop_secs_);
-        ImGuiHelper::OnDrawInputField("shipFlip_secs_", shipFlip_secs_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
-        ImGuiHelper::OnDrawInputField("trailStep_", trailStep_);
-        ImGuiHelper::OnDrawInputField("shipBobHalf_secs_", shipBobHalf_secs_);
-        ImGuiHelper::OnDrawInputField("zoomSwayHalf_secs_", zoomSwayHalf_secs_);
-        ImGuiHelper::OnDrawInputField("panSwayXHalf_secs_", panSwayXHalf_secs_);
-        ImGuiHelper::OnDrawInputField("panSwayYHalf_secs_", panSwayYHalf_secs_);
-        ImGuiHelper::OnDrawInputField("panSwayPx_", panSwayPx_);
+        LibCore::ImGuiHelper::OnDrawInputField("kickerText_", kickerText_);
+        LibCore::ImGuiHelper::OnDrawInputField("titleText_", titleText_);
+        LibCore::ImGuiHelper::OnDrawInputField("fromCaptionText_", fromCaptionText_);
+        LibCore::ImGuiHelper::OnDrawInputField("toCaptionText_", toCaptionText_);
+        LibCore::ImGuiHelper::OnDrawInputField("cameraZoom_", cameraZoom_);
+        LibCore::ImGuiHelper::OnDrawInputField("cameraZoomWobble_", cameraZoomWobble_);
+        LibCore::ImGuiHelper::OnDrawInputField("cameraFollow_", cameraFollow_);
+        LibCore::ImGuiHelper::OnDrawInputField("cameraLag_", cameraLag_);
+        LibCore::ImGuiHelper::OnDrawInputField("cameraMaxPan_", cameraMaxPan_);
+        LibCore::ImGuiHelper::OnDrawInputField("shipLiftPx_", shipLiftPx_);
+        LibCore::ImGuiHelper::OnDrawInputField("shipBobPx_", shipBobPx_);
+        LibCore::ImGuiHelper::OnDrawInputField("shipTiltLimitDeg_", shipTiltLimitDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("shadowOffset_", shadowOffset_);
+        LibCore::ImGuiHelper::OnDrawInputField("cloudShadowSpeed_", cloudShadowSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("frontCloudSpeed_", frontCloudSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("cloudWrapRangeX_", cloudWrapRangeX_);
+        LibCore::ImGuiHelper::OnDrawInputField("destCircleDelay_secs_", destCircleDelay_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("destCircleDraw_secs_", destCircleDraw_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampDelay_secs_", stampDelay_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampPress_secs_", stampPress_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampStartScale_", stampStartScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("dashPopScale_", dashPopScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("dashPop_secs_", dashPop_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("shipFlip_secs_", shipFlip_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("trailStep_", trailStep_);
+        LibCore::ImGuiHelper::OnDrawInputField("shipBobHalf_secs_", shipBobHalf_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("zoomSwayHalf_secs_", zoomSwayHalf_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("panSwayXHalf_secs_", panSwayXHalf_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("panSwayYHalf_secs_", panSwayYHalf_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("panSwayPx_", panSwayPx_);
     }
 }
 

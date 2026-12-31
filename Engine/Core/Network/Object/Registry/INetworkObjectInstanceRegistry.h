@@ -2,8 +2,8 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
 #include <vector>
-#include "../../ObjectId/Engine_Network_NetworkObjectId.h"
-#include "../../PlayerId/PlayerId.h"
+#include "Engine/Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
+#include "Engine/Core/Network/PlayerId/PlayerId.h"
 #include "OwnerLeavePolicy.h"
 
 namespace NanamiEngine::Module::GameObject

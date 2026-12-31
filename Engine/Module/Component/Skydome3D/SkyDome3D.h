@@ -1,10 +1,11 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include <vector>
-#include "../ComponentBase.h"
-#include "../../../../Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/MV1/MV1File.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/MV1/MV1File.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -28,7 +29,7 @@ namespace NanamiEngine::Module::Component
         void OnDestroy() override;
 
         FIELD(Asset::Mv1File) skyDomeModel_;
-        int skyDomeModelDxLibHandle_ = -1;
+        Platform::ModelHandle skyDomeModelDxLibHandle_ = Platform::ModelHandle::Invalid();
         // NOTE: 旧版のカメラ参照。今は使わないが保存済みシーンとの互換のため残す
         FIELD(CineMachine::CinemachineCameraBrain) mainCamera_;
 
@@ -50,7 +51,6 @@ void save(Archive& archive, const std::uint32_t version) const {
     archive(cereal::base_class<LifeCycleCallback::IDebugRenderable>(this));
     archive(cereal::base_class<LifeCycleCallback::IUpdatable>(this));
     archive(CEREAL_NVP(skyDomeModel_));
-    if (version <= 2) archive(CEREAL_NVP(skyDomeModelDxLibHandle_));
     archive(CEREAL_NVP(mainCamera_));
 }
 
@@ -62,7 +62,9 @@ void load(Archive& archive, const std::uint32_t version) {
     if (version >= 1) archive(cereal::base_class<LifeCycleCallback::IDebugRenderable>(this));
     if (version >= 1) archive(cereal::base_class<LifeCycleCallback::IUpdatable>(this));
     if (version >= 0) archive(CEREAL_NVP(skyDomeModel_));
-    if (version <= 2) archive(CEREAL_NVP(skyDomeModelDxLibHandle_));
+    // NOTE: 旧版のハンドル値。起動ごとに変わるので読み捨てる
+    int legacyDxLibHandle = -1;
+    if (version <= 2) archive(cereal::make_nvp("skyDomeModelDxLibHandle_", legacyDxLibHandle));
     if (version >= 2) archive(CEREAL_NVP(mainCamera_));
 }
 #pragma endregion

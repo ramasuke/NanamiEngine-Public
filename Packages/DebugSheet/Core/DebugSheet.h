@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../DebugSheetConfig.h"
+#include "Packages/DebugSheet/DebugSheetConfig.h"
 
 #if NANAMI_DEBUG_SHEET_ENABLED
 #include "Engine/Core/Api/NanamiApi.h"
@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-#include "../../../Libs/Singleton/LibCore_SingletonBase.h"
+#include "Engine/LibCore/Singleton/LibCore_SingletonBase.h"
 
 namespace NanamiEngine::DebugSheet
 {

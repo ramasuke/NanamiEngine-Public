@@ -3,9 +3,9 @@
 #include <deque>
 #include <string>
 
-#include "cereal/cereal.hpp"
-#include "cereal/types/string.hpp"
-#include "vec3.hpp"
+#include <cereal/cereal.hpp>
+#include <cereal/types/string.hpp>
+#include <glm/vec3.hpp>
 
 namespace NanamiEngine::Module::GameObject
 {

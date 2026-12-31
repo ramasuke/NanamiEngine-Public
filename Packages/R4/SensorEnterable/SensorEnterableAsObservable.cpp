@@ -1,14 +1,14 @@
 ﻿#include "SensorEnterableAsObservable.h"
-#include "../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-void R4::SensorEnterableAsObservable::OnTriggerEnter(
-    const Physics::Manifold& contactManifold,
-    const std::shared_ptr<GameObject::IGameObject>& gameObject)
+void NanamiEngine::R4::SensorEnterableAsObservable::OnTriggerEnter(
+    const NanamiEngine::Module::Physics::Manifold& contactManifold,
+    const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
 {
     onAction_.OnNext(SensorEnterContext(contactManifold, gameObject));
 }
 
-R4::Observable<R4::SensorEnterContext> R4::SensorEnterableAsObservable::OnAction() const
+NanamiEngine::R4::Observable<NanamiEngine::R4::SensorEnterContext> NanamiEngine::R4::SensorEnterableAsObservable::OnAction() const
 {
     return onAction_.AsObservable();
 }

@@ -1,8 +1,8 @@
 ﻿#include "Friendly_Behaviour_Action_OpenShop.h"
 
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../../../../../../../GamePlay/Ui/Shop/Presenter/ShopPresenter.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/GamePlay/Ui/Shop/Presenter/ShopPresenter.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {
@@ -12,7 +12,7 @@ namespace GameCore::Npc::Friendly::Behaviour
         if (!prefab)
             return TickStatus::Failure;
 
-        const auto ui = Scene::GameObject::Instantiate(prefab, glm::vec3(0.0f, 0.0f, 0.0f)).lock();
+        const auto ui = NanamiEngine::Scene::GameObject::Instantiate(prefab, glm::vec3(0.0f, 0.0f, 0.0f)).lock();
         if (!ui)
             return TickStatus::Failure;
 
@@ -24,8 +24,8 @@ namespace GameCore::Npc::Friendly::Behaviour
 
     void Action::OpenShop::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("prefab_", prefab_);
-        ImGuiHelper::OnDrawInputField("stall_", stall_);
+        LibCore::ImGuiHelper::OnDrawInputField("prefab_", prefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("stall_", stall_);
     }
 }
 

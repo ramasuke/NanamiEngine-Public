@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "cereal/cereal.hpp"
+#include <cereal/cereal.hpp>
 #include "Condition_ConditionContext.h"
 
 namespace GameCore::Condition

@@ -1,8 +1,8 @@
 ﻿#include "Packages/DebugSheet/DebugSheet.h"
 
 #if NANAMI_DEBUG_SHEET_ENABLED
-#include "../../../Core/Game/Story/Story_StoryProgress.h"
-#include "Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h>
 
 namespace GamePlay::Debug
 {

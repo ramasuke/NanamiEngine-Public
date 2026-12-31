@@ -4,7 +4,7 @@
 
 namespace GamePlay::Sound
 {
-    void UiSoundBank::Play(const FIELD(Asset::UiSoundBankData)& bank, const UiSe se, const int volume)
+    void UiSoundBank::Play(const FIELD(NanamiEngine::Module::Asset::UiSoundBankData)& bank, const UiSe se, const int volume)
     {
         const auto data = bank.get();
         if (!data)
@@ -14,7 +14,7 @@ namespace GamePlay::Sound
             Play(field->get(), volume);
     }
 
-    void UiSoundBank::Play(const FIELD(Asset::UiSoundBankData)& bank, const FIELD(Asset::SoundFile)& overrideSound, const UiSe fallback)
+    void UiSoundBank::Play(const FIELD(NanamiEngine::Module::Asset::UiSoundBankData)& bank, const FIELD(NanamiEngine::Module::Asset::SoundFile)& overrideSound, const UiSe fallback)
     {
         if (const auto sound = overrideSound.get())
         {
@@ -24,13 +24,13 @@ namespace GamePlay::Sound
         Play(bank, fallback);
     }
 
-    void UiSoundBank::Play(const std::shared_ptr<Asset::SoundFile>& sound, const int volume)
+    void UiSoundBank::Play(const std::shared_ptr<NanamiEngine::Module::Asset::SoundFile>& sound, const int volume)
     {
         if (!sound)
             return;
 
-        const int handle = sound->GetDxLibHandle();
-        if (handle == -1)
+        const NanamiEngine::Platform::SoundHandle handle = sound->GetDxLibHandle();
+        if (!handle.IsValid())
             return;
 
         if (volume >= 0)

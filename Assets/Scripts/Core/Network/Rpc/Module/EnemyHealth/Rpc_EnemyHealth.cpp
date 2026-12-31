@@ -1,5 +1,5 @@
 ﻿#include "../../Custom_RpcType.h"
-#include "../../../../Game/Npc/Enemy/EnemyBase.h"
+#include "Scripts/Core/Game/Npc/Enemy/EnemyBase.h"
 
 namespace
 {
@@ -11,7 +11,7 @@ namespace
             GameCore::Network::EnemyHealthRpc::OnTargeted<GameCore::Npc::EnemyBase>(
                 [](GameCore::Npc::EnemyBase& enemy, const int health)
                 {
-                    enemy.ApplyNetworkHealth(health);
+                    enemy.ApplyNetworkHealth(GameCore::StatusParameter::Health(health));
                 },
                 NanamiEngine::Module::Network::RpcOwnershipFilter::SkipIfOwner);
         }

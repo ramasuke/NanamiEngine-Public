@@ -1,13 +1,13 @@
 ﻿#include "Engine_Physics_JoltUtility.h"
 
-#include "../../../Core/Application/ApplicationBase.h"
-#include "../../../Core/Physics/Physics.h"
-#include "Jolt/Physics/Collision/Shape/BoxShape.h"
-#include "Jolt/Physics/Collision/Shape/CapsuleShape.h"
-#include "Jolt/Physics/Collision/Shape/CylinderShape.h"
-#include "Jolt/Physics/Collision/Shape/SphereShape.h"
-#include "Jolt/Physics/Collision/TransformedShape.h"
-#include "trigonometric.hpp"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Physics/Physics.h"
+#include <Jolt/Physics/Collision/Shape/BoxShape.h>
+#include <Jolt/Physics/Collision/Shape/CapsuleShape.h>
+#include <Jolt/Physics/Collision/Shape/CylinderShape.h>
+#include <Jolt/Physics/Collision/Shape/SphereShape.h>
+#include <Jolt/Physics/Collision/TransformedShape.h>
+#include <glm/trigonometric.hpp>
 
 glm::vec3 NanamiEngine::Module::Physics::GetCenterOfMassPosition(const JPH::BodyID& bodyId)
 {

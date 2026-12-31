@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../../../Module/GameObject/Interface/IGameObject.h"
-#include "../Interface/IPopupWindow.h"
-#include "../Factory/PopupWindowFactory.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Core/Application/Window/Popup/Interface/IPopupWindow.h"
+#include "Engine/Core/Application/Window/Popup/Factory/PopupWindowFactory.h"
 
 namespace NanamiEngine::Core::PopupWindow
 {

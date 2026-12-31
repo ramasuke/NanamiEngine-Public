@@ -3,13 +3,13 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../../../../../../../PlayerAvatar/IPlayerAvatar.h"
-#include "../glm/gtx/quaternion.hpp"
-#include "../glm/gtx/vector_angle.hpp"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include <glm/gtx/quaternion.hpp>
+#include <glm/gtx/vector_angle.hpp>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -37,7 +37,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         // NOTE: 到達済みウェイポイントを読み飛ばして前進
         const glm::vec2 cellSize        = grid->CellSize();
         const float     halfCell        = 0.5f * (std::min)(std::abs(cellSize.x), std::abs(cellSize.y));
-        const float     arrivalRadius   = (std::max)(halfCell, moveSpeed_ * Time::DeltaTime() * 1.5f);
+        const float     arrivalRadius   = (std::max)(halfCell, moveSpeed_.AsPrimitive() * NanamiEngine::Time::DeltaTime() * 1.5f);
         const float     arrivalRadiusSq = arrivalRadius * arrivalRadius;
 
         auto& path = pathFinder_.Path();
@@ -66,7 +66,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             return TickStatus::Failure;
 
         toTarget = glm::normalize(toTarget);
-        glm::vec3 velocity = toTarget * moveSpeed_;
+        glm::vec3 velocity = moveSpeed_ * toTarget;
         velocity.y = context.EnemyRigidBody().LinearVelocity().y;
         context.EnemyRigidBody().SetLinearVelocity(velocity);
 
@@ -86,7 +86,7 @@ namespace GameCore::Npc::Enemy::Behaviour
                     ? glm::angleAxis(glm::pi<float>(), glm::vec3(0, 1, 0))
                     : glm::rotation(forward, toTarget);
 
-                const float maxStep = glm::radians(rotateSpeed_) * Time::DeltaTime();
+                const float maxStep = glm::radians(rotateSpeed_) * NanamiEngine::Time::DeltaTime();
                 const float t       = glm::min(1.0f, maxStep / angleRad);
                 transform.SetWorldRot(glm::slerp(currentRot, deltaRot * currentRot, t));
             }
@@ -100,19 +100,19 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::ChasePlayerForPathFinding::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("heightGridMap_", heightGridMap_);
-        ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);                            
-        ImGuiHelper::OnDrawInputField("rotateSpeed_", rotateSpeed_);
-        ImGuiHelper::OnDrawInputField("rotateToleranceDeg_", rotateToleranceDeg_);
-        ImGuiHelper::OnDrawInputField("directions_", directions_, [this]()
+        LibCore::ImGuiHelper::OnDrawInputField("heightGridMap_", heightGridMap_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);                            
+        LibCore::ImGuiHelper::OnDrawInputField("rotateSpeed_", rotateSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("rotateToleranceDeg_", rotateToleranceDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("directions_", directions_, [this]()
         {
             if (ImGui::Button("Add"))
                 directions_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("maxPathCellRange_", maxPathCellRange_);
-        ImGuiHelper::OnDrawInputField("maxClimbAngleDeg_", maxClimbAngleDeg_);
-        ImGuiHelper::OnDrawInputField("searchIntervalSec_", searchIntervalSec_);
-        ImGuiHelper::OnDrawInputField("animationNumber_", animationNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxPathCellRange_", maxPathCellRange_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxClimbAngleDeg_", maxClimbAngleDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("searchIntervalSec_", searchIntervalSec_);
+        LibCore::ImGuiHelper::OnDrawInputField("animationNumber_", animationNumber_);
     }
 }
 

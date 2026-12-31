@@ -1,14 +1,14 @@
 ﻿#pragma once
 #include <vector>
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 
 namespace GamePlay::Ui
 {
-    class DamageFlashUI final : public Component::ComponentBase,
-                                public LifeCycleCallback::IAwakable,
-                                public LifeCycleCallback::IUpdatable
+    class DamageFlashUI final : public NanamiEngine::Module::Component::ComponentBase,
+                                public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                                public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void Flash(float intensity, float duration);
@@ -30,7 +30,7 @@ namespace GamePlay::Ui
         [[serialize(0)]] float defaultIntensity_ = 0.5f;
         [[serialize(0)]] float defaultDuration_  = 0.25f;
 
-        FIELD(NanamiUi::BlendImageRenderer) blendRenderer_;
+        FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) blendRenderer_;
 
 #pragma region Serialization Function
     public:

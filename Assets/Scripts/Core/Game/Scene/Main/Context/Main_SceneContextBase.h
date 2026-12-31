@@ -2,20 +2,20 @@
 #include <set>
 #include <string>
 
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Scene/SceneFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Libs/glm/gtc/quaternion.hpp"
-#include "cereal/types/vector.hpp"
-#include "../../../../../../Data/HeightGridMap/Data_HeightGridMap.h"
-#include "../../../../../../Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
-#include "../../../Navigation/Navigation_INavigationSceneSource.h"
-#include "../../../Navigation/Navigation_NavigationTargetEntry.h"
-#include "../../../PlayerAvatar/SwordMan/CameraGroup/SwordManAvatarCameraGroup.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Scene/SceneFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <glm/gtc/quaternion.hpp>
+#include <cereal/types/vector.hpp>
+#include "Data/HeightGridMap/Data_HeightGridMap.h"
+#include "Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
+#include "Scripts/Core/Game/Navigation/Navigation_INavigationSceneSource.h"
+#include "Scripts/Core/Game/Navigation/Navigation_NavigationTargetEntry.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/CameraGroup/SwordManAvatarCameraGroup.h"
 
 namespace GameCore::Scene
 {
-    class SceneContextBase : public Component::ComponentBase,
+    class SceneContextBase : public NanamiEngine::Module::Component::ComponentBase,
                              public Navigation::INavigationSceneSource
     {
     public:
@@ -26,16 +26,16 @@ namespace GameCore::Scene
         [[nodiscard]] bool HasNavigationObjective(std::string_view id) const override { return navigationObjectives_.contains(id); }
         [[nodiscard]] NanamiEngine::R4::Observable<NanamiEngine::R4::Unit> OnNavigationObjectivesChanged() const override { return onNavigationObjectivesChanged_.AsObservable(); }
         void SetNavigationObjective(const std::string& id, bool active);
-        [[nodiscard]] std::shared_ptr<Asset::SceneFile> LoadSceneFile() const { return loadSceneFile_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::SceneFile> LoadSceneFile() const { return loadSceneFile_.get(); }
         [[nodiscard]] glm::vec3 PlayerSpawnPoint() const;
         // NOTE: スポーン地点のマーカーの向き。プレイヤーはこの -Z を向いて出てくる
         [[nodiscard]] glm::quat PlayerSpawnRotation() const;
-        [[nodiscard]] Asset::PlayerAvatarFactory&        PlayerAvatarFactory() const { return *playerAvatarFactory_.get(); }
+        [[nodiscard]] NanamiEngine::Module::Asset::PlayerAvatarFactory&        PlayerAvatarFactory() const { return *playerAvatarFactory_.get(); }
 
     private:
         [[serialize(1)]] FIELD(NanamiEngine::Module::Asset     ::SceneFile  ) loadSceneFile_;
         [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) playerSpawnPoint_;
-        [[serialize(3)]] FIELD(Asset::PlayerAvatarFactory)                    playerAvatarFactory_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::Asset::PlayerAvatarFactory)                    playerAvatarFactory_;
         [[serialize(5)]] FIELD(NanamiEngine::Module::Asset::HeightGridMap)    navigationGrid_;
         [[serialize(5)]] std::vector<Navigation::NavigationTargetEntry>       navigationTargets_;
 

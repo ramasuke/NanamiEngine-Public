@@ -2,8 +2,8 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Libs/glm/vec3.hpp"
-#include "Libs/glm/gtc/quaternion.hpp"
+#include <glm/vec3.hpp>
+#include <glm/gtc/quaternion.hpp>
 #include "Prop_StoryMovieCameraScope.h"
 #include "Prop_StoryMovieSkipInput.h"
 

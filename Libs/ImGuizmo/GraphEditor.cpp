@@ -44,7 +44,7 @@
 #include <array>
 #include <unordered_map>
 #include "GraphEditor.h"
-#include "ImGuiHelper.h"
+#include "imgui.h"
 
 namespace GraphEditor {
 

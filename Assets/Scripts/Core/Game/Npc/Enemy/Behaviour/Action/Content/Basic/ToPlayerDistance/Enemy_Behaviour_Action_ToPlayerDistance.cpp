@@ -2,8 +2,8 @@
 
 #include <optional>
 
-#include "../../../../../../../PlayerAvatar/IPlayerAvatar.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -33,8 +33,8 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::ToPlayerDistance::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("distance_", distance_);
-        ImGuiHelper::OnDrawInputField("isInnerDistance_", isInnerDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("distance_", distance_);
+        LibCore::ImGuiHelper::OnDrawInputField("isInnerDistance_", isInnerDistance_);
     }
 }
 

@@ -1,7 +1,7 @@
 ﻿#include "InspectorWindow.h"
 
-#include "ImGuiHelper.h"
-#include "../../../../../Module/GameObject/Interface/IGameObject.h"
+#include <imgui.h>
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
 
 int NanamiEngine::Core::PopupWindow::InspectorWindow::counter_ = 0;
 int NanamiEngine::Core::PopupWindow::InspectorWindow::selectionCounter_ = 0;

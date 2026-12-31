@@ -1,9 +1,9 @@
 ﻿#pragma once
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
-#include "../LibCore/cereal/glm/GlmHelper.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -11,7 +11,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
     {
         TickStatus DoTick(const TickContext& context) override;
 
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) damageEffectPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) damageEffectPrefab_;
         [[serialize(0)]] glm::vec3 damageEffectOffset_ = glm::vec3(0.0f);
         [[serialize(1)]] int animatorSetParam_ = 0;
         [[serialize(2)]] bool isOnDamagedReturnBehaviour_ = false;

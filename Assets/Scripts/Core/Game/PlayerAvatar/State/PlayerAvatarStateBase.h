@@ -2,17 +2,17 @@
 #include <functional>
 #include <memory>
 
-#include "vec3.hpp"
+#include <glm/vec3.hpp>
 #include "IPlayerAvatarState.h"
-#include "Action/PlayerAvatarStateAction.h"
-#include "Condition/PlayerAvatarStateCondition.h"
-#include "Transition/PlayerAvatarStateTransition.h"
-#include "../CameraGroup/PlayerAvatarCameraGroupBase.h"
-#include "../Input/PlayerAvatarInput_void.h"
-#include "../LockOnTarget/PlayerAvatarLockOn.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/Action/PlayerAvatarStateAction.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/Condition/PlayerAvatarStateCondition.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/Transition/PlayerAvatarStateTransition.h"
+#include "Scripts/Core/Game/PlayerAvatar/CameraGroup/PlayerAvatarCameraGroupBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
+#include "Scripts/Core/Game/PlayerAvatar/LockOnTarget/PlayerAvatarLockOn.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
 
 namespace NanamiEngine::Module::Component
 {
@@ -68,7 +68,7 @@ namespace GameCore::PlayerAvatar
         void OnUpdate() override
         {
             DoUpdate();
-            stateDuring_secs_ += Time::DeltaTime();
+            stateDuring_secs_ += NanamiEngine::Time::DeltaTime();
         }
 
         void OnFixedUpdate() override
@@ -99,10 +99,10 @@ namespace GameCore::PlayerAvatar
     protected:
         // NOTE: 以下サンドボックスパターン。派生 State が使うパラメータと行動の窓口
         [[nodiscard]] ContextT&                             Context      () const { return *context_; }
-        [[nodiscard]] GameObject::IGameObject&              Player       () const { return *Context().PlayerAvatarObject(); }
-        [[nodiscard]] Component::Animator&                  Animator     () const { return Context().PlayerAvatarAnimator(); }
-        [[nodiscard]] Component::RigidBody&                 RigidBody    () const { return Context().PlayerAvatarRigidBody(); }
-        [[nodiscard]] GameObject::Transform&                Transform    () const { return Context().PlayerAvatarTransform(); }
+        [[nodiscard]] NanamiEngine::Module::GameObject::IGameObject&              Player       () const { return *Context().PlayerAvatarObject(); }
+        [[nodiscard]] NanamiEngine::Module::Component::Animator&                  Animator     () const { return Context().PlayerAvatarAnimator(); }
+        [[nodiscard]] NanamiEngine::Module::Component::RigidBody&                 RigidBody    () const { return Context().PlayerAvatarRigidBody(); }
+        [[nodiscard]] NanamiEngine::Module::GameObject::Transform&                Transform    () const { return Context().PlayerAvatarTransform(); }
         [[nodiscard]] auto&                                 Input        () const { return Context().Input(); }
         [[nodiscard]] auto&                                 Status       () const { return Context().Status(); }
         [[nodiscard]] auto&                                 CameraGroup  () const { return Context().Camera(); }
@@ -125,7 +125,7 @@ namespace GameCore::PlayerAvatar
             RigidBody().SetLinearVelocity(glm::vec3(0.0f, RigidBody().LinearVelocity().y, 0.0f));
         }
 
-        void ChangeCamera(const std::weak_ptr<CineMachine::CineMachineVirtualCamera>& camera) const
+        void ChangeCamera(const std::weak_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera>& camera) const
         {
             Context().Camera().ChangeCamera(camera);
         }

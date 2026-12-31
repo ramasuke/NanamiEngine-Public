@@ -2,35 +2,36 @@
 #include <memory>
 #include <vector>
 
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ImageRenderer/ImageRenderer.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
-#include "../../../../../Data/Item/Data_ItemData.h"
-#include "../Model/ShopModel.h"
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ImageRenderer/ImageRenderer.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include "Data/Item/Data_ItemData.h"
+#include "Scripts/GamePlay/Ui/Shop/Model/ShopModel.h"
+#include "Scripts/Core/Game/StatusParameter/Money/Money.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: 勘定書きに書く中身
     struct ShopReceiptContent final
     {
-        std::shared_ptr<Asset::ItemData> item;
-        int price       = 0;
+        std::shared_ptr<NanamiEngine::Module::Asset::ItemData> item;
+        GameCore::StatusParameter::Money price;
         int quantity    = 1;
         int maxQuantity = 0;
         int owned       = 0;
-        int balance     = 0;
+        GameCore::StatusParameter::Money balance;
         ShopRefusal refusal = ShopRefusal::None;
     };
 
     // NOTE: 店の勘定書き。選んだ品の値を書き、買えないときは朱で理由を出す
-    class ShopReceipt final : public Component::ComponentBase,
-                              public LifeCycleCallback::IUpdatable
+    class ShopReceipt final : public NanamiEngine::Module::Component::ComponentBase,
+                              public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         // NOTE: content の item が nullptr なら、品が 1 つも無い店として中身を全部隠す
@@ -41,19 +42,19 @@ namespace GamePlay::Ui
     private:
         void OnUpdate() override;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) contentRoot_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) iconRenderer_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) nameText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) ownedText_;
-        [[serialize(0)]] std::vector<FIELD(NanamiUi::TextRenderer)> descriptionLines_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) unitPriceText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) quantityText_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) decreaseMark_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) increaseMark_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) totalText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) afterPaymentText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) refusalText_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) paidStamp_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) contentRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) iconRenderer_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) nameText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) ownedText_;
+        [[serialize(0)]] std::vector<FIELD(NanamiEngine::Module::NanamiUi::TextRenderer)> descriptionLines_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) unitPriceText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) quantityText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) decreaseMark_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) increaseMark_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) totalText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) afterPaymentText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) refusalText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) paidStamp_;
         [[serialize(0)]] int markActiveBlendRate_   = 255;
         [[serialize(0)]] int markInactiveBlendRate_ = 70;
         [[serialize(0)]] float stampDuration_secs_ = 0.6f;
@@ -74,7 +75,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(contentRoot_));
             archive(CEREAL_NVP(iconRenderer_));
             archive(CEREAL_NVP(nameText_));
@@ -99,7 +100,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(contentRoot_));
             if (version >= 0) archive(CEREAL_NVP(iconRenderer_));
             if (version >= 0) archive(CEREAL_NVP(nameText_));

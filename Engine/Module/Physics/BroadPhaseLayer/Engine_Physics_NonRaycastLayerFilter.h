@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../JoltPhysics/Jolt/Jolt.h"
-#include "../JoltPhysics/Jolt/Physics/Body/BodyFilter.h"
+#include <Jolt/Jolt.h>
+#include <Jolt/Physics/Body/BodyFilter.h>
 
 namespace NanamiEngine::Module::Physics
 {

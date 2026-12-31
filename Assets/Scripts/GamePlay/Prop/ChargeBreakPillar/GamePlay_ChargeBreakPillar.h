@@ -2,24 +2,25 @@
 #include <memory>
 #include <optional>
 
-#include "gtc/quaternion.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
+#include <glm/gtc/quaternion.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include "Scripts/Core/Game/Damage/Amount/Game_Damage_DamageAmount.h"
 
 namespace GamePlay::Prop
 {
     // NOTE: 突進してきた敵の頭が刺さると折れて倒れる柱。ChargeStuckObstacle と同じ GameObject に付ける
     // NOTE: 倒れた後は ChargeStuckObstacle を無効にし、standingCollider_ を破棄して通れるようにする
-    class ChargeBreakPillar final : public Component::ComponentBase,
-                                    public LifeCycleCallback::IUpdatable
+    class ChargeBreakPillar final : public NanamiEngine::Module::Component::ComponentBase,
+                                    public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         // NOTE: コライダーは子に付いているので、当たった GameObject から親をさかのぼって探す
-        [[nodiscard]] static std::shared_ptr<ChargeBreakPillar> FindFrom(GameObject::IGameObject& hitObject);
+        [[nodiscard]] static std::shared_ptr<ChargeBreakPillar> FindFrom(NanamiEngine::Module::GameObject::IGameObject& hitObject);
         // NOTE: position に一番近い柱。RPC の受信側が同じ柱を特定するのに使う
         [[nodiscard]] static std::shared_ptr<ChargeBreakPillar> FindNear(const glm::vec3& position);
         // NOTE: position に一番近い、まだ立っている登場演出用の柱
@@ -32,7 +33,7 @@ namespace GamePlay::Prop
         // NOTE: 上半分をぐらつかせ、小石と砂ぼこりを落とす。倒れた後は何もしない
         void Tremble();
         [[nodiscard]] bool IsCollapsed() const { return isCollapsed_; }
-        [[nodiscard]] int  CollapseDamage() const { return collapseDamage_; }
+        [[nodiscard]] GameCore::Damage::DamageAmount CollapseDamage() const { return collapseDamage_; }
 
     private:
         void OnUpdate() override;
@@ -41,22 +42,22 @@ namespace GamePlay::Prop
         [[nodiscard]] glm::vec3 DustPosition() const;
 
         // NOTE: 折れる位置が原点の上半分。倒れる向きに回す
-        [[serialize(0)]] FIELD(GameObject::IGameObject) top_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) top_;
         // NOTE: 立っている間だけの当たり。倒れたら破棄する
-        [[serialize(0)]] FIELD(GameObject::IGameObject) standingCollider_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) dustPoint_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) breakParticle_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) landParticle_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) breakSound_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) landSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) standingCollider_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) dustPoint_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) breakParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) landParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) breakSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) landSound_;
         // NOTE: 刺さった敵に入れるダメージ。0 なら入れない
-        [[serialize(0)]] int   collapseDamage_    = 30;
+        [[serialize(0)]] GameCore::Damage::DamageAmount collapseDamage_ = GameCore::Damage::DamageAmount(30);
         [[serialize(0)]] float fallAngle_deg_     = 84.0f;
         [[serialize(0)]] float fallDuration_secs_ = 1.1f;
         // NOTE: 敵の登場演出で最初に突進される柱
         [[serialize(1)]] bool  isIntroTarget_     = false;
-        [[serialize(1)]] FIELD(Asset::PrefabGameObjectFile) trembleParticle_;
-        [[serialize(1)]] FIELD(Asset::SoundFile) trembleSound_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) trembleParticle_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::SoundFile) trembleSound_;
         [[serialize(1)]] float trembleAngle_deg_  = 2.5f;
         [[serialize(1)]] float tremble_secs_      = 0.9f;
 

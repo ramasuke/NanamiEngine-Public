@@ -2,11 +2,11 @@
 #include <functional>
 #include <memory>
 
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h>
 #include "Prop_DepartShot.h"
 #include "Prop_ReturnShot.h"
 
@@ -18,7 +18,7 @@ namespace GameCore
 namespace GamePlay::Prop
 {
     // NOTE: 島の心臓の浮遊石。飛び去る/空から戻ってはまる演出を持つ
-    class FloatingStone final : public Component::ComponentBase
+    class FloatingStone final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         // NOTE: 石と子のパーティクルを出す/隠す
@@ -36,11 +36,11 @@ namespace GamePlay::Prop
         [[nodiscard]] bool IsCanceled() const { return DestroyCancellationToken().IsCancellationRequested(); }
 
         // NOTE: LookAt で石を追うカメラ。シーンに置いた位置から動かない
-        [[serialize(0)]] FIELD(CineMachine::CineMachineVirtualCamera) camera_;
+        [[serialize(0)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) camera_;
         // NOTE: 飛んでいる石に重ねる光の尾
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) flightParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) flightParticle_;
         // NOTE: ステージでは抜け出す瞬間、拠点の島でははまる瞬間に出す
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) burstParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) burstParticle_;
         [[serialize(0)]] DepartShot departShot_;
         [[serialize(0)]] ReturnShot returnShot_;
 

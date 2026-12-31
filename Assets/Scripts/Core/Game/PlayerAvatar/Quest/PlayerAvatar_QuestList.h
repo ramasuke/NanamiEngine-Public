@@ -5,9 +5,9 @@
 
 #include "PlayerAvatar_ITakeableQuest.h"
 #include "PlayerAvatar_QuestContext.h"
-#include "cereal/cereal.hpp"
-#include "cereal/types/memory.hpp"
-#include "cereal/types/polymorphic.hpp"
+#include <cereal/cereal.hpp>
+#include <cereal/types/memory.hpp>
+#include <cereal/types/polymorphic.hpp>
 
 namespace GameCore::PlayerAvatar::Quest
 {

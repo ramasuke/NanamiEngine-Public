@@ -11,35 +11,35 @@
 #include <typeinfo>
 #include <vector>
 
-#include "DxLib.h"
-#include "imgui_internal.h"
-#include "../HotReload/GameModule.h"
+#include <DxLib.h>
+#include <imgui_internal.h>
+#include "Engine/Core/Application/HotReload/GameModule.h"
 #include "AutoMcpEngineAccess.h"
-#include "../ApplicationBase.h"
-#include "../Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
-#include "../LifeCycle/ApplicationLifeCycle.h"
-#include "../Time/Time.h"
-#include "../Window/Main/AnimationView/AnimationPreviewSlot.h"
-#include "../Window/Main/AnimationView/AnimationViewWindow.h"
-#include "../Window/Main/Factory/MainWindowFactory.h"
-#include "../Window/Main/Game/GameWindow.h"
-#include "../Window/Main/ModelView/ModelViewWindow.h"
-#include "../Window/Main/Preview/ModelPreviewStage.h"
-#include "../Window/Popup/Factory/PopupWindowFactory.h"
-#include "../Window/Popup/Group/PopupWindowGroup.h"
-#include "../Window/Popup/Inspector/InspectorWindow.h"
-#include "../../FileSystem/Directory/Directory.h"
-#include "../../FileSystem/File/File.h"
-#include "../../Object/Registry/ObjectRegistry.h"
-#include "../../../../Libs/LibCore/DxLib/ShiftJis.h"
-#include "../../../Module/Asset/Asset.h"
-#include "../../../Module/Asset/MV1/MV1File.h"
-#include "../../../Module/Component/ComponentBase.h"
-#include "../../../Module/GameObject/Transform/Transform.h"
-#include "../../../Module/Log/NanamiEngine_Module_Log.h"
-#include "../../../Module/Scene/Scene.h"
-#include "../../../Module/Scene/GameObject/CopiedPrefabGameObject/CopiedPrefabGameObject.h"
-#include "../../../Module/Scene/GameObject/SceneGameObject/SceneGameObject.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
+#include "Engine/Core/Application/LifeCycle/ApplicationLifeCycle.h"
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Core/Application/Window/Main/AnimationView/AnimationPreviewSlot.h"
+#include "Engine/Core/Application/Window/Main/AnimationView/AnimationViewWindow.h"
+#include "Engine/Core/Application/Window/Main/Factory/MainWindowFactory.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Core/Application/Window/Main/ModelView/ModelViewWindow.h"
+#include "Engine/Core/Application/Window/Main/Preview/ModelPreviewStage.h"
+#include "Engine/Core/Application/Window/Popup/Factory/PopupWindowFactory.h"
+#include "Engine/Core/Application/Window/Popup/Group/PopupWindowGroup.h"
+#include "Engine/Core/Application/Window/Popup/Inspector/InspectorWindow.h"
+#include "Engine/Core/FileSystem/Directory/Directory.h"
+#include "Engine/Core/FileSystem/File/File.h"
+#include "Engine/Core/Object/Registry/ObjectRegistry.h"
+#include "Engine/LibCore/DxLib/ShiftJis.h"
+#include "Engine/Module/Asset/Asset.h"
+#include "Engine/Module/Asset/MV1/MV1File.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Scene/Scene.h"
+#include "Engine/Module/Scene/GameObject/CopiedPrefabGameObject/CopiedPrefabGameObject.h"
+#include "Engine/Module/Scene/GameObject/SceneGameObject/SceneGameObject.h"
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {
@@ -229,9 +229,9 @@ namespace NanamiEngine::Core::Application::AutoMcp
         using AssetPtr   = std::shared_ptr<NanamiEngine::Module::Asset::AssetBase>;
         using Mv1FilePtr = std::shared_ptr<NanamiEngine::Module::Asset::Mv1File>;
 
-        bool IsDxHandleReady(const int handle)
+        bool IsDxHandleReady(const Platform::ModelHandle handle)
         {
-            return handle != -1 && CheckHandleASyncLoad(handle) == FALSE;
+            return handle.IsValid() && CheckHandleASyncLoad(handle.AsPrimitive()) == FALSE;
         }
 
         std::string DxLibName(const char* name)
@@ -330,14 +330,14 @@ namespace NanamiEngine::Core::Application::AutoMcp
             throw AutoMcpError(std::string("pass ") + pathKey + " or " + guidKey);
         }
 
-        int FindClipIndex(const int sourceHandle, const std::string& requestedName)
+        int FindClipIndex(const Platform::ModelHandle sourceHandle, const std::string& requestedName)
         {
             const std::string wanted = ToLowerAscii(requestedName);
-            const int         count  = MV1GetAnimNum(sourceHandle);
+            const int         count  = MV1GetAnimNum(sourceHandle.AsPrimitive());
             std::vector<int>  partialMatches;
             for (int i = 0; i < count; ++i)
             {
-                const std::string name = ToLowerAscii(DxLibName(MV1GetAnimName(sourceHandle, i)));
+                const std::string name = ToLowerAscii(DxLibName(MV1GetAnimName(sourceHandle.AsPrimitive(), i)));
                 if (name == wanted)
                     return i;
                 if (name.find(wanted) != std::string::npos)
@@ -1120,7 +1120,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
             AddPreviewCamera(stage, result, allocator);
         }
 
-        static JsonValue DescribeAnimationSlot(MainWindow::AnimationPreviewSlot& slot, const int modelHandle, const bool includeClips, JsonAllocator& allocator)
+        static JsonValue DescribeAnimationSlot(MainWindow::AnimationPreviewSlot& slot, const Platform::ModelHandle modelHandle, const bool includeClips, JsonAllocator& allocator)
         {
             JsonValue value(rapidjson::kObjectType);
             if (const auto file = AutoMcpEngineAccess::SlotAnimationFile(slot))
@@ -1129,12 +1129,12 @@ namespace NanamiEngine::Core::Application::AutoMcp
                 value.AddMember("animation", JsonValue(rapidjson::kNullType), allocator);
 
             const bool isSourceReady = IsDxHandleReady(modelHandle) && AutoMcpEngineAccess::IsSlotSourceReady(slot);
-            const int  sourceHandle  = isSourceReady ? AutoMcpEngineAccess::SlotClipSourceHandle(slot, modelHandle) : -1;
-            const int  clipCount     = sourceHandle != -1 ? MV1GetAnimNum(sourceHandle) : 0;
+            const Platform::ModelHandle  sourceHandle  = isSourceReady ? AutoMcpEngineAccess::SlotClipSourceHandle(slot, modelHandle) : Platform::ModelHandle::Invalid();
+            const int  clipCount     = sourceHandle.IsValid() ? MV1GetAnimNum(sourceHandle.AsPrimitive()) : 0;
             const int  clipIndex     = AutoMcpEngineAccess::SlotClipIndex(slot);
-            const std::string clipName = clipIndex >= 0 && clipIndex < clipCount ? DxLibName(MV1GetAnimName(sourceHandle, clipIndex)) : std::string();
+            const std::string clipName = clipIndex >= 0 && clipIndex < clipCount ? DxLibName(MV1GetAnimName(sourceHandle.AsPrimitive(), clipIndex)) : std::string();
 
-            value.AddMember("sourceReady", sourceHandle != -1, allocator);
+            value.AddMember("sourceReady", sourceHandle.IsValid(), allocator);
             value.AddMember("attached",    AutoMcpEngineAccess::IsSlotAttached(slot), allocator);
             value.AddMember("clipIndex",   clipIndex, allocator);
             value.AddMember("clipName",    MakeString(clipName, allocator), allocator);
@@ -1146,15 +1146,15 @@ namespace NanamiEngine::Core::Application::AutoMcp
             value.AddMember("start",       static_cast<double>(AutoMcpEngineAccess::SlotStartTime(slot)), allocator);
             value.AddMember("end",         static_cast<double>(AutoMcpEngineAccess::SlotEndTime(slot)), allocator);
 
-            if (includeClips && sourceHandle != -1)
+            if (includeClips && sourceHandle.IsValid())
             {
                 JsonValue clips(rapidjson::kArrayType);
                 for (int i = 0; i < clipCount; ++i)
                 {
                     JsonValue clip(rapidjson::kObjectType);
                     clip.AddMember("index",     i, allocator);
-                    clip.AddMember("name",      MakeString(DxLibName(MV1GetAnimName(sourceHandle, i)), allocator), allocator);
-                    clip.AddMember("totalTime", static_cast<double>(MV1GetAnimTotalTime(sourceHandle, i)), allocator);
+                    clip.AddMember("name",      MakeString(DxLibName(MV1GetAnimName(sourceHandle.AsPrimitive(), i)), allocator), allocator);
+                    clip.AddMember("totalTime", static_cast<double>(MV1GetAnimTotalTime(sourceHandle.AsPrimitive(), i)), allocator);
                     clips.PushBack(clip, allocator);
                 }
                 value.AddMember("clips", clips, allocator);
@@ -1165,7 +1165,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
         static void DescribeAnimationViewState(MainWindow::AnimationViewWindow& window, const bool includeClips, JsonValue& result, JsonAllocator& allocator)
         {
             auto&     stage       = AutoMcpEngineAccess::AnimationViewStage(window);
-            const int modelHandle = stage.ModelHandle();
+            const Platform::ModelHandle modelHandle = stage.ModelHandle();
             const bool isModelReady = IsDxHandleReady(modelHandle);
 
             result.AddMember("isCurrentMainWindow", ApplicationBase::GetMainWindow().get() == &window, allocator);
@@ -1184,8 +1184,8 @@ namespace NanamiEngine::Core::Application::AutoMcp
             const int rootFrameIndex = AutoMcpEngineAccess::AnimationViewRootFrameIndex(window);
             JsonValue rootFrame(rapidjson::kObjectType);
             rootFrame.AddMember("index", rootFrameIndex, allocator);
-            const bool hasRootFrame = isModelReady && rootFrameIndex >= 0 && rootFrameIndex < MV1GetFrameNum(modelHandle);
-            rootFrame.AddMember("name", MakeString(hasRootFrame ? DxLibName(MV1GetFrameName(modelHandle, rootFrameIndex)) : std::string(), allocator), allocator);
+            const bool hasRootFrame = isModelReady && rootFrameIndex >= 0 && rootFrameIndex < MV1GetFrameNum(modelHandle.AsPrimitive());
+            rootFrame.AddMember("name", MakeString(hasRootFrame ? DxLibName(MV1GetFrameName(modelHandle.AsPrimitive(), rootFrameIndex)) : std::string(), allocator), allocator);
             result.AddMember("rootFrame", rootFrame, allocator);
 
             JsonValue slots(rapidjson::kObjectType);
@@ -1303,9 +1303,9 @@ namespace NanamiEngine::Core::Application::AutoMcp
                 AutoMcpEngineAccess::AnimationViewLockRootMotion(*window) = args.RequireBool("lockRootMotion");
             if (args.FindMember("rootFrameIndex") != nullptr)
             {
-                const int modelHandle = AutoMcpEngineAccess::AnimationViewStage(*window).ModelHandle();
+                const Platform::ModelHandle modelHandle = AutoMcpEngineAccess::AnimationViewStage(*window).ModelHandle();
                 const int frameIndex  = args.OptionalInt("rootFrameIndex", -1);
-                if (!IsDxHandleReady(modelHandle) || frameIndex < 0 || frameIndex >= MV1GetFrameNum(modelHandle))
+                if (!IsDxHandleReady(modelHandle) || frameIndex < 0 || frameIndex >= MV1GetFrameNum(modelHandle.AsPrimitive()))
                     throw AutoMcpError("rootFrameIndex が範囲外か、モデルがまだロードされていません");
 
                 AutoMcpEngineAccess::AnimationViewRootFrameIndex(*window) = frameIndex;
@@ -1317,7 +1317,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
         static void CommandAnimationViewBones(const JsonArgs& args, JsonValue& result, JsonAllocator& allocator)
         {
             const auto window      = ApplicationBase::MainWindows().Catch<MainWindow::AnimationViewWindow>();
-            const int  modelHandle = AutoMcpEngineAccess::AnimationViewStage(*window).ModelHandle();
+            const Platform::ModelHandle  modelHandle = AutoMcpEngineAccess::AnimationViewStage(*window).ModelHandle();
             if (!IsDxHandleReady(modelHandle))
                 throw AutoMcpError("AnimationView のモデルがまだロードされていません");
 
@@ -1330,18 +1330,18 @@ namespace NanamiEngine::Core::Application::AutoMcp
             };
 
             JsonValue frames(rapidjson::kArrayType);
-            const int frameNum = MV1GetFrameNum(modelHandle);
+            const int frameNum = MV1GetFrameNum(modelHandle.AsPrimitive());
             for (int frame = 0; frame < frameNum; ++frame)
             {
-                const std::string name = DxLibName(MV1GetFrameName(modelHandle, frame));
+                const std::string name = DxLibName(MV1GetFrameName(modelHandle.AsPrimitive(), frame));
                 if (!filter.empty() && ToLowerAscii(name).find(filter) == std::string::npos)
                     continue;
 
-                const MATRIX world = MV1GetFrameLocalWorldMatrix(modelHandle, frame);
+                const MATRIX world = MV1GetFrameLocalWorldMatrix(modelHandle.AsPrimitive(), frame);
                 JsonValue value(rapidjson::kObjectType);
                 value.AddMember("index",    frame, allocator);
                 value.AddMember("name",     MakeString(name, allocator), allocator);
-                value.AddMember("parent",   MV1GetFrameParent(modelHandle, frame), allocator);
+                value.AddMember("parent",   MV1GetFrameParent(modelHandle.AsPrimitive(), frame), allocator);
                 value.AddMember("position", rowOf(world, 3), allocator);
                 value.AddMember("axisX",    rowOf(world, 0), allocator);
                 value.AddMember("axisY",    rowOf(world, 1), allocator);
@@ -1349,7 +1349,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
                 frames.PushBack(value, allocator);
             }
 
-            const MATRIX model = MV1GetMatrix(modelHandle);
+            const MATRIX model = MV1GetMatrix(modelHandle.AsPrimitive());
             JsonValue modelMatrix(rapidjson::kObjectType);
             modelMatrix.AddMember("position", rowOf(model, 3), allocator);
             modelMatrix.AddMember("axisX",    rowOf(model, 0), allocator);
@@ -1377,13 +1377,13 @@ namespace NanamiEngine::Core::Application::AutoMcp
             // NOTE: クリップを選ぶと再生区間と時間がリセットされるので、区間・時間より先に選ぶ
             if (args.FindMember("clipName") != nullptr || args.FindMember("clipIndex") != nullptr)
             {
-                const int modelHandle = AutoMcpEngineAccess::AnimationViewStage(*window).ModelHandle();
+                const Platform::ModelHandle modelHandle = AutoMcpEngineAccess::AnimationViewStage(*window).ModelHandle();
                 const bool isSourceReady = IsDxHandleReady(modelHandle) && AutoMcpEngineAccess::IsSlotSourceReady(slot);
-                const int sourceHandle = isSourceReady ? AutoMcpEngineAccess::SlotClipSourceHandle(slot, modelHandle) : -1;
+                const Platform::ModelHandle sourceHandle = isSourceReady ? AutoMcpEngineAccess::SlotClipSourceHandle(slot, modelHandle) : Platform::ModelHandle::Invalid();
 
                 if (args.FindMember("clipName") != nullptr)
                 {
-                    if (sourceHandle == -1)
+                    if (!sourceHandle.IsValid())
                         throw AutoMcpError("クリップがまだロードされていません(モデルかアニメーションの読み込み中)。animationview.state が sourceReady になってから再実行してください");
 
                     AutoMcpEngineAccess::SelectSlotClip(slot, FindClipIndex(sourceHandle, args.RequireString("clipName")));
@@ -1391,7 +1391,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
                 else
                 {
                     const int clipIndex = args.OptionalInt("clipIndex", 0);
-                    if (clipIndex < 0 || (sourceHandle != -1 && clipIndex >= MV1GetAnimNum(sourceHandle)))
+                    if (clipIndex < 0 || (sourceHandle.IsValid() && clipIndex >= MV1GetAnimNum(sourceHandle.AsPrimitive())))
                         throw AutoMcpError("clipIndex is out of range");
 
                     AutoMcpEngineAccess::SelectSlotClip(slot, clipIndex);

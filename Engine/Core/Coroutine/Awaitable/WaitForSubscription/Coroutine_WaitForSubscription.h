@@ -2,8 +2,8 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <coroutine>
 
-#include "../Engine_Coroutine_IEventWaitable.h"
-#include "../../../../../Packages/R4/R4.h"
+#include "Engine/Core/Coroutine/Awaitable/Engine_Coroutine_IEventWaitable.h"
+#include "Packages/R4/R4.h"
 
 namespace Coroutine
 {

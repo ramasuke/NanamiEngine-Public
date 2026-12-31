@@ -2,17 +2,17 @@
 #include <memory>
 #include <string>
 
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
 
 namespace GamePlay::Ui
 {
     // NOTE: アイテム欄の1枠。表示内容と明るさは外から毎フレーム渡される
-    class ItemSlot final : public Component::ComponentBase
+    class ItemSlot final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         struct Appearance
@@ -26,7 +26,7 @@ namespace GamePlay::Ui
             int   countAlpha        = 0;
         };
 
-        void SetContent(const std::weak_ptr<Asset::SpriteFile>& icon, const std::string& countText);
+        void SetContent(const std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>& icon, const std::string& countText);
         // NOTE: 個数の色は都度補間できないので、選ばれた瞬間・外れた瞬間にだけ差し替える
         void SetSelected(bool isSelected);
         void Apply(const Appearance& appearance);
@@ -34,16 +34,16 @@ namespace GamePlay::Ui
     private:
         void CatchParts();
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) content_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) backing_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) icon_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) frame_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) selectedFrame_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) selectGlow_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) countPill_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) countText_;
-        [[serialize(0)]] Color32 countColor_ = Color32(200, 208, 212);
-        [[serialize(0)]] Color32 countSelectedColor_ = Color32(255, 206, 104);
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) content_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) backing_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) icon_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) frame_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) selectedFrame_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) selectGlow_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) countPill_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) countText_;
+        [[serialize(0)]] NanamiEngine::Color32 countColor_ = NanamiEngine::Color32(200, 208, 212);
+        [[serialize(0)]] NanamiEngine::Color32 countSelectedColor_ = NanamiEngine::Color32(255, 206, 104);
 
         bool isPartsCaught_ = false;
         glm::vec3 contentBaseScale_ = glm::vec3(1.0f);

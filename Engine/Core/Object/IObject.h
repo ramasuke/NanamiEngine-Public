@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../Module/Guid/Guid.h"
-#include "../cereal/include/cereal/types/polymorphic.hpp"
+#include "Engine/Module/Guid/Guid.h"
+#include <cereal/types/polymorphic.hpp>
 
 namespace NanamiEngine::Module::Object
 {

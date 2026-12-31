@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../DebugSheetConfig.h"
+#include "Packages/DebugSheet/DebugSheetConfig.h"
 
 #if NANAMI_DEBUG_SHEET_ENABLED
 #include "Engine/Core/Api/NanamiApi.h"

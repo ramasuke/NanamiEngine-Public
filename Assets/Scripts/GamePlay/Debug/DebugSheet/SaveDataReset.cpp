@@ -6,19 +6,19 @@
 #include <filesystem>
 #include <string_view>
 
-#include "../../../Core/Game/Game.h"
-#include "../../../Core/Game/Decoration/Decoration_DecorationCollection.h"
-#include "../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
-#include "../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
-#include "../../../Core/Game/PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
-#include "../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../Core/Game/Scene/Main/Type/MainSceneType.h"
-#include "../../../Core/Game/Story/Story_StoryProgress.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Decoration/Decoration_DecorationCollection.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
+#include "Scripts/Core/Game/PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include <Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
 
 namespace GamePlay::Debug
 {

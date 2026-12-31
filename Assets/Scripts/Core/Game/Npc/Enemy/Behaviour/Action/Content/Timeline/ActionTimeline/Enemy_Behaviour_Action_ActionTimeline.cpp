@@ -3,9 +3,9 @@
 #include <format>
 #include <typeinfo>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Gui/StaticReflection/Engine_Module_StaticReflection.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Gui/StaticReflection/Engine_Module_StaticReflection.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -95,7 +95,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         }
 
         const bool finished = !waitingCue && duration_secs_ <= elapsed_secs_;
-        elapsed_secs_ += Time::DeltaTime();
+        elapsed_secs_ += NanamiEngine::Time::DeltaTime();
 
         if (!finished)
             return TickStatus::Running;
@@ -123,9 +123,9 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
 
     void ActionTimeline::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("duration_secs_", duration_secs_);
-        ImGuiHelper::OnDrawInputField("failOnChildFailure_", failOnChildFailure_);
-        ImGuiHelper::OnDrawInputField("once_", once_);
+        LibCore::ImGuiHelper::OnDrawInputField("duration_secs_", duration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("failOnChildFailure_", failOnChildFailure_);
+        LibCore::ImGuiHelper::OnDrawInputField("once_", once_);
         ImGui::Text("elapsed : %.2f", elapsed_secs_);
         ImGui::Separator();
 
@@ -148,9 +148,9 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             const std::string label = std::format("{:.2f}s {}###Cue", cue.at_secs_, ActionTypeName(cue.action_.get()));
             if (ImGui::TreeNode(label.c_str()))
             {
-                ImGuiHelper::OnDrawInputField("at_secs_", cue.at_secs_);
-                ImGuiHelper::OnDrawInputField("waitDone_", cue.waitDone_);
-                ImGuiHelper::OnDrawInputField("keepTicking_", cue.keepTicking_);
+                LibCore::ImGuiHelper::OnDrawInputField("at_secs_", cue.at_secs_);
+                LibCore::ImGuiHelper::OnDrawInputField("waitDone_", cue.waitDone_);
+                LibCore::ImGuiHelper::OnDrawInputField("keepTicking_", cue.keepTicking_);
 
                 if (ImGui::Button("Action..."))
                     ImGui::OpenPopup("CueAction");

@@ -4,15 +4,15 @@
 #include <array>
 #include <string>
 
-#include "../../../Core/Game/Game.h"
-#include "../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../Core/Game/Scene/Main/Type/MainSceneType.h"
-#include "../../Network/Relay/RelayProtocol.h"
-#include "../../Network/Relay/RelayRoom.h"
-#include "../../Network/Relay/RelayServerSettings.h"
-#include "../../Network/Session/GamePlay_StageSessionMatchmaking.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
+#include "Scripts/GamePlay/Network/Relay/RelayProtocol.h"
+#include "Scripts/GamePlay/Network/Relay/RelayRoom.h"
+#include "Scripts/GamePlay/Network/Relay/RelayServerSettings.h"
+#include "Scripts/GamePlay/Network/Session/GamePlay_StageSessionMatchmaking.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
 
 namespace GamePlay::Debug
 {

@@ -1,16 +1,16 @@
 ﻿#include "GamePlay_MagicProjectile.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../Spawn/GamePlay_PrefabSpawner.h"
-#include "../GamePlay_MagicAim.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include "Scripts/GamePlay/Magic/GamePlay_MagicAim.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Magic
 {
-    void MagicProjectile::Launch(const std::weak_ptr<GameObject::IGameObject>& caster,
+    void MagicProjectile::Launch(const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& caster,
                                  const GameCore::Damage::PhysicsPower power,
                                  const glm::vec3& velocity,
                                  const float lifeTime_secs)
@@ -20,7 +20,7 @@ namespace GamePlay::Magic
         remainingLifeTime_secs_ = lifeTime_secs;
         isLaunched_             = true;
 
-        if (const auto rigidBody = Components().Catch<Component::RigidBody>().lock())
+        if (const auto rigidBody = Components().Catch<NanamiEngine::Module::Component::RigidBody>().lock())
             rigidBody->SetLinearVelocity(velocity);
     }
 
@@ -29,18 +29,18 @@ namespace GamePlay::Magic
         if (!isLaunched_ || hasImpacted_)
             return;
 
-        remainingLifeTime_secs_ -= Time::DeltaTime();
+        remainingLifeTime_secs_ -= NanamiEngine::Time::DeltaTime();
         if (remainingLifeTime_secs_ <= 0.0f)
             Impact();
     }
 
-    void MagicProjectile::OnCollisionEnter(const Physics::Manifold& manifold,
-                                           const std::shared_ptr<GameObject::IGameObject>& other)
+    void MagicProjectile::OnCollisionEnter(const NanamiEngine::Module::Physics::Manifold& manifold,
+                                           const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& other)
     {
         if (!isLaunched_ || hasImpacted_)
             return;
 
-        const auto owner = Physics::FindBodyOwner(other);
+        const auto owner = NanamiEngine::Module::Physics::FindBodyOwner(other);
         if (owner)
         {
             if (owner == caster_.lock())
@@ -68,10 +68,10 @@ namespace GamePlay::Magic
 
     void MagicProjectile::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("impactPrefab_", impactPrefab_);
-        ImGuiHelper::OnDrawInputField("impactLifeTime_secs_", impactLifeTime_secs_);
-        ImGuiHelper::OnDrawInputField("hitShakeIntensity_", hitShakeIntensity_);
-        ImGuiHelper::OnDrawInputField("hitShakeDuration_secs_", hitShakeDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("impactPrefab_", impactPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("impactLifeTime_secs_", impactLifeTime_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("hitShakeIntensity_", hitShakeIntensity_);
+        LibCore::ImGuiHelper::OnDrawInputField("hitShakeDuration_secs_", hitShakeDuration_secs_);
         ImGui::Text("launched: %s  remaining: %.2f", isLaunched_ ? "true" : "false", remainingLifeTime_secs_);
     }
 }

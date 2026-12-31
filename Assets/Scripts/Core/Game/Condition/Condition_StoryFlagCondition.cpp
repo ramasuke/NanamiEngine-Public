@@ -1,9 +1,9 @@
 ﻿#include "Condition_StoryFlagCondition.h"
 
 #include "Condition_ConditionFactory.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../Story/Story_StoryProgress.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Condition
 {

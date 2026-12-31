@@ -4,22 +4,22 @@
 #include <string>
 #include <vector>
 
-#include "vec3.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
-#include "Row/Ui_SettingsRow.h"
-#include "Tab/Ui_SettingsTab.h"
+#include <glm/vec3.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include "Scripts/GamePlay/Ui/Settings/Row/Ui_SettingsRow.h"
+#include "Scripts/GamePlay/Ui/Settings/Tab/Ui_SettingsTab.h"
 
 namespace GamePlay::Ui
 {
-    class SettingsScreenUi final : public Component::ComponentBase,
-                                   public LifeCycleCallback::IUpdatable
+    class SettingsScreenUi final : public NanamiEngine::Module::Component::ComponentBase,
+                                   public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void BuildTabs(const std::vector<std::string>& names);
@@ -37,15 +37,15 @@ namespace GamePlay::Ui
         void OnUpdate() override;
         void EnsureRows();
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) visualRoot_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) tabPrefab_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) tabsRoot_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) rowPrefab_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) rowsRoot_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) categoryText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) descriptionText_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) scrollTrack_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) scrollThumb_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) visualRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) tabPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) tabsRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) rowPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) rowsRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) categoryText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) descriptionText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) scrollTrack_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) scrollThumb_;
 
         [[serialize(0)]] float tabPitch_px_         = 74.0f;
         [[serialize(0)]] float rowPitch_px_         = 60.0f;
@@ -69,7 +69,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(visualRoot_));
             archive(CEREAL_NVP(tabPrefab_));
             archive(CEREAL_NVP(tabsRoot_));
@@ -90,7 +90,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(visualRoot_));
             if (version >= 0) archive(CEREAL_NVP(tabPrefab_));
             if (version >= 0) archive(CEREAL_NVP(tabsRoot_));

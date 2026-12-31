@@ -1,6 +1,6 @@
 ﻿#include "Main_GameSceneBaseContext.h"
 
-#include "../../../Sub/Group/Sub_IGameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_IGameSceneGroup.h"
 
 namespace GameCore::Scene::Main
 {

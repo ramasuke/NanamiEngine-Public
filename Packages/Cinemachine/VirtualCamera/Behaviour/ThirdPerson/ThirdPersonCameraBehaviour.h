@@ -1,19 +1,19 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../../../Engine/Core/Object/Field/Field.h"
-#include "../../../../../Engine/Module/Component/ComponentBase.h"
-#include "../Follow/VirtualCameraFollowBehaviour.h"
-#include "../LookAt/VirtualCameraLookAtBehaviour.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/Follow/VirtualCameraFollowBehaviour.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/LookAt/VirtualCameraLookAtBehaviour.h"
 
 namespace NanamiEngine::CineMachine::Behaviour
 {
     class NANAMI_API ThirdPersonCameraBehaviour final
-        : public Component::ComponentBase
-        , public LifeCycleCallback::IAwakable
+        : public Module::Component::ComponentBase
+        , public Module::LifeCycleCallback::IAwakable
         , public IVirtualCameraBehaviour
     {
     public:
-        void SetTarget(const std::shared_ptr<GameObject::IGameObject>& target);
+        void SetTarget(const std::shared_ptr<Module::GameObject::IGameObject>& target);
         void SetLookAtOffsetPos(const glm::vec3& offsetPos);
         void SetEnableLockMousePos(bool enable);
         void SetEnableImmediateApply(bool enable);
@@ -59,8 +59,8 @@ namespace NanamiEngine::CineMachine::Behaviour
         // NOTE: めり込み判定に使う球の半径。カメラ周囲に確保する最低限の空き
         float collisionRadius_  = 2.0f;
 
-        FIELD(GameObject::IGameObject                ) cameraBrain_;
-        FIELD(GameObject::IGameObject                ) target_;
+        FIELD(Module::GameObject::IGameObject                ) cameraBrain_;
+        FIELD(Module::GameObject::IGameObject                ) target_;
         FIELD(Behaviour::VirtualCameraFollowBehaviour) follow_;
         FIELD(Behaviour::VirtualCameraLookAtBehaviour) lookAt_;
 
@@ -73,8 +73,8 @@ void OnDrawGui() override;
 
 template<class Archive>
 void save(Archive& archive, const std::uint32_t version) const {
-    archive(cereal::base_class<Component::ComponentBase>(this));
-    archive(cereal::base_class<LifeCycleCallback::IAwakable>(this));
+    archive(cereal::base_class<Module::Component::ComponentBase>(this));
+    archive(cereal::base_class<Module::LifeCycleCallback::IAwakable>(this));
     archive(cereal::base_class<IVirtualCameraBehaviour>(this));
     archive(CEREAL_NVP(minPitch_));
     archive(CEREAL_NVP(maxPitch_));
@@ -93,9 +93,9 @@ void save(Archive& archive, const std::uint32_t version) const {
 
 template<class Archive>
 void load(Archive& archive, const std::uint32_t version) {
-    archive(cereal::base_class<Component::ComponentBase>(this));
-    archive(cereal::base_class<LifeCycleCallback::IAwakable>(this));
-    if (version <= 6) LifeCycleCallback::DiscardUpdatableBase(archive);
+    archive(cereal::base_class<Module::Component::ComponentBase>(this));
+    archive(cereal::base_class<Module::LifeCycleCallback::IAwakable>(this));
+    if (version <= 6) Module::LifeCycleCallback::DiscardUpdatableBase(archive);
     archive(cereal::base_class<IVirtualCameraBehaviour>(this));
     if (version >= 0) archive(CEREAL_NVP(minPitch_));
     if (version >= 0) archive(CEREAL_NVP(maxPitch_));
@@ -115,4 +115,4 @@ void load(Archive& archive, const std::uint32_t version) {
     };
 }
 
-CEREAL_CLASS_VERSION(CineMachine::Behaviour::ThirdPersonCameraBehaviour, 7);
+CEREAL_CLASS_VERSION(NanamiEngine::CineMachine::Behaviour::ThirdPersonCameraBehaviour, 7);

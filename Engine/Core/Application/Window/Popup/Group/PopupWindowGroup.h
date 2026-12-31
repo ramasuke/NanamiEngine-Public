@@ -6,8 +6,8 @@
 #include <unordered_map>
 #include <vector>
 
-#include "../DrawGuiContext/PopupWindowDrawGuiContext.h"
-#include "../Interface/IPopupWindow.h"
+#include "Engine/Core/Application/Window/Popup/DrawGuiContext/PopupWindowDrawGuiContext.h"
+#include "Engine/Core/Application/Window/Popup/Interface/IPopupWindow.h"
 
 template <typename T>
 concept PopupWindowType = std::derived_from<T, NanamiEngine::Core::PopupWindow::IPopupWindow>;

@@ -1,7 +1,8 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../SpriteFile.h"
-#include "../../../../Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/Sprite/SpriteFile.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -21,7 +22,7 @@ namespace NanamiEngine::Module::Asset
         ~SpriteAnimationFile() override;
         SpriteAnimationFile(const SpriteAnimationFile&)            = delete;
         SpriteAnimationFile& operator=(const SpriteAnimationFile&) = delete;
-        [[nodiscard]] const std::vector<int>& GetSpritesHandle() const { return spritesDxlibHandle_; }
+        [[nodiscard]] const std::vector<Platform::GraphHandle>& GetSpritesHandle() const { return spritesDxlibHandle_; }
         [[nodiscard]] std::string GetContentPath() const override { return contentPath_; }
         [[nodiscard]] const Guid& GetGuid() const override { return guid_; }
 
@@ -33,7 +34,7 @@ namespace NanamiEngine::Module::Asset
         void ReleaseSprites();
 
         
-        [[serialize(0)]] std::vector<int> spritesDxlibHandle_;
+        [[serialize(0)]] std::vector<Platform::GraphHandle> spritesDxlibHandle_;
         [[serialize(0)]] AnimationSourceType sourceType_ = AnimationSourceType::Individual;
         [[serialize(0)]] std::vector<FIELD(SpriteFile)> sprites_;
         

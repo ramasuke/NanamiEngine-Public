@@ -1,9 +1,9 @@
 ﻿#pragma once
 // NOTE: 型登録を書く .cpp が include する。ここで見せた JSON と PortableBinary の保存形式にだけ型が結び付く
 // NOTE: 登録はヘッダーに書かない。CEREAL_CLASS_VERSION だけはヘッダーに残す
-#include <../cereal/include/cereal/archives/json.hpp>
-#include <../cereal/include/cereal/archives/portable_binary.hpp>
-#include <../cereal/include/cereal/types/polymorphic.hpp>
+#include <cereal/archives/json.hpp>
+#include <cereal/archives/portable_binary.hpp>
+#include <cereal/types/polymorphic.hpp>
 
 #include "Engine_Module_SerializationTypeRegistry.h"
 

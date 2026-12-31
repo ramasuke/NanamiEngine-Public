@@ -1,8 +1,8 @@
 ﻿#include "Enemy_AttackWarning.h"
 
-#include "../../../TickContext/Enemy_Behaviour_TickContext.h"
-#include "../../../../../Warning/IEnemyWarningEffectProvider.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/TickContext/Enemy_Behaviour_TickContext.h"
+#include "Scripts/Core/Game/Npc/Enemy/Warning/IEnemyWarningEffectProvider.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -19,7 +19,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::PlayAttackWarningRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, provider->WarningGuid(), boneName, boneOffset);
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, provider->WarningGuid(), boneName, boneOffset);
         }
     }
 }

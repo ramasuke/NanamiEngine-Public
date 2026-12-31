@@ -1,7 +1,7 @@
 #include "SwordManAvatarJumpState.h"
 
-#include "../../../../../../../Data/PlayerAvatar/Resource/Data_SwordManAvatarResource.h"
-#include "../../../../../../GamePlay/Sound/SoundPlayer.h"
+#include "Data/PlayerAvatar/Resource/Data_SwordManAvatarResource.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {

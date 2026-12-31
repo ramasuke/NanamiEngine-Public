@@ -2,8 +2,8 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <array>
 
-#include "../../../../Module/Physics/Component/Collider/Engine_Physics_ColliderShapeKind.h"
-#include "../../../../Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include "Engine/Module/Physics/Component/Collider/Engine_Physics_ColliderShapeKind.h"
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {

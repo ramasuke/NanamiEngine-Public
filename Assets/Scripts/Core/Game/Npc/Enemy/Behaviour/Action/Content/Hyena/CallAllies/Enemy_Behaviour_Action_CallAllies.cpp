@@ -3,21 +3,21 @@
 #include <algorithm>
 #include <random>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "../../../../../../../../../GamePlay/Npc/Enemy/Hyena/GamePlay_Enemy_Hyena.h"
-#include "../../../../../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "../../../../Enemy_BehaviourTree.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/LibCore/BlackBoard/Group/ParameterGroup.h>
+#include "Scripts/GamePlay/Npc/Enemy/Hyena/GamePlay_Enemy_Hyena.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Enemy_BehaviourTree.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
     TickStatus Action::CallAllies::DoTick(const TickContext& context)
     {
-        const float now = Time::CurrentTime();
+        const float now = NanamiEngine::Time::CurrentTime();
         const bool isNewSight = lastTickedTime_secs_ < 0.0f
                              || now - lastTickedTime_secs_ > reDecideAfterSeconds_;
         lastTickedTime_secs_ = now;
@@ -34,7 +34,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (!isHowling_)
             return TickStatus::Success;
 
-        howlElapsed_secs_ += Time::DeltaTime();
+        howlElapsed_secs_ += NanamiEngine::Time::DeltaTime();
         if (howlElapsed_secs_ < howlSeconds_)
         {
             const glm::vec3 velocity = context.EnemyRigidBody().LinearVelocity();
@@ -67,7 +67,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             if (context.IsNetworkAuthority())
             {
                 GameCore::Network::PlaySeRpc::Send(
-                    context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, howlSound_->GetGuid(), position);
+                    context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, howlSound_->GetGuid(), position);
             }
         }
 
@@ -107,15 +107,15 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::CallAllies::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("successRate_", successRate_);
-        ImGuiHelper::OnDrawInputField("callRadius_", callRadius_);
-        ImGuiHelper::OnDrawInputField("animatorSetParamNumber_", animatorSetParamNumber_);
-        ImGuiHelper::OnDrawInputField("howlSeconds_", howlSeconds_);
-        ImGuiHelper::OnDrawInputField("alertKeyName_", alertKeyName_);
-        ImGuiHelper::OnDrawInputField("alertValue_", alertValue_);
-        ImGuiHelper::OnDrawInputField("reDecideAfterSeconds_", reDecideAfterSeconds_);
-        ImGuiHelper::OnDrawInputField("enemyFactory_", enemyFactory_);
-        ImGuiHelper::OnDrawInputField("howlSound_", howlSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("successRate_", successRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("callRadius_", callRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("animatorSetParamNumber_", animatorSetParamNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("howlSeconds_", howlSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("alertKeyName_", alertKeyName_);
+        LibCore::ImGuiHelper::OnDrawInputField("alertValue_", alertValue_);
+        LibCore::ImGuiHelper::OnDrawInputField("reDecideAfterSeconds_", reDecideAfterSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("enemyFactory_", enemyFactory_);
+        LibCore::ImGuiHelper::OnDrawInputField("howlSound_", howlSound_);
     }
 }
 

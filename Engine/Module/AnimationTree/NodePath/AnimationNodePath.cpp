@@ -1,10 +1,10 @@
 ﻿#include "AnimationNodePath.h"
 
-#include "../../../Core/Application/Time/Time.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-void AnimationTree::AnimationNodePath::InitNodePath(
-    const std::shared_ptr<BlackBoard::ParameterGroup>& additionParams,
+void NanamiEngine::Module::AnimationTree::AnimationNodePath::InitNodePath(
+    const std::shared_ptr<NanamiEngine::Module::BlackBoard::ParameterGroup>& additionParams,
     const std::function<std::weak_ptr<IAnimationNode>(const Guid&)>& findNode,
     const std::function<void(const std::shared_ptr<IAnimationNode>&)>& onAddCurrentNode,
     const std::function<void(const std::shared_ptr<IAnimationNode>&)>& onRemoveCurrentNode,
@@ -22,7 +22,7 @@ void AnimationTree::AnimationNodePath::InitNodePath(
     SubscribeUpdateNodeAnimationCallback();
 }
 
-void AnimationTree::AnimationNodePath::SetFromNode(const std::shared_ptr<IAnimationNode>& node)
+void NanamiEngine::Module::AnimationTree::AnimationNodePath::SetFromNode(const std::shared_ptr<IAnimationNode>& node)
 {
     isFirstBlendingAnimation_ = true;
     isBlending_               = false;
@@ -32,20 +32,20 @@ void AnimationTree::AnimationNodePath::SetFromNode(const std::shared_ptr<IAnimat
     SubscribeUpdateNodeAnimationCallback();
 }
 
-void AnimationTree::AnimationNodePath::SetFromNodeForGraphEditorGui(const std::shared_ptr<IAnimationNode>& visualNode,const std::shared_ptr<IAnimationNode>& node)
+void NanamiEngine::Module::AnimationTree::AnimationNodePath::SetFromNodeForGraphEditorGui(const std::shared_ptr<IAnimationNode>& visualNode,const std::shared_ptr<IAnimationNode>& node)
 {
     SetFromNode(node);
     visualFromNode_     = visualNode;
     visualFromNodeGuid_ = visualNode->GetGuid();
 }
 
-void AnimationTree::AnimationNodePath::SetTargetNode(const std::shared_ptr<IAnimationNode>& node)
+void NanamiEngine::Module::AnimationTree::AnimationNodePath::SetTargetNode(const std::shared_ptr<IAnimationNode>& node)
 {
     nextNode_     = node           ;
     nextNodeGuid_ = node->GetGuid();
 }
 
-void AnimationTree::AnimationNodePath::RemoveCurrentNodePath()
+void NanamiEngine::Module::AnimationTree::AnimationNodePath::RemoveCurrentNodePath()
 {
     std::cout << "EndBlendAnimation" << std::endl;
     isBlending_ = false;
@@ -54,7 +54,7 @@ void AnimationTree::AnimationNodePath::RemoveCurrentNodePath()
     transitionDuring_secs_ = 0.0f;
 }
 
-void AnimationTree::AnimationNodePath::TryAddNextCurrentNodePath(
+void NanamiEngine::Module::AnimationTree::AnimationNodePath::TryAddNextCurrentNodePath(
     const IAnimationNode::UpdateCallbackContext context)
 {
     if (fromNode_.lock() == nextNode_.lock())
@@ -98,22 +98,22 @@ void AnimationTree::AnimationNodePath::TryAddNextCurrentNodePath(
     }
 }
 
-void AnimationTree::AnimationNodePath::OnDrawGui()
+void NanamiEngine::Module::AnimationTree::AnimationNodePath::OnDrawGui()
 {
-    ImGuiHelper::OnDrawInputField("additionConditionGroup_", additionConditionGroup_);
-    ImGuiHelper::OnDrawInputField("transitionDuration_secs_", transitionDuration_secs_);
-    ImGuiHelper::OnDrawInputField("hasExitTime_", hasExitTime_);
-    ImGuiHelper::OnDrawInputField("fromNodeGuid_", fromNodeGuid_);
-    ImGuiHelper::OnDrawInputField("nextNodeGuid_", nextNodeGuid_);
-    ImGuiHelper::OnDrawInputField("visualFromNodeGuid_", visualFromNodeGuid_);
+    LibCore::ImGuiHelper::OnDrawInputField("additionConditionGroup_", additionConditionGroup_);
+    LibCore::ImGuiHelper::OnDrawInputField("transitionDuration_secs_", transitionDuration_secs_);
+    LibCore::ImGuiHelper::OnDrawInputField("hasExitTime_", hasExitTime_);
+    LibCore::ImGuiHelper::OnDrawInputField("fromNodeGuid_", fromNodeGuid_);
+    LibCore::ImGuiHelper::OnDrawInputField("nextNodeGuid_", nextNodeGuid_);
+    LibCore::ImGuiHelper::OnDrawInputField("visualFromNodeGuid_", visualFromNodeGuid_);
 }
 
 
-void AnimationTree::AnimationNodePath::OnUpdateNodeAnimationBlend(const float timeScale)
+void NanamiEngine::Module::AnimationTree::AnimationNodePath::OnUpdateNodeAnimationBlend(const float timeScale)
 {
     if (isBlending_)
     {
-        transitionDuring_secs_ += Time::DeltaTime() * timeScale;
+        transitionDuring_secs_ += NanamiEngine::Time::DeltaTime() * timeScale;
         // NOTE: 遷移時間 0 は即時切り替え。0/0 の NaN を作らないよう割らずに済ませる
         const float blendRate = transitionDuration_secs_ > 0.0f
             ? std::clamp(transitionDuring_secs_ / transitionDuration_secs_, 0.0f, 1.0f)
@@ -128,14 +128,14 @@ void AnimationTree::AnimationNodePath::OnUpdateNodeAnimationBlend(const float ti
     }
 }
 
-const Guid& AnimationTree::AnimationNodePath::GetGuid() const
+const Guid& NanamiEngine::Module::AnimationTree::AnimationNodePath::GetGuid() const
 {
     // NOTE: 遷移は GUID を持たないので空を返す。{} を返すと一時オブジェクトへの参照になる
     static const Guid EMPTY_GUID{};
     return EMPTY_GUID;
 }
 
-void AnimationTree::AnimationNodePath::SubscribeUpdateNodeAnimationCallback()
+void NanamiEngine::Module::AnimationTree::AnimationNodePath::SubscribeUpdateNodeAnimationCallback()
 {
     const auto node = fromNode_.lock();
     if (!node)

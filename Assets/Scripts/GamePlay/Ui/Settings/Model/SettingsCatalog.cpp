@@ -1,6 +1,6 @@
 ﻿#include "SettingsCatalog.h"
 
-#include "../../../../Core/Game/Settings/GameSettings.h"
+#include "Scripts/Core/Game/Settings/GameSettings.h"
 
 namespace GamePlay::Ui
 {

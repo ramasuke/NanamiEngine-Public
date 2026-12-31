@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "Condition_ICondition.h"
-#include "cereal/types/polymorphic.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "../../../../Data/Decoration/Data_DecorationData.h"
+#include <cereal/types/polymorphic.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include "Data/Decoration/Data_DecorationData.h"
 
 namespace GameCore::Condition
 {

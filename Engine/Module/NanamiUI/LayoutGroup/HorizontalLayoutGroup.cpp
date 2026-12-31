@@ -1,7 +1,7 @@
 ﻿#include "HorizontalLayoutGroup.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../GameObject/Interface/IGameObject.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -38,9 +38,9 @@ namespace NanamiEngine::Module::NanamiUi
             cellSize_.x = cellSize[0];
             cellSize_.y = cellSize[1];
         }
-        ImGuiHelper::OnDrawInputField("spacing_", spacing_);
-        ImGuiHelper::OnDrawEnumField("childAlignment_", childAlignment_, LAYOUT_CROSS_ALIGNS, ToString);
-        ImGuiHelper::OnDrawInputField("reverseArrangement_", reverseArrangement_);
+        LibCore::ImGuiHelper::OnDrawInputField("spacing_", spacing_);
+        LibCore::ImGuiHelper::OnDrawEnumField("childAlignment_", childAlignment_, LAYOUT_CROSS_ALIGNS, ToString);
+        LibCore::ImGuiHelper::OnDrawInputField("reverseArrangement_", reverseArrangement_);
     }
 }
 

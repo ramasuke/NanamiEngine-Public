@@ -1,28 +1,28 @@
 ﻿#include "ComponentGroup.h"
 
-#include "ImGuiHelper.h"
-#include "../../../Core/Application/Editor/Camera/Free/Editor3DCamera.h"
-#include "AddComponenet/AddComponent.h"
-#include "cereal/archives/json.hpp"
-#include "cereal/archives/portable_binary.hpp"
+#include <imgui.h>
+#include "Engine/Core/Application/Editor/Camera/Free/Editor3DCamera.h"
+#include "Engine/Module/GameObject/ComponentGroup/AddComponenet/AddComponent.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/archives/portable_binary.hpp>
 #include "ComponentHeaders.h"
-#include "../../../../Libs/LibCore/cereal/PrefabExtractArchive/PrefabExtractArchive.h"
-#include "../../../Core/Object/Registry/ObjectRegistry.h"
+#include "Engine/LibCore/cereal/PrefabExtractArchive/PrefabExtractArchive.h"
+#include "Engine/Core/Object/Registry/ObjectRegistry.h"
 
-void GameObject::ComponentGroup::InitComponentGroup(const std::weak_ptr<IGameObject>& gameObject)
+void NanamiEngine::Module::GameObject::ComponentGroup::InitComponentGroup(const std::weak_ptr<IGameObject>& gameObject)
 {
 	ownerGameObject_ = gameObject;
 
     for(const auto& component : components_)
     {
         const std::weak_ptr weakComponent = component;
-        Core::Application::ApplicationBase::GetMainWindow()->LifeCycle().DynamicAddCallback(weakComponent);
+        NanamiEngine::Core::Application::ApplicationBase::GetMainWindow()->LifeCycle().DynamicAddCallback(weakComponent);
         component->InitComponent(gameObject);
-        Core::Application::ApplicationBase::ObjectRegistry().Add(component);
+        NanamiEngine::Core::Application::ApplicationBase::ObjectRegistry().Add(component);
     }
 }
 
-void GameObject::ComponentGroup::ResetGuid() const
+void NanamiEngine::Module::GameObject::ComponentGroup::ResetGuid() const
 {
     for (const auto& component : components_)
     {
@@ -30,9 +30,9 @@ void GameObject::ComponentGroup::ResetGuid() const
     }
 }
 
-void GameObject::ComponentGroup::OnDrawGui()
+void NanamiEngine::Module::GameObject::ComponentGroup::OnDrawGui()
 {
-    std::vector<std::shared_ptr<Component::ComponentBase>> drawTargets;
+    std::vector<std::shared_ptr<NanamiEngine::Module::Component::ComponentBase>> drawTargets;
     drawTargets.reserve(components_.size());
 
     for (const auto& comp : components_)
@@ -89,7 +89,7 @@ void GameObject::ComponentGroup::OnDrawGui()
     }
 }
 
-void GameObject::ComponentGroup::SetEnable(const bool enable) const
+void NanamiEngine::Module::GameObject::ComponentGroup::SetEnable(const bool enable) const
 {
     for (const auto& component : components_)
     {
@@ -97,7 +97,7 @@ void GameObject::ComponentGroup::SetEnable(const bool enable) const
     }
 }
 
-void GameObject::ComponentGroup::OnDestroy()
+void NanamiEngine::Module::GameObject::ComponentGroup::OnDestroy()
 {
     for (const auto& component : components_)
     {
@@ -105,16 +105,16 @@ void GameObject::ComponentGroup::OnDestroy()
     }
 }
 
-void GameObject::ComponentGroup::DestroyComponent(const std::shared_ptr<Component::ComponentBase>& component)
+void NanamiEngine::Module::GameObject::ComponentGroup::DestroyComponent(const std::shared_ptr<NanamiEngine::Module::Component::ComponentBase>& component)
 {
     component->OnDestroy();
     // NOTE: OnDestroy の中ではまだトークンを使えるよう、切るのはその後
     component->ImplementCancelOnDestroy();
     // NOTE: InitComponentGroup で行った登録を外す
-    Core::Application::ApplicationBase::ObjectRegistry().Unregister(component->GetGuid(), *component);
+    NanamiEngine::Core::Application::ApplicationBase::ObjectRegistry().Unregister(component->GetGuid(), *component);
 }
 
-void GameObject::ComponentGroup::MoveAdd(const std::shared_ptr<Component::ComponentBase>& move)
+void NanamiEngine::Module::GameObject::ComponentGroup::MoveAdd(const std::shared_ptr<NanamiEngine::Module::Component::ComponentBase>& move)
 {
     Core::Application::ApplicationBase::GetMainWindow()->LifeCycle()
             .DynamicAddCallback(std::weak_ptr(move));
@@ -123,7 +123,7 @@ void GameObject::ComponentGroup::MoveAdd(const std::shared_ptr<Component::Compon
 }
 
 template <class Archive>
-void GameObject::ComponentGroup::save(Archive& archive, const std::uint32_t version) const {
+void NanamiEngine::Module::GameObject::ComponentGroup::save(Archive& archive, const std::uint32_t version) const {
     std::size_t count = components_.size();
     archive(cereal::make_nvp("componentCount", count));
 
@@ -133,13 +133,13 @@ void GameObject::ComponentGroup::save(Archive& archive, const std::uint32_t vers
 }
 
 template <class Archive>
-void GameObject::ComponentGroup::load(Archive& archive, const std::uint32_t version) {
+void NanamiEngine::Module::GameObject::ComponentGroup::load(Archive& archive, const std::uint32_t version) {
     std::size_t count = 0;
     archive(cereal::make_nvp("componentCount", count));
 
     components_.clear();
     for (std::size_t i = 0; i < count; ++i) {
-        std::shared_ptr<Component::ComponentBase> component;
+        std::shared_ptr<NanamiEngine::Module::Component::ComponentBase> component;
         archive(cereal::make_nvp("component_" + std::to_string(i), component));
         if (component) {
             components_.emplace_back(component);
@@ -147,9 +147,9 @@ void GameObject::ComponentGroup::load(Archive& archive, const std::uint32_t vers
     }
 }
 
-template void GameObject::ComponentGroup::save<cereal::JSONOutputArchive>(cereal::JSONOutputArchive&, const std::uint32_t) const;
-template void GameObject::ComponentGroup::load<cereal::JSONInputArchive>(cereal::JSONInputArchive&, const std::uint32_t);
-template void GameObject::ComponentGroup::save<cereal::PortableBinaryOutputArchive>(cereal::PortableBinaryOutputArchive&, const std::uint32_t) const;
-template void GameObject::ComponentGroup::load<cereal::PortableBinaryInputArchive>(cereal::PortableBinaryInputArchive&, const std::uint32_t);
-template void GameObject::ComponentGroup::save<LibCore::PrefabExtractArchive>(LibCore::PrefabExtractArchive&, const uint32_t) const;
-template void GameObject::ComponentGroup::load<LibCore::PrefabExtractArchive>(LibCore::PrefabExtractArchive&, const uint32_t);
+template void NanamiEngine::Module::GameObject::ComponentGroup::save<cereal::JSONOutputArchive>(cereal::JSONOutputArchive&, const std::uint32_t) const;
+template void NanamiEngine::Module::GameObject::ComponentGroup::load<cereal::JSONInputArchive>(cereal::JSONInputArchive&, const std::uint32_t);
+template void NanamiEngine::Module::GameObject::ComponentGroup::save<cereal::PortableBinaryOutputArchive>(cereal::PortableBinaryOutputArchive&, const std::uint32_t) const;
+template void NanamiEngine::Module::GameObject::ComponentGroup::load<cereal::PortableBinaryInputArchive>(cereal::PortableBinaryInputArchive&, const std::uint32_t);
+template void NanamiEngine::Module::GameObject::ComponentGroup::save<LibCore::PrefabExtractArchive>(LibCore::PrefabExtractArchive&, const uint32_t) const;
+template void NanamiEngine::Module::GameObject::ComponentGroup::load<LibCore::PrefabExtractArchive>(LibCore::PrefabExtractArchive&, const uint32_t);

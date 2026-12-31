@@ -3,8 +3,8 @@
 #include <memory>
 #include <vector>
 
-#include "../../../Core/Application/ApplicationBase.h"
-#include "../cereal/include/cereal/cereal.hpp"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include <cereal/cereal.hpp>
 
 namespace NanamiEngine::Module::Component
 {

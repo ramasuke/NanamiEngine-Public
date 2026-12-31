@@ -1,17 +1,17 @@
 ﻿#include "Packet_Dispatch_SpawnNetworkObject.h"
 
 #include <algorithm>
-#include "cereal/types/vector.hpp"
-#include "../../../../../../Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../../Engine_Network_INetworkSystem.h"
-#include "../../../../../../Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../../../../Module/GameObject/Interface/IGameObject.h"
-#include "../../../../../../Module/GameObject/Transform/Transform.h"
-#include "../../../../Object/Awakable/INetworkAwakable.h"
-#include "../../../../Object/Registry/INetworkObjectInstanceRegistry.h"
-#include "../../../../../../Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
-#include "../../../../Object/PrefabRegistry/NetworkPrefabObjectRegistry.h"
-#include "../../../../../../Module/Log/NanamiEngine_Module_Log.h"
+#include <cereal/types/vector.hpp>
+#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
+#include "Engine/Core/Network/Engine_Network_INetworkSystem.h"
+#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Core/Network/Object/Awakable/INetworkAwakable.h"
+#include "Engine/Core/Network/Object/Registry/INetworkObjectInstanceRegistry.h"
+#include "Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
+#include "Engine/Core/Network/Object/PrefabRegistry/NetworkPrefabObjectRegistry.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Core::Network
 {
@@ -32,7 +32,7 @@ namespace NanamiEngine::Core::Network
         return assignedId;
     }
 
-    bool SpawnNetworkObject::IsNetworkNode(const std::shared_ptr<GameObject::IGameObject>& gameObject)
+    bool SpawnNetworkObject::IsNetworkNode(const std::shared_ptr<Module::GameObject::IGameObject>& gameObject)
     {
         if (gameObject->Components().Catch<Module::Network::NetworkGameObject>().lock())
             return true;
@@ -40,10 +40,10 @@ namespace NanamiEngine::Core::Network
         return !gameObject->Components().Catches<INetworkAwakable>().empty();
     }
 
-    std::vector<std::shared_ptr<GameObject::IGameObject>> SpawnNetworkObject::CollectNetworkGameObjects(
-        const std::shared_ptr<GameObject::IGameObject>& root) const
+    std::vector<std::shared_ptr<Module::GameObject::IGameObject>> SpawnNetworkObject::CollectNetworkGameObjects(
+        const std::shared_ptr<Module::GameObject::IGameObject>& root) const
     {
-        std::vector<std::shared_ptr<GameObject::IGameObject>> nodes;
+        std::vector<std::shared_ptr<Module::GameObject::IGameObject>> nodes;
 
         if (IsNetworkNode(root))
             nodes.push_back(root);
@@ -57,7 +57,7 @@ namespace NanamiEngine::Core::Network
 
     void SpawnNetworkObject::ApplyNetworkIds(
         const std::vector<NetworkObjectId>& ids,
-        const std::shared_ptr<GameObject::IGameObject>& gameObject,
+        const std::shared_ptr<Module::GameObject::IGameObject>& gameObject,
         const OwnerLeavePolicy policy,
         const struct PlayerId owner)
     {
@@ -83,7 +83,7 @@ namespace NanamiEngine::Core::Network
     }
 
     std::vector<NetworkObjectId> SpawnNetworkObject::AllocateIdsAndRegister(
-        const std::shared_ptr<GameObject::IGameObject>& gameObject,
+        const std::shared_ptr<Module::GameObject::IGameObject>& gameObject,
         const OwnerLeavePolicy policy,
         const struct PlayerId owner)
     {
@@ -100,14 +100,14 @@ namespace NanamiEngine::Core::Network
 
     void SpawnNetworkObject::RegisterWithNetworkIds(
         const std::vector<NetworkObjectId>& ids,
-        const std::shared_ptr<GameObject::IGameObject>& gameObject,
+        const std::shared_ptr<Module::GameObject::IGameObject>& gameObject,
         const OwnerLeavePolicy policy,
         const struct PlayerId owner)
     {
         ApplyNetworkIds(ids, gameObject, policy, owner);
     }
 
-    void SpawnNetworkObject::DespawnAndUnregister(const std::shared_ptr<GameObject::IGameObject>& root)
+    void SpawnNetworkObject::DespawnAndUnregister(const std::shared_ptr<Module::GameObject::IGameObject>& root)
     {
         if (!root)
             return;
@@ -119,8 +119,8 @@ namespace NanamiEngine::Core::Network
         root->OnDestroy();
     }
 
-    std::shared_ptr<GameObject::IGameObject> SpawnNetworkObject::SpawnAndRegister(
-        Asset::PrefabGameObjectFile& prefabFile,
+    std::shared_ptr<Module::GameObject::IGameObject> SpawnNetworkObject::SpawnAndRegister(
+        Module::Asset::PrefabGameObjectFile& prefabFile,
         const glm::vec3 position,
         const glm::quat rotation)
     {
@@ -130,8 +130,8 @@ namespace NanamiEngine::Core::Network
         return gameObject;
     }
 
-    std::shared_ptr<GameObject::IGameObject> SpawnNetworkObject::DispatchSendPacket(
-        Asset::PrefabGameObjectFile& prefabFile,
+    std::shared_ptr<Module::GameObject::IGameObject> SpawnNetworkObject::DispatchSendPacket(
+        Module::Asset::PrefabGameObjectFile& prefabFile,
         const glm::vec3 position,
         const glm::quat rotation)
     {

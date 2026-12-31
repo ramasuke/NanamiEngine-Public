@@ -2,21 +2,21 @@
 
 #include <fstream>
 
-#include "Engine/Core/Network/Object/Creator/NetworkParamCreator.h"
-#include "Engine/Module/Gui/Graph/Editor/GraphEditorHost.h"
-#include "Engine/Module/Serialization/Engine_Module_Serialization.h"
-#include "Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "../../../../../Editor/BehaviourTree/Window/Node/Entry/Npc_BehaviourEntryNode.h"
-#include "../../../../../Editor/BehaviourTree/Window/Graph/BehaviourTreeGraphDelegate.h"
-#include "../cereal/include/cereal/archives/json.hpp"
-#include "../cereal/include/cereal/types/vector.hpp"
+#include <Engine/Core/Network/Object/Creator/NetworkParamCreator.h>
+#include <Engine/Module/Gui/Graph/Editor/GraphEditorHost.h>
+#include <Engine/Module/Serialization/Engine_Module_Serialization.h>
+#include <Engine/LibCore/BlackBoard/Group/ParameterGroup.h>
+#include "Scripts/Editor/BehaviourTree/Window/Node/Entry/Npc_BehaviourEntryNode.h"
+#include "Scripts/Editor/BehaviourTree/Window/Graph/BehaviourTreeGraphDelegate.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/types/vector.hpp>
 
 namespace GameCore::Npc::Enemy
 {
     BehaviourTree::BehaviourTree(std::string filePath)
         : filePath_  (std::move(filePath))
         , entryNode_ (std::make_unique<Editor::Npc::Behaviour::EntryNode>())
-        , parameters_(std::make_unique<BlackBoard::ParameterGroup>())
+        , parameters_(std::make_unique<NanamiEngine::Module::BlackBoard::ParameterGroup>())
     {
         NanamiEngine::Module::Serialization::LoadJsonFileIfExists(filePath_, [this](cereal::JSONInputArchive& archive)
         {
@@ -35,11 +35,11 @@ namespace GameCore::Npc::Enemy
     BehaviourTree::~BehaviourTree() = default;
 
     void BehaviourTree::Tick(
-        const std::weak_ptr<GameObject::IGameObject>& enemyGameObject,
-        SyncParam<EnemyStatus>& enemyStatus,
+        const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& enemyGameObject,
+        NanamiEngine::Core::Network::SyncParam<EnemyStatus>& enemyStatus,
         const std::shared_ptr<std::queue<std::unique_ptr<IDamage>>>& onDamagedStack,
         IShowHealthGaugeProvider* const showHealthGaugeProvider,
-        const Core::Network::NetworkObjectId networkObjectId,
+        const NanamiEngine::Core::Network::NetworkObjectId networkObjectId,
         const bool isNetworkAuthority,
         std::optional<Damage::FlinchPower>& pendingFlinchPower) const
     {

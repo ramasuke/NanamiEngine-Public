@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {

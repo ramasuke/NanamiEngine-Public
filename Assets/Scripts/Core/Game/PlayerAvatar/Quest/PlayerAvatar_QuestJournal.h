@@ -4,11 +4,11 @@
 #include <vector>
 
 #include "PlayerAvatar_QuestList.h"
-#include "Completed/PlayerAvatar_CompletedQuestGroup.h"
-#include "Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "../../Reward/Reward_IReward.h"
-#include "Libs/Singleton/LibCore_SingletonBase.h"
-#include "Packages/R4/R4.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_CompletedQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include "Scripts/Core/Game/Reward/Reward_IReward.h"
+#include <Engine/LibCore/Singleton/LibCore_SingletonBase.h>
+#include <Packages/R4/R4.h>
 
 namespace GameCore::PlayerAvatar::Quest
 {

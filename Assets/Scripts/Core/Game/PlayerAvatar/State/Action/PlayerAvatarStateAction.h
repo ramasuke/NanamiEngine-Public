@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <memory>
 
-#include "../Context/IPlayerAvatarStateContext.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/Context/IPlayerAvatarStateContext.h"
 
 namespace GameCore::PlayerAvatar::State
 {

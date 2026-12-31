@@ -3,24 +3,24 @@
 #include <vector>
 
 #include "GamePlay_Enemy_IAttackProjectile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h>
 
 namespace GamePlay::Npc::Enemy
 {
     // NOTE: センサーに入った ITakableEnemyAttack へ、投射物1つにつき1回だけダメージを与える
-    class AttackProjectile final : public Component::ComponentBase,
-                                   public Physics::Callback::ISensorEnterable,
+    class AttackProjectile final : public NanamiEngine::Module::Component::ComponentBase,
+                                   public NanamiEngine::Module::Physics::Callback::ISensorEnterable,
                                    public IAttackProjectile
     {
     public:
         void SetDamage(GameCore::Damage::PhysicsPower power) override;
 
     private:
-        void OnTriggerEnter(const Physics::Manifold& manifold, const std::shared_ptr<GameObject::IGameObject>& gameObject) override;
+        void OnTriggerEnter(const NanamiEngine::Module::Physics::Manifold& manifold, const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject) override;
 
         GameCore::Damage::PhysicsPower power_;
-        std::vector<std::weak_ptr<GameObject::IGameObject>> hitObjects_;
+        std::vector<std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>> hitObjects_;
         
 #pragma region Serialization Function
     public:

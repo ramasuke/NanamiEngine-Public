@@ -1,18 +1,18 @@
 ﻿#pragma once
 #include <memory>
 #include <string>
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/NanamiUI/LayoutGroup/LayoutElement.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/NanamiUI/LayoutGroup/LayoutElement.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
 
 namespace GamePlay::Ui
 {
     // NOTE: 操作ガイドの1行
-    class ControlGuideRow final : public Component::ComponentBase
+    class ControlGuideRow final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         struct Appearance
@@ -29,7 +29,7 @@ namespace GamePlay::Ui
             float focusArrowOffset_px = 0.0f;
         };
 
-        void SetContent(const std::weak_ptr<Asset::SpriteFile>& glyph, const std::string& label);
+        void SetContent(const std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>& glyph, const std::string& label);
         // NOTE: ラベルの色は都度補間できないので、指され始め・外れた瞬間にだけ差し替える
         void SetFocused(bool isFocused);
         void Apply(const Appearance& appearance);
@@ -39,22 +39,22 @@ namespace GamePlay::Ui
         // NOTE: 長いラベルが強調の矢印に重ならないよう、収まらない分だけ横に詰める
         void FitLabelWidth();
 
-        [[serialize(1)]] FIELD(GameObject::IGameObject) content_;
-        [[serialize(1)]] FIELD(NanamiUi::BlendImageRenderer) strip_;
-        [[serialize(1)]] FIELD(NanamiUi::BlendImageRenderer) accentGlow_;
-        [[serialize(1)]] FIELD(NanamiUi::BlendImageRenderer) glyph_;
-        [[serialize(1)]] FIELD(NanamiUi::BlendImageRenderer) glyphFlash_;
-        [[serialize(1)]] FIELD(NanamiUi::TextRenderer) labelShadow_;
-        [[serialize(1)]] FIELD(NanamiUi::TextRenderer) label_;
-        [[serialize(2)]] FIELD(NanamiUi::BlendImageRenderer) focusStrip_;
-        [[serialize(2)]] FIELD(NanamiUi::BlendImageRenderer) focusArrow_;
-        [[serialize(2)]] FIELD(NanamiUi::BlendImageRenderer) focusCheck_;
-        [[serialize(2)]] Color32 labelColor_ = Color32(255, 255, 247);
-        [[serialize(2)]] Color32 focusLabelColor_ = Color32(255, 206, 104);
+        [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) content_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) strip_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) accentGlow_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) glyph_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) glyphFlash_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) labelShadow_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) label_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) focusStrip_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) focusArrow_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) focusCheck_;
+        [[serialize(2)]] NanamiEngine::Color32 labelColor_ = NanamiEngine::Color32(255, 255, 247);
+        [[serialize(2)]] NanamiEngine::Color32 focusLabelColor_ = NanamiEngine::Color32(255, 206, 104);
         [[serialize(3)]] float labelMaxWidth_px_ = 160.0f;
 
         bool isPartsCaught_ = false;
-        std::weak_ptr<NanamiUi::LayoutElement> layoutElement_;
+        std::weak_ptr<NanamiEngine::Module::NanamiUi::LayoutElement> layoutElement_;
         glm::vec3 contentBasePos_ = glm::vec3(0.0f);
         glm::vec3 focusArrowBasePos_ = glm::vec3(0.0f);
         glm::vec3 labelBaseScale_ = glm::vec3(1.0f);

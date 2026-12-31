@@ -1,19 +1,19 @@
 ﻿#include "Ui_NavigationPresenter.h"
 
 #include "Ui_NavigationMemory.h"
-#include "../../../Core/Game/Condition/Condition_Clock.h"
-#include "../BillBoardNpcChatIcon/BillBoardNpcChatIcon.h"
-#include "Packages/ControlLock/ControlLock.h"
-#include "../NpcChatting/Ui_NpcChatting.h"
-#include "../../../Core/Game/Game.h"
-#include "../../../Core/Game/Decoration/Decoration_DecorationCollection.h"
-#include "../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
-#include "../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../Core/Game/Scene/Sub/Content/ChattingUI/ChattingUIScene.h"
-#include "../../../Core/Game/Scene/Sub/Group/Sub_GameSceneGroup.h"
-#include "../../../Core/Game/Scene/Sub/Type/SubSceneType.h"
-#include "../../../Core/Game/Story/Story_StoryProgress.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Condition/Condition_Clock.h"
+#include "Scripts/GamePlay/Ui/BillBoardNpcChatIcon/BillBoardNpcChatIcon.h"
+#include <Packages/ControlLock/ControlLock.h>
+#include "Scripts/GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Decoration/Decoration_DecorationCollection.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/ChattingUI/ChattingUIScene.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Type/SubSceneType.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -164,7 +164,7 @@ namespace GamePlay::Ui
 
     void NavigationPresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("guide_", guide_);
+        LibCore::ImGuiHelper::OnDrawInputField("guide_", guide_);
     }
 }
 

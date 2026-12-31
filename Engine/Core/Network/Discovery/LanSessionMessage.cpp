@@ -1,7 +1,7 @@
 ﻿#include "LanSessionMessage.h"
 
-#include "cereal/types/string.hpp"
-#include "../../../Module/Exception/Engine_Module_Exception.h"
+#include <cereal/types/string.hpp>
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
 
 namespace NanamiEngine::Core::Network
 {

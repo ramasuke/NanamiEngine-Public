@@ -6,7 +6,7 @@
 #include <unordered_set>
 #include <vector>
 
-#include "../../Gui/Graph/Editor/GraphDelegateBase.h"
+#include "Engine/Module/Gui/Graph/Editor/GraphDelegateBase.h"
 
 namespace NanamiEngine::Module::AnimationTree
 {

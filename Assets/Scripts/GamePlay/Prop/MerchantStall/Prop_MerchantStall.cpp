@@ -1,5 +1,5 @@
 ﻿#include "Prop_MerchantStall.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Prop
 {
@@ -12,13 +12,13 @@ namespace GamePlay::Prop
     void MerchantStall::RestoreCamera() const
     {
         if (const auto camera = shopCamera_.get())
-            camera->SetPriority(CineMachine::DISABLE_PRIORITY);
+            camera->SetPriority(NanamiEngine::CineMachine::DISABLE_PRIORITY);
     }
 
     void MerchantStall::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("shopCamera_", shopCamera_);
-        ImGuiHelper::OnDrawInputField("focusPriority_", focusPriority_);
+        LibCore::ImGuiHelper::OnDrawInputField("shopCamera_", shopCamera_);
+        LibCore::ImGuiHelper::OnDrawInputField("focusPriority_", focusPriority_);
     }
 }
 

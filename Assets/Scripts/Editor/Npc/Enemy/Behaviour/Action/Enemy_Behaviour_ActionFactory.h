@@ -4,7 +4,7 @@
 #include <string>
 #include <unordered_map>
 
-#include "Libs/Singleton/LibCore_SingletonBase.h"
+#include <Engine/LibCore/Singleton/LibCore_SingletonBase.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {

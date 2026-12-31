@@ -1,8 +1,8 @@
 ﻿#include "MagicCaster_QuestGroup.h"
 
-#include "../../../Quest/PlayerAvatar_ITakeableQuest.h"
-#include "../../../Quest/PlayerAvatar_QuestJournal.h"
-#include "../../../Record/PlayerAvatar_RecordBook.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
+#include "Scripts/Core/Game/PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {

@@ -1,8 +1,8 @@
 ﻿#include "Ui_DamageFlash.h"
 
 #include <algorithm>
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -37,7 +37,7 @@ namespace GamePlay::Ui
 
     void DamageFlashUI::OnAwake()
     {
-        blendRenderer_ = Components().Catch<NanamiUi::BlendImageRenderer>();
+        blendRenderer_ = Components().Catch<NanamiEngine::Module::NanamiUi::BlendImageRenderer>();
         instances_.push_back(this);
     }
 
@@ -51,15 +51,15 @@ namespace GamePlay::Ui
         if (!trauma_.IsPlaying() || !blendRenderer_)
             return;
 
-        trauma_.Tick(Time::DeltaTime());
+        trauma_.Tick(NanamiEngine::Time::DeltaTime());
         blendRenderer_->SetBlendRate(static_cast<int>(trauma_.Value() * static_cast<float>(maxBlendRate_)));
     }
 
     void DamageFlashUI::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("maxBlendRate_",     maxBlendRate_);
-        ImGuiHelper::OnDrawInputField("defaultIntensity_", defaultIntensity_);
-        ImGuiHelper::OnDrawInputField("defaultDuration_",  defaultDuration_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxBlendRate_",     maxBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("defaultIntensity_", defaultIntensity_);
+        LibCore::ImGuiHelper::OnDrawInputField("defaultDuration_",  defaultDuration_);
 
         if (ImGui::Button("Test Flash"))
             Flash();

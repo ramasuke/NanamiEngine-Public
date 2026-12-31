@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../../Engine/Module/Component/ComponentBase.h"
-#include "../../../../Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
 
 namespace NanamiEngine::CineMachine
 {

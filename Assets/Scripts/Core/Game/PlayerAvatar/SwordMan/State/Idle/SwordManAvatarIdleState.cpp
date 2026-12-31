@@ -1,7 +1,7 @@
 ﻿#include "SwordManAvatarIdleState.h"
 
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/ThirdPerson/ThirdPersonCameraBehaviour.h"
-#include "../../../Input/PlayerAvatarInput_void.h"
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/ThirdPerson/ThirdPersonCameraBehaviour.h>
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 void GameCore::PlayerAvatar::SwordMan::State::SwordManAvatarIdleState::DoEnter()
 {
@@ -13,7 +13,7 @@ void GameCore::PlayerAvatar::SwordMan::State::SwordManAvatarIdleState::DoEnter()
         CameraGroup()
             .FollowFromBehind().lock()
             ->Components()
-            .Catch<CineMachine::Behaviour::ThirdPersonCameraBehaviour>().lock()
+            .Catch<NanamiEngine::CineMachine::Behaviour::ThirdPersonCameraBehaviour>().lock()
             ->SetEnableLockMousePos(true);
     }
 }

@@ -1,29 +1,29 @@
 ﻿#include "DragonNestScene.h"
 
-#include "../../../../../../GamePlay/Network/Session/GamePlay_StageSessionMatchmaking.h"
-#include "../../../../../../GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/GamePlay/Network/Session/GamePlay_StageSessionMatchmaking.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
 #include <stdexcept>
 
-#include "../../Loading/Main_SceneLoadStep.h"
+#include "Scripts/Core/Game/Scene/Main/Loading/Main_SceneLoadStep.h"
 
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../../PlayerAvatar/PlayerAvatar.h"
-#include "../../Group/Main_GameSceneGroup.h"
-#include "../../../Sub/Group/Sub_IGameSceneGroup.h"
-#include "../../../Sub/Type/SubSceneType.h"
-#include "../../../../Game.h"
-#include "../GrassLand/ArrivalMovie/GrassLandArrivalMovie.h"
-#include "../../../../PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
-#include "../../../../Story/Story_StageClear.h"
-#include "../../../../Story/Story_StoryProgress.h"
-#include "../../../../../../GamePlay/Prop/FloatingDrift/GamePlay_FloatingDrift.h"
-#include "../../../../../../GamePlay/Prop/FloatingStone/Prop_StoryMovieParts.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_IGameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Type/SubSceneType.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Content/GrassLand/ArrivalMovie/GrassLandArrivalMovie.h"
+#include "Scripts/Core/Game/PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
+#include "Scripts/Core/Game/Story/Story_StageClear.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include "Scripts/GamePlay/Prop/FloatingDrift/GamePlay_FloatingDrift.h"
+#include "Scripts/GamePlay/Prop/FloatingStone/Prop_StoryMovieParts.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h>
 #include <cmath>
 
 namespace GameCore::Scene::Main
@@ -71,7 +71,7 @@ namespace GameCore::Scene::Main
             co_return {};
 
         auto& networkRunner = Context()->NetworkRunner();
-        if (!networkRunner.IsStarted() || networkRunner.GetConnectionState() != Core::Network::ConnectionState::Connected)
+        if (!networkRunner.IsStarted() || networkRunner.GetConnectionState() != NanamiEngine::Core::Network::ConnectionState::Connected)
         {
             co_return EnterResult::Fail(joinFailure.value_or("マルチプレイの接続に失敗しました"));
         }
@@ -133,7 +133,7 @@ namespace GameCore::Scene::Main
             bool isGone     = false;
         };
 
-        bool IsCanceled(const std::shared_ptr<CineMachine::CineMachineVirtualCamera>& camera)
+        bool IsCanceled(const std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera>& camera)
         {
             return camera && camera->DestroyCancellationToken().IsCancellationRequested();
         }
@@ -150,7 +150,7 @@ namespace GameCore::Scene::Main
                 co_await Coroutine::WaitYield();
                 if (IsCanceled(camera))
                     co_return;
-                delay_secs += Time::DeltaTime();
+                delay_secs += NanamiEngine::Time::DeltaTime();
             }
 
             const glm::vec3 center = context->HeartMoundCenter();
@@ -205,7 +205,7 @@ namespace GameCore::Scene::Main
                     isCanceled = true;
                     break;
                 }
-                elapsed_secs += Time::DeltaTime();
+                elapsed_secs += NanamiEngine::Time::DeltaTime();
                 // NOTE: 倒した直後は攻撃ボタンを連打しているので、しばらくはスキップを受け付けない
                 if (skip.IsSkipped() && elapsed_secs >= 2.0f)
                     break;

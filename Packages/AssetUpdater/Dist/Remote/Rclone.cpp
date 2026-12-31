@@ -9,7 +9,7 @@
 #include <windows.h>
 
 #include "DistUpload.h"
-#include "../../Text/Utf8.h"
+#include "Packages/AssetUpdater/Text/Utf8.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

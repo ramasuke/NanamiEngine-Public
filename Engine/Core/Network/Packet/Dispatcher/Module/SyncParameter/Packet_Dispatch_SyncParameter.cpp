@@ -1,5 +1,5 @@
 ﻿#include "Packet_Dispatch_SyncParameter.h"
-#include "../../../../Object/SyncParameter/Network_INetworkSyncParameter.h"
+#include "Engine/Core/Network/Object/SyncParameter/Network_INetworkSyncParameter.h"
 
 namespace NanamiEngine::Core::Network
 {

@@ -1,7 +1,7 @@
 ﻿#include "MagicCasterAvatarIdleState.h"
 
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/ThirdPerson/ThirdPersonCameraBehaviour.h"
-#include "../../../Input/PlayerAvatarInput_void.h"
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/ThirdPerson/ThirdPersonCameraBehaviour.h>
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 void GameCore::PlayerAvatar::MagicCaster::State::IdleState::DoEnter()
 {
@@ -12,7 +12,7 @@ void GameCore::PlayerAvatar::MagicCaster::State::IdleState::DoEnter()
 
     if (const auto camera = CameraGroup().FollowFromBehind().lock())
     {
-        if (const auto thirdPerson = camera->Components().Catch<CineMachine::Behaviour::ThirdPersonCameraBehaviour>().lock())
+        if (const auto thirdPerson = camera->Components().Catch<NanamiEngine::CineMachine::Behaviour::ThirdPersonCameraBehaviour>().lock())
             thirdPerson->SetEnableLockMousePos(true);
     }
 }

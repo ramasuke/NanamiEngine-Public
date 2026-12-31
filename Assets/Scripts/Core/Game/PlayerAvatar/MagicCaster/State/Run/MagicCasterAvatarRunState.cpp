@@ -1,6 +1,6 @@
 ﻿#include "MagicCasterAvatarRunState.h"
 
-#include "../../../Input/PlayerAvatarInput_void.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 void GameCore::PlayerAvatar::MagicCaster::State::RunState::DoEnter()
 {

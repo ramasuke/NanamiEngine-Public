@@ -2,7 +2,7 @@
 #include <vector>
 #include <memory>
 
-#include "../Npc_BehaviourNodeBase.h"
+#include "Scripts/Editor/BehaviourTree/Window/Node/Npc_BehaviourNodeBase.h"
 
 namespace Editor::Npc::Behaviour
 {

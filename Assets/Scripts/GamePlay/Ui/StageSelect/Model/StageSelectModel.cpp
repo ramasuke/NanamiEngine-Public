@@ -22,7 +22,7 @@ namespace GamePlay::Ui
         return stages_[selectedIndex_].lock()->SceneType();
     }
 
-    std::shared_ptr<Asset::StageData> StageSelectModel::SelectedStageData() const
+    std::shared_ptr<NanamiEngine::Module::Asset::StageData> StageSelectModel::SelectedStageData() const
     {
         return stages_[selectedIndex_].lock()->Data();
     }

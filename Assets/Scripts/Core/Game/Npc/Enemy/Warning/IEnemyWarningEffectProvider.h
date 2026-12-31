@@ -2,9 +2,8 @@
 #include <memory>
 #include <string>
 
-#include "vec3.hpp"
-#include "Engine/Module/Guid/Guid.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
+#include <glm/vec3.hpp>
+#include <Engine/Module/Guid/Guid.h>
 
 namespace NanamiEngine::Module::GameObject
 {
@@ -24,7 +23,7 @@ namespace GameCore::Npc::Enemy
         [[nodiscard]] virtual const Guid& WarningGuid() const = 0;
 
         virtual void PlayWarning(
-            const std::shared_ptr<GameObject::IGameObject>& enemy,
+            const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& enemy,
             const std::string& boneName,
             const glm::vec3& boneOffset) const = 0;
     };

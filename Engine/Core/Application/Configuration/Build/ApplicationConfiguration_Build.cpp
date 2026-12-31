@@ -3,13 +3,13 @@
 #include <algorithm>
 #include <cstdlib>
 
-#include "../../ApplicationBase.h"
-#include "../../../FileSystem/Directory/Directory.h"
-#include "../../../../Module/Asset/Scene/SceneFile.h"
-#include "../../../../Module/Exception/Engine_Module_Exception.h"
-#include "../../../../Module/Log/NanamiEngine_Module_Log.h"
-#include "../../../../Module/ProjectConfig/Engine_Module_ProjectConfig.h"
-#include "../../../../../Packages/AssetUpdater/Text/VersionString.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/FileSystem/Directory/Directory.h"
+#include "Engine/Module/Asset/Scene/SceneFile.h"
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/ProjectConfig/Engine_Module_ProjectConfig.h"
+#include "Packages/AssetUpdater/Text/VersionString.h"
 
 namespace NanamiEngine::Core::Application::Configuration
 {

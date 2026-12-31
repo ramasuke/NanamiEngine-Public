@@ -1,8 +1,8 @@
 ﻿#include "UI_EventBoard.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -19,12 +19,12 @@ namespace GamePlay::Ui
     }
 
     template<typename PageT>
-    std::weak_ptr<PageT> EventBoardUi::InstantiatePage(const FIELD(Asset::PrefabGameObjectFile)& prefab) const
+    std::weak_ptr<PageT> EventBoardUi::InstantiatePage(const FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile)& prefab) const
     {
         if (!prefab || !pagesRoot_)
             return {};
 
-        const auto pageObject = Scene::GameObject::Instantiate(*prefab.get(), pagesRoot_.get()).lock();
+        const auto pageObject = NanamiEngine::Scene::GameObject::Instantiate(*prefab.get(), pagesRoot_.get()).lock();
         if (!pageObject)
             return {};
 
@@ -42,7 +42,7 @@ namespace GamePlay::Ui
             const auto tabsObject = tabsRoot_.get();
             for (size_t i = 0; i < EVENT_BOARD_TAB_COUNT; ++i)
             {
-                const auto tabObject = Scene::GameObject::Instantiate(*tabPrefab_.get(), tabsObject).lock();
+                const auto tabObject = NanamiEngine::Scene::GameObject::Instantiate(*tabPrefab_.get(), tabsObject).lock();
                 if (!tabObject)
                     continue;
 
@@ -67,7 +67,7 @@ namespace GamePlay::Ui
         return index < tabs_.size() ? tabs_[index].lock() : nullptr;
     }
 
-    std::shared_ptr<GameObject::IGameObject> EventBoardUi::PageObject(const EventBoardTabType type) const
+    std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> EventBoardUi::PageObject(const EventBoardTabType type) const
     {
         switch (type)
         {
@@ -117,18 +117,18 @@ namespace GamePlay::Ui
 
     void EventBoardUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("tabPrefab_", tabPrefab_);
-        ImGuiHelper::OnDrawInputField("tabsRoot_", tabsRoot_);
-        ImGuiHelper::OnDrawInputField("tabSpacing_px_", tabSpacing_px_);
-        ImGuiHelper::OnDrawInputField("questPagePrefab_", questPagePrefab_);
-        ImGuiHelper::OnDrawInputField("eventPagePrefab_", eventPagePrefab_);
-        ImGuiHelper::OnDrawInputField("noticePagePrefab_", noticePagePrefab_);
-        ImGuiHelper::OnDrawInputField("restorationPagePrefab_", restorationPagePrefab_);
-        ImGuiHelper::OnDrawInputField("pagesRoot_", pagesRoot_);
-        ImGuiHelper::OnDrawInputField("hintsWithAccept_", hintsWithAccept_);
-        ImGuiHelper::OnDrawInputField("hintsWithoutAccept_", hintsWithoutAccept_);
-        ImGuiHelper::OnDrawInputField("hintsWithRestore_", hintsWithRestore_);
-        ImGuiHelper::OnDrawInputField("veil_", veil_);
+        LibCore::ImGuiHelper::OnDrawInputField("tabPrefab_", tabPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("tabsRoot_", tabsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("tabSpacing_px_", tabSpacing_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("questPagePrefab_", questPagePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("eventPagePrefab_", eventPagePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("noticePagePrefab_", noticePagePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("restorationPagePrefab_", restorationPagePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("pagesRoot_", pagesRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("hintsWithAccept_", hintsWithAccept_);
+        LibCore::ImGuiHelper::OnDrawInputField("hintsWithoutAccept_", hintsWithoutAccept_);
+        LibCore::ImGuiHelper::OnDrawInputField("hintsWithRestore_", hintsWithRestore_);
+        LibCore::ImGuiHelper::OnDrawInputField("veil_", veil_);
     }
 }
 

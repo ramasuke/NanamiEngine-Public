@@ -1,11 +1,12 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "fwd.hpp"
-#include "../ComponentBase.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/Particle/ParticleFile.h"
-#include "detail/type_quat.hpp"
-#include "PlayMode/ParticleSystem_PlayMode.h"
+#include <glm/fwd.hpp>
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/Particle/ParticleFile.h"
+#include <glm/detail/type_quat.hpp>
+#include "Engine/Module/Component/ParticleRenderer/PlayMode/ParticleSystem_PlayMode.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -30,10 +31,10 @@ namespace NanamiEngine::Module::Component
         void TryReleaseEffectResource();
 
         FIELD(Asset::ParticleFile) particleFile_;
-        int   resourceEffectHandle_ = -1;
-        int   playingEffectHandle_  = -1;
+        Platform::EffectResourceHandle   resourceEffectHandle_ = Platform::EffectResourceHandle::Invalid();
+        Platform::PlayingEffectHandle   playingEffectHandle_  = Platform::PlayingEffectHandle::Invalid();
         // NOTE: Loopで再生し直す前の再生。止めずに最後まで流し、新しい再生と重ねてつなぎ目を消す
-        int   fadingEffectHandle_   = -1;
+        Platform::PlayingEffectHandle   fadingEffectHandle_   = Platform::PlayingEffectHandle::Invalid();
         float playingDuration_secs_ = 0.0f;
         float playingDuring_secs_   = 0.0f;
 

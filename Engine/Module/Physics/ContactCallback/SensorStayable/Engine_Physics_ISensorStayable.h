@@ -2,9 +2,9 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
 
-#include "../../../GameObject/Interface/IGameObject.h"
-#include "../cereal/include/cereal/cereal.hpp"
-#include "../JoltPhysics/Jolt/Jolt.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include <cereal/cereal.hpp>
+#include <Jolt/Jolt.h>
 
 namespace NanamiEngine::Module::Physics
 {

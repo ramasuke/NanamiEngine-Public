@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include <memory>
 
-#include "Libs/glm/vec3.hpp"
-#include "Packages/ControlLock/ControlLock.h"
+#include <glm/vec3.hpp>
+#include <Packages/ControlLock/ControlLock.h>
 
 namespace GameCore
 {

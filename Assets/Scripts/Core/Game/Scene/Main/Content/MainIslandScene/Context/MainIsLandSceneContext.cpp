@@ -1,5 +1,5 @@
 ﻿#include "MainIsLandSceneContext.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Scene
 {
@@ -16,13 +16,13 @@ namespace GameCore::Scene
 
     void MainIslandSceneContext::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("bgm_", bgm_);
-        ImGuiHelper::OnDrawInputField("greenStone_", greenStone_);
-        ImGuiHelper::OnDrawInputField("fountainIsland_", fountainIsland_);
-        ImGuiHelper::OnDrawInputField("lightStone_", lightStone_);
-        ImGuiHelper::OnDrawInputField("nestDepartureCamera_", nestDepartureCamera_);
-        ImGuiHelper::OnDrawInputField("nestDepartureSound_", nestDepartureSound_);
-        ImGuiHelper::OnDrawInputField("nestDeparture_secs_", nestDeparture_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("bgm_", bgm_);
+        LibCore::ImGuiHelper::OnDrawInputField("greenStone_", greenStone_);
+        LibCore::ImGuiHelper::OnDrawInputField("fountainIsland_", fountainIsland_);
+        LibCore::ImGuiHelper::OnDrawInputField("lightStone_", lightStone_);
+        LibCore::ImGuiHelper::OnDrawInputField("nestDepartureCamera_", nestDepartureCamera_);
+        LibCore::ImGuiHelper::OnDrawInputField("nestDepartureSound_", nestDepartureSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("nestDeparture_secs_", nestDeparture_secs_);
     }
 }
 

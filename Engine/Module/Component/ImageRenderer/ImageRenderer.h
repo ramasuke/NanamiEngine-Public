@@ -1,11 +1,11 @@
 #pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../ComponentBase.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/Sprite/SpriteFile.h"
-#include "../../LifeCycleCallback/InitRenderable/IInitRenderable.h"
-#include "../../LifeCycleCallback/UserInterfaceRenderable/IUserInterfaceRenderable.h"
-#include "../../NanamiUI/NanamiUi_IInteractivableRenderer.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/Sprite/SpriteFile.h"
+#include "Engine/Module/LifeCycleCallback/InitRenderable/IInitRenderable.h"
+#include "Engine/Module/LifeCycleCallback/UserInterfaceRenderable/IUserInterfaceRenderable.h"
+#include "Engine/Module/NanamiUI/NanamiUi_IInteractivableRenderer.h"
 
 namespace NanamiEngine::Module::Component
 {

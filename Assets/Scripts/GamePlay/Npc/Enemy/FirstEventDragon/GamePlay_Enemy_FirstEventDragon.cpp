@@ -1,7 +1,7 @@
 ﻿#include "GamePlay_Enemy_FirstEventDragon.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Npc::Enemy
 {
@@ -14,8 +14,8 @@ namespace GamePlay::Npc::Enemy
     void FirstEventDragon::BasedOnDrawgui()
     {
         BossEnemyBase::BasedOnDrawgui();
-        ImGuiHelper::OnDrawInputField("respawnPosition_", respawnPosition_);
-        ImGuiHelper::OnDrawInputField("fallLimitY_", fallLimitY_);
+        LibCore::ImGuiHelper::OnDrawInputField("respawnPosition_", respawnPosition_);
+        LibCore::ImGuiHelper::OnDrawInputField("fallLimitY_", fallLimitY_);
     }
 }
 

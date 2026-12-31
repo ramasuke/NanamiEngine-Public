@@ -5,10 +5,10 @@
 #include <exception>
 #include <utility>
 
-#include "Build/DistBuildStep.h"
-#include "Remote/DistDiffLiveStep.h"
-#include "Remote/DistUploadStep.h"
-#include "Remote/Rclone.h"
+#include "Packages/AssetUpdater/Dist/Build/DistBuildStep.h"
+#include "Packages/AssetUpdater/Dist/Remote/DistDiffLiveStep.h"
+#include "Packages/AssetUpdater/Dist/Remote/DistUploadStep.h"
+#include "Packages/AssetUpdater/Dist/Remote/Rclone.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

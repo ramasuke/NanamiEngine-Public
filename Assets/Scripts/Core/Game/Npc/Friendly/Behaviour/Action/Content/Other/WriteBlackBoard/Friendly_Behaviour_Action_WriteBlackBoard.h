@@ -1,9 +1,9 @@
 ﻿#pragma once
-#include "../../../Friendly_Behaviour_ActionBase.h"
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "../../../../../../../../../../Data/NpcChatText/Data_NpcChat.h"
-#include "../../../../../../../../../Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include "Data/NpcChatText/Data_NpcChat.h"
+#include "Scripts/Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {

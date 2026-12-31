@@ -3,9 +3,9 @@
 #include <optional>
 #include <string>
 
-#include "vec3.hpp"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
+#include <glm/vec3.hpp>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
 
 namespace GamePlay::Ui
 {

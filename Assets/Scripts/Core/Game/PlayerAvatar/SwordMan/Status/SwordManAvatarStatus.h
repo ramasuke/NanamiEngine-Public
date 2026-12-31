@@ -1,30 +1,31 @@
 ﻿#pragma once
-#include "../../../StatusParameter/Health/Health.h"
-#include "../../../StatusParameter/MoveSpeed/MoveSpeed.h"
-#include "../../../StatusParameter/Stamina/Stamina.h"
-#include "../../Status/IPlayerAvatarStatus.h"
-#include "../../Status/BasicParams/AttackParam/AttackParam.h"
-#include "../../Status/BasicParams/HitFeelParam/HitFeelParam.h"
-#include "../../Status/EnahancePower/EnhancePower.h"
-#include "cereal/types/polymorphic.hpp"
-#include "cereal/types/vector.hpp"
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/StatusParameter/MoveSpeed/MoveSpeed.h"
+#include "Scripts/Core/Game/StatusParameter/Stamina/Stamina.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/BasicParams/AttackParam/AttackParam.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/BasicParams/HitFeelParam/HitFeelParam.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/EnahancePower/EnhancePower.h"
+#include <cereal/types/polymorphic.hpp>
+#include <cereal/types/vector.hpp>
 #include <queue>
 
-#include "Engine/Core/Network/Object/NetworkObjectBase.h"
-#include "Engine/Core/Network/Object/Creator/NetworkParamCreator.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Packages/R4/R4.h"
-#include "../../../Damage/Physics/Game_Damage_PhysicsPower.h"
-#include "../../StateMachine/IReadOnlyPlayerAvatarStateMachine.h"
-#include "../State/SwordManAvatarStateType.h"
-#include "ControlGuideFocus/SwordMan_ControlGuideFocus.h"
-#include "Event/SwordManAvatarStatusEvent.h"
-#include "Quest/SwordMan_QuestGroup.h"
-#include "../../Item/ItemPouch.h"
-#include "../../Item/Effect/IItemEffectTarget.h"
-#include "../../Item/IItemReceiver.h"
-#include "../../Wallet/PlayerAvatar_Wallet.h"
+#include <Engine/Core/Network/Object/NetworkObjectBase.h>
+#include <Engine/Core/Network/Object/Creator/NetworkParamCreator.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Packages/R4/R4.h>
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
+#include "Scripts/Core/Game/PlayerAvatar/StateMachine/IReadOnlyPlayerAvatarStateMachine.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/SwordManAvatarStateType.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/ControlGuideFocus/SwordMan_ControlGuideFocus.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Event/SwordManAvatarStatusEvent.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Quest/SwordMan_QuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/ItemPouch.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/Effect/IItemEffectTarget.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/IItemReceiver.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -33,14 +34,14 @@ namespace NanamiEngine::Module::Asset
 
 namespace GameCore::PlayerAvatar::SwordMan
 {
-    class SwordManAvatarStatus final : public NetworkObjectBase,
+    class SwordManAvatarStatus final : public NanamiEngine::Core::Network::NetworkObjectBase,
                                        public IPlayerAvatarStatus,
                                        public Item::IItemEffectTarget,
                                        public Item::IItemReceiver
     {
     public:
         SwordManAvatarStatus();
-        explicit SwordManAvatarStatus(const Asset::SwordManInitStatus& initStatus);
+        explicit SwordManAvatarStatus(const NanamiEngine::Module::Asset::SwordManInitStatus& initStatus);
         ~SwordManAvatarStatus() override;
         SwordManAvatarStatus(SwordManAvatarStatus&&) noexcept = default;
         SwordManAvatarStatus& operator=(SwordManAvatarStatus&&) noexcept = default;
@@ -57,20 +58,20 @@ namespace GameCore::PlayerAvatar::SwordMan
         [[nodiscard]] IControlGuideFocusPresentation& GuideFocusPresentation() const { return *controlGuideFocus_; }
         
         [[nodiscard]] const StatusParameter::Health&                                MaxHealth() const override { return maxHealth_;           }
-        [[nodiscard]] R4::Observable<StatusParameter::Health>         OnChangeHealth() const override { return onChangeHealth_.AsObservable(); }
+        [[nodiscard]] NanamiEngine::R4::Observable<StatusParameter::Health>         OnChangeHealth() const override { return onChangeHealth_.AsObservable(); }
         [[nodiscard]] StatusParameter::Health                            Health() const override { return currentHealth_->Get(); }
         [[nodiscard]] bool                                               IsDeath  () const override { return minHealth_ >= currentHealth_->Get();   }
         [[nodiscard]] bool                                               IsInjured() const override;
         [[nodiscard]] bool                                               IsDowned () const override;
                       void                                               Revive() override;
                       void                                               RestoreFullHealth() override;
-        [[nodiscard]] R4::Observable<R4::Unit>               OnBecomeInjured    () const override { return onBecomeInjured_    .AsObservable(); }
-        [[nodiscard]] R4::Observable<R4::Unit>               OnRecoverFromInjured() const override { return onRecoverFromInjured_.AsObservable(); }
+        [[nodiscard]] NanamiEngine::R4::Observable<NanamiEngine::R4::Unit>               OnBecomeInjured    () const override { return onBecomeInjured_    .AsObservable(); }
+        [[nodiscard]] NanamiEngine::R4::Observable<NanamiEngine::R4::Unit>               OnRecoverFromInjured() const override { return onRecoverFromInjured_.AsObservable(); }
         [[nodiscard]] const StatusParameter::Stamina&                                MaxStamina() const override { return maxStamina_;           }
-        [[nodiscard]] R4::ReadOnlyReactiveProperty<StatusParameter::Stamina> Stamina   () const override { return stamina_.AsReadOnly(); }
+        [[nodiscard]] NanamiEngine::R4::ReadOnlyReactiveProperty<StatusParameter::Stamina> Stamina   () const override { return stamina_.AsReadOnly(); }
         [[nodiscard]] bool                                                           CanRun    () const override { return !isStaminaExhausted_; }
-        [[nodiscard]] bool                                                           CanAvoidRolling() const { return stamina_.Value() >= StatusParameter::Stamina(avoidRollingStaminaCost_); }
-        [[nodiscard]] bool                                                           CanChargeAttack() const { return stamina_.Value() >= StatusParameter::Stamina(chargeAttackStaminaCost_); }
+        [[nodiscard]] bool                                                           CanAvoidRolling() const { return stamina_.Value() >= avoidRollingStaminaCost_; }
+        [[nodiscard]] bool                                                           CanChargeAttack() const { return stamina_.Value() >= chargeAttackStaminaCost_; }
                       void                                                           SetStateMachine(const IReadOnlyPlayerAvatarStateMachine<SwordManAvatarStateType>& stateMachine) { stateMachine_ = &stateMachine; }
 
         [[nodiscard]] const std::vector<AttackParam<Damage::PhysicsPower>>& ComboNormalAttack() const { return comboNormalAttack_; }
@@ -91,7 +92,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         [[nodiscard]] const HitFeelParam&               ChargeHitFeel                        () const { return chargeHitFeel_; }
         [[nodiscard]] float                             ChargeAttackLungeStart_secs          () const { return chargeAttackLungeStart_secs_; }
         [[nodiscard]] float                             ChargeAttackLungeSpeed               () const { return chargeAttackLungeSpeed_; }
-        [[nodiscard]] float                             ChargeAttackStaminaCost              () const { return chargeAttackStaminaCost_; }
+        [[nodiscard]] StatusParameter::Stamina                             ChargeAttackStaminaCost              () const { return chargeAttackStaminaCost_; }
         [[nodiscard]] const AttackParam<Damage::PhysicsPower>& JumpAttack                    () const { return jumpAttack_; }
         [[nodiscard]] const HitFeelParam&               JumpAttackHitFeel                    () const { return jumpAttackHitFeel_; }
         [[nodiscard]] float                             JumpAttackWindup_secs                () const { return jumpAttackWindup_secs_; }
@@ -104,13 +105,13 @@ namespace GameCore::PlayerAvatar::SwordMan
         [[nodiscard]] float                             GetJumpPower                         () const override { return jumpPower_;                }
         [[nodiscard]] float                             GetJumpStateDuration_secs            () const override { return jumpStateDuration_secs_;   }
         [[nodiscard]] float                             JumpCooldown_secs                    () const          { return jumpCooldown_secs_;        }
-        [[nodiscard]] bool                              CanJump                              () const          { return jumpCooldownRemaining_secs_ <= 0.0f && stamina_.Value() >= StatusParameter::Stamina(jumpStaminaCost_); }
+        [[nodiscard]] bool                              CanJump                              () const          { return jumpCooldownRemaining_secs_ <= 0.0f && stamina_.Value() >= jumpStaminaCost_; }
         [[nodiscard]] AttackParam<Damage::PhysicsPower> DashAttack                           () const          { return dashAttack_;  }
         [[nodiscard]] float                             DashAttackLungeSpeed                 () const          { return dashAttackLungeSpeed_secs_; }
         [[nodiscard]] bool                              IsDamaged                            () const;
         [[nodiscard]] float                             DamageStateDuration_secs             () const   { return damageStateDuration_secs_; }
         [[nodiscard]] float                             AvoidRollingStateDuration_secs       () const   { return avoidRollingStateDuration_secs_; }
-        [[nodiscard]] float                             AvoidRollingStaminaCost              () const   { return avoidRollingStaminaCost_; }
+        [[nodiscard]] StatusParameter::Stamina                             AvoidRollingStaminaCost              () const   { return avoidRollingStaminaCost_; }
         [[nodiscard]] float                             JustAvoidWindow_secs                 () const   { return justAvoidWindow_secs_; }
         [[nodiscard]] bool                              CanCounter                           () const   { return counterWindowRemaining_secs_ > 0.0f; }
         [[nodiscard]] const AttackParam<Damage::PhysicsPower>& CounterAttack                 () const   { return counterAttack_; }
@@ -131,16 +132,16 @@ namespace GameCore::PlayerAvatar::SwordMan
                       void                              StartJumpCooldown();
         // NOTE: 体力を amount だけ戻す。最大値で頭打ち、死亡中は何もしない
                       void                              Heal(StatusParameter::Health amount) override;
-                      void                              RestoreStamina(float amount) override;
+                      void                              RestoreStamina(StatusParameter::Stamina amount) override;
         // NOTE: 攻撃力の倍率を duration_secs のあいだ差し替える。重ねがけは上書き
                       void                              ApplyAttackBuff(float rate, float duration_secs) override;
         [[nodiscard]] float                             AttackPowerRate() const { return attackBuffRemaining_secs_ > 0.0f ? attackBuffRate_ : 1.0f; }
         [[nodiscard]] float                             AttackBuffRemaining_secs() const { return attackBuffRemaining_secs_; }
         [[nodiscard]] ItemPouch&                        Pouch()       override { return pouch_; }
         [[nodiscard]] const ItemPouch&                  Pouch() const override { return pouch_; }
-                      void                              SetupPouch(const std::vector<Asset::ItemStack>& initialItems) { pouch_.Setup(initialItems); }
-        [[nodiscard]] int                               ReceivableCount(const Asset::ItemData& item) const override { return pouch_.ReceivableCount(item); }
-                      int                               ReceiveItem(const std::shared_ptr<Asset::ItemData>& item, const int count) override { return pouch_.Add(item, count); }
+                      void                              SetupPouch(const std::vector<NanamiEngine::Module::Asset::ItemStack>& initialItems) { pouch_.Setup(initialItems); }
+        [[nodiscard]] int                               ReceivableCount(const NanamiEngine::Module::Asset::ItemData& item) const override { return pouch_.ReceivableCount(item); }
+                      int                               ReceiveItem(const std::shared_ptr<NanamiEngine::Module::Asset::ItemData>& item, const int count) override { return pouch_.Add(item, count); }
         
         
     private:
@@ -151,11 +152,11 @@ namespace GameCore::PlayerAvatar::SwordMan
         
         [[serialize(0)]] StatusParameter::Health maxHealth_;
         [[serialize(0)]] StatusParameter::Health minHealth_;
-        R4::Subject<StatusParameter::Health> onChangeHealth_;
-        [[serialize(0)]] SyncParam<StatusParameter::Health> currentHealth_ = SyncParamFactory::Create<StatusParameter::Health>(this, StatusParameter::Health(100));
+        NanamiEngine::R4::Subject<StatusParameter::Health> onChangeHealth_;
+        [[serialize(0)]] NanamiEngine::Core::Network::SyncParam<StatusParameter::Health> currentHealth_ = NanamiEngine::Core::Network::SyncParamFactory::Create<StatusParameter::Health>(this, StatusParameter::Health(100));
         
         [[serialize(0)]] StatusParameter::Stamina maxStamina_;
-        [[serialize(0)]] R4::SerializableReactiveProperty<StatusParameter::Stamina> stamina_;
+        [[serialize(0)]] NanamiEngine::R4::SerializableReactiveProperty<StatusParameter::Stamina> stamina_;
         [[serialize(0)]] float staminaDrainPerSecond_;
         [[serialize(0)]] float staminaRegenPerSecond_;
         [[serialize(0)]] float minStaminaRatioToResumeRun_ = 0.3f;
@@ -177,7 +178,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         [[serialize(11)]] HitFeelParam chargeHitFeel_;
         [[serialize(11)]] float chargeAttackLungeStart_secs_; // 解放ステート開始から前方への踏み込みを始める時間。発生時に止める
         [[serialize(11)]] float chargeAttackLungeSpeed_;
-        [[serialize(11)]] float chargeAttackStaminaCost_;
+        [[serialize(11)]] StatusParameter::Stamina chargeAttackStaminaCost_;
         [[serialize(17)]] AttackParam<Damage::PhysicsPower> jumpAttack_; // 着地の叩きつけ。発生・持続は JumpAttackLand ステート開始から
         [[serialize(17)]] HitFeelParam jumpAttackHitFeel_;
         [[serialize(17)]] float jumpAttackWindup_secs_; // 空中で振りかぶって止まる時間。過ぎたら真下へ急降下する
@@ -191,16 +192,16 @@ namespace GameCore::PlayerAvatar::SwordMan
         [[serialize(0)]]  float                     jumpPower_;
         [[serialize(10)]] float                     jumpStateDuration_secs_;
         [[serialize(10)]] float                     jumpCooldown_secs_;
-        [[serialize(14)]] float                     jumpStaminaCost_;
+        [[serialize(14)]] StatusParameter::Stamina jumpStaminaCost_;
         float                                       jumpCooldownRemaining_secs_ = 0.0f;
         [[serailize(0)]] float                      damageStateDuration_secs_;
         [[serailize(0)]] float                      avoidRollingStateDuration_secs_;
-        [[serialize(0)]] float                      avoidRollingStaminaCost_;
+        [[serialize(0)]] StatusParameter::Stamina avoidRollingStaminaCost_;
         float                                       justAvoidWindow_secs_ = 0.15f;
-        float                                       justAvoidStaminaRestore_ = 100.0f;
+        StatusParameter::Stamina justAvoidStaminaRestore_ = StatusParameter::Stamina(100.0f);
         float                                       counterWindow_secs_ = 0.5f; // ジャスト回避からカウンターを受け付ける時間
         float                                       counterWindowRemaining_secs_ = 0.0f;
-        AttackParam<Damage::PhysicsPower>           counterAttack_ = AttackParam(Damage::PhysicsPower(45, Damage::FlinchPower(60)), EnhancePower(15), 0.2666666667f, 0.6f); // 発生・全体は CounterAttack クリップの尺に合わせる
+        AttackParam<Damage::PhysicsPower>           counterAttack_ = AttackParam(Damage::PhysicsPower(Damage::DamageAmount(45), Damage::FlinchPower(60)), EnhancePower(15), 0.2666666667f, 0.6f); // 発生・全体は CounterAttack クリップの尺に合わせる
         HitFeelParam                                counterHitFeel_ = HitFeelParam(1.0f, 0.15f, 7.0f, 0.9f, 0.22f, 45.0f);
         [[serialize(0)]] float                      deathStateDuration_secs_;
         [[serialize(0)]] float                      downStateDuration_secs_ = 13.6363636364f;
@@ -210,8 +211,8 @@ namespace GameCore::PlayerAvatar::SwordMan
 
         [[serialize(0)]] float                          injuredHealthRatio_ = 0.3f;
         bool                                            wasInjured_         = false;
-        R4::Subject<R4::Unit>     onBecomeInjured_;
-        R4::Subject<R4::Unit>     onRecoverFromInjured_;
+        NanamiEngine::R4::Subject<NanamiEngine::R4::Unit>     onBecomeInjured_;
+        NanamiEngine::R4::Subject<NanamiEngine::R4::Unit>     onRecoverFromInjured_;
 
         std::queue<std::unique_ptr<IDamage>>   onDamagedStack_;
 
@@ -223,7 +224,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         float     invincibleDuration_secs_  = 2.0f;
         float     invincibleRemaining_secs_ = 0.0f;
 
-        void ConsumeStamina(float cost);
+        void ConsumeStamina(StatusParameter::Stamina cost);
         
         
 
@@ -237,7 +238,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             archive(cereal::base_class<IPlayerAvatarStatus>(this));
             archive(CEREAL_NVP(maxHealth_));
             archive(CEREAL_NVP(minHealth_));
-            [[serialize(0)]] R4::SerializableReactiveProperty<StatusParameter::Health> health_;
+            [[serialize(0)]] NanamiEngine::R4::SerializableReactiveProperty<StatusParameter::Health> health_;
             if (version <= 1) archive(CEREAL_NVP(health_));
             if (version >= 2) archive(CEREAL_NVP(currentHealth_));
             archive(CEREAL_NVP(maxStamina_));
@@ -245,7 +246,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             archive(CEREAL_NVP(staminaDrainPerSecond_));
             archive(CEREAL_NVP(staminaRegenPerSecond_));
             archive(CEREAL_NVP(minStaminaRatioToResumeRun_));
-            archive(CEREAL_NVP(avoidRollingStaminaCost_));
+            archive(PRIMITIVE_NVP(avoidRollingStaminaCost_));
             archive(CEREAL_NVP(attackedShockedStateDuration_secs_));
             archive(CEREAL_NVP(dashAttack_));
             archive(CEREAL_NVP(dashAttackLungeSpeed_secs_));
@@ -259,7 +260,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             archive(CEREAL_NVP(chargeHitFeel_));
             archive(CEREAL_NVP(chargeAttackLungeStart_secs_));
             archive(CEREAL_NVP(chargeAttackLungeSpeed_));
-            archive(CEREAL_NVP(chargeAttackStaminaCost_));
+            archive(PRIMITIVE_NVP(chargeAttackStaminaCost_));
             archive(CEREAL_NVP(jumpAttack_));
             archive(CEREAL_NVP(jumpAttackHitFeel_));
             archive(CEREAL_NVP(jumpAttackWindup_secs_));
@@ -272,7 +273,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             archive(CEREAL_NVP(jumpPower_));
             archive(CEREAL_NVP(jumpStateDuration_secs_));
             archive(CEREAL_NVP(jumpCooldown_secs_));
-            archive(CEREAL_NVP(jumpStaminaCost_));
+            archive(PRIMITIVE_NVP(jumpStaminaCost_));
             archive(CEREAL_NVP(damageStateDuration_secs_));
             archive(CEREAL_NVP(deathStateDuration_secs_));
             archive(CEREAL_NVP(injuredHealthRatio_));
@@ -291,7 +292,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             archive(cereal::base_class<IPlayerAvatarStatus>(this));
             if (version >= 0) archive(CEREAL_NVP(maxHealth_));
             if (version >= 0) archive(CEREAL_NVP(minHealth_));
-            [[serialize(0)]] R4::SerializableReactiveProperty<StatusParameter::Health> health_;
+            [[serialize(0)]] NanamiEngine::R4::SerializableReactiveProperty<StatusParameter::Health> health_;
             if (version <= 1) archive(CEREAL_NVP(health_));
             if (version >= 2) archive(CEREAL_NVP(currentHealth_));
             if (version >= 5) archive(CEREAL_NVP(maxStamina_));
@@ -299,7 +300,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             if (version >= 5) archive(CEREAL_NVP(staminaDrainPerSecond_));
             if (version >= 5) archive(CEREAL_NVP(staminaRegenPerSecond_));
             if (version >= 5) archive(CEREAL_NVP(minStaminaRatioToResumeRun_));
-            if (version >= 6) archive(CEREAL_NVP(avoidRollingStaminaCost_));
+            if (version >= 6) archive(PRIMITIVE_NVP(avoidRollingStaminaCost_));
             if (version >= 1) archive(CEREAL_NVP(attackedShockedStateDuration_secs_));
             if (version >= 0) archive(CEREAL_NVP(dashAttack_));
             if (version >= 8) archive(CEREAL_NVP(dashAttackLungeSpeed_secs_));
@@ -316,7 +317,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             if (version >= 11) archive(CEREAL_NVP(chargeHitFeel_));
             if (version >= 11) archive(CEREAL_NVP(chargeAttackLungeStart_secs_));
             if (version >= 11) archive(CEREAL_NVP(chargeAttackLungeSpeed_));
-            if (version >= 11) archive(CEREAL_NVP(chargeAttackStaminaCost_));
+            if (version >= 11) archive(PRIMITIVE_NVP(chargeAttackStaminaCost_));
             if (version >= 17) archive(CEREAL_NVP(jumpAttack_));
             if (version >= 17) archive(CEREAL_NVP(jumpAttackHitFeel_));
             if (version >= 17) archive(CEREAL_NVP(jumpAttackWindup_secs_));
@@ -334,7 +335,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             if (version >= 0) archive(CEREAL_NVP(jumpPower_));
             if (version >= 10) archive(CEREAL_NVP(jumpStateDuration_secs_));
             if (version >= 10) archive(CEREAL_NVP(jumpCooldown_secs_));
-            if (version >= 14) archive(CEREAL_NVP(jumpStaminaCost_));
+            if (version >= 14) archive(PRIMITIVE_NVP(jumpStaminaCost_));
             if (version >= 0) archive(CEREAL_NVP(damageStateDuration_secs_));
             if (version >= 0) archive(CEREAL_NVP(deathStateDuration_secs_));
             if (version >= 3) archive(CEREAL_NVP(injuredHealthRatio_));

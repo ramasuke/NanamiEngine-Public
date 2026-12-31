@@ -2,9 +2,9 @@
 
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "winmm.lib")
-#include "enet/enet.h"
-#include "../Application/Configuration/Network/ApplicationConfiguration_Network.h"
-#include "../Application/Time/Time.h"
+#include <enet/enet.h>
+#include "Engine/Core/Application/Configuration/Network/ApplicationConfiguration_Network.h"
+#include "Engine/Core/Application/Time/Time.h"
 
 namespace NanamiEngine::Core::Network
 {

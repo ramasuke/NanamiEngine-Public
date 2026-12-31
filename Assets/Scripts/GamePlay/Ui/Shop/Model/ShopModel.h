@@ -2,8 +2,9 @@
 #include <memory>
 #include <vector>
 
-#include "../../../../../Data/Item/Data_ItemData.h"
-#include "../../EventBoard/Model/BoardListCursor.h"
+#include "Data/Item/Data_ItemData.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Model/BoardListCursor.h"
+#include "Scripts/Core/Game/StatusParameter/Money/Money.h"
 
 namespace GameCore::PlayerAvatar
 {
@@ -23,8 +24,8 @@ namespace GamePlay::Ui
 
     struct ShopItemEntry final
     {
-        std::shared_ptr<Asset::ItemData> item;
-        int                              price = 0;
+        std::shared_ptr<NanamiEngine::Module::Asset::ItemData> item;
+        GameCore::StatusParameter::Money price;
     };
 
     // NOTE: 店の品書きと、選んでいる品・個数
@@ -44,12 +45,12 @@ namespace GamePlay::Ui
         [[nodiscard]] const ShopItemEntry* Selected() const;
 
         [[nodiscard]] int Quantity() const { return quantity_; }
-        [[nodiscard]] int TotalPrice() const;
+        [[nodiscard]] GameCore::StatusParameter::Money TotalPrice() const;
         // NOTE: ポーチの空きと所持金で買える数。1つも買えなければ 0
         [[nodiscard]] int MaxQuantity(const ShopItemEntry& entry) const;
         [[nodiscard]] ShopRefusal Refusal(const ShopItemEntry& entry) const;
         [[nodiscard]] int Owned(const ShopItemEntry& entry) const;
-        [[nodiscard]] int Balance() const;
+        [[nodiscard]] GameCore::StatusParameter::Money Balance() const;
 
         // NOTE: 個数が変わったら true。1 と MaxQuantity の間で止まる
         bool ChangeQuantity(int delta);

@@ -1,13 +1,13 @@
 ﻿#include "PlayerAvatar_MagicCaster_StatusPresenter.h"
 
-#include "../MagicCasterAvatarStatus.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../../../../GamePlay/PlayerAvatar/MagicCaster/MagicCasterAvatar.h"
-#include "../../../../../../GamePlay/Ui/ControlGuide/Ui_MagicCasterControlGuide.h"
-#include "../../../../../../GamePlay/Ui/ItemBar/Ui_ItemBar.h"
-#include "../../../../../../GamePlay/Ui/ItemBar/Ui_AvatarItemBarSource.h"
-#include "../../../../../../GamePlay/Ui/SpellPalette/Ui_SpellPalette.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Status/MagicCasterAvatarStatus.h"
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/GamePlay/PlayerAvatar/MagicCaster/MagicCasterAvatar.h"
+#include "Scripts/GamePlay/Ui/ControlGuide/Ui_MagicCasterControlGuide.h"
+#include "Scripts/GamePlay/Ui/ItemBar/Ui_ItemBar.h"
+#include "Scripts/GamePlay/Ui/ItemBar/Ui_AvatarItemBarSource.h"
+#include "Scripts/GamePlay/Ui/SpellPalette/Ui_SpellPalette.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::PlayerAvatar::MagicCaster
 {
@@ -22,7 +22,7 @@ namespace GamePlay::PlayerAvatar::MagicCaster
 
         if (spellPalettePrefab_)
         {
-            if (const auto spellPaletteObject = Scene::GameObject::Instantiate(*spellPalettePrefab_.get(), Entity().lock()).lock())
+            if (const auto spellPaletteObject = NanamiEngine::Scene::GameObject::Instantiate(*spellPalettePrefab_.get(), Entity().lock()).lock())
             {
                 if (const auto spellPalette = spellPaletteObject->Components().Catch<Ui::SpellPalette>().lock())
                     spellPalette->Initialize(magicCasterAvatar);
@@ -31,7 +31,7 @@ namespace GamePlay::PlayerAvatar::MagicCaster
 
         if (itemBarPrefab_)
         {
-            if (const auto itemBarObject = Scene::GameObject::Instantiate(*itemBarPrefab_.get(), Entity().lock()).lock())
+            if (const auto itemBarObject = NanamiEngine::Scene::GameObject::Instantiate(*itemBarPrefab_.get(), Entity().lock()).lock())
             {
                 if (const auto itemBar = itemBarObject->Components().Catch<Ui::ItemBar>().lock())
                     itemBar->Initialize(std::make_shared<Ui::AvatarItemBarSource<MagicCasterAvatar, GameCore::PlayerAvatar::MagicCaster::IMagicCasterAvatarTransitionVisitor>>(magicCasterAvatar));
@@ -40,7 +40,7 @@ namespace GamePlay::PlayerAvatar::MagicCaster
 
         if (!controlGuidePrefab_)
             return;
-        if (const auto controlGuideObject = Scene::GameObject::Instantiate(*controlGuidePrefab_.get(), Entity().lock()).lock())
+        if (const auto controlGuideObject = NanamiEngine::Scene::GameObject::Instantiate(*controlGuidePrefab_.get(), Entity().lock()).lock())
         {
             if (const auto controlGuide = controlGuideObject->Components().Catch<Ui::MagicCasterControlGuide>().lock())
                 controlGuide->Initialize(magicCasterAvatar);
@@ -49,9 +49,9 @@ namespace GamePlay::PlayerAvatar::MagicCaster
 
     void StatusPresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("spellPalettePrefab_", spellPalettePrefab_);
-        ImGuiHelper::OnDrawInputField("controlGuidePrefab_", controlGuidePrefab_);
-        ImGuiHelper::OnDrawInputField("itemBarPrefab_", itemBarPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("spellPalettePrefab_", spellPalettePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("controlGuidePrefab_", controlGuidePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("itemBarPrefab_", itemBarPrefab_);
     }
 }
 

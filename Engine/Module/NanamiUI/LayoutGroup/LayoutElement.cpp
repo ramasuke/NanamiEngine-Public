@@ -1,6 +1,6 @@
 ﻿#include "LayoutElement.h"
 #include <algorithm>
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {

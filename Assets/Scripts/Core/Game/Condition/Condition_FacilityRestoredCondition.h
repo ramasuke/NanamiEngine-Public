@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Condition_ICondition.h"
-#include "cereal/types/polymorphic.hpp"
-#include "../Story/Story_Facility.h"
+#include <cereal/types/polymorphic.hpp>
+#include "Scripts/Core/Game/Story/Story_Facility.h"
 
 namespace GameCore::Condition
 {

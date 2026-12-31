@@ -1,7 +1,6 @@
 ﻿#include "EventBoardFormat.h"
 
-#include "Engine/Module/Namespace/EngineNamespace.h"
-#include "../../../../../Data/EventNotice/Data_EventNotice.h"
+#include "Data/EventNotice/Data_EventNotice.h"
 
 namespace GamePlay::Ui
 {
@@ -12,7 +11,7 @@ namespace GamePlay::Ui
 
     std::string FormatEventBoardDate(const std::chrono::sys_seconds time)
     {
-        const auto local = time + Asset::EVENT_NOTICE_UTC_OFFSET;
+        const auto local = time + NanamiEngine::Module::Asset::EVENT_NOTICE_UTC_OFFSET;
         const auto days  = std::chrono::floor<std::chrono::days>(local);
         const std::chrono::year_month_day date{ days };
         const std::chrono::weekday weekday{ days };
@@ -24,7 +23,7 @@ namespace GamePlay::Ui
 
     std::string FormatEventBoardDateTime(const std::chrono::sys_seconds time)
     {
-        const auto local = time + Asset::EVENT_NOTICE_UTC_OFFSET;
+        const auto local = time + NanamiEngine::Module::Asset::EVENT_NOTICE_UTC_OFFSET;
         const auto days  = std::chrono::floor<std::chrono::days>(local);
         const std::chrono::hh_mm_ss timeOfDay{ local - days };
 

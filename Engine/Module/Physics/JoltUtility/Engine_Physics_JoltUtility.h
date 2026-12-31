@@ -1,11 +1,11 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include <utility>
-#include "vec3.hpp"
-#include "Jolt/Jolt.h"
-#include "Jolt/Core/Reference.h"
-#include "Jolt/Physics/Body/BodyID.h"
-#include "Jolt/Physics/Collision/Shape/Shape.h"
+#include <glm/vec3.hpp>
+#include <Jolt/Jolt.h>
+#include <Jolt/Core/Reference.h>
+#include <Jolt/Physics/Body/BodyID.h>
+#include <Jolt/Physics/Collision/Shape/Shape.h>
 
 // NOTE: エンジン内部専用。ゲームコードは RigidBody / ICollider の公開 API を使うこと
 namespace NanamiEngine::Module::Physics

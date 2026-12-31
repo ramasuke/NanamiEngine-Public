@@ -1,8 +1,8 @@
 ﻿#include "MovieRenderer.h"
 
-#include "DxLib.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <DxLib.h>
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -11,14 +11,14 @@ namespace NanamiEngine::Module::NanamiUi
         if (movieFile_)
         {
             movieHandle_ = movieFile_->LoadDxLibHandle();
-            PlayMovieToGraph(movieHandle_, isRoop_ ? DX_PLAYTYPE_LOOP : DX_PLAYTYPE_BACK);
-            SetMovieVolumeToGraph(0, movieHandle_);
+            PlayMovieToGraph(movieHandle_.AsPrimitive(), isRoop_ ? DX_PLAYTYPE_LOOP : DX_PLAYTYPE_BACK);
+            SetMovieVolumeToGraph(0, movieHandle_.AsPrimitive());
         }
     }
 
     void MovieRenderer::OnUserInterfaceRender()
     {
-        if (!IsEnable() || movieHandle_ == -1)
+        if (!IsEnable() || !movieHandle_.IsValid())
             return;
 
         const auto renderPos    = Transform().GetWorldPos  ();
@@ -34,7 +34,7 @@ namespace NanamiEngine::Module::NanamiUi
             renderPos.y,
             scale,
             angle,
-            movieHandle_,
+            movieHandle_.AsPrimitive(),
             TRUE
         );
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
@@ -47,11 +47,11 @@ namespace NanamiEngine::Module::NanamiUi
 
     void MovieRenderer::TryDeleteResource()
     {
-        if (movieHandle_ == -1)
+        if (!movieHandle_.IsValid())
             return;
 
-        DeleteGraph(movieHandle_);
-        movieHandle_ = -1;
+        DeleteGraph(movieHandle_.AsPrimitive());
+        movieHandle_ = Platform::GraphHandle::Invalid();
     }
 
     void MovieRenderer::UpdateRenderHandle()
@@ -67,17 +67,17 @@ namespace NanamiEngine::Module::NanamiUi
 
     void MovieRenderer::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("movieFile_", movieFile_);
-        ImGuiHelper::OnDrawInputField("isRoop_", isRoop_);
-        ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
+        LibCore::ImGuiHelper::OnDrawInputField("movieFile_", movieFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("isRoop_", isRoop_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
         int mode = static_cast<int>(blendMode_);
-        if (ImGui::Combo("BlendMode", &mode, Dxlib::BlendModeLabelNames, IM_ARRAYSIZE(Dxlib::BlendModeLabelNames)))
+        if (ImGui::Combo("BlendMode", &mode, LibCore::Dxlib::BlendModeLabelNames, IM_ARRAYSIZE(LibCore::Dxlib::BlendModeLabelNames)))
         {
-            blendMode_ = static_cast<Dxlib::BlendMode>(mode);
+            blendMode_ = static_cast<LibCore::Dxlib::BlendMode>(mode);
         }
         ImGui::InputInt("BlendRate", &blendRate_);
         blendRate_ = std::clamp(blendRate_, 0, 255);
-        ImGuiHelper::OnDrawInputField("movieHandle_", movieHandle_);
+        ImGui::Text("movieHandle_: %d", movieHandle_.AsPrimitive());
         if (ImGui::Button("UpdateRenderHandle"))
         {
             UpdateRenderHandle();

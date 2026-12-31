@@ -1,18 +1,18 @@
 ﻿#include "SensorExitableAsObservable.h"
-#include "../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-R4::Observable<std::shared_ptr<GameObject::IGameObject>> R4::
+NanamiEngine::R4::Observable<std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>> NanamiEngine::R4::
 SensorExitableAsObservable::OnAction() const
 {
     return onAction_.AsObservable();
 }
 
-void R4::SensorExitableAsObservable::OnTriggerExit(const std::shared_ptr<GameObject::IGameObject>& gameObject)
+void NanamiEngine::R4::SensorExitableAsObservable::OnTriggerExit(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
 {
     onAction_.OnNext(gameObject);
 }
 
-void R4::SensorExitableAsObservable::OnDrawGui()
+void NanamiEngine::R4::SensorExitableAsObservable::OnDrawGui()
 {
     
 }

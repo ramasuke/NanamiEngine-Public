@@ -3,15 +3,15 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Platform/Draw2D/Draw2D.h"
-#include "Engine/Core/Platform/Render/Camera.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "../../../Core/Game/PlayerAvatar/CameraGroup/PlayerAvatarCameraGroupBase.h"
-#include "../../../Core/Game/PlayerAvatar/LockOnTarget/ILockOnTarget.h"
-#include "../../Sound/UiSoundBank.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Platform/Draw2D/Draw2D.h>
+#include <Engine/Core/Platform/Render/Camera.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include "Scripts/Core/Game/PlayerAvatar/CameraGroup/PlayerAvatarCameraGroupBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/LockOnTarget/ILockOnTarget.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -44,7 +44,7 @@ namespace GamePlay::Ui
 
     void LockOnReticle::OnUpdate()
     {
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         elapsed_secs_ += deltaTime;
         ringAngle_    += ringRotateSpeed_ * deltaTime;
 
@@ -170,13 +170,13 @@ namespace GamePlay::Ui
     {
         // NOTE: 1ユニットが何ピクセルに映るかを、referenceDistance_ 先での値との比にする
         const float maxRate = std::max(minDistanceScale_, maxDistanceScale_);
-        const float tanHalfFov = std::tan(Platform::Render::Camera::Fov() * 0.5f);
-        const int screenHeight = Platform::Draw2D::ScreenSize().y;
+        const float tanHalfFov = std::tan(NanamiEngine::Platform::Render::Camera::Fov() * 0.5f);
+        const int screenHeight = NanamiEngine::Platform::Draw2D::ScreenSize().y;
         if (referenceDistance_ <= 0.0f || tanHalfFov <= 0.0f || screenHeight <= 0)
             return maxRate;
 
-        const glm::vec3 a    = Platform::Render::Camera::WorldToScreen(worldPos);
-        const glm::vec3 b    = Platform::Render::Camera::WorldToScreen(worldPos + Platform::Render::Camera::UpVector());
+        const glm::vec3 a    = NanamiEngine::Platform::Render::Camera::WorldToScreen(worldPos);
+        const glm::vec3 b    = NanamiEngine::Platform::Render::Camera::WorldToScreen(worldPos + NanamiEngine::Platform::Render::Camera::UpVector());
         const float  current = std::hypot(b.x - a.x, b.y - a.y);
         const float  reference = static_cast<float>(screenHeight) * 0.5f / (tanHalfFov * referenceDistance_);
 
@@ -184,7 +184,7 @@ namespace GamePlay::Ui
     }
 
     void LockOnReticle::DrawSprite(
-        const std::shared_ptr<Asset::SpriteFile>& sprite,
+        const std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile>& sprite,
         const glm::vec3& worldPos,
         const float scale,
         const float angle,
@@ -193,39 +193,39 @@ namespace GamePlay::Ui
         if (!sprite || alpha <= 0.0f || scale <= 0.0f)
             return;
 
-        const glm::vec3 screenPos = Platform::Render::Camera::WorldToScreen(worldPos);
+        const glm::vec3 screenPos = NanamiEngine::Platform::Render::Camera::WorldToScreen(worldPos);
         // NOTE: z が 0..1 の外なら、背後などカメラの視界外
         if (screenPos.z < 0.0f || screenPos.z > 1.0f)
             return;
 
-        Platform::Draw2D::SetBlendModeAlpha(LibCore::Dxlib::BlendMode::Alpha, alpha);
-        Platform::Draw2D::DrawRotaGraph(glm::vec2(screenPos.x, screenPos.y), scale * DistanceScaleRate(worldPos), angle, sprite->GetDxLibHandle());
-        Platform::Draw2D::SetBlendMode(LibCore::Dxlib::BlendMode::NoBlend, 255);
+        NanamiEngine::Platform::Draw2D::SetBlendModeAlpha(LibCore::Dxlib::BlendMode::Alpha, alpha);
+        NanamiEngine::Platform::Draw2D::DrawRotaGraph(glm::vec2(screenPos.x, screenPos.y), scale * DistanceScaleRate(worldPos), angle, sprite->GetDxLibHandle());
+        NanamiEngine::Platform::Draw2D::SetBlendMode(LibCore::Dxlib::BlendMode::NoBlend, 255);
     }
 
     void LockOnReticle::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("renderOrder_",          renderOrder_);
-        ImGuiHelper::OnDrawInputField("ringSprite_",           ringSprite_);
-        ImGuiHelper::OnDrawInputField("bracketSprite_",        bracketSprite_);
-        ImGuiHelper::OnDrawInputField("candidateSprite_",      candidateSprite_);
-        ImGuiHelper::OnDrawInputField("reticleScale_",         reticleScale_);
-        ImGuiHelper::OnDrawInputField("candidateScale_",       candidateScale_);
-        ImGuiHelper::OnDrawInputField("candidateAlpha_",       candidateAlpha_);
-        ImGuiHelper::OnDrawInputField("ringRotateSpeed_",      ringRotateSpeed_);
-        ImGuiHelper::OnDrawInputField("lockedBreathScale_",    lockedBreathScale_);
-        ImGuiHelper::OnDrawInputField("engageDuration_secs_",  engageDuration_secs_);
-        ImGuiHelper::OnDrawInputField("engageStartScaleRate_", engageStartScaleRate_);
-        ImGuiHelper::OnDrawInputField("releaseDuration_secs_", releaseDuration_secs_);
-        ImGuiHelper::OnDrawInputField("releaseEndScaleRate_",  releaseEndScaleRate_);
-        ImGuiHelper::OnDrawInputField("referenceDistance_",    referenceDistance_);
-        ImGuiHelper::OnDrawInputField("minDistanceScale_",     minDistanceScale_);
-        ImGuiHelper::OnDrawInputField("maxDistanceScale_",     maxDistanceScale_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
-        ImGuiHelper::OnDrawInputField("candidateFade_secs_", candidateFade_secs_);
-        ImGuiHelper::OnDrawInputField("candidatePulsePeriod_secs_", candidatePulsePeriod_secs_);
-        ImGuiHelper::OnDrawInputField("lockedBreathPeriod_secs_", lockedBreathPeriod_secs_);
-        ImGuiHelper::OnDrawInputField("engageBracketAngle_rad_", engageBracketAngle_rad_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderOrder_",          renderOrder_);
+        LibCore::ImGuiHelper::OnDrawInputField("ringSprite_",           ringSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("bracketSprite_",        bracketSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("candidateSprite_",      candidateSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("reticleScale_",         reticleScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("candidateScale_",       candidateScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("candidateAlpha_",       candidateAlpha_);
+        LibCore::ImGuiHelper::OnDrawInputField("ringRotateSpeed_",      ringRotateSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockedBreathScale_",    lockedBreathScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("engageDuration_secs_",  engageDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("engageStartScaleRate_", engageStartScaleRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("releaseDuration_secs_", releaseDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("releaseEndScaleRate_",  releaseEndScaleRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("referenceDistance_",    referenceDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("minDistanceScale_",     minDistanceScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxDistanceScale_",     maxDistanceScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("candidateFade_secs_", candidateFade_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("candidatePulsePeriod_secs_", candidatePulsePeriod_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockedBreathPeriod_secs_", lockedBreathPeriod_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("engageBracketAngle_rad_", engageBracketAngle_rad_);
     }
 }
 

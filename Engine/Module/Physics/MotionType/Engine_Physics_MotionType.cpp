@@ -1,6 +1,6 @@
 ﻿#include "Engine_Physics_MotionType.h"
 
-#include "ImGuiHelper.h"
+#include <imgui.h>
 
 namespace NanamiEngine::Module::Physics
 {

@@ -3,10 +3,10 @@
 #include <algorithm>
 
 #include "SwordMan_QuestContext.h"
-#include "../../../Quest/PlayerAvatar_ITakeableQuest.h"
-#include "../../../Quest/PlayerAvatar_QuestJournal.h"
-#include "../../../Record/PlayerAvatar_RecordBook.h"
-#include "cereal/archives/portable_binary.hpp"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
+#include "Scripts/Core/Game/PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
+#include <cereal/archives/portable_binary.hpp>
 
 namespace GameCore::PlayerAvatar::SwordMan
 {

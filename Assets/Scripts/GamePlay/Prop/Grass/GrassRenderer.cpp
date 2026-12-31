@@ -3,17 +3,17 @@
 #include <cmath>
 #include <limits>
 
-#include "Engine/Core/Platform/Render/Shader.h"
-#include "Engine/Core/Platform/AsyncLoad/AsyncLoad.h"
-#include "Engine/Core/Platform/Draw2D/Draw2D.h"
-#include "Engine/Core/Platform/Render/Camera.h"
-#include "Engine/Core/Platform/Render/Environment.h"
-#include "glm.hpp"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "../../Weather/WindZone.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Platform/Render/Shader.h>
+#include <Engine/Core/Platform/AsyncLoad/AsyncLoad.h>
+#include <Engine/Core/Platform/Draw2D/Draw2D.h>
+#include <Engine/Core/Platform/Render/Camera.h>
+#include <Engine/Core/Platform/Render/Environment.h>
+#include <glm/glm.hpp>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include "Scripts/GamePlay/Weather/WindZone.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Prop
 {
@@ -26,16 +26,16 @@ namespace GamePlay::Prop
         constexpr float         GRASS_MID_WIDTH_RATIO    = 0.7f;
 
         // NOTE: spos に根元と位相を入れ、葉全体を同じ位相で揺らす。u = 高さ比率、v = 葉の高さ
-        Platform::Render::ShaderVertex3D MakeGrassVertex(
+        NanamiEngine::Platform::Render::ShaderVertex3D MakeGrassVertex(
             const glm::vec3& position,
             const glm::vec3& root,
             const glm::vec3& normal,
-            const Platform::Render::VertexColor8& color,
+            const NanamiEngine::Platform::Render::VertexColor8& color,
             const float heightRatio,
             const float bladeHeight,
             const float phase01)
         {
-            Platform::Render::ShaderVertex3D vertex{};
+            NanamiEngine::Platform::Render::ShaderVertex3D vertex{};
             vertex.position       = position;
             vertex.shaderPosition = glm::vec4(root, phase01);
             vertex.normal         = normal;
@@ -68,18 +68,18 @@ namespace GamePlay::Prop
     bool GrassRenderer::HasCustomShader() const
     {
         return vsFile_ && psFile_
-            && vsFile_->GetVsHandle() != -1
-            && psFile_->GetPsHandle() != -1;
+            && vsFile_->GetVsHandle().IsValid()
+            && psFile_->GetPsHandle().IsValid();
     }
 
-    int GrassRenderer::GetOrCreateShaderConstantBufferHandle()
+    NanamiEngine::Platform::ConstantBufferHandle GrassRenderer::GetOrCreateShaderConstantBufferHandle()
     {
         if (!HasCustomShader())
-            return -1;
+            return NanamiEngine::Platform::ConstantBufferHandle::Invalid();
 
-        if (cbHandle_ == -1)
+        if (!cbHandle_.IsValid())
         {
-            cbHandle_ = Platform::Render::ConstantBuffer::Create(Component::CUSTOM_SHADER_CB_SIZE);
+            cbHandle_ = NanamiEngine::Platform::Render::ConstantBuffer::Create(NanamiEngine::Module::Component::CUSTOM_SHADER_CB_SIZE);
         }
 
         return cbHandle_;
@@ -89,33 +89,33 @@ namespace GamePlay::Prop
     {
         for (const auto& buffer : chunkBuffers_)
         {
-            if (buffer.vertexBuffer != -1)
-                Platform::Render::VertexBuffer::Delete(buffer.vertexBuffer);
-            if (buffer.indexBuffer != -1)
-                Platform::Render::IndexBuffer::Delete(buffer.indexBuffer);
+            if (buffer.vertexBuffer.IsValid())
+                NanamiEngine::Platform::Render::VertexBuffer::Delete(buffer.vertexBuffer);
+            if (buffer.indexBuffer.IsValid())
+                NanamiEngine::Platform::Render::IndexBuffer::Delete(buffer.indexBuffer);
         }
         chunkBuffers_.clear();
     }
 
     void GrassRenderer::ReleaseConstantBuffer()
     {
-        if (cbHandle_ == -1)
+        if (!cbHandle_.IsValid())
             return;
 
-        Platform::Render::ConstantBuffer::Delete(cbHandle_);
-        cbHandle_ = -1;
+        NanamiEngine::Platform::Render::ConstantBuffer::Delete(cbHandle_);
+        cbHandle_ = NanamiEngine::Platform::ConstantBufferHandle::Invalid();
     }
 
-    void GrassRenderer::RebuildBuffers(const Asset::GrassField& field)
+    void GrassRenderer::RebuildBuffers(const NanamiEngine::Module::Asset::GrassField& field)
     {
         ReleaseBuffers();
 
         const glm::vec3 up(0.0f, 1.0f, 0.0f);
 
         // NOTE: 読み込み中のハンドルになると SetData で完了待ちに入るので同期で作る
-        const Platform::AsyncLoad::SyncLoadScope syncLoad;
+        const NanamiEngine::Platform::AsyncLoad::SyncLoadScope syncLoad;
 
-        std::vector<Platform::Render::ShaderVertex3D> vertices;
+        std::vector<NanamiEngine::Platform::Render::ShaderVertex3D> vertices;
         std::vector<std::uint32_t>  indices;
         for (const auto& [key, chunk] : field.Chunks())
         {
@@ -133,7 +133,7 @@ namespace GamePlay::Prop
             for (const auto& blade : chunk.blades)
             {
                 const glm::vec3 root      = field.DecodeBlade(key, chunk, blade);
-                const auto      variation = Asset::GrassField::Variation(key, blade);
+                const auto      variation = NanamiEngine::Module::Asset::GrassField::Variation(key, blade);
 
                 const float height = std::lerp(field.HeightMin(), field.HeightMax(), variation.height01);
                 const float width  = std::lerp(field.WidthMin(),  field.WidthMax(),  variation.width01);
@@ -144,7 +144,7 @@ namespace GamePlay::Prop
                 const glm::vec3 normal = glm::normalize(forward + up * 0.6f);
 
                 const auto     shade = static_cast<unsigned char>(255.0f * (1.0f - field.ColorVariation() * variation.color01));
-                const Platform::Render::VertexColor8 color = Platform::Render::VertexColor8::Gray(shade);
+                const NanamiEngine::Platform::Render::VertexColor8 color = NanamiEngine::Platform::Render::VertexColor8::Gray(shade);
 
                 const float     halfWidth    = width * 0.5f;
                 const float     midHalfWidth = halfWidth * GRASS_MID_WIDTH_RATIO;
@@ -166,36 +166,36 @@ namespace GamePlay::Prop
             }
 
             ChunkBuffer buffer;
-            buffer.vertexBuffer = Platform::Render::VertexBuffer::Create(static_cast<int>(vertices.size()));
-            buffer.indexBuffer  = Platform::Render::IndexBuffer ::Create(static_cast<int>(indices.size()));
+            buffer.vertexBuffer = NanamiEngine::Platform::Render::VertexBuffer::Create(static_cast<int>(vertices.size()));
+            buffer.indexBuffer  = NanamiEngine::Platform::Render::IndexBuffer ::Create(static_cast<int>(indices.size()));
             buffer.rootMin      = rootMin;
             buffer.rootMax      = rootMax;
             chunkBuffers_.push_back(buffer);
 
-            if (buffer.vertexBuffer == -1 || buffer.indexBuffer == -1)
+            if (!buffer.vertexBuffer.IsValid() || !buffer.indexBuffer.IsValid())
             {
-                Module::LogError("GrassRenderer: 頂点バッファの作成に失敗しました");
+                NanamiEngine::Module::LogError("GrassRenderer: 頂点バッファの作成に失敗しました");
                 continue;
             }
-            Platform::Render::VertexBuffer::SetData(buffer.vertexBuffer, vertices.data(), static_cast<int>(vertices.size()));
-            Platform::Render::IndexBuffer ::SetData(buffer.indexBuffer ,  indices.data(),  static_cast<int>(indices.size()));
+            NanamiEngine::Platform::Render::VertexBuffer::SetData(buffer.vertexBuffer, vertices.data(), static_cast<int>(vertices.size()));
+            NanamiEngine::Platform::Render::IndexBuffer ::SetData(buffer.indexBuffer ,  indices.data(),  static_cast<int>(indices.size()));
         }
 
     }
 
-    void GrassRenderer::WriteConstantBuffer(const Asset::GrassField& field, const int cbHandle) const
+    void GrassRenderer::WriteConstantBuffer(const NanamiEngine::Module::Asset::GrassField& field, const NanamiEngine::Platform::ConstantBufferHandle cbHandle) const
     {
-        auto* cb = static_cast<GrassCB*>(Platform::Render::ConstantBuffer::Map(cbHandle));
+        auto* cb = static_cast<GrassCB*>(NanamiEngine::Platform::Render::ConstantBuffer::Map(cbHandle));
         if (!cb)
             return;
 
         const glm::vec2 windDirection  = Weather::WindZone::GetDirection();
         const glm::vec3 baseColor      = field.BaseColor();
         const glm::vec3 tipColor       = field.TipColor();
-        const glm::vec3 lightDirection = Platform::Render::Environment::GetLightDirection();
-        const glm::vec3 lightColor     = Platform::Render::Environment::GetLightDiffuseColor();
+        const glm::vec3 lightDirection = NanamiEngine::Platform::Render::Environment::GetLightDirection();
+        const glm::vec3 lightColor     = NanamiEngine::Platform::Render::Environment::GetLightDiffuseColor();
 
-        SetGrassFloat4(cb->wind,           Time::CurrentTime(),
+        SetGrassFloat4(cb->wind,           NanamiEngine::Time::CurrentTime(),
                                            field.WindStrength() * Weather::WindZone::GetStrength01(),
                                            Weather::WindZone::GetSpeed(),
                                            Weather::WindZone::GetFrequency());
@@ -205,7 +205,7 @@ namespace GamePlay::Prop
         SetGrassFloat4(cb->lightDirection, lightDirection.x, lightDirection.y, lightDirection.z, 0.0f);
         SetGrassFloat4(cb->lightColor,     lightColor.r, lightColor.g, lightColor.b, field.Ambient());
 
-        Platform::Render::ConstantBuffer::Update(cbHandle);
+        NanamiEngine::Platform::Render::ConstantBuffer::Update(cbHandle);
     }
 
     void GrassRenderer::OnRender()
@@ -228,33 +228,33 @@ namespace GamePlay::Prop
         if (chunkBuffers_.empty())
             return;
 
-        const int cbHandle = GetOrCreateShaderConstantBufferHandle();
-        if (cbHandle == -1)
+        const NanamiEngine::Platform::ConstantBufferHandle cbHandle = GetOrCreateShaderConstantBufferHandle();
+        if (!cbHandle.IsValid())
             return;
 
         WriteConstantBuffer(*field, cbHandle);
         
         const glm::mat4 world = Transform().GetWorldMatrix();
-        Platform::Render::RenderState::SetWorldTransform(world);
+        NanamiEngine::Platform::Render::RenderState::SetWorldTransform(world);
 
-        Platform::Render::SetVertexShader(vsFile_->GetVsHandle());
-        Platform::Render::SetPixelShader (psFile_->GetPsHandle());
-        Platform::Render::ConstantBuffer::Bind(cbHandle, Platform::Render::ShaderStage::Vertex, Component::CUSTOM_SHADER_CB_SLOT);
-        Platform::Render::ConstantBuffer::Bind(cbHandle, Platform::Render::ShaderStage::Pixel,  Component::CUSTOM_SHADER_CB_SLOT);
+        NanamiEngine::Platform::Render::SetVertexShader(vsFile_->GetVsHandle());
+        NanamiEngine::Platform::Render::SetPixelShader (psFile_->GetPsHandle());
+        NanamiEngine::Platform::Render::ConstantBuffer::Bind(cbHandle, NanamiEngine::Platform::Render::ShaderStage::Vertex, NanamiEngine::Module::Component::CUSTOM_SHADER_CB_SLOT);
+        NanamiEngine::Platform::Render::ConstantBuffer::Bind(cbHandle, NanamiEngine::Platform::Render::ShaderStage::Pixel,  NanamiEngine::Module::Component::CUSTOM_SHADER_CB_SLOT);
 
-        const bool backCulling = Platform::Render::RenderState::GetBackCulling();
-        Platform::Render::RenderState::SetBackCulling(false);
-        Platform::Draw2D::SetBlendMode(LibCore::Dxlib::BlendMode::NoBlend, 0);
-        Platform::Render::RenderState::SetZBufferEnabled(true);
-        Platform::Render::RenderState::SetZBufferWrite(true);
+        const bool backCulling = NanamiEngine::Platform::Render::RenderState::GetBackCulling();
+        NanamiEngine::Platform::Render::RenderState::SetBackCulling(false);
+        NanamiEngine::Platform::Draw2D::SetBlendMode(LibCore::Dxlib::BlendMode::NoBlend, 0);
+        NanamiEngine::Platform::Render::RenderState::SetZBufferEnabled(true);
+        NanamiEngine::Platform::Render::RenderState::SetZBufferWrite(true);
 
-        const glm::vec3 camera = Platform::Render::Camera::Position();
+        const glm::vec3 camera = NanamiEngine::Platform::Render::Camera::Position();
         const float     padding     = field->HeightMax() * (1.0f + field->BendAmount()) + field->WindStrength() * 1.25f;
         const float     maxDistance = field->MaxDrawDistance();
 
         for (const auto& buffer : chunkBuffers_)
         {
-            if (buffer.vertexBuffer == -1 || buffer.indexBuffer == -1)
+            if (!buffer.vertexBuffer.IsValid() || !buffer.indexBuffer.IsValid())
                 continue;
 
             const glm::vec3 localCenter  = (buffer.rootMin + buffer.rootMax) * 0.5f;
@@ -268,17 +268,17 @@ namespace GamePlay::Prop
             const glm::vec3 boundsMax = center + extents + glm::vec3(padding);
             if (maxDistance > 0.0f && glm::distance(camera, glm::clamp(camera, boundsMin, boundsMax)) > maxDistance)
                 continue;
-            if (Platform::Render::Camera::IsBoxOutsideView(boundsMin, boundsMax))
+            if (NanamiEngine::Platform::Render::Camera::IsBoxOutsideView(boundsMin, boundsMax))
                 continue;
 
-            Platform::Render::DrawIndexedTriangles(buffer.vertexBuffer, buffer.indexBuffer);
+            NanamiEngine::Platform::Render::DrawIndexedTriangles(buffer.vertexBuffer, buffer.indexBuffer);
             ++drawnChunkCount_;
         }
 
-        Platform::Render::RenderState::SetBackCulling(backCulling);
-        Platform::Render::RenderState::ResetWorldTransform();
-        Platform::Render::SetVertexShader(-1);
-        Platform::Render::SetPixelShader(-1);
+        NanamiEngine::Platform::Render::RenderState::SetBackCulling(backCulling);
+        NanamiEngine::Platform::Render::RenderState::ResetWorldTransform();
+        NanamiEngine::Platform::Render::SetVertexShader(NanamiEngine::Platform::VertexShaderHandle::Invalid());
+        NanamiEngine::Platform::Render::SetPixelShader(NanamiEngine::Platform::PixelShaderHandle::Invalid());
     }
 
     void GrassRenderer::OnDestroy()
@@ -289,9 +289,9 @@ namespace GamePlay::Prop
 
     void GrassRenderer::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("grassField_", grassField_);
-        ImGuiHelper::OnDrawInputField("vsFile_",     vsFile_);
-        ImGuiHelper::OnDrawInputField("psFile_",     psFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("grassField_", grassField_);
+        LibCore::ImGuiHelper::OnDrawInputField("vsFile_",     vsFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("psFile_",     psFile_);
         ImGui::Text("Chunks: %d / %d drawn", drawnChunkCount_, static_cast<int>(chunkBuffers_.size()));
     }
 }

@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../cereal/include/cereal/cereal.hpp"
-#include "../../../Core/Object/IObject.h"
+#include <cereal/cereal.hpp>
+#include "Engine/Core/Object/IObject.h"
 
 namespace NanamiEngine::Module::LifeCycleCallback
 {

@@ -1,9 +1,9 @@
 ﻿#include "ImageAnimationRenderer.h"
 
-#include "DxLib.h"
-#include "../../../../Core/Application/Time/Time.h"
-#include "../../../GameObject/Transform/Transform.h"
-#include "../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <DxLib.h>
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -69,7 +69,7 @@ namespace NanamiEngine::Module::NanamiUi
             pos.y,
             scale.x,
             glm::eulerAngles(rot).z,
-            handles[currentFrame_],
+            handles[currentFrame_].AsPrimitive(),
             TRUE
         );
     }
@@ -81,13 +81,13 @@ namespace NanamiEngine::Module::NanamiUi
 
     void ImageAnimationRenderer::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("animationFile_"         , animationFile_);
-        ImGuiHelper::OnDrawInputField("isLoop_"                , isLoop_);
-        ImGuiHelper::OnDrawInputField("currentFrame_"          , currentFrame_);
-        ImGuiHelper::OnDrawInputField("animationDuration_secs_", animationDuration_secs_);
-        ImGuiHelper::OnDrawInputField("timer_"                 , timer_);
-        ImGuiHelper::OnDrawInputField("renderPriority_"        , renderPriority_);
-        ImGuiHelper::OnDrawInputField("cooldownSecs_"          , cooldownSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("animationFile_"         , animationFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("isLoop_"                , isLoop_);
+        LibCore::ImGuiHelper::OnDrawInputField("currentFrame_"          , currentFrame_);
+        LibCore::ImGuiHelper::OnDrawInputField("animationDuration_secs_", animationDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("timer_"                 , timer_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderPriority_"        , renderPriority_);
+        LibCore::ImGuiHelper::OnDrawInputField("cooldownSecs_"          , cooldownSecs_);
     }
 }
 

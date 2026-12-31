@@ -1,8 +1,8 @@
 ﻿#include "SwordManAvatarInjuredWalkState.h"
 
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "../../../../../../../Data/PlayerAvatar/Resource/Data_SwordManAvatarResource.h"
-#include "../../../Input/PlayerAvatarInput_void.h"
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include "Data/PlayerAvatar/Resource/Data_SwordManAvatarResource.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {

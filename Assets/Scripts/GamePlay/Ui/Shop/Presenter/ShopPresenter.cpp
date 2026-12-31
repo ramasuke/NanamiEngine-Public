@@ -3,12 +3,12 @@
 #include <algorithm>
 
 
-#include "../../../Prop/MerchantStall/Prop_MerchantStall.h"
-#include "../../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "../../../../Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Prop/MerchantStall/Prop_MerchantStall.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -19,7 +19,7 @@ namespace GamePlay::Ui
 
     void ShopPresenter::OnStart()
     {
-        screen_ = RequireComponent<UiFlow::UiScreen>();
+        screen_ = RequireComponent<NanamiEngine::UiFlow::UiScreen>();
         if (!screen_->Open())
         {
             Entity().lock()->OnDestroy();
@@ -70,7 +70,7 @@ namespace GamePlay::Ui
         {
             status->Wallet().Observe().Subscribe([this](const GameCore::StatusParameter::Money balance)
             {
-                view_->SetMoney(balance.Value());
+                view_->SetMoney(balance);
             }).AddTo(this);
         }
 
@@ -82,7 +82,7 @@ namespace GamePlay::Ui
         if (!view_ || !model_ || !screen_->IsFocused())
             return;
 
-        using UiFlow::UiAction;
+        using NanamiEngine::UiFlow::UiAction;
         auto& input = screen_->Input();
 
         if (input.IsPressed(UiAction::Up))
@@ -137,7 +137,7 @@ namespace GamePlay::Ui
         view_->Bind(*model_);
     }
 
-    void ShopPresenter::PlaySound(const FIELD(Asset::SoundFile)& sound) const
+    void ShopPresenter::PlaySound(const FIELD(NanamiEngine::Module::Asset::SoundFile)& sound) const
     {
         Sound::UiSoundBank::Play(sound.get());
     }
@@ -155,13 +155,13 @@ namespace GamePlay::Ui
 
     void ShopPresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("shop_", shop_);
-        ImGuiHelper::OnDrawInputField("purchaseSound_", purchaseSound_);
-        ImGuiHelper::OnDrawInputField("refuseSound_", refuseSound_);
-        ImGuiHelper::OnDrawInputField("cursorSound_", cursorSound_);
-        ImGuiHelper::OnDrawInputField("quantityRepeatDelay_secs_", quantityRepeatDelay_secs_);
-        ImGuiHelper::OnDrawInputField("quantityRepeatInterval_secs_", quantityRepeatInterval_secs_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("shop_", shop_);
+        LibCore::ImGuiHelper::OnDrawInputField("purchaseSound_", purchaseSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("refuseSound_", refuseSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("cursorSound_", cursorSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("quantityRepeatDelay_secs_", quantityRepeatDelay_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("quantityRepeatInterval_secs_", quantityRepeatInterval_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

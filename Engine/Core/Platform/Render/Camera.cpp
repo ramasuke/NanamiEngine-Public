@@ -1,7 +1,7 @@
 ﻿#include "Camera.h"
 
-#include "DxLib.h"
-#include "../../../../Libs/LibCore/DxLib/DxMath.h"
+#include <DxLib.h>
+#include "Engine/LibCore/DxLib/DxMath.h"
 
 namespace NanamiEngine::Platform::Render::Camera
 {

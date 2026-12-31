@@ -1,21 +1,21 @@
 ﻿#include "MainIsLandScene.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
 
-#include "../../../../../../GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
-#include "../../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../../../../../../../Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
-#include "../../../../PlayerAvatar/PlayerAvatar.h"
-#include "../../../../PlayerAvatar/Status/NullPlayerAvatarStatus.h"
-#include "../../../Sub/Group/Sub_IGameSceneGroup.h"
-#include "../../../Sub/Type/SubSceneType.h"
-#include "../../../../Story/Story_StoryProgress.h"
-#include "../../../../Game.h"
-#include "../../Group/Main_GameSceneGroup.h"
-#include "../../../../../../GamePlay/Prop/FloatingStone/Prop_StoryMovieParts.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h"
+#include "Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/NullPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_IGameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Type/SubSceneType.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/GamePlay/Prop/FloatingStone/Prop_StoryMovieParts.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h>
 
 namespace GameCore::Scene::Main
 {
@@ -92,8 +92,8 @@ namespace GameCore::Scene::Main
         }
 
         Coroutine::Task<void> PlayNestDepartureAsync(
-            std::weak_ptr<CineMachine::CineMachineVirtualCamera> weakCamera,
-            std::shared_ptr<Asset::SoundFile> rumble,
+            std::weak_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> weakCamera,
+            std::shared_ptr<NanamiEngine::Module::Asset::SoundFile> rumble,
             std::weak_ptr<IPlayerAvatar> playerAvatar,
             const float departure_secs)
         {
@@ -110,7 +110,7 @@ namespace GameCore::Scene::Main
                 co_await Coroutine::WaitYield();
                 if (camera && camera->DestroyCancellationToken().IsCancellationRequested())
                     co_return;
-                elapsed_secs += Time::DeltaTime();
+                elapsed_secs += NanamiEngine::Time::DeltaTime();
                 // NOTE: 島が引きずられはじめ、だんだん揺れが強くなる
                 const float rate = GamePlay::Prop::StoryMovie::Rate(elapsed_secs, departure_secs);
                 NanamiEngine::CineMachine::Behaviour::ShakeCameraBehaviour::SustainShakeMainCamera(0.15f + 0.55f * rate);

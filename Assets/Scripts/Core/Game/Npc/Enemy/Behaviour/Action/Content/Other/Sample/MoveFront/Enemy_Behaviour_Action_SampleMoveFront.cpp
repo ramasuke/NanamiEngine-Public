@@ -1,7 +1,7 @@
 ﻿#include "Enemy_Behaviour_Action_SampleMoveFront.h"
 
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {

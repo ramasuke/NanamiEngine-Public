@@ -1,6 +1,6 @@
 ﻿#include "Ui_SettingsTab.h"
 
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -22,11 +22,11 @@ namespace GamePlay::Ui
 
     void SettingsTabUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("nameText_", nameText_);
-        ImGuiHelper::OnDrawInputField("plate_", plate_);
-        ImGuiHelper::OnDrawInputField("selectedPlate_", selectedPlate_);
-        ImGuiHelper::OnDrawInputField("selectedColor_", selectedColor_);
-        ImGuiHelper::OnDrawInputField("unselectedColor_", unselectedColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameText_", nameText_);
+        LibCore::ImGuiHelper::OnDrawInputField("plate_", plate_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedPlate_", selectedPlate_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedColor_", selectedColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedColor_", unselectedColor_);
     }
 }
 

@@ -1,8 +1,8 @@
 ﻿#include "../../Custom_RpcType.h"
-#include "Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
-#include "../../../../../GamePlay/Weather/WeatherService.h"
-#include "../../../../../GamePlay/Weather/Sandstorm.h"
-#include "../../../../../GamePlay/Prop/StormHeart/GamePlay_StormHeart.h"
+#include <Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h>
+#include "Scripts/GamePlay/Weather/WeatherService.h"
+#include "Scripts/GamePlay/Weather/Sandstorm.h"
+#include "Scripts/GamePlay/Prop/StormHeart/GamePlay_StormHeart.h"
 
 namespace
 {

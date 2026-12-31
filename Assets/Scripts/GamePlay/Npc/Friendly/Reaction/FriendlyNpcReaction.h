@@ -2,10 +2,11 @@
 #include <optional>
 #include <string>
 
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/Physics/ContactCallback/ICollisionEnterable/Engine_Physics_ICollisionEnterable.h"
-#include "../../../../Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/Physics/ContactCallback/ICollisionEnterable/Engine_Physics_ICollisionEnterable.h>
+#include "Scripts/Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
+#include <Engine/Core/Platform/Handle/DxHandle.h>
 
 namespace NanamiEngine::Module::Component
 {
@@ -30,9 +31,9 @@ namespace GamePlay::Npc::Friendly
 
     // NOTE: 友好 NPC が近くのプレイヤーを目で追い、攻撃やぶつかりに驚いて振り向く
     // NOTE: IsReacting が true のリアクション中は、使う側が BehaviourTree を止める
-    class FriendlyNpcReaction final : public Component::ComponentBase,
-                                      public LifeCycleCallback::IUpdatable,
-                                      public Physics::Callback::ICollisionEnterable,
+    class FriendlyNpcReaction final : public NanamiEngine::Module::Component::ComponentBase,
+                                      public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
+                                      public NanamiEngine::Module::Physics::Callback::ICollisionEnterable,
                                       public GameCore::PlayerAvatar::ITakablePlayerAttack
     {
     public:
@@ -52,7 +53,7 @@ namespace GamePlay::Npc::Friendly
         };
 
         void OnUpdate() override;
-        void OnCollisionEnter(const Physics::Manifold& maniFold, const std::shared_ptr<GameObject::IGameObject>& other) override;
+        void OnCollisionEnter(const NanamiEngine::Module::Physics::Manifold& maniFold, const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& other) override;
         void OnTakeDamage(std::unique_ptr<GameCore::IDamage> damage) override;
 
         void StartReaction(ReactionKind kind, const glm::vec3& shakeDirection);
@@ -63,7 +64,7 @@ namespace GamePlay::Npc::Friendly
         [[nodiscard]] bool IsMoving() const;
         [[nodiscard]] bool IsChatting() const;
         [[nodiscard]] glm::vec3 PlayerLookPosition(const GameCore::IPlayerAvatar& player);
-        [[nodiscard]] std::shared_ptr<Component::Animator> ReadyAnimator() const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Component::Animator> ReadyAnimator() const;
 
         // NOTE: 座っている NPC は体を回さず頭だけで追う
         [[serialize(0)]] bool  canTurnBody_               = true;
@@ -94,7 +95,7 @@ namespace GamePlay::Npc::Friendly
         std::optional<int>      savedAnimatorState_;
         float                   cooldown_secs_ = 0.0f;
         int                     playerHeadBoneIndex_       = -1;
-        int                     playerHeadBoneModelHandle_ = -1;
+        NanamiEngine::Platform::ModelHandle                     playerHeadBoneModelHandle_ = NanamiEngine::Platform::ModelHandle::Invalid();
 
 #pragma region Serialization Function
     public:

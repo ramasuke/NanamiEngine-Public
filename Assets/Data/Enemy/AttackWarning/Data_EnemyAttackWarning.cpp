@@ -1,10 +1,10 @@
 ﻿#include "Data_EnemyAttackWarning.h"
 
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../../Scripts/GamePlay/Sound/SoundPlayer.h"
-#include "../../../Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
 
 namespace NanamiEngine::Module::Asset
 {

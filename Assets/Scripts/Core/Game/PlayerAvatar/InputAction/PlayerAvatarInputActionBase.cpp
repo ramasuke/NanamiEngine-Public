@@ -1,7 +1,7 @@
 ﻿#include "PlayerAvatarInputActionBase.h"
-#include "../Input/PlayerAvatarInput_void.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
-#include "../RequireType/RequireType.h"
+#include "Scripts/Core/Game/PlayerAvatar/RequireType/RequireType.h"
 
 void GameCore::PlayerAvatar::PlayerAvatarInputActionBase::OnUpdate()
 {

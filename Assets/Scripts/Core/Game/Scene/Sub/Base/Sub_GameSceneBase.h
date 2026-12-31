@@ -2,9 +2,9 @@
 #include <memory>
 #include <type_traits>
 
-#include "../Sub_IGameScene.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "../Context/Sub_SceneContextBase.h"
+#include "Scripts/Core/Game/Scene/Sub/Sub_IGameScene.h"
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include "Scripts/Core/Game/Scene/Sub/Context/Sub_SceneContextBase.h"
 
 namespace GameCore::Scene::Sub
 {
@@ -51,7 +51,7 @@ namespace GameCore::Scene::Sub
     std::weak_ptr<NanamiEngine::Scene::Scene> GameSceneBase<SceneContextT>::LoadScene()
     {
         const auto scene = SceneContext().GetSceneFile().LoadScene();
-        Core::Application::ApplicationBase::GameWindow()->AddContent(scene);
+        NanamiEngine::Core::Application::ApplicationBase::GameWindow()->AddContent(scene);
         return scene;
     }
 }

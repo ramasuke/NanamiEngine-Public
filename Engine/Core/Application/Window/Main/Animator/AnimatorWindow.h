@@ -1,12 +1,12 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../MainWindowBase.h"
-#include "../../../../../Module/AnimationTree/AnimationTree.h"
-#include "../Factory/MainWindowFactory.h"
+#include "Engine/Core/Application/Window/Main/MainWindowBase.h"
+#include "Engine/Module/AnimationTree/AnimationTree.h"
+#include "Engine/Core/Application/Window/Main/Factory/MainWindowFactory.h"
 
 namespace NanamiEngine::Core::MainWindow
 {
-    class NANAMI_API AnimatorWindow final : public MainWindowBase<AnimationTree::AnimationTree>
+    class NANAMI_API AnimatorWindow final : public MainWindowBase<Module::AnimationTree::AnimationTree>
     {   
     public:
         explicit AnimatorWindow();

@@ -1,7 +1,7 @@
 ﻿#include "BlendImageRenderer.h"
 
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -28,7 +28,7 @@ namespace NanamiEngine::Module::NanamiUi
             renderPos.y,     
             scale,                        
             angle,                        
-            spriteFile_->GetDxLibHandle(),
+            spriteFile_->GetDxLibHandle().AsPrimitive(),
             TRUE                          
         );
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
@@ -47,14 +47,14 @@ namespace NanamiEngine::Module::NanamiUi
     void BlendImageRenderer::OnDrawGui()
     {
         int mode = static_cast<int>(blendMode_);
-        if (ImGui::Combo("BlendMode", &mode, Dxlib::BlendModeLabelNames, IM_ARRAYSIZE(Dxlib::BlendModeLabelNames)))
+        if (ImGui::Combo("BlendMode", &mode, LibCore::Dxlib::BlendModeLabelNames, IM_ARRAYSIZE(LibCore::Dxlib::BlendModeLabelNames)))
         {
-            blendMode_ = static_cast<Dxlib::BlendMode>(mode);
+            blendMode_ = static_cast<LibCore::Dxlib::BlendMode>(mode);
         }
         ImGui::InputInt("BlendRate", &blendRate_);
         blendRate_ = std::clamp(blendRate_, 0, 255);
-        ImGuiHelper::OnDrawInputField("spriteFile_", spriteFile_);
-        ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
+        LibCore::ImGuiHelper::OnDrawInputField("spriteFile_", spriteFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
     }
 }
 

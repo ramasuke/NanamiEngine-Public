@@ -3,8 +3,8 @@
 #include <utility>
 #include <filesystem>
 
-#include "../../../Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -53,8 +53,8 @@ namespace NanamiEngine::Module::Asset
     
     void SceneFile::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("contentPath_", contentPath_);
-        ImGuiHelper::OnDrawInputField("guid_", guid_);
+        LibCore::ImGuiHelper::OnDrawInputField("contentPath_", contentPath_);
+        LibCore::ImGuiHelper::OnDrawInputField("guid_", guid_);
     }   
 }
 

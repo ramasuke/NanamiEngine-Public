@@ -1,10 +1,11 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/Font/Ttf/TtfFontFile.h"
-#include "../../Color/Color32.h"
-#include "../../Component/ComponentBase.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/Font/Ttf/TtfFontFile.h"
+#include "Engine/Module/Color/Color32.h"
+#include "Engine/Module/Component/ComponentBase.h"
 #include "TextRenderer_TextAlign.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -44,7 +45,7 @@ namespace NanamiEngine::Module::NanamiUi
         std::string cachedSjis_;
         bool isDirty_ = true;
 
-        int textScreen_ = -1;
+        Platform::GraphHandle textScreen_ = Platform::GraphHandle::Invalid();
         int screenW_ = 256;
         int screenH_ = 64;
 

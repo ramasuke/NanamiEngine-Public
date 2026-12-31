@@ -3,12 +3,12 @@
 #include <functional>
 #include <type_traits>
 
-#include "../Engine_Coroutine_ITickableWaitable.h"
-#include "../TweenClock/Coroutine_TweenClock.h"
-#include "../tweeny/Tweeny/tween.h"
-#include "../../../Application/ApplicationBase.h"
-#include "../../../Application/Window/Main/Game/GameWindow.h"
-#include "../../Scheduler/CoroutineScheduler.h"
+#include "Engine/Core/Coroutine/Awaitable/Engine_Coroutine_ITickableWaitable.h"
+#include "Engine/Core/Coroutine/Awaitable/TweenClock/Coroutine_TweenClock.h"
+#include <Tweeny/tween.h>
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Core/Coroutine/Scheduler/CoroutineScheduler.h"
 
 namespace Coroutine
 {
@@ -36,7 +36,7 @@ namespace Coroutine
         {
             parentHandle_ = parentHandle;
 
-            Core::Application::ApplicationBase::GameWindow()
+            NanamiEngine::Core::Application::ApplicationBase::GameWindow()
                 ->LifeCycle().Coroutine()
                 ->RegisterTickable(this);
         }

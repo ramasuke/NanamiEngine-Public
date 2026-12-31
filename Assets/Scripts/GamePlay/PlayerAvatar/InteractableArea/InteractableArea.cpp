@@ -1,15 +1,15 @@
 ﻿#include "InteractableArea.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../Core/Game/PlayerAvatar/Interactable/IPlayerInteractable.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/Core/Game/PlayerAvatar/Interactable/IPlayerInteractable.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::PlayerAvatar
 {
-    std::weak_ptr<IPlayerInteractable> 
+    std::weak_ptr<GameCore::PlayerAvatar::IPlayerInteractable> 
     InteractableArea::CatchInteractTarget()
     {
-        std::shared_ptr<IPlayerInteractable> nearest = nullptr;
+        std::shared_ptr<GameCore::PlayerAvatar::IPlayerInteractable> nearest = nullptr;
         float nearestDistSq = std::numeric_limits<float>::max();
     
         for (auto it = playerInteractableTargets_.begin(); it != playerInteractableTargets_.end();)
@@ -41,10 +41,10 @@ namespace GamePlay::PlayerAvatar
     }
     
     void InteractableArea::OnTriggerEnter(
-        const Physics::Manifold& contactManifold,
-        const std::shared_ptr<GameObject::IGameObject>& gameObject)
+        const NanamiEngine::Module::Physics::Manifold& contactManifold,
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
     {
-        const auto playerInteractable = gameObject->Components().Catch<IPlayerInteractable>();
+        const auto playerInteractable = gameObject->Components().Catch<GameCore::PlayerAvatar::IPlayerInteractable>();
         if (playerInteractable.expired())
             return;
 
@@ -52,17 +52,17 @@ namespace GamePlay::PlayerAvatar
         playerInteractable.lock()->OnInteractable();
     }
     
-    void InteractableArea::OnTriggerExit(const std::shared_ptr<GameObject::IGameObject>& gameObject)
+    void InteractableArea::OnTriggerExit(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
     {
         // NOTE: 相手が先に破棄されていると null で届く
         if (!gameObject)
             return;
         
-        const auto leaving = gameObject->Components().Catch<IPlayerInteractable>().lock();
+        const auto leaving = gameObject->Components().Catch<GameCore::PlayerAvatar::IPlayerInteractable>().lock();
         if (!leaving)
             return;
     
-        std::erase_if(playerInteractableTargets_, [&](const std::weak_ptr<IPlayerInteractable>& w){
+        std::erase_if(playerInteractableTargets_, [&](const std::weak_ptr<GameCore::PlayerAvatar::IPlayerInteractable>& w){
             return w.lock() == leaving;
         });
         leaving->OnExitInteractable();

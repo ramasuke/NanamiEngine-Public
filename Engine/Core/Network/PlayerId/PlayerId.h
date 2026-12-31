@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <compare>
 
-#include "../cereal/include/cereal/cereal.hpp"
+#include <cereal/cereal.hpp>
 
 namespace NanamiEngine::Core::Network
 {

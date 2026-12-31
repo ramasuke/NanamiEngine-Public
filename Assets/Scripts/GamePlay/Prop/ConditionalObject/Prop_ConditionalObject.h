@@ -1,30 +1,30 @@
 ﻿#pragma once
 #include <memory>
 
-#include "cereal/types/memory.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/LifeCycleCallback/Start/IStartable.h"
-#include "../../../Core/Game/Condition/Condition_ICondition.h"
+#include <cereal/types/memory.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/LifeCycleCallback/Start/IStartable.h>
+#include "Scripts/Core/Game/Condition/Condition_ICondition.h"
 
 namespace GamePlay::Prop
 {
-    class ConditionalObject final : public Component::ComponentBase,
-                                    public LifeCycleCallback::IStartable
+    class ConditionalObject final : public NanamiEngine::Module::Component::ComponentBase,
+                                    public NanamiEngine::Module::LifeCycleCallback::IStartable
     {
     private:
         void OnStart() override;
         void Apply();
 
         [[serialize(0)]] GameCore::Condition::Conditions conditions_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) target_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) prefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) target_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) prefab_;
 
-        std::weak_ptr<GameObject::IGameObject> spawned_;
+        std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> spawned_;
 
 #pragma region Serialization Function
     public:

@@ -2,12 +2,12 @@
 #include <functional>
 #include <memory>
 
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
-#include "../FloatingStone/Prop_IslandReturnShot.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h>
+#include "Scripts/GamePlay/Prop/FloatingStone/Prop_IslandReturnShot.h"
 
 namespace GameCore
 {
@@ -17,7 +17,7 @@ namespace GameCore
 namespace GamePlay::Prop
 {
     // NOTE: 雲の下から戻ってくる島と階段。シーン上の位置が戻った位置
-    class ReturningIsland final : public Component::ComponentBase
+    class ReturningIsland final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         // NOTE: 戻る前の島と階段を隠し、コライダーごと雲の下へ退避させる。シーンに入ったときに一度だけ呼ぶ
@@ -35,14 +35,14 @@ namespace GamePlay::Prop
         [[nodiscard]] bool IsCanceled() const { return DestroyCancellationToken().IsCancellationRequested(); }
 
         // NOTE: 子が1段ずつの足場。子の並び順に架かる
-        [[serialize(0)]] FIELD(GameObject::IGameObject) stairs_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) stairs_;
         // NOTE: LookAt で島を追うカメラ。シーンに置いた位置から動かない
-        [[serialize(0)]] FIELD(CineMachine::CineMachineVirtualCamera) camera_;
+        [[serialize(0)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) camera_;
         // NOTE: カメラが見る所。島と一緒に上がってくるよう、島の子にする
-        [[serialize(0)]] FIELD(GameObject::IGameObject) focus_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) focus_;
         [[serialize(0)]] IslandReturnShot shot_;
         // NOTE: 戻るまで島の縁の橋の出口をふさぐ壁。戻ったら雲の下へどける
-        [[serialize(1)]] FIELD(GameObject::IGameObject) blockers_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) blockers_;
 
 #pragma region Serialization Function
     public:

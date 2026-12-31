@@ -1,8 +1,8 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../TickContext/Friendly_Behaviour_TickContext.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/GameObject/ComponentGroup/ComponentGroup.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/TickContext/Friendly_Behaviour_TickContext.h"
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {
@@ -27,20 +27,20 @@ namespace GameCore::Npc::Friendly::Behaviour::Action
             switch (mode_)
             {
             case Mode::OwnObject:
-                if constexpr (std::is_base_of_v<GameObject::IGameObject, T>)
+                if constexpr (std::is_base_of_v<NanamiEngine::Module::GameObject::IGameObject, T>)
                 {
                     return context.NpcTransform().GetGameObject();
                 }
-                else if constexpr (std::is_base_of_v<Component::ComponentBase, T>)
+                else if constexpr (std::is_base_of_v<NanamiEngine::Module::Component::ComponentBase, T>)
                 {
                     return context.NpcGameObject().Components().Catch<T>().lock();
                 }
             case Mode::PrefabObject:
-                if constexpr (std::is_base_of_v<GameObject::IGameObject, T>)
+                if constexpr (std::is_base_of_v<NanamiEngine::Module::GameObject::IGameObject, T>)
                 {
                     return context.NpcTransform().CatchChild(prefabObjectName_);
                 }
-                else if constexpr (std::is_base_of_v<Component::ComponentBase, T>)
+                else if constexpr (std::is_base_of_v<NanamiEngine::Module::Component::ComponentBase, T>)
                 {
                     return context.NpcTransform().CatchChild(prefabObjectName_)->Components().Catch<T>().lock();
                 }
@@ -75,10 +75,10 @@ namespace GameCore::Npc::Friendly::Behaviour::Action
             case Mode::OwnObject:
                 break;
             case Mode::PrefabObject:
-                ImGuiHelper::OnDrawInputField("prefabObjectName_", prefabObjectName_);
+                LibCore::ImGuiHelper::OnDrawInputField("prefabObjectName_", prefabObjectName_);
                 break;
             case Mode::SceneObject:
-                ImGuiHelper::OnDrawInputField("sceneGameObject_", sceneGameObject_);
+                LibCore::ImGuiHelper::OnDrawInputField("sceneGameObject_", sceneGameObject_);
                 break;
             default:
                 break;

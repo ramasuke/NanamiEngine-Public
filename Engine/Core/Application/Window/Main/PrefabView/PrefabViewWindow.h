@@ -1,10 +1,10 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../MainWindowBase.h"
-#include "../../../Editor/Camera/Free/Editor3DCamera.h"
-#include "../../../../../Module/GameObject/PrefabGameObject/PrefabGameObject.h"
-#include "../Factory/MainWindowFactory.h"
-#include "../../../../../Module/Scene/Scene.h"
+#include "Engine/Core/Application/Window/Main/MainWindowBase.h"
+#include "Engine/Core/Application/Editor/Camera/Free/Editor3DCamera.h"
+#include "Engine/Module/GameObject/PrefabGameObject/PrefabGameObject.h"
+#include "Engine/Core/Application/Window/Main/Factory/MainWindowFactory.h"
+#include "Engine/Module/Scene/Scene.h"
 
 namespace NanamiEngine::Core::MainWindow
 {
@@ -19,7 +19,7 @@ namespace NanamiEngine::Core::MainWindow
         void OnDrawAddChildGameObjectButton() const;
         void OnSave()       override;
 
-        Component::Editor3DCamera camera_;
+        Module::Component::Editor3DCamera camera_;
         char prefabSearchBuffer_[128] = {};
     };
 

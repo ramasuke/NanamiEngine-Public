@@ -1,6 +1,5 @@
 ﻿#pragma once
-#include "Engine/Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
+#include <Engine/Core/Network/ObjectId/Engine_Network_NetworkObjectId.h>
 
 namespace NanamiEngine::Module::GameObject
 {
@@ -10,5 +9,5 @@ namespace NanamiEngine::Module::GameObject
 namespace GamePlay::Network
 {
     // NOTE: gameObject のネットワーク上の id。オンラインでない、またはネットワーク生成されていなければ Invalid
-    Core::Network::NetworkObjectId NetworkObjectIdOf(GameObject::IGameObject& gameObject);
+    NanamiEngine::Core::Network::NetworkObjectId NetworkObjectIdOf(NanamiEngine::Module::GameObject::IGameObject& gameObject);
 }

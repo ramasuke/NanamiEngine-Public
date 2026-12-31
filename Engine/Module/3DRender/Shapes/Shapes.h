@@ -2,9 +2,9 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <array>
 
-#include "fwd.hpp"
-#include "vec3.hpp"
-#include "../../Color/Color32.h"
+#include <glm/fwd.hpp>
+#include <glm/vec3.hpp>
+#include "Engine/Module/Color/Color32.h"
 
 namespace NanamiEngine::Module::Render3D::Shapes
 {

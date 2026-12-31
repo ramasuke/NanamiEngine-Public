@@ -6,9 +6,9 @@
 #include <windows.h>
 
 #include "DistScan.h"
-#include "../../Text/Utf8.h"
-#include "../cereal/include/cereal/external/rapidjson/prettywriter.h"
-#include "../cereal/include/cereal/external/rapidjson/stringbuffer.h"
+#include "Packages/AssetUpdater/Text/Utf8.h"
+#include <cereal/external/rapidjson/prettywriter.h>
+#include <cereal/external/rapidjson/stringbuffer.h>
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

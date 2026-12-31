@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../cereal/include/cereal/cereal.hpp"
+#include <cereal/cereal.hpp>
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -11,7 +12,7 @@ namespace NanamiEngine::Module::Component
         virtual ~IShaderConstantBufferHost() = default;
 
         // NOTE: 定数バッファハンドルを返し、未生成なら生成する。シェーダーが無効なら -1
-        [[nodiscard]] virtual int GetOrCreateShaderConstantBufferHandle() = 0;
+        [[nodiscard]] virtual Platform::ConstantBufferHandle GetOrCreateShaderConstantBufferHandle() = 0;
 
         template<class Archive> void save(Archive& archive, const std::uint32_t version) const { }
         template<class Archive> void load(Archive& archive, const std::uint32_t version)       { }

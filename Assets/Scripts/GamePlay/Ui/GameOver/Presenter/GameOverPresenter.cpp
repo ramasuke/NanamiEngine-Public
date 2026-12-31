@@ -2,19 +2,19 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "../Ui_GameOverScreen.h"
-#include "../DeathCamera/GameOverDeathCamera.h"
-#include "../../../Sound/SoundPlayer.h"
-#include "../../../Sound/UiSoundBank.h"
-#include "../../../../Core/Game/Game.h"
-#include "../../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "../../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include "Scripts/GamePlay/Ui/GameOver/Ui_GameOverScreen.h"
+#include "Scripts/GamePlay/Ui/GameOver/DeathCamera/GameOverDeathCamera.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -22,8 +22,8 @@ namespace GamePlay::Ui
     {
         view_ = RequireComponent<GameOverScreenUi>();
 
-        screen_ = RequireComponent<UiFlow::UiScreen>();
-        screen_->Input().Map().AddKey(UiFlow::UiAction::Submit, Platform::Input::Key::Space);
+        screen_ = RequireComponent<NanamiEngine::UiFlow::UiScreen>();
+        screen_->Input().Map().AddKey(NanamiEngine::UiFlow::UiAction::Submit, NanamiEngine::Platform::Input::Key::Space);
 
         for (const int index : {GameOverScreenUi::RETRY_INDEX, GameOverScreenUi::TITLE_INDEX})
         {
@@ -31,12 +31,12 @@ namespace GamePlay::Ui
             if (!button)
                 continue;
 
-            button->OnHover().Subscribe([this, index](R4::Unit)
+            button->OnHover().Subscribe([this, index](NanamiEngine::R4::Unit)
             {
                 if (phase_ == Phase::Presenting && view_->IsInputReady())
                     Select(index);
             }).AddTo(this);
-            button->OnClick().Subscribe([this, index](NanamiUi::MouseState)
+            button->OnClick().Subscribe([this, index](NanamiEngine::Module::NanamiUi::MouseState)
             {
                 if (phase_ == Phase::Presenting && view_->IsInputReady())
                     Decide(index);
@@ -52,7 +52,7 @@ namespace GamePlay::Ui
         switch (phase_)
         {
         case Phase::Watching:
-            UpdateWatching(std::min(Time::UnscaledDeltaTime(), 0.25f));
+            UpdateWatching(std::min(NanamiEngine::Time::UnscaledDeltaTime(), 0.25f));
             break;
 
         case Phase::Presenting:
@@ -91,7 +91,7 @@ namespace GamePlay::Ui
 
     void GameOverPresenter::UpdateInput()
     {
-        using UiFlow::UiAction;
+        using NanamiEngine::UiFlow::UiAction;
         auto& input = screen_->Input();
         const bool isPrevPressed    = input.IsPressed(UiAction::Left);
         const bool isNextPressed    = input.IsPressed(UiAction::Right);
@@ -215,11 +215,11 @@ namespace GamePlay::Ui
 
     void GameOverPresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("deathCameraPrefab_", deathCameraPrefab_);
-        ImGuiHelper::OnDrawInputField("fallenConfirmSecs_", fallenConfirmSecs_);
-        ImGuiHelper::OnDrawInputField("curtainHoldSecs_", curtainHoldSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("deathCameraPrefab_", deathCameraPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("fallenConfirmSecs_", fallenConfirmSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("curtainHoldSecs_", curtainHoldSecs_);
         ImGui::Text("phase: %d  fallen: %.2f  selection: %d", static_cast<int>(phase_), fallenSecs_, selection_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

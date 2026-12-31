@@ -2,21 +2,21 @@
 
 #include <string_view>
 
-#include "../Helper/TreeDropZone/TreeDropZone.h"
-#include "../../../Core/Object/Field/GuidRemap/GuidRemap.h"
-#include "../../../../Libs/LibCore/cereal/PrefabExtractArchive/PrefabExtractArchive.h"
-#include "../../../Core/Application/Editor/EditorApplication.h"
-#include "../../../Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../../Core/Application/Window/Popup/Group/PopupWindowGroup.h"
-#include "../../../Core/Application/Window/Popup/Inspector/InspectorWindow.h"
-#include "../../Scene/GameObject/CopiedPrefabGameObject/CopiedPrefabGameObject.h"
-#include "../../Serialization/Engine_Module_Serialization.h"
-#include "../../../Core/Physics/Physics.h"
-#include "../../Physics/BodyAssembler/Engine_Physics_BodyAssembler.h"
-#include "cereal/archives/portable_binary.hpp"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/GameObject/Helper/TreeDropZone/TreeDropZone.h"
+#include "Engine/Core/Object/Field/GuidRemap/GuidRemap.h"
+#include "Engine/LibCore/cereal/PrefabExtractArchive/PrefabExtractArchive.h"
+#include "Engine/Core/Application/Editor/EditorApplication.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Core/Application/Window/Popup/Group/PopupWindowGroup.h"
+#include "Engine/Core/Application/Window/Popup/Inspector/InspectorWindow.h"
+#include "Engine/Module/Scene/GameObject/CopiedPrefabGameObject/CopiedPrefabGameObject.h"
+#include "Engine/Module/Serialization/Engine_Module_Serialization.h"
+#include "Engine/Core/Physics/Physics.h"
+#include "Engine/Module/Physics/BodyAssembler/Engine_Physics_BodyAssembler.h"
+#include <cereal/archives/portable_binary.hpp>
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-GameObject::PrefabGameObject::PrefabGameObject(const std::string& filePath)
+NanamiEngine::Module::GameObject::PrefabGameObject::PrefabGameObject(const std::string& filePath)
 {
     filePath_ = filePath;
     // NOTE: 未作成のファイルは空の Prefab、破損していれば DeserializeException
@@ -43,15 +43,15 @@ GameObject::PrefabGameObject::PrefabGameObject(const std::string& filePath)
     });
 }
 
-void GameObject::PrefabGameObject::InitGameObject(const std::weak_ptr<IGameObject>& parent, const std::shared_ptr<IGameObject>& ownPtr)
+void NanamiEngine::Module::GameObject::PrefabGameObject::InitGameObject(const std::weak_ptr<IGameObject>& parent, const std::shared_ptr<IGameObject>& ownPtr)
 {
     ownPtr_ = ownPtr;
     transform_.InitTransform({}, ownPtr);
     Components().InitComponentGroup(ownPtr);
 }
 
-void GameObject::PrefabGameObject::InitForCopied(const std::shared_ptr<IGameObject>& ownPtr, bool isActive,
-    std::string name, const GameObjectMark mark, ComponentGroup components, GameObject::Transform transform)
+void NanamiEngine::Module::GameObject::PrefabGameObject::InitForCopied(const std::shared_ptr<IGameObject>& ownPtr, bool isActive,
+    std::string name, const GameObjectMark mark, ComponentGroup components, NanamiEngine::Module::GameObject::Transform transform)
 {
     ownPtr_     = ownPtr;
     isActive_   = isActive;
@@ -64,16 +64,16 @@ void GameObject::PrefabGameObject::InitForCopied(const std::shared_ptr<IGameObje
     guid_       = Guid();
 }
 
-void GameObject::PrefabGameObject::InvokeInitAwakeCallbacks()
+void NanamiEngine::Module::GameObject::PrefabGameObject::InvokeInitAwakeCallbacks()
 {
     // NOTE: ライフサイクルに積まれた分を取り出してから呼び、同じコールバックが二重に呼ばれないようにする
-    auto& windowLifeCycle = Core::Application::ApplicationBase::GameWindow()->LifeCycle();
-    for (auto& initRender : Components().Catches<LifeCycleCallback::IInitRenderable>())
+    auto& windowLifeCycle = NanamiEngine::Core::Application::ApplicationBase::GameWindow()->LifeCycle();
+    for (auto& initRender : Components().Catches<NanamiEngine::Module::LifeCycleCallback::IInitRenderable>())
     {
         windowLifeCycle.InitRenderableAddedContentPop();
         initRender.lock()->InitRenderer();
     }
-    for (auto& awakable : Components().Catches<LifeCycleCallback::IAwakable>())
+    for (auto& awakable : Components().Catches<NanamiEngine::Module::LifeCycleCallback::IAwakable>())
     {
         windowLifeCycle.AwakableAddedContentPop();
         awakable.lock()->OnAwake();
@@ -84,11 +84,11 @@ void GameObject::PrefabGameObject::InvokeInitAwakeCallbacks()
     }
 }
 
-void GameObject::PrefabGameObject::InvokeInitStartCallbacks()
+void NanamiEngine::Module::GameObject::PrefabGameObject::InvokeInitStartCallbacks()
 {
     // NOTE: ライフサイクルに積まれた分を取り出してから呼び、同じコールバックが二重に呼ばれないようにする
-    auto& windowLifeCycle = Core::Application::ApplicationBase::GameWindow()->LifeCycle();
-    for (auto& startable : Components().Catches<LifeCycleCallback::IStartable>())
+    auto& windowLifeCycle = NanamiEngine::Core::Application::ApplicationBase::GameWindow()->LifeCycle();
+    for (auto& startable : Components().Catches<NanamiEngine::Module::LifeCycleCallback::IStartable>())
     {
         windowLifeCycle.StartableAddedContentPop();
         startable.lock()->OnStart();
@@ -99,12 +99,12 @@ void GameObject::PrefabGameObject::InvokeInitStartCallbacks()
     }
 }
 
-void GameObject::PrefabGameObject::InitPrefab(const std::string& filePath)
+void NanamiEngine::Module::GameObject::PrefabGameObject::InitPrefab(const std::string& filePath)
 {
     filePath_ = filePath;
 }
 
-void GameObject::PrefabGameObject::ImplementDestroy()
+void NanamiEngine::Module::GameObject::PrefabGameObject::ImplementDestroy()
 {
     Components().OnDestroy();
     for (const auto& child : Transform().GetChildren())
@@ -115,7 +115,7 @@ void GameObject::PrefabGameObject::ImplementDestroy()
     ownPtr_ = nullptr;
 }
 
-void GameObject::PrefabGameObject::OnDrawGui()
+void NanamiEngine::Module::GameObject::PrefabGameObject::OnDrawGui()
 {
     ImGui::Checkbox(("isActive##" + guid_.Value()).c_str(), &isActive_);
     ImGui::SameLine();
@@ -173,7 +173,7 @@ void GameObject::PrefabGameObject::OnDrawGui()
     }
 }
 
-void GameObject::PrefabGameObject::OnDrawTreeGui(const bool drawChildren)
+void NanamiEngine::Module::GameObject::PrefabGameObject::OnDrawTreeGui(const bool drawChildren)
 {
     ImGui::AlignTextToFramePadding();
     const float cursorY = ImGui::GetCursorPosY();
@@ -204,8 +204,8 @@ void GameObject::PrefabGameObject::OnDrawTreeGui(const bool drawChildren)
     bool hovered = false;
     if (ImGui::Selectable(name_.c_str(), false, ImGuiSelectableFlags_AllowDoubleClick, buttonSize))
     {
-        for (auto* inspector : Core::Application::ApplicationBase::PopupWindows().Catch<
-                 Core::PopupWindow::InspectorWindow>())
+        for (auto* inspector : NanamiEngine::Core::Application::ApplicationBase::PopupWindows().Catch<
+                 NanamiEngine::Core::PopupWindow::InspectorWindow>())
         {
             inspector->TryAddDisplayObject(ownPtr_);
         }
@@ -214,11 +214,11 @@ void GameObject::PrefabGameObject::OnDrawTreeGui(const bool drawChildren)
 
     if (ImGui::BeginDragDropTarget())
     {
-        if (ImGui::AcceptDragDropPayload(Core::FileSystem::EDITOR_DRAGGING_ITEM_PAYLOAD_TYPE))
+        if (ImGui::AcceptDragDropPayload(NanamiEngine::Core::FileSystem::EDITOR_DRAGGING_ITEM_PAYLOAD_TYPE))
         {
-            if (const auto draggingObjectGuid = Core::Application::EditorApplication::FileDraggingHand().TakeDraggingItemGuid())
+            if (const auto draggingObjectGuid = NanamiEngine::Core::Application::EditorApplication::FileDraggingHand().TakeDraggingItemGuid())
             {
-                if (const auto draggingGameObject = Core::Application::ApplicationBase::ObjectRegistry().Catch<IGameObject>(draggingObjectGuid.value()).lock())
+                if (const auto draggingGameObject = NanamiEngine::Core::Application::ApplicationBase::ObjectRegistry().Catch<IGameObject>(draggingObjectGuid.value()).lock())
                 {
                     draggingGameObject->Transform().SetParent(ownPtr_, false);
                 }
@@ -241,17 +241,17 @@ void GameObject::PrefabGameObject::OnDrawTreeGui(const bool drawChildren)
         const auto children = transform_.GetChildren();
         for (std::size_t i = 0; i < children.size(); ++i)
         {
-            Module::GameObject::DrawSiblingInsertionDropZone(ownPtr_, i);
+            NanamiEngine::Module::GameObject::DrawSiblingInsertionDropZone(ownPtr_, i);
             children[i]->OnDrawTreeGui();
         }
-        Module::GameObject::DrawSiblingInsertionDropZone(ownPtr_, children.size());
+        NanamiEngine::Module::GameObject::DrawSiblingInsertionDropZone(ownPtr_, children.size());
         ImGui::TreePop();
     }
 
     ImGui::PopID();
 }
 
-void GameObject::PrefabGameObject::OnSave()
+void NanamiEngine::Module::GameObject::PrefabGameObject::OnSave()
 {
     std::ofstream ifStream(filePath_);
     if (!ifStream.is_open())
@@ -273,12 +273,12 @@ void GameObject::PrefabGameObject::OnSave()
     }
 }
 
-void GameObject::PrefabGameObject::OnReplaceCopiedObjects()
+void NanamiEngine::Module::GameObject::PrefabGameObject::OnReplaceCopiedObjects()
 {
     for (const std::vector<Guid> originalList = copiedObjectGuidList_; const auto& guid : originalList)
     {
         const auto newGameObject = CopyForEditor();
-        if (Core::Application::ApplicationBase::GameWindow()->TryReplaceGameObject(guid, newGameObject))
+        if (NanamiEngine::Core::Application::ApplicationBase::GameWindow()->TryReplaceGameObject(guid, newGameObject))
         {
             std::erase(copiedObjectGuidList_, guid);
         }
@@ -289,7 +289,7 @@ void GameObject::PrefabGameObject::OnReplaceCopiedObjects()
     }
 }
 
-void GameObject::PrefabGameObject::CopiedInit(const std::string& contentPath)
+void NanamiEngine::Module::GameObject::PrefabGameObject::CopiedInit(const std::string& contentPath)
 {
     guid_ = Guid();
     components_.ResetGuid();
@@ -298,18 +298,18 @@ void GameObject::PrefabGameObject::CopiedInit(const std::string& contentPath)
     filePath_ = contentPath;
 }
 
-std::shared_ptr<GameObject::IGameObject> GameObject::PrefabGameObject::CopyForEditor()
+std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> NanamiEngine::Module::GameObject::PrefabGameObject::CopyForEditor()
 {
     const auto copied= CopyForInstantiate();
     copiedObjectGuidList_.push_back(copied->GetGuid());
     return copied;
 }
 
-std::shared_ptr<GameObject::IGameObject> GameObject::PrefabGameObject::
+std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> NanamiEngine::Module::GameObject::PrefabGameObject::
 CopyForInstantiate()
 {
     // NOTE: 複製で読み込む Field だけが待ち行列に残るよう、先に解決しておく
-    Core::Application::ApplicationBase::ApplicationLifeCycle().OnUpdateFieldInittables();
+    NanamiEngine::Core::Application::ApplicationBase::ApplicationLifeCycle().OnUpdateFieldInittables();
 
     // NOTE: バイナリアーカイブ経由で深いコピーを作る
     std::stringstream stringStream;
@@ -332,7 +332,7 @@ CopyForInstantiate()
         extractCopied(*copiedPrefab);
     }
     
-    auto copied = std::make_shared<Scene::CopiedPrefabGameObject>();
+    auto copied = std::make_shared<NanamiEngine::Scene::CopiedPrefabGameObject>();
     copied->InitForCopied(
         copied,
         copiedPrefab->isActive_,
@@ -341,17 +341,17 @@ CopyForInstantiate()
         copiedPrefab->Components(),
         copiedPrefab->Transform()
     );
-    const auto guidRemap = Core::Object::GuidRemap::FromCopiedHierarchy(*this, *copied);
+    const auto guidRemap = NanamiEngine::Core::Object::GuidRemap::FromCopiedHierarchy(*this, *copied);
     copied->InitGameObject(std::weak_ptr<IGameObject>(), copied);
-    Core::Application::ApplicationBase::ApplicationLifeCycle().OnUpdateCopiedFieldInittables(guidRemap);
+    NanamiEngine::Core::Application::ApplicationBase::ApplicationLifeCycle().OnUpdateCopiedFieldInittables(guidRemap);
     copied->InvokeInitAwakeCallbacks();
-    Core::Application::ApplicationBase::Physics().Bodies().Flush();
+    NanamiEngine::Core::Application::ApplicationBase::Physics().Bodies().Flush();
     copied->InvokeInitStartCallbacks();
     
     return copied;
 }
 
-std::shared_ptr<GameObject::PrefabGameObject> GameObject::PrefabGameObject::CreateWorkingCopy() const
+std::shared_ptr<NanamiEngine::Module::GameObject::PrefabGameObject> NanamiEngine::Module::GameObject::PrefabGameObject::CreateWorkingCopy() const
 {
     // NOTE: 同じファイルへ保存する編集用コピーなので guid_ / copiedObjectGuidList_ は引き継ぐ
     std::stringstream stringStream;
@@ -371,21 +371,21 @@ std::shared_ptr<GameObject::PrefabGameObject> GameObject::PrefabGameObject::Crea
     return copy;
 }
 
-void GameObject::PrefabGameObject::SetEnable(const bool enable)
+void NanamiEngine::Module::GameObject::PrefabGameObject::SetEnable(const bool enable)
 {
     Transform ().OnEnable(enable);
     Components().SetEnable(enable);
 }
 
 template <class Archive>
-void GameObject::PrefabGameObject::save(Archive& archive, const std::uint32_t version) const
+void NanamiEngine::Module::GameObject::PrefabGameObject::save(Archive& archive, const std::uint32_t version) const
 {
     archive(isActive_, name_, components_, transform_);
     archive(mark_);
 }
 
 template <class Archive>
-void GameObject::PrefabGameObject::load(Archive& archive, const std::uint32_t version)
+void NanamiEngine::Module::GameObject::PrefabGameObject::load(Archive& archive, const std::uint32_t version)
 {
     archive(isActive_, name_, components_, transform_);
     if (version >= 2)

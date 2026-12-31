@@ -3,19 +3,19 @@
 #include <fstream>
 #include <ranges>
 
-#include "imgui_internal.h"
-#include "../../Core/Application/Window/Main/Animator/AnimatorWindow.h"
-#include "../../Core/Application/Window/Popup/Group/PopupWindowGroup.h"
-#include "../../Core/Application/Window/Popup/Inspector/InspectorWindow.h"
-#include "../Gui/Graph/Editor/GraphEditorHost.h"
-#include "../Serialization/Engine_Module_Serialization.h"
-#include "cereal/archives/json.hpp"
-#include "Editor/AnimationTreeGraphDelegate.h"
-#include "Node/ClipNode/AnimationClipNode.h"
-#include "Node/EntryNode/AnimatorEntryNode.h"
-#include "../Serialization/Engine_Module_SerializationRegistration.h"
+#include <imgui_internal.h>
+#include "Engine/Core/Application/Window/Main/Animator/AnimatorWindow.h"
+#include "Engine/Core/Application/Window/Popup/Group/PopupWindowGroup.h"
+#include "Engine/Core/Application/Window/Popup/Inspector/InspectorWindow.h"
+#include "Engine/Module/Gui/Graph/Editor/GraphEditorHost.h"
+#include "Engine/Module/Serialization/Engine_Module_Serialization.h"
+#include <cereal/archives/json.hpp>
+#include "Engine/Module/AnimationTree/Editor/AnimationTreeGraphDelegate.h"
+#include "Engine/Module/AnimationTree/Node/ClipNode/AnimationClipNode.h"
+#include "Engine/Module/AnimationTree/Node/EntryNode/AnimatorEntryNode.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-AnimationTree::AnimationTree::AnimationTree(std::string filePath)
+NanamiEngine::Module::AnimationTree::AnimationTree::AnimationTree(std::string filePath)
     : filePath_(std::move(filePath))
 {
     const bool loaded = NanamiEngine::Module::Serialization::LoadJsonFileIfExists(filePath_, [this](cereal::JSONInputArchive& archive)
@@ -71,17 +71,17 @@ AnimationTree::AnimationTree::AnimationTree(std::string filePath)
                                [this](const std::shared_ptr<IAnimationNode>& addNode) { AddCurrentNode(addNode); },
                                [this](const std::shared_ptr<IAnimationNode>& removeNode)
                                {
-                                   RemoveCurrentNode(removeNode, -1);
+                                   RemoveCurrentNode(removeNode, Platform::ModelHandle::Invalid());
                                },
                                [this](AnimationNodePath* nodePath, float timeScale)
                                {
-                                   AddCurrentNodePath(nodePath, -1, timeScale);
+                                   AddCurrentNodePath(nodePath, Platform::ModelHandle::Invalid(), timeScale);
                                });
     }
 }
 
-void AnimationTree::AnimationTree::InitForAnimator(
-    const int modelHandle)
+void NanamiEngine::Module::AnimationTree::AnimationTree::InitForAnimator(
+    const Platform::ModelHandle modelHandle)
 {
     currentNodes_.push_back(entryNode_);
     for (const auto& node : nodes_ | std::views::values)
@@ -105,7 +105,7 @@ void AnimationTree::AnimationTree::InitForAnimator(
     }
 }
 
-std::vector<std::shared_ptr<AnimationTree::AnimationNodePath>> AnimationTree::AnimationTree::AllNodePaths() const
+std::vector<std::shared_ptr<NanamiEngine::Module::AnimationTree::AnimationNodePath>> NanamiEngine::Module::AnimationTree::AnimationTree::AllNodePaths() const
 {
     std::vector<std::shared_ptr<AnimationNodePath>> nodePaths;
     nodePaths.reserve(fromNodeNodePaths_.size() + fromNodeNodePaths_.size());
@@ -114,7 +114,7 @@ std::vector<std::shared_ptr<AnimationTree::AnimationNodePath>> AnimationTree::An
     return nodePaths;
 }
 
-void AnimationTree::AnimationTree::OnSave()
+void NanamiEngine::Module::AnimationTree::AnimationTree::OnSave()
 {
     std::ofstream ofStream(filePath_);
     if (!ofStream.is_open())
@@ -152,7 +152,7 @@ void AnimationTree::AnimationTree::OnSave()
     }
 }
 
-void AnimationTree::AnimationTree::OnUpdate(const int modelHandle, const float timeScale) const
+void NanamiEngine::Module::AnimationTree::AnimationTree::OnUpdate(const Platform::ModelHandle modelHandle, const float timeScale) const
 {
     for (const auto nodesCopy = currentNodes_; const auto& node : nodesCopy)
     {
@@ -168,10 +168,10 @@ void AnimationTree::AnimationTree::OnUpdate(const int modelHandle, const float t
     }
 }
 
-void AnimationTree::AnimationTree::OnDrawGraphEditorGui(const bool readOnly)
+void NanamiEngine::Module::AnimationTree::AnimationTree::OnDrawGraphEditorGui(const bool readOnly)
 {
     if (!graphHost_)
-        graphHost_ = std::make_shared<Gui::Graph::GraphEditorHost>();
+        graphHost_ = std::make_shared<NanamiEngine::Module::Gui::Graph::GraphEditorHost>();
     if (!graphDelegate_)
         graphDelegate_ = std::make_shared<AnimationTreeGraphDelegate>();
 
@@ -187,19 +187,19 @@ void AnimationTree::AnimationTree::OnDrawGraphEditorGui(const bool readOnly)
     ImGui::End();
 }
 
-void AnimationTree::AnimationTree::OnDrawGui()
+void NanamiEngine::Module::AnimationTree::AnimationTree::OnDrawGui()
 {
     ImGui::Begin(filePath_.c_str());
     additionConditionParameters_->OnDrawGui();
     ImGui::End();
 }
 
-void AnimationTree::AnimationTree::AddCurrentNode(const std::shared_ptr<IAnimationNode>& node)
+void NanamiEngine::Module::AnimationTree::AnimationTree::AddCurrentNode(const std::shared_ptr<IAnimationNode>& node)
 {
     currentNodes_.push_back(node);
 }
 
-void AnimationTree::AnimationTree::AddCurrentNodePath(AnimationNodePath* nodePath, const int modelHandle, const float timeScale)
+void NanamiEngine::Module::AnimationTree::AnimationTree::AddCurrentNodePath(AnimationNodePath* nodePath, const Platform::ModelHandle modelHandle, const float timeScale)
 {
     if (currentNodePath_)
     {
@@ -221,7 +221,7 @@ void AnimationTree::AnimationTree::AddCurrentNodePath(AnimationNodePath* nodePat
     nodePath->GetFromNode()->OnUpdateAnimation(modelHandle, timeScale);
 }
 
-void AnimationTree::AnimationTree::RemoveCurrentNode(const std::shared_ptr<IAnimationNode>& node, const int modelHandle)
+void NanamiEngine::Module::AnimationTree::AnimationTree::RemoveCurrentNode(const std::shared_ptr<IAnimationNode>& node, const Platform::ModelHandle modelHandle)
 {
     const auto it = std::ranges::find_if(currentNodes_, [&](const std::shared_ptr<IAnimationNode>& n)
     {
@@ -235,7 +235,7 @@ void AnimationTree::AnimationTree::RemoveCurrentNode(const std::shared_ptr<IAnim
     }
 }
 
-std::weak_ptr<AnimationTree::IAnimationNode> AnimationTree::AnimationTree::FindNode(const Guid& guid)
+std::weak_ptr<NanamiEngine::Module::AnimationTree::IAnimationNode> NanamiEngine::Module::AnimationTree::AnimationTree::FindNode(const Guid& guid)
 {
     if (entryNode_ && entryNode_->GetGuid() == guid)
         return entryNode_;
@@ -247,13 +247,13 @@ std::weak_ptr<AnimationTree::IAnimationNode> AnimationTree::AnimationTree::FindN
     return it != nodes_.end() ? it->second : nullptr;
 }
 
-void AnimationTree::AnimationTree::CreateNode()
+void NanamiEngine::Module::AnimationTree::AnimationTree::CreateNode()
 {
     const auto node = std::make_shared<AnimationClipNode>();
     nodes_[node->GetGuid()] = node;
 }
 
-AnimationTree::AnimationStateSnapshot AnimationTree::AnimationTree::GetCurrentState() const
+NanamiEngine::Module::AnimationTree::AnimationStateSnapshot NanamiEngine::Module::AnimationTree::AnimationTree::GetCurrentState() const
 {
     AnimationStateSnapshot snap;
     bool primarySet = false;
@@ -283,7 +283,7 @@ AnimationTree::AnimationStateSnapshot AnimationTree::AnimationTree::GetCurrentSt
     return snap;
 }
 
-void AnimationTree::AnimationTree::ApplyRemoteState(const AnimationStateSnapshot& state, const int modelHandle)
+void NanamiEngine::Module::AnimationTree::AnimationTree::ApplyRemoteState(const AnimationStateSnapshot& state, const Platform::ModelHandle modelHandle)
 {
     for (const auto& node : currentNodes_)
         node->OnExitNode(modelHandle);
@@ -316,7 +316,7 @@ void AnimationTree::AnimationTree::ApplyRemoteState(const AnimationStateSnapshot
     }
 }
 
-std::optional<AnimationTree::ClipProgress> AnimationTree::AnimationTree::GetClipProgress(const std::string& clipName) const
+std::optional<NanamiEngine::Module::AnimationTree::ClipProgress> NanamiEngine::Module::AnimationTree::AnimationTree::GetClipProgress(const std::string& clipName) const
 {
     for (const auto& node : currentNodes_)
     {
@@ -329,7 +329,7 @@ std::optional<AnimationTree::ClipProgress> AnimationTree::AnimationTree::GetClip
     return std::nullopt;
 }
 
-std::optional<AnimationTree::ClipProgress> AnimationTree::AnimationTree::GetCurrentClipProgress() const
+std::optional<NanamiEngine::Module::AnimationTree::ClipProgress> NanamiEngine::Module::AnimationTree::AnimationTree::GetCurrentClipProgress() const
 {
     for (const auto& node : currentNodes_)
     {

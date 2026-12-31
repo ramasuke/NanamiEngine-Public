@@ -1,9 +1,9 @@
 ﻿#include "CoroutineScheduler.h"
 
 #include <unordered_set>
-#include "../../Application/Time/Time.h"
-#include "../Awaitable/Engine_Coroutine_ITickableWaitable.h"
-#include "../Awaitable/Engine_Coroutine_IEventWaitable.h"
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Core/Coroutine/Awaitable/Engine_Coroutine_ITickableWaitable.h"
+#include "Engine/Core/Coroutine/Awaitable/Engine_Coroutine_IEventWaitable.h"
 
 namespace Coroutine
 {

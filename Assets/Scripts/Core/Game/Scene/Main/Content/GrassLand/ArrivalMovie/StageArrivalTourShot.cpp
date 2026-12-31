@@ -1,6 +1,6 @@
 ﻿#include "StageArrivalTourShot.h"
 
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
 
 namespace GameCore::Scene::GrassLand
 {

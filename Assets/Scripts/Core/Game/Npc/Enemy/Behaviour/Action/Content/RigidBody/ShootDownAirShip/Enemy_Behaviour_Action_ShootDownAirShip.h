@@ -1,8 +1,8 @@
 ﻿#pragma once
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
-#include "../../../../../../../../../GamePlay/Prop/AirShip/Prop_AirShip.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Scripts/GamePlay/Prop/AirShip/Prop_AirShip.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {

@@ -2,25 +2,25 @@
 #include <array>
 #include <cstdint>
 
-#include "vec3.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/LifeCycleCallback/Start/IStartable.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <glm/vec3.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/LifeCycleCallback/Start/IStartable.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 #include "Ui_GameOverButton.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: 力尽きたときに出す石版と選択肢の見た目
     // NOTE: シーン切り替え中は Time::DeltaTime() が 0 なので、時間は壁時計で進める
-    class GameOverScreenUi final : public Component::ComponentBase,
-                                   public LifeCycleCallback::IStartable,
-                                   public LifeCycleCallback::IUpdatable
+    class GameOverScreenUi final : public NanamiEngine::Module::Component::ComponentBase,
+                                   public NanamiEngine::Module::LifeCycleCallback::IStartable,
+                                   public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         static constexpr int RETRY_INDEX = 0;
@@ -62,20 +62,20 @@ namespace GamePlay::Ui
         void SetSlabOffset(float offsetY) const;
         void SetButtonOffset(const std::shared_ptr<GameOverButton>& button, const glm::vec3& basePos, float offsetY) const;
         void SetVisualEnabled(bool isEnabled) const;
-        void PlaySe(const std::shared_ptr<Asset::SoundFile>& sound) const;
+        void PlaySe(const std::shared_ptr<NanamiEngine::Module::Asset::SoundFile>& sound) const;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) visualRoot_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) veil_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) slab_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) slabDirt_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) visualRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) veil_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) slab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) slabDirt_;
         [[serialize(0)]] FIELD(GameOverButton) retryButton_;
         [[serialize(0)]] FIELD(GameOverButton) titleButton_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) moveHintTag_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) moveHintText_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) confirmHintTag_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) confirmHintText_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) stingSound_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) slabLandSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) moveHintTag_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) moveHintText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) confirmHintTag_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) confirmHintText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) stingSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) slabLandSound_;
 
         [[serialize(0)]] int veilBlendRate_ = 165;
         [[serialize(0)]] float veilFadeSecs_ = 1.6f;
@@ -121,7 +121,7 @@ namespace GamePlay::Ui
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(visualRoot_));
             archive(CEREAL_NVP(veil_));
             archive(CEREAL_NVP(slab_));
@@ -155,7 +155,7 @@ namespace GamePlay::Ui
         template<class Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(visualRoot_));
             if (version >= 0) archive(CEREAL_NVP(veil_));
             if (version >= 0) archive(CEREAL_NVP(slab_));

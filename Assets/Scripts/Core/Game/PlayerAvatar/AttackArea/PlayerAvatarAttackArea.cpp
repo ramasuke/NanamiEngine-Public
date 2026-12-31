@@ -1,7 +1,7 @@
 ﻿#include "PlayerAvatarAttackArea.h"
-#include "../../../Network/Rpc/Custom_RpcType.h"
-#include "../../../../GamePlay/Network/GamePlay_NetworkObjectIdOf.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include "Scripts/GamePlay/Network/GamePlay_NetworkObjectIdOf.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::PlayerAvatar
 {
@@ -14,15 +14,15 @@ namespace GameCore::PlayerAvatar
 
     void PlayerAttackArea::OnRemoteOwnedTarget(
         AttackTarget& attackTarget,
-        GameObject::IGameObject& fromObject,
+        NanamiEngine::Module::GameObject::IGameObject& fromObject,
         const Damage::PhysicsPower damagePower)
     {
         const auto targetId   = GamePlay::Network::NetworkObjectIdOf(attackTarget.GameObject());
         const auto attackerId = GamePlay::Network::NetworkObjectIdOf(fromObject);
-        if (targetId == Core::Network::NetworkObjectId::Invalid() || attackerId == Core::Network::NetworkObjectId::Invalid())
+        if (targetId == NanamiEngine::Core::Network::NetworkObjectId::Invalid() || attackerId == NanamiEngine::Core::Network::NetworkObjectId::Invalid())
             return;
 
-        Network::PlayerAttackDamageRpc::Send(targetId, Core::Network::DeliveryMode::Reliable, attackerId, damagePower);
+        Network::PlayerAttackDamageRpc::Send(targetId, NanamiEngine::Core::Network::DeliveryMode::Reliable, attackerId, damagePower);
     }
 }
 

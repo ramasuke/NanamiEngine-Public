@@ -1,29 +1,29 @@
 ﻿#pragma once
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Physics/ContactCallback/ICollisionEnterable/Engine_Physics_ICollisionEnterable.h"
-#include "../../../Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Physics/ContactCallback/ICollisionEnterable/Engine_Physics_ICollisionEnterable.h>
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
 
 namespace GamePlay::PlayerAvatar::Bullet
 {
-    class CannonBullet final : public Component::ComponentBase,
-                               public LifeCycleCallback::IStartable,
-                               public Physics::Callback::ICollisionEnterable 
+    class CannonBullet final : public NanamiEngine::Module::Component::ComponentBase,
+                               public NanamiEngine::Module::LifeCycleCallback::IStartable,
+                               public NanamiEngine::Module::Physics::Callback::ICollisionEnterable 
     {
     private:
         void OnStart() override;
         void OnCollisionEnter(
-            const Physics::Manifold& maniFold,
-            const std::shared_ptr<GameObject::IGameObject>& other) override;
+            const NanamiEngine::Module::Physics::Manifold& maniFold,
+            const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& other) override;
         
         Coroutine::Task<void> ExplosionCountDownAsync();
         void Explosion();
 
         [[serialize(0)]] float explositionDuration_secs_ = 0.0f;
         [[serialize(0)]] GameCore::Damage::PhysicsPower physicsDamage_; 
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) explosionParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) explosionParticle_;
         
 #pragma region Serialization Function
     public:

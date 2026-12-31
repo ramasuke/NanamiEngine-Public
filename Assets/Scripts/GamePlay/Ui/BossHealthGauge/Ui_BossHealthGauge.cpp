@@ -4,9 +4,9 @@
 #include <cmath>
 #include <numbers>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "../GaugeEffects/Ui_GaugeEffects.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include "Scripts/GamePlay/Ui/GaugeEffects/Ui_GaugeEffects.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -81,7 +81,7 @@ namespace GamePlay::Ui
 
     void BossHealthGauge::OnUpdate()
     {
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
 
         if (IsIntroPlaying())
         {
@@ -104,21 +104,21 @@ namespace GamePlay::Ui
         }
         ImGui::Text("value_: %.3f  shards: %d", value_, static_cast<int>(shards_.size()));
 
-        ImGuiHelper::OnDrawInputField("bossNameText_", bossNameText_);
-        ImGuiHelper::OnDrawInputField("shards_", shards_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("bossNameText_", bossNameText_);
+        LibCore::ImGuiHelper::OnDrawInputField("shards_", shards_, [this]
         {
             if (ImGui::Button("Add Shard"))
             {
                 shards_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("crestGlow_", crestGlow_);
-        ImGuiHelper::OnDrawInputField("fillSprite_", fillSprite_);
-        ImGuiHelper::OnDrawInputField("fillDangerSprite_", fillDangerSprite_);
-        ImGuiHelper::OnDrawInputField("dangerHealthRate_", dangerHealthRate_);
-        ImGuiHelper::OnDrawInputField("pulseFrequency_hz_", pulseFrequency_hz_);
-        ImGuiHelper::OnDrawInputField("pulseMaxAlpha_", pulseMaxAlpha_);
-        ImGuiHelper::OnDrawInputField("introFillDuration_secs_", introFillDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("crestGlow_", crestGlow_);
+        LibCore::ImGuiHelper::OnDrawInputField("fillSprite_", fillSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("fillDangerSprite_", fillDangerSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("dangerHealthRate_", dangerHealthRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("pulseFrequency_hz_", pulseFrequency_hz_);
+        LibCore::ImGuiHelper::OnDrawInputField("pulseMaxAlpha_", pulseMaxAlpha_);
+        LibCore::ImGuiHelper::OnDrawInputField("introFillDuration_secs_", introFillDuration_secs_);
     }
 }
 

@@ -2,12 +2,12 @@
 
 #include <cmath>
 
-#include "../../../Core/Application/Configuration/Physics/ApplicationConfiguration_Physics.h"
-#include "../../GameObject/ComponentGroup/ComponentGroup.h"
-#include "../../Component/ComponentBase.h"
-#include "../UserData/Engine_Physics_UserData.h"
+#include "Engine/Core/Application/Configuration/Physics/ApplicationConfiguration_Physics.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/Physics/UserData/Engine_Physics_UserData.h"
 
-#include "Jolt/Physics/PhysicsSystem.h"
+#include <Jolt/Physics/PhysicsSystem.h>
 
 namespace NanamiEngine::Module::Physics
 {

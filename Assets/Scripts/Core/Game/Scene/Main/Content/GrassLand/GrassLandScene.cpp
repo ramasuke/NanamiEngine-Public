@@ -1,24 +1,24 @@
 ﻿#include "GrassLandScene.h"
 
-#include "../../../../../../GamePlay/Network/Session/GamePlay_StageSessionMatchmaking.h"
-#include "../../../../../../GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/GamePlay/Network/Session/GamePlay_StageSessionMatchmaking.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
 #include <stdexcept>
 
-#include "../../Loading/Main_SceneLoadStep.h"
+#include "Scripts/Core/Game/Scene/Main/Loading/Main_SceneLoadStep.h"
 
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../../PlayerAvatar/PlayerAvatar.h"
-#include "../../Group/Main_GameSceneGroup.h"
-#include "../../../Sub/Group/Sub_IGameSceneGroup.h"
-#include "../../../Sub/Type/SubSceneType.h"
-#include "../../../../Game.h"
-#include "ArrivalMovie/GrassLandArrivalMovie.h"
-#include "../../../../PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
-#include "../../../../Story/Story_StageClear.h"
-#include "../../../../Story/Story_StoryProgress.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_IGameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Type/SubSceneType.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Content/GrassLand/ArrivalMovie/GrassLandArrivalMovie.h"
+#include "Scripts/Core/Game/PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
+#include "Scripts/Core/Game/Story/Story_StageClear.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
 
 namespace GameCore::Scene::Main
 {
@@ -70,7 +70,7 @@ namespace GameCore::Scene::Main
             co_return {};
 
         auto& networkRunner = Context()->NetworkRunner();
-        if (!networkRunner.IsStarted() || networkRunner.GetConnectionState() != Core::Network::ConnectionState::Connected)
+        if (!networkRunner.IsStarted() || networkRunner.GetConnectionState() != NanamiEngine::Core::Network::ConnectionState::Connected)
         {
             co_return EnterResult::Fail(joinFailure.value_or("マルチプレイの接続に失敗しました"));
         }

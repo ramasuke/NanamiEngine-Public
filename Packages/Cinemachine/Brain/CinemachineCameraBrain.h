@@ -1,19 +1,19 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../Engine/Module/Component/ComponentBase.h"
-#include "../../../Engine/Core/Object/Field/Field.h"
-#include "../../../Engine/Module/LifeCycleCallback/LateUpdate/LateUpdate.h"
-#include "../../../Libs/glm/gtc/quaternion.hpp"
-#include "../../../Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
-#include "../VirtualCamera/CineMachineVirtualCamera.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/LifeCycleCallback/LateUpdate/LateUpdate.h"
+#include <glm/gtc/quaternion.hpp>
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
 
 namespace NanamiEngine::CineMachine
 {
-    class NANAMI_API CinemachineCameraBrain final : public Component::ComponentBase,
-                                         public LifeCycleCallback::IAwakable,
-                                         public LifeCycleCallback::IStartable,
-                                         public LifeCycleCallback::ILateUpdatable,
-                                         public LifeCycleCallback::IDebugRenderable
+    class NANAMI_API CinemachineCameraBrain final : public Module::Component::ComponentBase,
+                                         public Module::LifeCycleCallback::IAwakable,
+                                         public Module::LifeCycleCallback::IStartable,
+                                         public Module::LifeCycleCallback::ILateUpdatable,
+                                         public Module::LifeCycleCallback::IDebugRenderable
     {
     public:
         ~CinemachineCameraBrain() override;

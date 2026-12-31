@@ -1,18 +1,18 @@
 ﻿#include "Prop_AirShip.h"
 
-#include "Engine/Module/Physics/Component/Collider/Engine_Physics_ColliderBase.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../Npc/Friendly/FriendlyNpc.h"
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Physics/Component/Collider/Engine_Physics_ColliderBase.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/GamePlay/Npc/Friendly/FriendlyNpc.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Prop
 {
     void AirShip::OnShootDown()
     {
         // NOTE: 乗っていた NPC は落ちる前に逃げたことにする
-        const auto hidePassengers = [](const auto& self, GameObject::IGameObject& gameObject) -> void
+        const auto hidePassengers = [](const auto& self, NanamiEngine::Module::GameObject::IGameObject& gameObject) -> void
         {
             for (const auto& child : gameObject.Transform().GetChildren())
             {
@@ -58,10 +58,10 @@ namespace GamePlay::Prop
 
     void AirShip::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("originPos_", originPos_);
-        ImGuiHelper::OnDrawInputField("shootDownParticle_", shootDownParticle_);
-        ImGuiHelper::OnDrawInputField("evacuatePoint_", evacuatePoint_);
-        ImGuiHelper::OnDrawInputField("deckHalfExtents_", deckHalfExtents_);
+        LibCore::ImGuiHelper::OnDrawInputField("originPos_", originPos_);
+        LibCore::ImGuiHelper::OnDrawInputField("shootDownParticle_", shootDownParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("evacuatePoint_", evacuatePoint_);
+        LibCore::ImGuiHelper::OnDrawInputField("deckHalfExtents_", deckHalfExtents_);
     }
 }
 

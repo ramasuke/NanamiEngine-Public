@@ -1,14 +1,14 @@
 ﻿#include "Engine_Physics_ColliderBase.h"
 
 #include <DxLib.h>
-#include "fwd.hpp"
-#include "../../../../Core/Application/Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
-#include "../../../../Core/Physics/Physics.h"
-#include "../../../GameObject/Transform/Transform.h"
-#include "../../BodyAssembler/Engine_Physics_BodyAssembler.h"
-#include "detail/type_quat.hpp"
-#include "ext/quaternion_geometric.hpp"
-#include "gtc/quaternion.hpp"
+#include <glm/fwd.hpp>
+#include "Engine/Core/Application/Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
+#include "Engine/Core/Physics/Physics.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Physics/BodyAssembler/Engine_Physics_BodyAssembler.h"
+#include <glm/detail/type_quat.hpp>
+#include <glm/ext/quaternion_geometric.hpp>
+#include <glm/gtc/quaternion.hpp>
 
 namespace NanamiEngine::Module::Component
 {
@@ -121,7 +121,7 @@ namespace NanamiEngine::Module::Component
         const auto rigidBodyObject = Core::Application::ApplicationBase::Physics().Bodies().FindRigidBodyObject(*this);
         ImGui::Text("RigidBody: %s", rigidBodyObject ? rigidBodyObject->Name().c_str() : "なし(Static)");
         Physics::PhysicsLayers::DrawChoiceGui("layer_", layer_);
-        ImGuiHelper::OnDrawInputField("friction_", friction_);
-        ImGuiHelper::OnDrawInputField("offsetRotation_", offsetRotation_);
+        LibCore::ImGuiHelper::OnDrawInputField("friction_", friction_);
+        LibCore::ImGuiHelper::OnDrawInputField("offsetRotation_", offsetRotation_);
     }
 }

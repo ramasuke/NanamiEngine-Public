@@ -1,9 +1,9 @@
 ﻿#pragma once
-#include "../../../../Friendly_Behaviour_ActionBase.h"
-#include "../../../../../../../../../../Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
-#include "../../../../../../../../PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
-#include "cereal/types/memory.hpp"
-#include "cereal/types/polymorphic.hpp"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
+#include "Scripts/Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
+#include <cereal/types/memory.hpp>
+#include <cereal/types/polymorphic.hpp>
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {

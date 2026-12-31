@@ -1,25 +1,25 @@
 ﻿#include "Engine_Physics_StaticMeshCollider.h"
 
-#include "../../../../3DRender/Shapes/Shapes.h"
-#include "../../../../Component/ModelRenderer/ModelRenderer.h"
-#include "../JoltPhysics/Jolt/Physics/Collision/Shape/MeshShape.h"
-#include "../JoltPhysics/Jolt/Geometry/Indexify.h"
-#include "../../../../../../Libs/meshoptimizer/meshoptimizer.h"
+#include "Engine/Module/3DRender/Shapes/Shapes.h"
+#include "Engine/Module/Component/ModelRenderer/ModelRenderer.h"
+#include <Jolt/Physics/Collision/Shape/MeshShape.h>
+#include <Jolt/Geometry/Indexify.h>
+#include <meshoptimizer/meshoptimizer.h>
 
 #include <algorithm>
 #include <vector>
 #include <DxLib.h>
 
-#include "../../../../GameObject/Transform/Transform.h"
-#include "../../../../Log/NanamiEngine_Module_Log.h"
-#include "../../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 static bool ExtractMeshFromDxModel(
-    const int modelHandle,
+    const NanamiEngine::Platform::ModelHandle modelHandle,
     JPH::VertexList& outVerts,
     JPH::IndexedTriangleList& outTris)
 {
-    const int listCount = MV1GetTriangleListNum(modelHandle);
+    const int listCount = MV1GetTriangleListNum(modelHandle.AsPrimitive());
     if (listCount <= 0)
         return false;
 
@@ -28,7 +28,7 @@ static bool ExtractMeshFromDxModel(
 
     for (int tl = 0; tl < listCount; tl++)
     {
-        const int polyCount = MV1GetTriangleListPolygonNum(modelHandle, tl);
+        const int polyCount = MV1GetTriangleListPolygonNum(modelHandle.AsPrimitive(), tl);
         if (polyCount <= 0) continue;
 
         for (int p = 0; p < polyCount; p++)
@@ -36,7 +36,7 @@ static bool ExtractMeshFromDxModel(
             VECTOR vpos[3];
             int vnum =
                 MV1GetTriangleListPolygonVertexPosition(
-                    modelHandle,
+                    modelHandle.AsPrimitive(),
                     tl,
                     p,
                     vpos,
@@ -132,19 +132,19 @@ namespace NanamiEngine::Module::Component
         bool extracted = false;
         if (collisionMv1File_)
         {
-            const int handle = collisionMv1File_->LoadDxLibHandle();
-            if (handle < 0)
+            const Platform::ModelHandle handle = collisionMv1File_->LoadDxLibHandle();
+            if (!handle.IsValid())
             {
                 LogError("StaticMeshCollider: collisionMv1File_ を読み込めません: " + collisionMv1File_->GetContentPath());
                 return false;
             }
             extracted = ExtractMeshFromDxModel(handle, verts, tris);
-            MV1DeleteModel(handle);
+            MV1DeleteModel(handle.AsPrimitive());
         }
         else
         {
             const auto modelRenderer = Components().Catch<ModelRenderer>().lock();
-            if (!modelRenderer || modelRenderer->modelDxLibHandle_ < 0)
+            if (!modelRenderer || !modelRenderer->modelDxLibHandle_.IsValid())
             {
                 LogError("StaticMeshCollider: ModelRenderer のモデルが見つかりません");
                 return false;
@@ -234,20 +234,20 @@ namespace NanamiEngine::Module::Component
 
     void StaticMeshCollider::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("offset_", offset_);
-        ImGuiHelper::OnDrawInputField("scale_", scale_);
-        ImGuiHelper::OnDrawInputField("offsetRotation_", offsetRotation_);
+        LibCore::ImGuiHelper::OnDrawInputField("offset_", offset_);
+        LibCore::ImGuiHelper::OnDrawInputField("scale_", scale_);
+        LibCore::ImGuiHelper::OnDrawInputField("offsetRotation_", offsetRotation_);
         int layerIndex = Physics::ToIndex(layer_);
         if (ImGui::Combo("Layer", &layerIndex, Physics::PhysicsLayers::Names(), Physics::PhysicsLayers::Count()))
         {
             layer_ = Physics::PhysicsLayers::ToLayer(layerIndex);
         }
-        ImGuiHelper::OnDrawInputField("collisionMv1File_", collisionMv1File_);
-        ImGuiHelper::OnDrawInputField("simplifyEnabled_", simplifyEnabled_);
+        LibCore::ImGuiHelper::OnDrawInputField("collisionMv1File_", collisionMv1File_);
+        LibCore::ImGuiHelper::OnDrawInputField("simplifyEnabled_", simplifyEnabled_);
         if (simplifyEnabled_)
         {
-            ImGuiHelper::OnDrawInputField("maxSimplifyError_", maxSimplifyError_);
-            ImGuiHelper::OnDrawInputField("minTriangleRatio_", minTriangleRatio_);
+            LibCore::ImGuiHelper::OnDrawInputField("maxSimplifyError_", maxSimplifyError_);
+            LibCore::ImGuiHelper::OnDrawInputField("minTriangleRatio_", minTriangleRatio_);
         }
         ImGui::Text("Triangles: %zu -> %zu", sourceTriangleCount_, shapeTriangleCount_);
         if (ImGui::Button("Rebuild") && BuildShape())

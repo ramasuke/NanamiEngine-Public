@@ -3,9 +3,9 @@
 #include <memory>
 #include <vector>
 
-#include "../../../Module/LifeCycleCallback/EnableAsset/IEnablableAsset.h"
-#include "../../../Module/LifeCycleCallback/Group/OnceCallbackGroup/LifeCycleOnceCallbackGroup.h"
-#include "../../Object/Field/Interface/IFieldContext.h"
+#include "Engine/Module/LifeCycleCallback/EnableAsset/IEnablableAsset.h"
+#include "Engine/Module/LifeCycleCallback/Group/OnceCallbackGroup/LifeCycleOnceCallbackGroup.h"
+#include "Engine/Core/Object/Field/Interface/IFieldContext.h"
 
 namespace NanamiEngine::Core::Application
 {

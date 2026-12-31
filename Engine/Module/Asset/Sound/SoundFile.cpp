@@ -1,6 +1,6 @@
 ﻿#include "SoundFile.h"
-#include "DxLib.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <DxLib.h>
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 #include <algorithm>
 
@@ -12,15 +12,15 @@ NanamiEngine::Module::Asset::SoundFile::SoundFile(std::string contentPath)
 NanamiEngine::Module::Asset::SoundFile::~SoundFile()
 {
     NanamiEngine::Module::Audio::UnregisterSound(this);
-    if (dxLibHandle_ == -1)
+    if (!dxLibHandle_.IsValid())
         return;
 
-    DeleteSoundMem(dxLibHandle_);
+    DeleteSoundMem(dxLibHandle_.AsPrimitive());
 }
 
 void NanamiEngine::Module::Asset::SoundFile::OnEnableAsset()
 {
-    dxLibHandle_ = LoadSoundMem(contentPath_.c_str());
+    dxLibHandle_ = Platform::SoundHandle(LoadSoundMem(contentPath_.c_str()));
 
     // NOTE: Assets/Audio/BGM 配下を音楽、それ以外を効果音として音量設定を掛ける
     auto path = contentPath_;
@@ -41,20 +41,20 @@ std::string NanamiEngine::Module::Asset::SoundFile::GetContentPath() const
 
 void NanamiEngine::Module::Asset::SoundFile::Play(const bool loop, const bool restart) const
 {
-    if (dxLibHandle_ == -1)
+    if (!dxLibHandle_.IsValid())
         return;
-    PlaySoundMem(dxLibHandle_, loop ? DX_PLAYTYPE_LOOP : DX_PLAYTYPE_BACK, restart ? TRUE : FALSE);
+    PlaySoundMem(dxLibHandle_.AsPrimitive(), loop ? DX_PLAYTYPE_LOOP : DX_PLAYTYPE_BACK, restart ? TRUE : FALSE);
 }
 
 void NanamiEngine::Module::Asset::SoundFile::Stop() const
 {
-    if (dxLibHandle_ != -1)
-        StopSoundMem(dxLibHandle_);
+    if (dxLibHandle_.IsValid())
+        StopSoundMem(dxLibHandle_.AsPrimitive());
 }
 
 bool NanamiEngine::Module::Asset::SoundFile::IsPlaying() const
 {
-    return dxLibHandle_ != -1 && CheckSoundMem(dxLibHandle_) == 1;
+    return dxLibHandle_.IsValid() && CheckSoundMem(dxLibHandle_.AsPrimitive()) == 1;
 }
 
 void NanamiEngine::Module::Asset::SoundFile::SetVolume(const int volume) const
@@ -65,20 +65,20 @@ void NanamiEngine::Module::Asset::SoundFile::SetVolume(const int volume) const
 
 void NanamiEngine::Module::Asset::SoundFile::SetNextPlayVolume(const int volume) const
 {
-    if (dxLibHandle_ != -1)
-        ChangeNextPlayVolumeSoundMem(NanamiEngine::Module::Audio::ScaleVolume(category_, volume), dxLibHandle_);
+    if (dxLibHandle_.IsValid())
+        ChangeNextPlayVolumeSoundMem(NanamiEngine::Module::Audio::ScaleVolume(category_, volume), dxLibHandle_.AsPrimitive());
 }
 
 void NanamiEngine::Module::Asset::SoundFile::Set3DPosition(const glm::vec3& position) const
 {
-    if (dxLibHandle_ != -1)
-        Set3DPositionSoundMem({ position.x, position.y, position.z }, dxLibHandle_);
+    if (dxLibHandle_.IsValid())
+        Set3DPositionSoundMem({ position.x, position.y, position.z }, dxLibHandle_.AsPrimitive());
 }
 
 void NanamiEngine::Module::Asset::SoundFile::ReapplyVolume() const
 {
-    if (dxLibHandle_ != -1)
-        ChangeVolumeSoundMem(NanamiEngine::Module::Audio::ScaleVolume(category_, currentVolume_), dxLibHandle_);
+    if (dxLibHandle_.IsValid())
+        ChangeVolumeSoundMem(NanamiEngine::Module::Audio::ScaleVolume(category_, currentVolume_), dxLibHandle_.AsPrimitive());
 }
 
 void NanamiEngine::Module::Asset::SoundFile::OnDrawGui()
@@ -92,7 +92,7 @@ void NanamiEngine::Module::Asset::SoundFile::OnDrawGui()
         ReapplyVolume();
     }
 
-    ImGui::Text("dxLibId: %d", dxLibHandle_);
+    ImGui::Text("dxLibId: %d", dxLibHandle_.AsPrimitive());
 }
 
 #pragma region SerializationMacro

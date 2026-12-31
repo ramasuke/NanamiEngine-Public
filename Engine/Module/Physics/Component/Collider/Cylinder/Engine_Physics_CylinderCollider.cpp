@@ -1,9 +1,9 @@
 #include "Engine_Physics_CylinderCollider.h"
 
-#include "../../../../3DRender/Shapes/Shapes.h"
-#include "../../../../GameObject/Transform/Transform.h"
-#include "../../../JoltUtility/Engine_Physics_JoltUtility.h"
-#include "../../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/3DRender/Shapes/Shapes.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Physics/JoltUtility/Engine_Physics_JoltUtility.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Component
 {

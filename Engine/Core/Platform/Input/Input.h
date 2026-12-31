@@ -3,7 +3,7 @@
 #include <array>
 #include <cstdint>
 
-#include "vec2.hpp"
+#include <glm/vec2.hpp>
 
 // NOTE: キーボード / マウス / ゲームパッドの生入力の DxLib を出さない入口
 // NOTE: 列挙の値は DxLib の定数と同じで、.cpp で static_assert している

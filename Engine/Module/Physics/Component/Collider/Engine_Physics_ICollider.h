@@ -2,7 +2,7 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <optional>
 #include <utility>
-#include "vec3.hpp"
+#include <glm/vec3.hpp>
 
 namespace NanamiEngine::Module::Physics
 {

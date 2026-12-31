@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../Interface/IPopupWindow.h"
-#include "../Factory/PopupWindowFactory.h"
-#include "../../../../../Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Core/Application/Window/Popup/Interface/IPopupWindow.h"
+#include "Engine/Core/Application/Window/Popup/Factory/PopupWindowFactory.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Core::PopupWindow
 {

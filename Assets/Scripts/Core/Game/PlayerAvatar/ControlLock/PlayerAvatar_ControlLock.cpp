@@ -3,9 +3,9 @@
 #include <cstdint>
 #include <string>
 
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Packages/ControlLock/ControlLock.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Packages/ControlLock/ControlLock.h>
 
 namespace GameCore::PlayerAvatar
 {

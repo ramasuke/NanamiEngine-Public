@@ -2,25 +2,25 @@
 
 #include <algorithm>
 
-#include "../../../../Core/Game/Condition/Condition_Clock.h"
-#include "../../../Sound/UiSoundBank.h"
-#include "../../../Prop/RestorationGate/Prop_RestorationGate.h"
-#include "../../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
-#include "../../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
-#include "../../../../Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "../../../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "../../../../Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
-#include "../../../../Core/Game/Decoration/Decoration_DecorationCollection.h"
-#include "../../../../Core/Game/Story/Story_StoryProgress.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Condition/Condition_Clock.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include "Scripts/GamePlay/Prop/RestorationGate/Prop_RestorationGate.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
+#include "Scripts/Core/Game/Decoration/Decoration_DecorationCollection.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
     void EventBoardPresenter::OnStart()
     {
-        screen_ = RequireComponent<UiFlow::UiScreen>();
+        screen_ = RequireComponent<NanamiEngine::UiFlow::UiScreen>();
         // NOTE: 調べるたびに二重に生えるのを防ぐ
         if (!screen_->Open())
         {
@@ -44,14 +44,14 @@ namespace GamePlay::Ui
         const auto restorationPage = view_->RestorationPage();
 
         questModel_ = std::make_unique<QuestBoardModel>(
-            board ? board->Quests() : std::vector<std::shared_ptr<Asset::BoardQuest>>{},
+            board ? board->Quests() : std::vector<std::shared_ptr<NanamiEngine::Module::Asset::BoardQuest>>{},
             now,
             owner ? &owner->PlayerStatus().Quest() : nullptr,
             owner ? &owner->PlayerStatus().CompletedQuest() : nullptr,
             GameCore::Story::StoryProgress::Instance(),
             questPage ? questPage->MaxVisibleRows() : 0);
         eventModel_ = std::make_unique<EventBoardModel>(
-            board ? board->Notices() : std::vector<std::shared_ptr<Asset::EventNotice>>{},
+            board ? board->Notices() : std::vector<std::shared_ptr<NanamiEngine::Module::Asset::EventNotice>>{},
             now,
             GameCore::Condition::ConditionContext{
                 GameCore::Story::StoryProgress::Instance(),
@@ -60,11 +60,11 @@ namespace GamePlay::Ui
                 GameCore::Decoration::DecorationCollection::Instance() },
             eventPage ? eventPage->MaxVisibleRows() : 0);
         noticeModel_ = std::make_unique<NoticeBoardModel>(
-            board ? board->Announcements() : std::vector<std::shared_ptr<Asset::Announcement>>{},
+            board ? board->Announcements() : std::vector<std::shared_ptr<NanamiEngine::Module::Asset::Announcement>>{},
             now,
             noticePage ? noticePage->MaxVisibleRows() : 0);
         restorationModel_ = std::make_unique<RestorationBoardModel>(
-            board ? board->Facilities() : std::vector<std::shared_ptr<Asset::RestorationFacility>>{},
+            board ? board->Facilities() : std::vector<std::shared_ptr<NanamiEngine::Module::Asset::RestorationFacility>>{},
             owner ? &owner->PlayerStatus().Wallet() : nullptr,
             restorationPage ? restorationPage->MaxVisibleRows() : 0);
 
@@ -133,7 +133,7 @@ namespace GamePlay::Ui
         if (isClosed_ || !view_)
             return;
 
-        using UiFlow::UiAction;
+        using NanamiEngine::UiFlow::UiAction;
         auto& input = screen_->Input();
 
         if (input.IsPressed(UiAction::Up))
@@ -269,7 +269,7 @@ namespace GamePlay::Ui
         Refresh();
     }
 
-    void EventBoardPresenter::PlaySe(const FIELD(Asset::SoundFile)& sound) const
+    void EventBoardPresenter::PlaySe(const FIELD(NanamiEngine::Module::Asset::SoundFile)& sound) const
     {
         Sound::UiSoundBank::Play(sound.get());
     }
@@ -353,11 +353,11 @@ namespace GamePlay::Ui
 
     void EventBoardPresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("board_", board_);
-        ImGuiHelper::OnDrawInputField("acceptSound_", acceptSound_);
-        ImGuiHelper::OnDrawInputField("restoreSound_", restoreSound_);
-        ImGuiHelper::OnDrawInputField("refuseSound_", refuseSound_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("board_", board_);
+        LibCore::ImGuiHelper::OnDrawInputField("acceptSound_", acceptSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("restoreSound_", restoreSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("refuseSound_", refuseSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

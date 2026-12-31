@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../ComponentBase.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -22,7 +23,7 @@ namespace NanamiEngine::Module::NanamiUi
 
         int saturation_   = 0;
         int bright_       = 0;
-        int screenHandle_ = -1;
+        Platform::GraphHandle screenHandle_ = Platform::GraphHandle::Invalid();
         int screenWidth_  = 0;
         int screenHeight_ = 0;
 

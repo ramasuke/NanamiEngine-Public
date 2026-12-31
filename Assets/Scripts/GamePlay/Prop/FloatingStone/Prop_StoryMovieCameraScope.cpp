@@ -1,9 +1,9 @@
 ﻿#include "Prop_StoryMovieCameraScope.h"
 
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/LookAt/VirtualCameraLookAtBehaviour.h"
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/LookAt/VirtualCameraLookAtBehaviour.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
 
 namespace GamePlay::Prop::StoryMovie
 {

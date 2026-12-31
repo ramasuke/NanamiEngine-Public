@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "IPlayerAvatarAnimator.h"
-#include "Engine/Module/Component/Animator/Animator.h"
+#include <Engine/Module/Component/Animator/Animator.h>
 
 namespace GameCore::PlayerAvatar
 {
@@ -11,18 +11,18 @@ namespace GameCore::PlayerAvatar
     class PlayerAvatarAnimator final : public IPlayerAvatarAnimator
     {
     public:
-        explicit PlayerAvatarAnimator(std::weak_ptr<Component::Animator>& animator);
+        explicit PlayerAvatarAnimator(std::weak_ptr<NanamiEngine::Module::Component::Animator>& animator);
         void ChangeAnimation(AnimationT animationType);
         void OnDrawGui() override;
 
     private:
         const std::string stateParamName_ = "State"; 
-        std::weak_ptr<Component::Animator>& animator_;
+        std::weak_ptr<NanamiEngine::Module::Component::Animator>& animator_;
     };
 
     template <AnimationEnum AnimationT>
     PlayerAvatarAnimator<AnimationT>::PlayerAvatarAnimator(
-        std::weak_ptr<Component::Animator>& animator)
+        std::weak_ptr<NanamiEngine::Module::Component::Animator>& animator)
         : animator_(animator)
     {
         

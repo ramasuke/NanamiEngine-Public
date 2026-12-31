@@ -1,10 +1,11 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include <cstdint>
-#include <compare>
+#include <string>
 
-#include "../cereal/include/cereal/cereal.hpp"
-#include "../PlayerId/PlayerId.h"
+#include <auto_unit/marker.h>
+#include <cereal/cereal.hpp>
+#include "Engine/Core/Network/PlayerId/PlayerId.h"
 
 namespace NanamiEngine::Core::Network
 {
@@ -12,23 +13,19 @@ namespace NanamiEngine::Core::Network
     // NOTE: 上位バイトは採番の衝突避けだけで、所有者を表さない
     struct NANAMI_API NetworkObjectId final
     {
-        explicit NetworkObjectId(uint32_t networkObjectId = 0);
-        static NetworkObjectId Invalid();
+        AUTO_UNIT_OF(NetworkObjectId, uint32_t, Comparable)
 
-        auto operator<=>(const NetworkObjectId&) const = default;
+        static NetworkObjectId Invalid();
 
         template<typename Archive>
         void serialize(Archive& archive)
         {
-            archive(CEREAL_NVP(networkObjectId_));
+            // NOTE: 保存済みのデータが持つ名前のまま読み書きする
+            archive(cereal::make_nvp("networkObjectId_", value_));
         }
 
-        [[nodiscard]] uint32_t Value() const { return networkObjectId_; }
         [[nodiscard]] std::string ToString() const;
 
         void OnDrawGui();
-
-    private:
-        uint32_t networkObjectId_ = 0;
     };
 }

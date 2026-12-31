@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../ComponentBase.h"
+#include "Engine/Module/Component/ComponentBase.h"
 
 namespace NanamiEngine::Module::Asset
 {

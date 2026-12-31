@@ -1,9 +1,9 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "vec2.hpp"
+#include <glm/vec2.hpp>
 #include "LayoutCrossAlign.h"
-#include "../../Component/ComponentBase.h"
-#include "../../LifeCycleCallback/LateUpdate/LateUpdate.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/LifeCycleCallback/LateUpdate/LateUpdate.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {

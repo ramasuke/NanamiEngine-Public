@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h"
-#include "Engine/Module/Physics/ContactCallback/SensorExitable/Engine_Physics_ISensorExitable.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h>
+#include <Engine/Module/Physics/ContactCallback/SensorExitable/Engine_Physics_ISensorExitable.h>
 
 namespace GameCore::PlayerAvatar
 {
@@ -10,19 +10,18 @@ namespace GameCore::PlayerAvatar
 
 namespace GamePlay::PlayerAvatar
 {
-    using namespace GameCore::PlayerAvatar;
-    class LockOnDetectionArea final : public Component::ComponentBase,
-                                      public Physics::Callback::ISensorEnterable,
-                                      public Physics::Callback::ISensorExitable
+    class LockOnDetectionArea final : public NanamiEngine::Module::Component::ComponentBase,
+                                      public NanamiEngine::Module::Physics::Callback::ISensorEnterable,
+                                      public NanamiEngine::Module::Physics::Callback::ISensorExitable
     {
     public:
-        [[nodiscard]] const std::vector<std::weak_ptr<GameObject::IGameObject>>& Candidates() const;
+        [[nodiscard]] const std::vector<std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>>& Candidates() const;
 
     private:
-        void OnTriggerEnter(const Physics::Manifold& contactManifold, const std::shared_ptr<GameObject::IGameObject>& gameObject) override;
-        void OnTriggerExit (const std::shared_ptr<GameObject::IGameObject>& gameObject) override;
+        void OnTriggerEnter(const NanamiEngine::Module::Physics::Manifold& contactManifold, const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject) override;
+        void OnTriggerExit (const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject) override;
 
-        std::vector<std::weak_ptr<GameObject::IGameObject>> candidates_;
+        std::vector<std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>> candidates_;
 
 #pragma region Serialization Function
     public:

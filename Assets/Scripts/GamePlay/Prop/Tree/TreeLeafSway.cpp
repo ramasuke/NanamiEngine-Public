@@ -1,11 +1,11 @@
 ﻿#include "TreeLeafSway.h"
 
-#include "Engine/Core/Platform/Render/Shader.h"
-#include "Engine/Core/Platform/Render/Environment.h"
+#include <Engine/Core/Platform/Render/Shader.h>
+#include <Engine/Core/Platform/Render/Environment.h>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "../../Weather/WindZone.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include "Scripts/GamePlay/Weather/WindZone.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Prop
 {
@@ -20,33 +20,33 @@ namespace GamePlay::Prop
         }
     }
 
-    int TreeLeafSway::GetOrCreateShaderConstantBufferHandle()
+    NanamiEngine::Platform::ConstantBufferHandle TreeLeafSway::GetOrCreateShaderConstantBufferHandle()
     {
         if (!vsFile_ || !psFile_)
-            return -1;
-        if (vsFile_->GetVsHandle() == -1 || psFile_->GetPsHandle() == -1)
-            return -1;
+            return NanamiEngine::Platform::ConstantBufferHandle::Invalid();
+        if (!vsFile_->GetVsHandle().IsValid() || !psFile_->GetPsHandle().IsValid())
+            return NanamiEngine::Platform::ConstantBufferHandle::Invalid();
 
-        if (cbHandle_ == -1)
+        if (!cbHandle_.IsValid())
         {
             // NOTE: 読み込み中のハンドルになると GetBuffer/Set で完了待ちに入って固まるので同期で作る
-            cbHandle_ = Platform::Render::ConstantBuffer::Create(Component::CUSTOM_SHADER_CB_SIZE);
+            cbHandle_ = NanamiEngine::Platform::Render::ConstantBuffer::Create(NanamiEngine::Module::Component::CUSTOM_SHADER_CB_SIZE);
         }
 
         return cbHandle_;
     }
 
-    void TreeLeafSway::WriteConstantBuffer(const int cbHandle) const
+    void TreeLeafSway::WriteConstantBuffer(const NanamiEngine::Platform::ConstantBufferHandle cbHandle) const
     {
-        auto* cb = static_cast<TreeWindCB*>(Platform::Render::ConstantBuffer::Map(cbHandle));
+        auto* cb = static_cast<TreeWindCB*>(NanamiEngine::Platform::Render::ConstantBuffer::Map(cbHandle));
         if (!cb)
             return;
 
         const glm::vec2 windDirection  = Weather::WindZone::GetDirection();
-        const glm::vec3 lightDirection = Platform::Render::Environment::GetLightDirection();
-        const glm::vec3 lightColor     = Platform::Render::Environment::GetLightDiffuseColor();
+        const glm::vec3 lightDirection = NanamiEngine::Platform::Render::Environment::GetLightDirection();
+        const glm::vec3 lightColor     = NanamiEngine::Platform::Render::Environment::GetLightDiffuseColor();
 
-        SetTreeFloat4(cb->wind,           Time::CurrentTime(),
+        SetTreeFloat4(cb->wind,           NanamiEngine::Time::CurrentTime(),
                                           swayAmplitude_ * Weather::WindZone::GetStrength01(),
                                           Weather::WindZone::GetSpeed(),
                                           Weather::WindZone::GetFrequency());
@@ -54,7 +54,7 @@ namespace GamePlay::Prop
         SetTreeFloat4(cb->lightDirection, lightDirection.x, lightDirection.y, lightDirection.z, 0.0f);
         SetTreeFloat4(cb->lightColor,     lightColor.r, lightColor.g, lightColor.b, ambient_);
 
-        Platform::Render::ConstantBuffer::Update(cbHandle);
+        NanamiEngine::Platform::Render::ConstantBuffer::Update(cbHandle);
     }
 
     bool TreeLeafSway::IsLeafMaterial(const std::string& materialName) const
@@ -62,13 +62,13 @@ namespace GamePlay::Prop
         return !leafMaterialSuffix_.empty() && materialName.ends_with(leafMaterialSuffix_);
     }
 
-    bool TreeLeafSway::TryGetMaterialShaderPass(const std::string& materialName, Component::MaterialShaderPass& outPass)
+    bool TreeLeafSway::TryGetMaterialShaderPass(const std::string& materialName, NanamiEngine::Module::Component::MaterialShaderPass& outPass)
     {
         if (!IsLeafMaterial(materialName))
             return false;
 
-        const int cbHandle = GetOrCreateShaderConstantBufferHandle();
-        if (cbHandle == -1)
+        const NanamiEngine::Platform::ConstantBufferHandle cbHandle = GetOrCreateShaderConstantBufferHandle();
+        if (!cbHandle.IsValid())
             return false;
 
         WriteConstantBuffer(cbHandle);
@@ -90,20 +90,20 @@ namespace GamePlay::Prop
 
     void TreeLeafSway::OnDestroy()
     {
-        if (cbHandle_ != -1)
+        if (cbHandle_.IsValid())
         {
-            Platform::Render::ConstantBuffer::Delete(cbHandle_);
-            cbHandle_ = -1;
+            NanamiEngine::Platform::Render::ConstantBuffer::Delete(cbHandle_);
+            cbHandle_ = NanamiEngine::Platform::ConstantBufferHandle::Invalid();
         }
     }
 
     void TreeLeafSway::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("vsFile_",            vsFile_);
-        ImGuiHelper::OnDrawInputField("psFile_",            psFile_);
-        ImGuiHelper::OnDrawInputField("leafMaterialSuffix_", leafMaterialSuffix_);
-        ImGuiHelper::OnDrawInputField("swayAmplitude_",     swayAmplitude_);
-        ImGuiHelper::OnDrawInputField("ambient_",           ambient_);
+        LibCore::ImGuiHelper::OnDrawInputField("vsFile_",            vsFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("psFile_",            psFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("leafMaterialSuffix_", leafMaterialSuffix_);
+        LibCore::ImGuiHelper::OnDrawInputField("swayAmplitude_",     swayAmplitude_);
+        LibCore::ImGuiHelper::OnDrawInputField("ambient_",           ambient_);
     }
 }
 

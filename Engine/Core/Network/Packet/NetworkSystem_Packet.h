@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "ByteBuffer/Packet_ByteBuffer.h"
+#include "Engine/Core/Network/Packet/ByteBuffer/Packet_ByteBuffer.h"
 #include "NetworkSystem_PacketType.h"
 #include "NetworkSystem_DeliveryMode.h"
 #include "NetworkSystem_DefaultPacketType.h"

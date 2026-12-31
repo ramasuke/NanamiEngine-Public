@@ -4,7 +4,7 @@
 #include <array>
 #include <cstdio>
 
-#include "Engine/Core/Application/Time/Time.h"
+#include <Engine/Core/Application/Time/Time.h>
 
 namespace GamePlay::Debug
 {

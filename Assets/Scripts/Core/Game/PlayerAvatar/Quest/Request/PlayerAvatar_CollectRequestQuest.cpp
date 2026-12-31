@@ -1,7 +1,7 @@
 ﻿#include "PlayerAvatar_CollectRequestQuest.h"
 
-#include "../PlayerAvatar_TakeableQuestFactory.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_TakeableQuestFactory.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::PlayerAvatar::Quest::Request
 {

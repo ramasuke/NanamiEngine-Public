@@ -2,8 +2,8 @@
 
 #include <algorithm>
 
-#include "../../../../Core/Game/PlayerAvatar/Item/ItemPouch.h"
-#include "../../../../Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/ItemPouch.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
 
 namespace GamePlay::Ui
 {
@@ -25,10 +25,10 @@ namespace GamePlay::Ui
         return &entries_[cursor_.SelectedIndex()];
     }
 
-    int ShopModel::TotalPrice() const
+    GameCore::StatusParameter::Money ShopModel::TotalPrice() const
     {
         const auto selected = Selected();
-        return selected ? selected->price * quantity_ : 0;
+        return selected ? selected->price * quantity_ : GameCore::StatusParameter::Money(0);
     }
 
     int ShopModel::MaxQuantity(const ShopItemEntry& entry) const
@@ -37,9 +37,9 @@ namespace GamePlay::Ui
             return 0;
 
         const int room = pouch_->ReceivableCount(*entry.item);
-        if (entry.price <= 0)
+        if (entry.price <= GameCore::StatusParameter::Money(0))
             return room;
-        return std::min(room, wallet_->Balance().Value() / entry.price);
+        return std::min(room, wallet_->Balance() / entry.price);
     }
 
     ShopRefusal ShopModel::Refusal(const ShopItemEntry& entry) const
@@ -48,7 +48,7 @@ namespace GamePlay::Ui
             return ShopRefusal::NotEnoughMoney;
         if (pouch_->ReceivableCount(*entry.item) <= 0)
             return ShopRefusal::PouchFull;
-        if (!wallet_->CanAfford(GameCore::StatusParameter::Money(entry.price)))
+        if (!wallet_->CanAfford(entry.price))
             return ShopRefusal::NotEnoughMoney;
         return ShopRefusal::None;
     }
@@ -58,9 +58,9 @@ namespace GamePlay::Ui
         return pouch_ && entry.item ? pouch_->CountOf(*entry.item) : 0;
     }
 
-    int ShopModel::Balance() const
+    GameCore::StatusParameter::Money ShopModel::Balance() const
     {
-        return wallet_ ? wallet_->Balance().Value() : 0;
+        return wallet_ ? wallet_->Balance() : GameCore::StatusParameter::Money(0);
     }
 
     bool ShopModel::ChangeQuantity(const int delta)
@@ -83,7 +83,7 @@ namespace GamePlay::Ui
         if (!selected || Refusal(*selected) != ShopRefusal::None || quantity_ > MaxQuantity(*selected))
             return 0;
 
-        if (!wallet_->TrySpend(GameCore::StatusParameter::Money(selected->price * quantity_)))
+        if (!wallet_->TrySpend(selected->price * quantity_))
             return 0;
 
         const int bought = pouch_->Add(selected->item, quantity_);

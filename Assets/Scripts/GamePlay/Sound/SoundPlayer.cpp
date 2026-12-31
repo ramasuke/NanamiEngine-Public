@@ -2,11 +2,11 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Sound
 {
@@ -28,7 +28,7 @@ namespace GamePlay::Sound
         return instance_->Transform().GetWorldPos();
     }
 
-    void SoundPlayer::PlaySe(const Asset::SoundFile& sound, const glm::vec3& soundPosition)
+    void SoundPlayer::PlaySe(const NanamiEngine::Module::Asset::SoundFile& sound, const glm::vec3& soundPosition)
     {
         if (!instance_ || !instance_->audioSource_)
             return;
@@ -36,7 +36,7 @@ namespace GamePlay::Sound
         instance_->audioSource_->Play(sound, soundPosition);
     }
 
-    void SoundPlayer::PlayBgm(const std::weak_ptr<Asset::SoundFile>& sound, const float fadeIn_secs)
+    void SoundPlayer::PlayBgm(const std::weak_ptr<NanamiEngine::Module::Asset::SoundFile>& sound, const float fadeIn_secs)
     {
         if (!instance_)
             return;
@@ -45,7 +45,7 @@ namespace GamePlay::Sound
         if (!soundFile)
         {
             // NOTE: BGM が解決できていないと無音になるだけなので、警告を残す
-            Module::LogWarning("SoundPlayer: BGM が設定されていないか、読み込めていません");
+            NanamiEngine::Module::LogWarning("SoundPlayer: BGM が設定されていないか、読み込めていません");
             return;
         }
 
@@ -56,7 +56,7 @@ namespace GamePlay::Sound
             instance_->bgmFades_.push_back({ soundFile, 0, soundFile->GetVolume(), 0.0f, fadeIn_secs, false });
         }
 
-        instance_->audioSource_ = instance_->RequireComponent<Component::AudioSource>();
+        instance_->audioSource_ = instance_->RequireComponent<NanamiEngine::Module::Component::AudioSource>();
 
         instance_->bgmSounds_.push_back(soundFile);
         instance_->audioSource_->SetLoop(true);
@@ -111,7 +111,7 @@ namespace GamePlay::Sound
         instance_->bgmSounds_.clear();
     }
 
-    void SoundPlayer::StopBgm(const std::weak_ptr<Asset::SoundFile>& sound)
+    void SoundPlayer::StopBgm(const std::weak_ptr<NanamiEngine::Module::Asset::SoundFile>& sound)
     {
         if (!instance_)
             return;
@@ -126,7 +126,7 @@ namespace GamePlay::Sound
         auto& list = instance_->bgmSounds_;
         list.erase(
             std::ranges::remove_if(list,
-               [&](const std::weak_ptr<Asset::SoundFile>& s)
+               [&](const std::weak_ptr<NanamiEngine::Module::Asset::SoundFile>& s)
                {
                    const auto locked = s.lock();
                    return !locked || locked == soundTarget;
@@ -138,7 +138,7 @@ namespace GamePlay::Sound
 
     void SoundPlayer::OnAwake()
     {
-        audioSource_ = RequireComponent<Component::AudioSource>();
+        audioSource_ = RequireComponent<NanamiEngine::Module::Component::AudioSource>();
     }
 
     void SoundPlayer::OnUpdate()
@@ -163,7 +163,7 @@ namespace GamePlay::Sound
                 continue;
             }
 
-            it->elapsed_secs += Time::DeltaTime();
+            it->elapsed_secs += NanamiEngine::Time::DeltaTime();
             const float rate = std::clamp(it->elapsed_secs / it->duration_secs, 0.0f, 1.0f);
             soundFile->SetVolume(it->fromVolume + static_cast<int>(static_cast<float>(it->toVolume - it->fromVolume) * rate));
 
@@ -182,7 +182,7 @@ namespace GamePlay::Sound
         }
     }
 
-    void SoundPlayer::CancelFade(const std::shared_ptr<Asset::SoundFile>& sound, const bool restoreVolume)
+    void SoundPlayer::CancelFade(const std::shared_ptr<NanamiEngine::Module::Asset::SoundFile>& sound, const bool restoreVolume)
     {
         const auto removed = std::erase_if(bgmFades_, [&](const BgmFade& fade)
         {
@@ -205,7 +205,7 @@ namespace GamePlay::Sound
 
     void SoundPlayer::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("audioSource_", audioSource_);
+        LibCore::ImGuiHelper::OnDrawInputField("audioSource_", audioSource_);
     }
 }
 

@@ -2,15 +2,15 @@
 // NOTE: エンジン DLL を使う側 (NANAMI_ENGINE_USE_DLL = ゲーム exe / dll) には DxLib と Effekseer を見せない
 //       ゲーム側に残った DxLib 呼び出しをリンクエラーにするため
 #ifndef NANAMI_ENGINE_USE_DLL
-#include "DxLib.h"
-#include "EffekseerForDXLib.h"
+#include <DxLib.h>
+#include <EffekseerForDXLib.h>
 #endif
-#include "ImGuiHelper.h"
-#include "rx.hpp"
-#include "Jolt/Jolt.h"
-#include "vec2.hpp"
-#include "vec3.hpp"
-#include "fwd.hpp"
+#include <imgui.h>
+#include <rx.hpp>
+#include <Jolt/Jolt.h>
+#include <glm/vec2.hpp>
+#include <glm/vec3.hpp>
+#include <glm/fwd.hpp>
 #include <algorithm>
 #include <array>
 #include <cassert>

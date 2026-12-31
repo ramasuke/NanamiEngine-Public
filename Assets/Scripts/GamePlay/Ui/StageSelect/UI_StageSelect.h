@@ -1,25 +1,25 @@
 ﻿#pragma once
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Scene/SceneFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/ImageRenderer/Animation/ImageAnimationRenderer.h"
-#include "Engine/Module/NanamiUI/MovieRenderer/MovieRenderer.h"
-#include "../../../Core/Game/Scene/Main/Type/MainSceneType.h"
-#include "Stage/Ui_StageSelect_StageUI.h"
-#include "MapMarker/StageMapMarker.h"
-#include "Room/Ui_StageSelect_RoomUi.h"
-#include "../cereal/include/cereal/types/vector.hpp"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Scene/SceneFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/ImageRenderer/Animation/ImageAnimationRenderer.h>
+#include <Engine/Module/NanamiUI/MovieRenderer/MovieRenderer.h>
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
+#include "Scripts/GamePlay/Ui/StageSelect/Stage/Ui_StageSelect_StageUI.h"
+#include "Scripts/GamePlay/Ui/StageSelect/MapMarker/StageMapMarker.h"
+#include "Scripts/GamePlay/Ui/StageSelect/Room/Ui_StageSelect_RoomUi.h"
+#include <cereal/types/vector.hpp>
 
 namespace GamePlay::Ui
 {
-    class StageSelectUi final : public Component::ComponentBase,
-                                public LifeCycleCallback::IStartable
+    class StageSelectUi final : public NanamiEngine::Module::Component::ComponentBase,
+                                public NanamiEngine::Module::LifeCycleCallback::IStartable
     {
     public:
         [[nodiscard]] std::vector<std::weak_ptr<StageSelectStageUi>> Stages() const;
-        [[nodiscard]] NanamiEngine::R4::Observable<NanamiUi::MouseState> OnWorldEnterButtonClicked() const { return worldEnterButton_->OnClick(); }
+        [[nodiscard]] NanamiEngine::R4::Observable<NanamiEngine::Module::NanamiUi::MouseState> OnWorldEnterButtonClicked() const { return worldEnterButton_->OnClick(); }
 
         void HighlightSelectedStage(size_t selectedIndex);
         void SetWorldEnterButtonEnabled(bool isEnabled);
@@ -27,9 +27,9 @@ namespace GamePlay::Ui
         [[nodiscard]] bool IsEnteringWorld() const { return isEnteringWorld_; }
         void ShowMapMarker(const glm::vec2& position, bool isCleared);
         void HideMapMarker();
-        void ShowStageDetail(const Asset::StageData& stage);
+        void ShowStageDetail(const NanamiEngine::Module::Asset::StageData& stage);
         // NOTE: 未解放のステージ。中身は伏せて、解放条件の文言だけ出す
-        void ShowLockedStageDetail(const Asset::StageData& stage);
+        void ShowLockedStageDetail(const NanamiEngine::Module::Asset::StageData& stage);
         void ShowNoSelectionDetail();
         [[nodiscard]] std::shared_ptr<StageSelectRoomUi> Room() const { return roomUi_.get(); }
 
@@ -38,33 +38,33 @@ namespace GamePlay::Ui
         void OnDestroy() override;
         Coroutine::Task<void> StartStageSelectAsync();
         Coroutine::Task<void> AppearBackGroundMaskAsync();
-        static Coroutine::Task<void> FadeBlendRateAsync(std::weak_ptr<NanamiUi::BlendImageRenderer> renderer, int from, int to);
-        static Coroutine::Task<void> FadeBlendRateAsync(std::weak_ptr<NanamiUi::MovieRenderer> renderer, int from, int to);
+        static Coroutine::Task<void> FadeBlendRateAsync(std::weak_ptr<NanamiEngine::Module::NanamiUi::BlendImageRenderer> renderer, int from, int to);
+        static Coroutine::Task<void> FadeBlendRateAsync(std::weak_ptr<NanamiEngine::Module::NanamiUi::MovieRenderer> renderer, int from, int to);
         void SetDetailDifficultyVisible(bool isVisible);
 
-        [[serialize(0)]] FIELD(Asset::SoundFile) bgm_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) bgm_;
 
-        [[serialize(6)]] FIELD(NanamiUi::BlendImageRenderer) backGroundMask_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) backGroundMask_;
         [[serialize(0)]] int backGroundMaskBlendRate_ = 55;
         [[serialize(6)]] std::vector<FIELD(StageSelectStageUi)> stageSelectButtons_;
 
-        [[serialize(1)]] FIELD(NanamiUi::BlendImageRenderer) stageSelectBackGroundMask_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) stageSelectBackGroundMask_;
         [[serialize(1)]] int stageSelectBackGroundMaskBlendRate_ = 50;
-        [[serialize(6)]] FIELD(NanamiUi::MovieRenderer) worldMovieRenderer_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::NanamiUi::MovieRenderer) worldMovieRenderer_;
         bool isEnteringWorld_ = false;
-        [[serialize(6)]] FIELD(NanamiUi::Button) worldEnterButton_;
-        [[serialize(6)]] FIELD(NanamiUi::ImageAnimationRenderer) worldEnterButtonGlow_;
-        [[serialize(6)]] FIELD(NanamiUi::MovieRenderer) backGround_;
-        [[serialize(3)]] FIELD(Asset::SpriteFile) worldEnterButtonActiveSprite_;
-        [[serialize(3)]] FIELD(Asset::SpriteFile) worldEnterButtonDisabledSprite_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::NanamiUi::Button) worldEnterButton_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::NanamiUi::ImageAnimationRenderer) worldEnterButtonGlow_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::NanamiUi::MovieRenderer) backGround_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) worldEnterButtonActiveSprite_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) worldEnterButtonDisabledSprite_;
         [[serialize(6)]] FIELD(StageMapMarker) mapMarker_;
-        [[serialize(6)]] FIELD(Component::ImageRenderer) detailPreview_;
-        [[serialize(6)]] FIELD(Component::ImageRenderer) detailElement_;
-        [[serialize(6)]] FIELD(NanamiUi::TextRenderer) detailLabel_;
-        [[serialize(6)]] FIELD(NanamiUi::TextRenderer) detailTitle_;
-        [[serialize(6)]] FIELD(NanamiUi::TextRenderer) detailTag_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) detailPreview_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) detailElement_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailLabel_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailTitle_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailTag_;
         [[serialize(6)]] FIELD(StageDifficultyPips) detailDifficulty_;
-        [[serialize(6)]] std::vector<FIELD(NanamiUi::TextRenderer)> detailDescriptionLines_;
+        [[serialize(6)]] std::vector<FIELD(NanamiEngine::Module::NanamiUi::TextRenderer)> detailDescriptionLines_;
         [[serialize(5)]] std::string noSelectionTitle_;
         [[serialize(7)]] FIELD(StageSelectRoomUi) roomUi_;
 
@@ -74,7 +74,7 @@ namespace GamePlay::Ui
 
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(bgm_));
             archive(CEREAL_NVP(backGroundMask_));
             archive(CEREAL_NVP(backGroundMaskBlendRate_));
@@ -101,7 +101,7 @@ namespace GamePlay::Ui
 
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version) {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(bgm_));
             if (version >= 6) archive(CEREAL_NVP(backGroundMask_));
             if (version >= 0) archive(CEREAL_NVP(backGroundMaskBlendRate_));

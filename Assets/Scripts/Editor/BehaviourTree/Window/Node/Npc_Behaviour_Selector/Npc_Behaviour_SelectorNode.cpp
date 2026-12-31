@@ -3,13 +3,13 @@
 #include <algorithm>
 #include <format>
 
-#include "../Npc_Behaviour_NodeHeaders.h"
-#include <../cereal/include/cereal/types/vector.hpp>
+#include "Scripts/Editor/BehaviourTree/Window/Node/Npc_Behaviour_NodeHeaders.h"
+#include <cereal/types/vector.hpp>
 
-#include "../../../../../Core/Game/Npc/Friendly/Behaviour/TickStatus/Friendly_Behaviour_TickStatus.h"
-#include "../cereal/include/cereal/archives/json.hpp"
-#include "../cereal/include/cereal/archives/portable_binary.hpp"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/TickStatus/Friendly_Behaviour_TickStatus.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/archives/portable_binary.hpp>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace Editor::Npc::Behaviour
 {

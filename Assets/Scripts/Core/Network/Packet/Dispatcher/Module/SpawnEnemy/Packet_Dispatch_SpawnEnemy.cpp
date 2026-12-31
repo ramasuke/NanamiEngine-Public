@@ -1,25 +1,25 @@
 ﻿#include "Packet_Dispatch_SpawnEnemy.h"
 
-#include "cereal/types/string.hpp"
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Object/Registry/ObjectRegistry.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "Engine/Core/Network/Packet/Dispatcher/Packet_PacketDispatcherGroup.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include <cereal/types/string.hpp>
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Object/Registry/ObjectRegistry.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include <Engine/Core/Network/Packet/Dispatcher/Packet_PacketDispatcherGroup.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
 
 namespace GameCore::Network
 {
     namespace
     {
         // NOTE: 見つからなくても kind の prefab で湧かせる。湧かせないと NetworkObjectId がホストとずれる
-        std::shared_ptr<Asset::PrefabGameObjectFile> ResolvePrefab(const std::string& prefabGuid)
+        std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile> ResolvePrefab(const std::string& prefabGuid)
         {
             if (prefabGuid.empty())
                 return nullptr;
 
             const auto prefab = NanamiEngine::Core::Application::ApplicationBase::ObjectRegistry()
-                .Catch<Asset::PrefabGameObjectFile>(Guid(prefabGuid)).lock();
+                .Catch<NanamiEngine::Module::Asset::PrefabGameObjectFile>(Guid(prefabGuid)).lock();
             if (!prefab)
                 NanamiEngine::Module::LogWarning("SpawnEnemy: PrefabGameObjectFile が見つかりません (guid:" + prefabGuid + ")");
             return prefab;
@@ -27,16 +27,16 @@ namespace GameCore::Network
     }
 
     EnemySpawnDispatcher::EnemySpawnDispatcher(
-        Core::Network::DefaultPacketDispatcher& defaultDispatchers,
-        const Core::Network::IPlayerIdProvider& playerIdProvider,
-        Core::Network::IPacketSender& packetSender,
-        Asset::EnemyFactory& enemyFactory)
+        NanamiEngine::Core::Network::DefaultPacketDispatcher& defaultDispatchers,
+        const NanamiEngine::Core::Network::IPlayerIdProvider& playerIdProvider,
+        NanamiEngine::Core::Network::IPacketSender& packetSender,
+        NanamiEngine::Module::Asset::EnemyFactory& enemyFactory)
             : CustomDispatcherBase(defaultDispatchers, playerIdProvider, packetSender)
             , enemyFactory_(enemyFactory)
     {
         // NOTE: 通知はホストにしか来ないうえ、中継経由ではホストかどうかが接続後に決まるので IsServer() で絞らない
         newPlayerSubscription_ = PacketSender().OnConnectPlayer().Subscribe(
-            [this](const Core::Network::PlayerId joined)
+            [this](const NanamiEngine::Core::Network::PlayerId joined)
             {
                 // NOTE: 既に破棄された敵の履歴は再送せずに捨てる
                 for (auto it = spawnPacketHistory_.begin(); it != spawnPacketHistory_.end();)
@@ -59,10 +59,10 @@ namespace GameCore::Network
         newPlayerSubscription_.Dispose();
     }
 
-    std::shared_ptr<Module::GameObject::IGameObject>
+    std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>
     EnemySpawnDispatcher::DispatchSendPacket(
         const Npc::Enemy::EnemyKind kind,
-        const std::shared_ptr<Asset::PrefabGameObjectFile>& prefab,
+        const std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile>& prefab,
         const glm::vec3 position,
         const glm::quat rotation)
     {
@@ -72,9 +72,9 @@ namespace GameCore::Network
             return nullptr;
 
         // NOTE: 敵は Spawn したプレイヤーが離脱しても残し、所有権をホストへ移す
-        const auto networkObjectIds = DefaultDispatch().Spawn().AllocateIdsAndRegister(gameObject, Core::Network::OwnerLeavePolicy::Transfer, PlayerId());
+        const auto networkObjectIds = DefaultDispatch().Spawn().AllocateIdsAndRegister(gameObject, NanamiEngine::Core::Network::OwnerLeavePolicy::Transfer, PlayerId());
 
-        Core::Network::Packet packet = Core::Network::Packet::Create(static_cast<Core::Network::PacketType>(EPacketType::SpawnEnemy));
+        NanamiEngine::Core::Network::Packet packet = NanamiEngine::Core::Network::Packet::Create(static_cast<NanamiEngine::Core::Network::PacketType>(EPacketType::SpawnEnemy));
         packet.Data().Write(PlayerId()); // 送信者 兼 初期所有者
         packet.Data().Write(kind);
         // NOTE: 湧き地点で prefab を指定したときだけ guid が入る。空なら受信側も kind の prefab
@@ -91,15 +91,15 @@ namespace GameCore::Network
         return gameObject;
     }
 
-    void EnemySpawnDispatcher::OnReceive(const Core::Network::Packet& packet)
+    void EnemySpawnDispatcher::OnReceive(const NanamiEngine::Core::Network::Packet& packet)
     {
         size_t readOffset = 0;
-        const auto playerId         = packet.Data().Read<Core::Network::PlayerId>(readOffset);
+        const auto playerId         = packet.Data().Read<NanamiEngine::Core::Network::PlayerId>(readOffset);
         const auto kind             = packet.Data().Read<Npc::Enemy::EnemyKind>(readOffset);
         const auto prefabGuid       = packet.Data().Read<std::string>(readOffset);
         const auto position         = packet.Data().Read<glm::vec3>(readOffset);
         const auto rotation         = packet.Data().Read<glm::quat>(readOffset);
-        const auto networkObjectIds = packet.Data().Read<std::vector<Core::Network::NetworkObjectId>>(readOffset);
+        const auto networkObjectIds = packet.Data().Read<std::vector<NanamiEngine::Core::Network::NetworkObjectId>>(readOffset);
 
         if (playerId == PlayerId())
             return;
@@ -111,6 +111,6 @@ namespace GameCore::Network
         if (!gameObject)
             return;
 
-        DefaultDispatch().Spawn().RegisterWithNetworkIds(networkObjectIds, gameObject, Core::Network::OwnerLeavePolicy::Transfer, playerId);
+        DefaultDispatch().Spawn().RegisterWithNetworkIds(networkObjectIds, gameObject, NanamiEngine::Core::Network::OwnerLeavePolicy::Transfer, playerId);
     }
 }

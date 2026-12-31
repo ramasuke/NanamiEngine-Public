@@ -1,10 +1,10 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
-#include "../../../../../Module/Component/ComponentBase.h"
-#include "../../../../../Module/LifeCycleCallback/Update/IUpdatable.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
 #define GLM_ENABLE_EXPERIMENTAL
-#include "../../Libs/glm/gtx/quaternion.hpp"
+#include <glm/gtx/quaternion.hpp>
 
 namespace NanamiEngine::Module::Component
 {

@@ -1,6 +1,6 @@
 ﻿#include "Time.h"
 #include <chrono>
-#include "DxLib.h"
+#include <DxLib.h>
 
 namespace NanamiEngine
 {

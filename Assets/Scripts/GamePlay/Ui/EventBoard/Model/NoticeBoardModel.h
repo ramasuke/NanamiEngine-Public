@@ -6,15 +6,14 @@
 
 #include "AnnouncementReadLog.h"
 #include "BoardListCursor.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
-#include "../../../../../Data/EventNotice/Data_Announcement.h"
+#include "Data/EventNotice/Data_Announcement.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: 掲示板に並べるお知らせ1件。表示用の文字列は開いた時刻で作っておく
     struct NoticeBoardEntry
     {
-        std::shared_ptr<Asset::Announcement> announcement;
+        std::shared_ptr<NanamiEngine::Module::Asset::Announcement> announcement;
         bool        isUnread = false;
         std::string dateText;
         std::string dateTimeText;
@@ -25,7 +24,7 @@ namespace GamePlay::Ui
     {
     public:
         NoticeBoardModel(
-            const std::vector<std::shared_ptr<Asset::Announcement>>& announcements,
+            const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::Announcement>>& announcements,
             std::chrono::sys_seconds now,
             size_t visibleRowCount);
 

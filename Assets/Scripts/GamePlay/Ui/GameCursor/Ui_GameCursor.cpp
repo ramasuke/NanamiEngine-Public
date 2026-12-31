@@ -1,12 +1,12 @@
 ﻿#include "Ui_GameCursor.h"
 
-#include "Engine/Core/Platform/Input/Input.h"
-#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Packages/UiFlow/Screen/UiFlow_ScreenStack.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/ThirdPerson/ThirdPersonCameraBehaviour.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Platform/Input/Input.h>
+#include <Engine/Core/Application/Configuration/ApplicationConfiguration.h>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Packages/UiFlow/Screen/UiFlow_ScreenStack.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/ThirdPerson/ThirdPersonCameraBehaviour.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -18,20 +18,20 @@ namespace GamePlay::Ui
         pressRemaining_secs_ = 0.0f;
         isHolding_ = false;
         animScale_ = 1.0f;
-        wasMouseDown_ = Platform::Input::Mouse::IsDown(Platform::Input::MouseButton::Left);
+        wasMouseDown_ = NanamiEngine::Platform::Input::Mouse::IsDown(NanamiEngine::Platform::Input::MouseButton::Left);
         UpdateScale();
     }
 
     void GameCursor::OnUpdate()
     {
-        const glm::ivec2 mouse = Platform::Input::Mouse::Position();
+        const glm::ivec2 mouse = NanamiEngine::Platform::Input::Mouse::Position();
         const int mouseX = mouse.x;
         const int mouseY = mouse.y;
         Transform().SetWorldPos(glm::vec3(static_cast<float>(mouseX), static_cast<float>(mouseY), 0.0f));
 
         SetVisible(ShouldShow(mouseX, mouseY));
 
-        const bool isMouseDown = Platform::Input::Mouse::IsDown(Platform::Input::MouseButton::Left);
+        const bool isMouseDown = NanamiEngine::Platform::Input::Mouse::IsDown(NanamiEngine::Platform::Input::MouseButton::Left);
         UpdatePress(isMouseDown);
         wasMouseDown_ = isMouseDown;
 
@@ -53,7 +53,7 @@ namespace GamePlay::Ui
         }
 
         if (pressRemaining_secs_ > 0.0f)
-            pressRemaining_secs_ -= Time::DeltaTime();
+            pressRemaining_secs_ -= NanamiEngine::Time::DeltaTime();
 
         // NOTE: 長押し中は押した絵のまま、離した後も最短 pressDuration_secs_ は残す
         if (!isHolding_ && pressRemaining_secs_ <= 0.0f)
@@ -63,7 +63,7 @@ namespace GamePlay::Ui
     void GameCursor::UpdateScale()
     {
         const float target = isHolding_ ? holdScale_ : 1.0f;
-        const float t = 1.0f - std::exp(-scaleSpeed_ * Time::DeltaTime());
+        const float t = 1.0f - std::exp(-scaleSpeed_ * NanamiEngine::Time::DeltaTime());
         animScale_ += (target - animScale_) * t;
 
         if (const auto root = visualRoot_.get())
@@ -85,7 +85,7 @@ namespace GamePlay::Ui
 
         if (NanamiEngine::CineMachine::Behaviour::ThirdPersonCameraBehaviour::IsMousePinned())
             return false;
-        if (!Platform::Input::IsWindowActive())
+        if (!NanamiEngine::Platform::Input::IsWindowActive())
             return false;
 
         return mouseX >= 0 && mouseY >= 0
@@ -121,14 +121,14 @@ namespace GamePlay::Ui
 
     void GameCursor::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
-        ImGuiHelper::OnDrawInputField("idle_", idle_);
-        ImGuiHelper::OnDrawInputField("press_", press_);
-        ImGuiHelper::OnDrawInputField("pressDuration_secs_", pressDuration_secs_);
-        ImGuiHelper::OnDrawInputField("baseScale_", baseScale_);
-        ImGuiHelper::OnDrawInputField("holdScale_", holdScale_);
-        ImGuiHelper::OnDrawInputField("releaseScale_", releaseScale_);
-        ImGuiHelper::OnDrawInputField("scaleSpeed_", scaleSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("idle_", idle_);
+        LibCore::ImGuiHelper::OnDrawInputField("press_", press_);
+        LibCore::ImGuiHelper::OnDrawInputField("pressDuration_secs_", pressDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("baseScale_", baseScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("holdScale_", holdScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("releaseScale_", releaseScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("scaleSpeed_", scaleSpeed_);
     }
 }
 

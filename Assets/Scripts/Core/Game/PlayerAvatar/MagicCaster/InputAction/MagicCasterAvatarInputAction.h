@@ -3,10 +3,10 @@
 #include <memory>
 #include <optional>
 
-#include "../../Input/Move/InputMove.h"
-#include "../../Input/PlayerAvatarInput_void.h"
-#include "../../InputAction/PlayerAvatarInputActionBase.h"
-#include "../Spell/MagicCasterSpellSlot.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/Move/InputMove.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
+#include "Scripts/Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputActionBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Spell/MagicCasterSpellSlot.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {

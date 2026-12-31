@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include <memory>
 
-#include "../../Input/Move/InputMove.h"
-#include "../../InputAction/PlayerAvatarInputActionBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/Move/InputMove.h"
+#include "Scripts/Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputActionBase.h"
 
 namespace GameCore::PlayerAvatar::SwordMan
 {

@@ -1,20 +1,20 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "../../../../Data/FriendlyNpcBehviour/Data_FriendNpcBehaviourFile.h"
-#include "../../../../Data/FriendlyNpcStatus/Base/Data_FriendlyNpcBaseStatus.h"
-#include "../../../Core/Game/Npc/Friendly/IFriendlyNpc.h"
-#include "../../../Core/Game/PlayerAvatar/Interactable/IPlayerInteractable.h"
-#include "../../Ui/BillBoardNpcChatIcon/BillBoardNpcChatIcon.h"
-#include "../../Ui/NpcChatting/Ui_NpcChatting.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include "Data/FriendlyNpcBehviour/Data_FriendNpcBehaviourFile.h"
+#include "Data/FriendlyNpcStatus/Base/Data_FriendlyNpcBaseStatus.h"
+#include "Scripts/Core/Game/Npc/Friendly/IFriendlyNpc.h"
+#include "Scripts/Core/Game/PlayerAvatar/Interactable/IPlayerInteractable.h"
+#include "Scripts/GamePlay/Ui/BillBoardNpcChatIcon/BillBoardNpcChatIcon.h"
+#include "Scripts/GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
 
 namespace GamePlay::Npc::Friendly
 {
     class FriendlyNpcReaction;
 
-    class FriendlyNpc final : public Component::ComponentBase,
-                              public LifeCycleCallback::IAwakable,
-                              public LifeCycleCallback::IUpdatable,
+    class FriendlyNpc final : public NanamiEngine::Module::Component::ComponentBase,
+                              public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                              public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
                               public GameCore::PlayerAvatar::IPlayerInteractable,
                               public GameCore::Npc::IFriendlyNpc
     {
@@ -31,11 +31,11 @@ namespace GamePlay::Npc::Friendly
         void OnInteractable    () override;
         void OnExitInteractable() override;
         void OnInteract         () override;
-        [[nodiscard]] const GameObject::Transform& InteractableTransform() const override;
+        [[nodiscard]] const NanamiEngine::Module::GameObject::Transform& InteractableTransform() const override;
 
         [[serialize(0)]] std::string name_;
-        [[serialize(0)]] FIELD(Asset::FriendNpcBehaviourFile) friendlyNpcBehaviourFile_;
-        [[serialize(2)]] FIELD(Asset::FriendlyNpcResources) baseStatus_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::FriendNpcBehaviourFile) friendlyNpcBehaviourFile_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::FriendlyNpcResources) baseStatus_;
         [[serialize(6)]] FIELD(Ui::BillBoardNpcChatIcon) billboardNpcChatIcon_;
         
         std::shared_ptr<GameCore::Npc::Friendly::BehaviourTree> behaviour_;

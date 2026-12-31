@@ -1,6 +1,6 @@
 ﻿#include "Enemy_Behaviour_ActionFactory.h"
 
-#include "../../../../../Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
 
 namespace Editor::Npc::Enemy::Behaviour
 {

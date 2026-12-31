@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../Condition/Condition_ConditionContext.h"
+#include "Scripts/Core/Game/Condition/Condition_ConditionContext.h"
 
 namespace GameCore::PlayerAvatar
 {

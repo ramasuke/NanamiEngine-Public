@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include <memory>
 
-#include "../../../../BehaviourTree/Window/Node/Npc_BehaviourNodeBase.h"
-#include "../../../../../Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include "Scripts/Editor/BehaviourTree/Window/Node/Npc_BehaviourNodeBase.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
 
 namespace Editor::Npc::Enemy::Behaviour
 {

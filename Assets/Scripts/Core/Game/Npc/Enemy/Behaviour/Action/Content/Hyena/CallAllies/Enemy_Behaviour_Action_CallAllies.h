@@ -1,9 +1,9 @@
 ﻿#pragma once
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "../../../../../../../../../../Data/Enemy/Factory/EnemyFactory.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include "Data/Enemy/Factory/EnemyFactory.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -23,8 +23,8 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         [[serialize(0)]] std::string alertKeyName_           = "Alert";
         [[serialize(0)]] int         alertValue_             = 1;
         [[serialize(0)]] float       reDecideAfterSeconds_   = 3.0f;
-        [[serialize(0)]] FIELD(Asset::EnemyFactory) enemyFactory_;
-        [[serialize(0)]] FIELD(Asset::SoundFile)    howlSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::EnemyFactory) enemyFactory_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile)    howlSound_;
 
         // NOTE: 前回 Tick の時刻。途切れていたら一度見失ったとみなして抽選し直す
         float lastTickedTime_secs_ = -1.0f;

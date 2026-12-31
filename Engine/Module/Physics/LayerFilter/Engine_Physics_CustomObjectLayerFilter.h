@@ -1,7 +1,7 @@
 ﻿#include "Engine/Core/Api/NanamiApi.h"
-#include "../Layer/Engine_Physics_PhysicsLayer.h"
-#include "Jolt/Jolt.h"
-#include "Jolt/Physics/Collision/ObjectLayer.h"
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include <Jolt/Jolt.h>
+#include <Jolt/Physics/Collision/ObjectLayer.h>
 
 namespace NanamiEngine::Module::Physics
 {

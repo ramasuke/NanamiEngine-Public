@@ -1,14 +1,9 @@
 ﻿#include "Engine_Network_NetworkObjectId.h"
 
-#include "ImGuiHelper.h"
+#include <imgui.h>
 
 namespace NanamiEngine::Core::Network
 {
-    NetworkObjectId::NetworkObjectId(const uint32_t networkObjectId)
-        : networkObjectId_(networkObjectId)
-    {
-    }
-
     NetworkObjectId NetworkObjectId::Invalid()
     {
         return NetworkObjectId(0);
@@ -16,11 +11,11 @@ namespace NanamiEngine::Core::Network
 
     std::string NetworkObjectId::ToString() const
     {
-        return std::to_string(networkObjectId_);
+        return std::to_string(value_);
     }
 
     void NetworkObjectId::OnDrawGui()
     {
-        ImGui::Text(("id" + std::to_string(networkObjectId_)).c_str());
+        ImGui::Text(("id" + std::to_string(value_)).c_str());
     }
 }

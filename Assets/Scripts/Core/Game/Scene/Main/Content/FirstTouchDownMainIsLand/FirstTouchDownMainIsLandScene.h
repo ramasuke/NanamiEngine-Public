@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../../Base/Main_GameSceneBase.h"
-#include "Context/FirstTouchDownMainIsLandSceneContext.h"
+#include "Scripts/Core/Game/Scene/Main/Base/Main_GameSceneBase.h"
+#include "Scripts/Core/Game/Scene/Main/Content/FirstTouchDownMainIsLand/Context/FirstTouchDownMainIsLandSceneContext.h"
 
 namespace GameCore::Scene::FirstTouchDownMainIsLand
 {
@@ -29,7 +29,7 @@ namespace GameCore::Scene::Main
 
         std::weak_ptr<IPlayerAvatar> playerAvatar_;
         std::shared_ptr<FirstTouchDownMainIsLand::AboardAirShipMovie> aboardAirShipMovie_;
-        std::weak_ptr<GameObject::IGameObject> playerStatusPresenter_;
+        std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> playerStatusPresenter_;
         bool isRetry_ = false;
     };
 }

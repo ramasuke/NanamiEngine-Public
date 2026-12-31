@@ -1,24 +1,24 @@
 ﻿#include "Packet_Dispatch_SpawnPlayer.h"
 
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Network/Packet/Dispatcher/Packet_PacketDispatcherGroup.h"
-#include "../../../../../../../Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
-#include "../../../../../../GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
-#include "../../../../../Game/PlayerAvatar/Status/NullPlayerAvatarStatus.h"
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Network/Packet/Dispatcher/Packet_PacketDispatcherGroup.h>
+#include "Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
+#include "Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/NullPlayerAvatarStatus.h"
 
 namespace GameCore::Network
 {
     SpawnPlayerDispatcher::SpawnPlayerDispatcher(
-        DefaultPacketDispatcher& defaultDispatchers,
-        const IPlayerIdProvider& playerIdProvider,
-        IPacketSender& packetSender,
-        Asset::PlayerAvatarFactory& playerAvatarFactory)
+        NanamiEngine::Core::Network::DefaultPacketDispatcher& defaultDispatchers,
+        const NanamiEngine::Core::Network::IPlayerIdProvider& playerIdProvider,
+        NanamiEngine::Core::Network::IPacketSender& packetSender,
+        NanamiEngine::Module::Asset::PlayerAvatarFactory& playerAvatarFactory)
             : CustomDispatcherBase(defaultDispatchers, playerIdProvider, packetSender)
             , playerAvatarFactory_(playerAvatarFactory)
     {
         // NOTE: 通知はホストにしか来ないうえ、中継経由ではホストかどうかが接続後に決まるので IsServer() で絞らない
         newPlayerSubscription_ = PacketSender().OnConnectPlayer().Subscribe(
-            [this](const Core::Network::PlayerId joined)
+            [this](const NanamiEngine::Core::Network::PlayerId joined)
             {
                 // NOTE: 離脱して既に破棄されたアバターの履歴は再送せずに捨てる
                 for (auto it = spawnPacketHistory_.begin(); it != spawnPacketHistory_.end();)
@@ -37,7 +37,7 @@ namespace GameCore::Network
 
         // NOTE: 離脱者のアバター本体は SessionDispatcher が破棄済み。ここでは付属のステータスUI等を片付ける
         playerLeftSubscription_ = DefaultDispatch().Session().OnPlayerLeft().Subscribe(
-            [this](const Core::Network::PlayerId left)
+            [this](const NanamiEngine::Core::Network::PlayerId left)
             {
                 const auto it = remoteAttachments_.find(left.Value());
                 if (it == remoteAttachments_.end())
@@ -64,9 +64,9 @@ namespace GameCore::Network
         auto gameObject = playerAvatar->PlayerTransform().GetGameObject();
 
         gameObject->Transform().SetWorldRot(rotation);
-        const auto networkObjectIds = DefaultDispatch().Spawn().AllocateIdsAndRegister(gameObject, Core::Network::OwnerLeavePolicy::Destroy, PlayerId());
+        const auto networkObjectIds = DefaultDispatch().Spawn().AllocateIdsAndRegister(gameObject, NanamiEngine::Core::Network::OwnerLeavePolicy::Destroy, PlayerId());
 
-        Packet packet = Packet::Create(static_cast<PacketType>(EPacketType::SpawnPlayerAvatar));
+        NanamiEngine::Core::Network::Packet packet = NanamiEngine::Core::Network::Packet::Create(static_cast<NanamiEngine::Core::Network::PacketType>(EPacketType::SpawnPlayerAvatar));
         packet.Data().Write(PlayerId()); // 送信者 兼 初期所有者
         packet.Data().Write(static_cast<int>(type));
         packet.Data().Write(position);
@@ -87,17 +87,17 @@ namespace GameCore::Network
         return playerAvatar;
     }
 
-    void SpawnPlayerDispatcher::OnReceive(const Packet& packet)
+    void SpawnPlayerDispatcher::OnReceive(const NanamiEngine::Core::Network::Packet& packet)
     {
         size_t readOffset = 0;
-        const auto playerId        = packet.Data().Read<struct PlayerId>(readOffset);
+        const auto playerId        = packet.Data().Read<NanamiEngine::Core::Network::PlayerId>(readOffset);
         const auto avatarTypeInt   = packet.Data().Read<int>(readOffset);
         const auto position        = packet.Data().Read<glm::vec3>(readOffset);
         const auto rotation        = packet.Data().Read<glm::quat>(readOffset);
-        const auto networkObjectIds = packet.Data().Read<std::vector<NetworkObjectId>>(readOffset);
+        const auto networkObjectIds = packet.Data().Read<std::vector<NanamiEngine::Core::Network::NetworkObjectId>>(readOffset);
         const auto status           = packet.Data().Read<std::shared_ptr<GameCore::PlayerAvatar::IPlayerAvatarStatus>>(readOffset);
 
-        if (playerId == PlayerId())
+        if (playerId == NanamiEngine::Core::Network::PlayerId())
             return;
 
         if (IsServer() && !networkObjectIds.empty())
@@ -110,6 +110,6 @@ namespace GameCore::Network
         auto gameObject = playerAvatar->PlayerTransform().GetGameObject();
 
         gameObject->Transform().SetWorldRot(rotation);
-        DefaultDispatch().Spawn().RegisterWithNetworkIds(networkObjectIds, gameObject, Core::Network::OwnerLeavePolicy::Destroy, playerId);
+        DefaultDispatch().Spawn().RegisterWithNetworkIds(networkObjectIds, gameObject, NanamiEngine::Core::Network::OwnerLeavePolicy::Destroy, playerId);
     }
 }

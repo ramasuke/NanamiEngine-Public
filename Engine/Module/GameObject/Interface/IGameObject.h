@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../Core/Object/IObject.h"
-#include "../Mark/GameObjectMark.h"
+#include "Engine/Core/Object/IObject.h"
+#include "Engine/Module/GameObject/Mark/GameObjectMark.h"
 
 namespace NanamiEngine::Module::GameObject
 {

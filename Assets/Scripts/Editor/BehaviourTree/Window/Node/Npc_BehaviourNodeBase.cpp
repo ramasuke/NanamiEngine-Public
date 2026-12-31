@@ -1,7 +1,7 @@
 ﻿#include "Npc_BehaviourNodeBase.h"
 
-#include "ImGuiHelper.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <imgui.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace Editor::Npc::Behaviour
 {

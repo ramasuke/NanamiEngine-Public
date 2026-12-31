@@ -3,12 +3,12 @@
 #include <algorithm>
 #include <cmath>
 
-#include "geometric.hpp"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <glm/geometric.hpp>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <Packages/Cinemachine/Brain/CinemachineCameraBrain.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -17,12 +17,12 @@ namespace GamePlay::Ui
         constexpr float GAME_OVER_CAMERA_DEG_TO_RAD = 3.14159265358979323846f / 180.0f;
     }
 
-    void GameOverDeathCamera::Begin(const std::shared_ptr<GameObject::IGameObject>& target)
+    void GameOverDeathCamera::Begin(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& target)
     {
-        const auto* brain = CineMachine::CinemachineCameraBrain::Instance();
-        const auto camera = RequireComponent<CineMachine::CineMachineVirtualCamera>();
-        const auto follow = Components().Catch<CineMachine::Behaviour::VirtualCameraFollowBehaviour>().lock();
-        const auto lookAt = Components().Catch<CineMachine::Behaviour::VirtualCameraLookAtBehaviour>().lock();
+        const auto* brain = NanamiEngine::CineMachine::CinemachineCameraBrain::Instance();
+        const auto camera = RequireComponent<NanamiEngine::CineMachine::CineMachineVirtualCamera>();
+        const auto follow = Components().Catch<NanamiEngine::CineMachine::Behaviour::VirtualCameraFollowBehaviour>().lock();
+        const auto lookAt = Components().Catch<NanamiEngine::CineMachine::Behaviour::VirtualCameraLookAtBehaviour>().lock();
         if (!brain || !target || !follow || !lookAt)
             return;
 
@@ -73,12 +73,12 @@ namespace GamePlay::Ui
         if (target_.expired())
         {
             isPlaying_ = false;
-            if (const auto camera = Components().Catch<CineMachine::CineMachineVirtualCamera>().lock())
+            if (const auto camera = Components().Catch<NanamiEngine::CineMachine::CineMachineVirtualCamera>().lock())
                 camera->OnDisable();
             return;
         }
 
-        shotTween_.Tick(Time::DeltaTime());
+        shotTween_.Tick(NanamiEngine::Time::DeltaTime());
         ApplyShot(shotTween_.Value());
     }
 
@@ -103,12 +103,12 @@ namespace GamePlay::Ui
 
     void GameOverDeathCamera::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("priority_", priority_);
-        ImGuiHelper::OnDrawInputField("shotSecs_", shotSecs_);
-        ImGuiHelper::OnDrawInputField("orbitDeg_", orbitDeg_);
-        ImGuiHelper::OnDrawInputField("endPitchDeg_", endPitchDeg_);
-        ImGuiHelper::OnDrawInputField("endDistance_", endDistance_);
-        ImGuiHelper::OnDrawInputField("endLookAtOffset_", endLookAtOffset_);
+        LibCore::ImGuiHelper::OnDrawInputField("priority_", priority_);
+        LibCore::ImGuiHelper::OnDrawInputField("shotSecs_", shotSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("orbitDeg_", orbitDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("endPitchDeg_", endPitchDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("endDistance_", endDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("endLookAtOffset_", endLookAtOffset_);
         ImGui::Text("playing: %d  progress: %.2f", isPlaying_ ? 1 : 0, shotTween_.Progress());
     }
 }

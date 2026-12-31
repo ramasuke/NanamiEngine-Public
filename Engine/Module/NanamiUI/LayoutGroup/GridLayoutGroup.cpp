@@ -1,8 +1,8 @@
 ﻿#include "GridLayoutGroup.h"
 #include <algorithm>
-#include "../../GameObject/Transform/Transform.h"
-#include "../../GameObject/Interface/IGameObject.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -60,9 +60,9 @@ namespace NanamiEngine::Module::NanamiUi
             spacing_.x = spacing[0];
             spacing_.y = spacing[1];
         }
-        ImGuiHelper::OnDrawEnumField("constraint_", constraint_, GRID_CONSTRAINTS, ToString);
-        ImGuiHelper::OnDrawInputField("constraintCount_", constraintCount_);
-        ImGuiHelper::OnDrawEnumField("startCorner_", startCorner_, GRID_START_CORNERS, ToString);
+        LibCore::ImGuiHelper::OnDrawEnumField("constraint_", constraint_, GRID_CONSTRAINTS, ToString);
+        LibCore::ImGuiHelper::OnDrawInputField("constraintCount_", constraintCount_);
+        LibCore::ImGuiHelper::OnDrawEnumField("startCorner_", startCorner_, GRID_START_CORNERS, ToString);
     }
 }
 

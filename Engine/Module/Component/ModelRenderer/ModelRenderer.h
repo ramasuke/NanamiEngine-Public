@@ -4,19 +4,20 @@
 #include <string>
 #include <utility>
 #include <vector>
-#include <../../Libs/glm/glm.hpp>
+#include <glm/glm.hpp>
 #define GLM_ENABLE_EXPERIMENTAL
-#include <../../Libs/glm/gtx/quaternion.hpp>
+#include <glm/gtx/quaternion.hpp>
 
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/MV1/MV1File.h"
-#include "../ComponentBase.h"
-#include "../../../Core/Coroutine/Task/Task.h"
-#include "../../LifeCycleCallback/InitRenderable/IInitRenderable.h"
-#include "../../LifeCycleCallback/PreFixedUpdate/IPreFixedUpdate.h"
-#include "../../LifeCycleCallback/UpdatedPhysics/IEndPhysics.h"
-#include "../Shader/IModelMaterialShaderPolicy.h"
-#include "../Shader/ShaderConstantBufferSlot.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/MV1/MV1File.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Core/Coroutine/Task/Task.h"
+#include "Engine/Module/LifeCycleCallback/InitRenderable/IInitRenderable.h"
+#include "Engine/Module/LifeCycleCallback/PreFixedUpdate/IPreFixedUpdate.h"
+#include "Engine/Module/LifeCycleCallback/UpdatedPhysics/IEndPhysics.h"
+#include "Engine/Module/Component/Shader/IModelMaterialShaderPolicy.h"
+#include "Engine/Module/Component/Shader/ShaderConstantBufferSlot.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -28,7 +29,7 @@ namespace NanamiEngine::Module::Component
                                 public LifeCycleCallback::IEndPhysics
     {
     public:
-        int modelDxLibHandle_ = -1;
+        Platform::ModelHandle modelDxLibHandle_ = Platform::ModelHandle::Invalid();
 
         void SetMv1File(const std::shared_ptr<Asset::Mv1File>& mv1File);
         void SetRenderOffset(const glm::vec3& offset) { renderOffset_ = offset; }

@@ -1,12 +1,12 @@
 ﻿#include "GamePlay_AreaSpellEffect.h"
 
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../Core/Game/Magic/IMagicCaster.h"
-#include "../Component/GamePlay_MagicBlast.h"
-#include "../GamePlay_MagicAim.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/Core/Game/Magic/IMagicCaster.h"
+#include "Scripts/GamePlay/Magic/Component/GamePlay_MagicBlast.h"
+#include "Scripts/GamePlay/Magic/GamePlay_MagicAim.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Magic
 {
@@ -33,7 +33,7 @@ namespace GamePlay::Magic
         if (!blastPrefab_)
             return;
 
-        const auto blastObject = Scene::GameObject::Instantiate(*blastPrefab_.get(), target.targetPos, target.rotation).lock();
+        const auto blastObject = NanamiEngine::Scene::GameObject::Instantiate(*blastPrefab_.get(), target.targetPos, target.rotation).lock();
         if (!blastObject)
             return;
 
@@ -43,11 +43,11 @@ namespace GamePlay::Magic
 
     void AreaSpellEffect::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("blastPrefab_", blastPrefab_);
-        ImGuiHelper::OnDrawInputField("power_", power_);
-        ImGuiHelper::OnDrawInputField("delay_secs_", delay_secs_);
-        ImGuiHelper::OnDrawInputField("range_", range_);
-        ImGuiHelper::OnDrawInputField("centerOnCaster_", centerOnCaster_);
+        LibCore::ImGuiHelper::OnDrawInputField("blastPrefab_", blastPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("power_", power_);
+        LibCore::ImGuiHelper::OnDrawInputField("delay_secs_", delay_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("range_", range_);
+        LibCore::ImGuiHelper::OnDrawInputField("centerOnCaster_", centerOnCaster_);
     }
 }
 

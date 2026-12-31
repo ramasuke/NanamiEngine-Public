@@ -4,11 +4,11 @@
 #include <cstdio>
 #include <ranges>
 
-#include "imgui_internal.h"
-#include "../LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../AnimationTree.h"
-#include "../Node/ClipNode/AnimationClipNode.h"
-#include "../../Gui/Graph/Editor/GraphEditorHost.h"
+#include <imgui_internal.h>
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/Module/AnimationTree/AnimationTree.h"
+#include "Engine/Module/AnimationTree/Node/ClipNode/AnimationClipNode.h"
+#include "Engine/Module/Gui/Graph/Editor/GraphEditorHost.h"
 
 namespace NanamiEngine::Module::AnimationTree
 {

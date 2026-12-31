@@ -5,11 +5,11 @@
 #include <string>
 
 #include "HealthCheat.h"
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "../../../Core/Game/StatusParameter/Health/Health.h"
-#include "../../../Core/Game/StatusParameter/Stamina/Stamina.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/StatusParameter/Stamina/Stamina.h"
 
 namespace GamePlay::Debug
 {
@@ -39,8 +39,8 @@ namespace GamePlay::Debug
 
             auto& status = avatar->PlayerStatus();
             Widgets::Header("今の状態");
-            Widgets::Label("体力", std::format("{} / {}", status.Health().Value(), status.MaxHealth().Value()));
-            Widgets::Label("スタミナ", std::format("{:.1f} / {:.1f}", status.Stamina().CurrentValue().Value(), status.MaxStamina().Value()));
+            Widgets::Label("体力", std::format("{} / {}", status.Health().AsPrimitive(), status.MaxHealth().AsPrimitive()));
+            Widgets::Label("スタミナ", std::format("{:.1f} / {:.1f}", status.Stamina().CurrentValue().AsPrimitive(), status.MaxStamina().AsPrimitive()));
             Widgets::Label("状態", ToStateLabel(status));
 
             Widgets::Header("回復");

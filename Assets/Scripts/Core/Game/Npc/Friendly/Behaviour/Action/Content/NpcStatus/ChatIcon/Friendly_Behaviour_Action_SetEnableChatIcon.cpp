@@ -1,8 +1,8 @@
 ﻿#include "Friendly_Behaviour_Action_SetEnableChatIcon.h"
 
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../../../../../../../../../GamePlay/Ui/BillBoardNpcChatIcon/BillBoardNpcChatIcon.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include "Scripts/GamePlay/Ui/BillBoardNpcChatIcon/BillBoardNpcChatIcon.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {
@@ -25,10 +25,10 @@ namespace GameCore::Npc::Friendly::Behaviour
 
     void Action::SetEnableShowChatIcon::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("isShow_", isShow_);
-        ImGuiHelper::OnDrawInputField("chattableIcon_", chattableIcon_);
-        ImGuiHelper::OnDrawInputField("chattingIcon_", chattingIcon_);
-        ImGuiHelper::OnDrawInputField("surpriseIcon_", surpriseIcon_);
+        LibCore::ImGuiHelper::OnDrawInputField("isShow_", isShow_);
+        LibCore::ImGuiHelper::OnDrawInputField("chattableIcon_", chattableIcon_);
+        LibCore::ImGuiHelper::OnDrawInputField("chattingIcon_", chattingIcon_);
+        LibCore::ImGuiHelper::OnDrawInputField("surpriseIcon_", surpriseIcon_);
     }
 }
 

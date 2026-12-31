@@ -1,7 +1,7 @@
 ﻿#include "Enemy_Behaviour_Action_AttachParticle.h"
 
-#include "../../../../../../../../../GamePlay/Spawn/GamePlay_PrefabSpawner.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -18,10 +18,10 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::AttachParticle::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("position_", position_);
-        ImGuiHelper::OnDrawInputField("lifeTime_", lifeTime_);
-        ImGuiHelper::OnDrawInputField("target_", target_);
-        ImGuiHelper::OnDrawInputField("particlePrefab_", particlePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("position_", position_);
+        LibCore::ImGuiHelper::OnDrawInputField("lifeTime_", lifeTime_);
+        LibCore::ImGuiHelper::OnDrawInputField("target_", target_);
+        LibCore::ImGuiHelper::OnDrawInputField("particlePrefab_", particlePrefab_);
     }
 }
 

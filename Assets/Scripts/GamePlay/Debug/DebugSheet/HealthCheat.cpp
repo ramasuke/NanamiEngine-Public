@@ -1,10 +1,10 @@
 ﻿#include "HealthCheat.h"
 
 #if NANAMI_DEBUG_SHEET_ENABLED
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "../../../Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
 
 namespace GamePlay::Debug
 {

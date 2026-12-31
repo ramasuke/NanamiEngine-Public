@@ -274,10 +274,10 @@
     <ClCompile Include="Libs\ImGuizmo\ImSequencer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\cereal\glm\GlmHelper.cpp">
+    <ClCompile Include="Engine\LibCore\cereal\glm\GlmHelper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\FilePathHelper\FilePathHelper.cpp">
+    <ClCompile Include="Engine\LibCore\FilePathHelper\FilePathHelper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Core\Application\Time\Time.cpp">
@@ -880,9 +880,6 @@
     <ClCompile Include="Engine\Module\LifeCycleCallback\UserInterfaceRenderable\IUserInterfaceRenderable.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Module\Namespace\EngineNamespace.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Engine\Module\NanamiUI\TextRenderer\TextRenderer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -895,25 +892,25 @@
     <ClCompile Include="Engine\Module\ScriptableObject\ScriptableObject.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\cereal\PrefabExtractArchive\PrefabExtractArchive.cpp">
+    <ClCompile Include="Engine\LibCore\cereal\PrefabExtractArchive\PrefabExtractArchive.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\ImGui\Helper\ImGuiHelper.cpp">
+    <ClCompile Include="Engine\LibCore\ImGui\Helper\ImGuiHelper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\ImGui\Wrapper\ImGuiWrapper.cpp">
+    <ClCompile Include="Engine\LibCore\ImGui\Wrapper\ImGuiWrapper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\Tween\Ease\Ease.cpp">
+    <ClCompile Include="Engine\LibCore\Tween\Ease\Ease.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\Tween\Ease\Functor\EaseFunctor.cpp">
+    <ClCompile Include="Engine\LibCore\Tween\Ease\Functor\EaseFunctor.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\Tween\Ease\Type\EaseType.cpp">
+    <ClCompile Include="Engine\LibCore\Tween\Ease\Type\EaseType.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\Tween\Vec3Tween\Vec3Tween.cpp">
+    <ClCompile Include="Engine\LibCore\Tween\Vec3Tween\Vec3Tween.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Packages\Cinemachine\VirtualCamera\Behaviour\LockOn\LockOnCameraBehaviour.cpp">
@@ -1132,19 +1129,19 @@
     <ClCompile Include="Engine\Module\Asset\Preload\Engine_Asset_AssetPreloader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\BlackBoard\AnimationParameter.cpp">
+    <ClCompile Include="Engine\LibCore\BlackBoard\AnimationParameter.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\BlackBoard\Group\ParameterGroup.cpp">
+    <ClCompile Include="Engine\LibCore\BlackBoard\Group\ParameterGroup.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\BlackBoard\IAnimationParameter.cpp">
+    <ClCompile Include="Engine\LibCore\BlackBoard\IAnimationParameter.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\LibCore\DxLib\DxMath.cpp">
+    <ClCompile Include="Engine\LibCore\DxLib\DxMath.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Libs\Singleton\LibCore_SingletonBase.cpp">
+    <ClCompile Include="Engine\LibCore\Singleton\LibCore_SingletonBase.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Packages\R4\SensorEnterable\SensorEnterableAsObservable.cpp">
@@ -2677,19 +2674,19 @@
     <ClInclude Include="Libs\glm\vector_relational.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\DxCompileConfig.h">
+    <ClInclude Include="Libs\DxLib\DxCompileConfig.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\DxDataType.h">
+    <ClInclude Include="Libs\DxLib\DxDataType.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\DxDataTypeWin.h">
+    <ClInclude Include="Libs\DxLib\DxDataTypeWin.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\DxFunctionWin.h">
+    <ClInclude Include="Libs\DxLib\DxFunctionWin.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\DxLib.h">
+    <ClInclude Include="Libs\DxLib\DxLib.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Module\GameObject\Transform\Transform.h">
@@ -3193,13 +3190,13 @@
     <ClInclude Include="Libs\ImGuizmo\ImZoomSlider.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\ImGui\ImGuiHelper.h">
+    <ClInclude Include="Libs\ImGui\imgui.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\cereal\glm\GlmHelper.h">
+    <ClInclude Include="Engine\LibCore\cereal\glm\GlmHelper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\FilePathHelper\FilePathHelper.h">
+    <ClInclude Include="Engine\LibCore\FilePathHelper\FilePathHelper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Core\Application\Time\Time.h">
@@ -4619,9 +4616,6 @@
     <ClInclude Include="Engine\Module\LifeCycleCallback\UserInterfaceRenderable\IUserInterfaceRenderable.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Module\Namespace\EngineNamespace.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Engine\Module\NanamiUI\TextRenderer\TextRenderer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -4634,52 +4628,52 @@
     <ClInclude Include="Engine\Module\ScriptableObject\ScriptableObject.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\cereal\PrefabExtractArchive\PrefabExtractArchive.h">
+    <ClInclude Include="Engine\LibCore\cereal\PrefabExtractArchive\PrefabExtractArchive.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\DxLib\BlendMode.h">
+    <ClInclude Include="Engine\LibCore\DxLib\BlendMode.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\DxLib\ShiftJis.h">
+    <ClInclude Include="Engine\LibCore\DxLib\ShiftJis.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\ImGui\Helper\ImGuiHelper.h">
+    <ClInclude Include="Engine\LibCore\ImGui\Helper\ImGuiHelper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\ImGui\Wrapper\ImGuiWrapper.h">
+    <ClInclude Include="Engine\LibCore\ImGui\Wrapper\ImGuiWrapper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\Tween\Ease\Ease.h">
+    <ClInclude Include="Engine\LibCore\Tween\Ease\Ease.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\Tween\Ease\Functor\EaseFunctor.h">
+    <ClInclude Include="Engine\LibCore\Tween\Ease\Functor\EaseFunctor.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\Tween\Ease\Type\EaseType.h">
+    <ClInclude Include="Engine\LibCore\Tween\Ease\Type\EaseType.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\Tween\Player\TweenPlayer.h">
+    <ClInclude Include="Engine\LibCore\Tween\Player\TweenPlayer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\Tween\Vec3Tween\Vec3Tween.h">
+    <ClInclude Include="Engine\LibCore\Tween\Vec3Tween\Vec3Tween.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\Effekseer.h">
+    <ClInclude Include="Libs\DxLib\Effekseer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\Effekseer.Modules.h">
+    <ClInclude Include="Libs\DxLib\Effekseer.Modules.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\Effekseer.SIMD.h">
+    <ClInclude Include="Libs\DxLib\Effekseer.SIMD.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\EffekseerForDXLib.h">
+    <ClInclude Include="Libs\DxLib\EffekseerForDXLib.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\EffekseerRendererDX11.h">
+    <ClInclude Include="Libs\DxLib\EffekseerRendererDX11.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\プロジェクトに追加すべきファイル_VC用\EffekseerRendererDX9.h">
+    <ClInclude Include="Libs\DxLib\EffekseerRendererDX9.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Packages\Cinemachine\VirtualCamera\Behaviour\LockOn\LockOnCameraBehaviour.h">
@@ -5012,19 +5006,19 @@
     <ClInclude Include="Engine\Module\Asset\Preload\Engine_Asset_IPreloadableAsset.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\BlackBoard\AnimationParameter.h">
+    <ClInclude Include="Engine\LibCore\BlackBoard\AnimationParameter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\BlackBoard\Group\ParameterGroup.h">
+    <ClInclude Include="Engine\LibCore\BlackBoard\Group\ParameterGroup.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\BlackBoard\IAnimationParameter.h">
+    <ClInclude Include="Engine\LibCore\BlackBoard\IAnimationParameter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\LibCore\DxLib\DxMath.h">
+    <ClInclude Include="Engine\LibCore\DxLib\DxMath.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Libs\Singleton\LibCore_SingletonBase.h">
+    <ClInclude Include="Engine\LibCore\Singleton\LibCore_SingletonBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Packages\R4\SensorEnterable\SensorEnterableAsObservable.h">

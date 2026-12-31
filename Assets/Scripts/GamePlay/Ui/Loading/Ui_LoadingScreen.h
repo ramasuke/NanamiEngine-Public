@@ -5,31 +5,31 @@
 #include <string>
 #include <vector>
 
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/LifeCycleCallback/Start/IStartable.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
-#include "../../../../Data/LoadingRoute/Data_LoadingRouteData.h"
-#include "../../../Core/Game/Scene/Main/Loading/Main_SceneLoadStep.h"
-#include "../../../Core/Game/Scene/Main/Transition/Main_SceneTransitionOptions.h"
-#include "../../../Core/Game/Scene/Main/Type/MainSceneType.h"
-#include "Hint/Ui_LoadingHintCard.h"
-#include "Map/Ui_LoadingRouteMap.h"
-#include "../../Sound/UiSoundBank.h"
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/LifeCycleCallback/Start/IStartable.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include "Data/LoadingRoute/Data_LoadingRouteData.h"
+#include "Scripts/Core/Game/Scene/Main/Loading/Main_SceneLoadStep.h"
+#include "Scripts/Core/Game/Scene/Main/Transition/Main_SceneTransitionOptions.h"
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
+#include "Scripts/GamePlay/Ui/Loading/Hint/Ui_LoadingHintCard.h"
+#include "Scripts/GamePlay/Ui/Loading/Map/Ui_LoadingRouteMap.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: シーン遷移中に出す全画面ロード画面
-    class LoadingScreenUi final : public Component::ComponentBase,
-                                  public LifeCycleCallback::IStartable,
-                                  public LifeCycleCallback::IUpdatable
+    class LoadingScreenUi final : public NanamiEngine::Module::Component::ComponentBase,
+                                  public NanamiEngine::Module::LifeCycleCallback::IStartable,
+                                  public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         // NOTE: 表示を始める。既に出ているときは幕を下ろさずに航路だけ差し替える
@@ -65,7 +65,7 @@ namespace GamePlay::Ui
 
         void OnStart() override;
         void OnUpdate() override;
-        [[nodiscard]] std::shared_ptr<Asset::LoadingRouteData> FindRoute(
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::LoadingRouteData> FindRoute(
             std::optional<GameCore::Scene::Main::SceneType> from,
             GameCore::Scene::Main::SceneType to) const;
         void UpdateCoverFade(float deltaSecs);
@@ -80,13 +80,13 @@ namespace GamePlay::Ui
         [[nodiscard]] float CalcRawProgress() const;
         [[nodiscard]] bool CanHide() const;
 
-        [[serialize(1)]] FIELD(GameObject::IGameObject) visualRoot_;
-        [[serialize(1)]] FIELD(NanamiUi::BlendImageRenderer) cover_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) visualRoot_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) cover_;
         [[serialize(1)]] FIELD(LoadingRouteMap) routeMap_;
         // NOTE: 遷移ごとの航路。出発地まで一致するものを、どこからでも使えるものより優先する
-        [[serialize(1)]] std::vector<FIELD(Asset::LoadingRouteData)> routes_;
-        [[serialize(1)]] FIELD(NanamiUi::TextRenderer) statusText_;
-        [[serialize(1)]] FIELD(NanamiUi::TextRenderer) percentText_;
+        [[serialize(1)]] std::vector<FIELD(NanamiEngine::Module::Asset::LoadingRouteData)> routes_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) statusText_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) percentText_;
         [[serialize(1)]] FIELD(LoadingHintCard) hintCard_;
         [[serialize(1)]] float fadeInSecs_ = 0.25f;
         [[serialize(1)]] float fadeOutSecs_ = 0.30f;
@@ -94,9 +94,9 @@ namespace GamePlay::Ui
         [[serialize(1)]] float progressFollowRate_ = 6.0f;
         [[serialize(1)]] float finishSecs_ = 0.35f;
         // NOTE: ロード画面が出ている間ループさせる
-        [[serialize(2)]] FIELD(Asset::SoundFile) bgm_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SoundFile) bgm_;
         [[serialize(2)]] int bgmVolume_ = 200;
-        [[serialize(3)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
 
         Phase phase_ = Phase::Hidden;
         GameCore::Scene::Main::SceneLoadStep step_ = GameCore::Scene::Main::SceneLoadStep::Idle;
@@ -121,7 +121,7 @@ namespace GamePlay::Ui
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(visualRoot_));
             archive(CEREAL_NVP(cover_));
             archive(CEREAL_NVP(routeMap_));
@@ -142,7 +142,7 @@ namespace GamePlay::Ui
         template<class Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             // NOTE: version 0 はステージカードの画面。部品の組み方がまるごと違うので読まない
             if (version < 1)
                 return;

@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Component/ComponentBase.h"
-#include "../../Component/BlendImageRenderer/BlendImageRenderer.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -41,4 +41,4 @@ namespace NanamiEngine::Module::NanamiUi
     };
 }
 
-CEREAL_CLASS_VERSION(NanamiUi::BlendAnimationRenderer, 0);
+CEREAL_CLASS_VERSION(NanamiEngine::Module::NanamiUi::BlendAnimationRenderer, 0);

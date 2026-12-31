@@ -1,12 +1,12 @@
 ﻿#include "Data_NpcChat.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
-Asset::NpcChat::NpcChat(const std::string& contentPath)
+NanamiEngine::Module::Asset::NpcChat::NpcChat(const std::string& contentPath)
     : ScriptableObject(contentPath)
 {
 }
 
-void Asset::NpcChat::OnDrawGui()
+void NanamiEngine::Module::Asset::NpcChat::OnDrawGui()
 {
     ImGui::SeparatorText("NpcChat");
     int count = static_cast<int>(npcChatTexts_.size());

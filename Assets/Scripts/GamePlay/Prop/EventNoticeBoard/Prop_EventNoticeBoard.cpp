@@ -1,16 +1,16 @@
 ﻿#include "Prop_EventNoticeBoard.h"
 
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../../Core/Game/Condition/Condition_Clock.h"
-#include "../../Ui/EventBoard/Model/QuestBoardModel.h"
-#include "../../Ui/EventBoard/Model/QuestReadLog.h"
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
-#include "../../../Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "../../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "../../../Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include "Scripts/Core/Game/Condition/Condition_Clock.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Model/QuestBoardModel.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Model/QuestReadLog.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
 
 namespace GamePlay::Prop
 {
@@ -49,10 +49,10 @@ namespace GamePlay::Prop
     void EventNoticeBoard::OnInteract()
     {
         if (const auto prefab = eventBoardUiPrefab_.get())
-            Scene::GameObject::Instantiate(prefab, glm::vec3(0.0f, 0.0f, 0.0f));
+            NanamiEngine::Scene::GameObject::Instantiate(prefab, glm::vec3(0.0f, 0.0f, 0.0f));
     }
 
-    const GameObject::Transform& EventNoticeBoard::InteractableTransform() const
+    const NanamiEngine::Module::GameObject::Transform& EventNoticeBoard::InteractableTransform() const
     {
         return Transform();
     }
@@ -90,9 +90,9 @@ namespace GamePlay::Prop
 
     void EventNoticeBoard::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("eventBoardUiPrefab_", eventBoardUiPrefab_);
-        ImGuiHelper::OnDrawInputField("chatIcon_", chatIcon_);
-        ImGuiHelper::OnDrawInputField("board_", board_);
+        LibCore::ImGuiHelper::OnDrawInputField("eventBoardUiPrefab_", eventBoardUiPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("chatIcon_", chatIcon_);
+        LibCore::ImGuiHelper::OnDrawInputField("board_", board_);
     }
 }
 

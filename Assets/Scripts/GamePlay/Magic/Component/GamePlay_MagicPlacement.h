@@ -1,14 +1,14 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
 
 namespace GamePlay::Magic
 {
     // NOTE: 壁や罠を置く魔法のプレハブに付ける。寿命が来たら消える
-    class MagicPlacement final : public Component::ComponentBase,
-                                 public LifeCycleCallback::IUpdatable
+    class MagicPlacement final : public NanamiEngine::Module::Component::ComponentBase,
+                                 public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         // NOTE: 生成直後に呼ぶ
@@ -17,7 +17,7 @@ namespace GamePlay::Magic
     private:
         void OnUpdate() override;
 
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) vanishPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) vanishPrefab_;
         [[serialize(0)]] float vanishEffectLifeTime_secs_ = 2.0f;
 
         float remainingLifeTime_secs_ = 0.0f;

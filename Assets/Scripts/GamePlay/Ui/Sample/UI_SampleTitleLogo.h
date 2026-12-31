@@ -1,10 +1,10 @@
 ﻿#pragma once
-#include "Engine/Module/Component/ComponentBase.h"
+#include <Engine/Module/Component/ComponentBase.h>
 
 namespace GamePlay::Ui
 {
-    class SampleTitleLogo final : public Component::ComponentBase,
-                                  public LifeCycleCallback::IUpdatable
+    class SampleTitleLogo final : public NanamiEngine::Module::Component::ComponentBase,
+                                  public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
         void OnUpdate() override;
 

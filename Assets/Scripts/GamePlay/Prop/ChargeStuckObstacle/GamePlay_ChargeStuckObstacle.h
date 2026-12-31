@@ -1,17 +1,17 @@
 ﻿#pragma once
 #include <memory>
 
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
 
 namespace GamePlay::Prop
 {
     // NOTE: 突進してきた敵の頭が刺さる障害物の目印
-    class ChargeStuckObstacle final : public Component::ComponentBase
+    class ChargeStuckObstacle final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         // NOTE: コライダーは子に付いているので、当たった GameObject から親をさかのぼって探す
-        [[nodiscard]] static std::shared_ptr<ChargeStuckObstacle> FindFrom(GameObject::IGameObject& hitObject);
+        [[nodiscard]] static std::shared_ptr<ChargeStuckObstacle> FindFrom(NanamiEngine::Module::GameObject::IGameObject& hitObject);
 
 #pragma region Serialization Function
         template<class Archive>

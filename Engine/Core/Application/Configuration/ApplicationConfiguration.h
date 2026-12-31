@@ -3,7 +3,7 @@
 #include <string>
 
 #include "ApplicationMode.h"
-#include "../Display/WindowDisplayMode.h"
+#include "Engine/Core/Application/Display/WindowDisplayMode.h"
 
 namespace NanamiEngine::Core::Application::Configuration
 {

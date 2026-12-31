@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "Jolt/Jolt.h"
-#include "Jolt/Physics/Collision/ObjectLayer.h"
-#include "../../../Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include <Jolt/Jolt.h>
+#include <Jolt/Physics/Collision/ObjectLayer.h>
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
 
 class NANAMI_API SimpleObjectLayerPairFilter final : public JPH::ObjectLayerPairFilter
 {

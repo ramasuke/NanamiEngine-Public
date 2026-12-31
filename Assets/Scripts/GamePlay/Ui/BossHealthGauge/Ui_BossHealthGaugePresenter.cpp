@@ -1,9 +1,9 @@
 ﻿#include "Ui_BossHealthGaugePresenter.h"
 
 #include "Ui_BossHealthGauge.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "../../../Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include "Scripts/Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -59,7 +59,7 @@ namespace GamePlay::Ui
 
     void BossHealthGaugePresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

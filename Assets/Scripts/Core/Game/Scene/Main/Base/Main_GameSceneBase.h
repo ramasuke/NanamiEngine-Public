@@ -5,20 +5,20 @@
 #include <utility>
 #include <vector>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../../../GamePlay/PlayerAvatar/PlayerAvatarBase.h"
-#include "../../../../../GamePlay/Ui/Loading/Ui_LoadingScreen.h"
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Core/Coroutine/Awaitable/LoadScene/Coroutine_LoadSceneAsync.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h"
-#include "Packages/R4/R4.h"
-#include "../../../PlayerAvatar/RequireType/RequireType.h"
-#include "../../Sub/Group/Sub_IGameSceneGroup.h"
-#include "../Context/Main_SceneContextBase.h"
-#include "../Loading/Main_SceneLoadStep.h"
-#include "../Main_IGameScene.h"
-#include "Context/Main_GameSceneBaseContext.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/GamePlay/PlayerAvatar/PlayerAvatarBase.h"
+#include "Scripts/GamePlay/Ui/Loading/Ui_LoadingScreen.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Core/Coroutine/Awaitable/LoadScene/Coroutine_LoadSceneAsync.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h>
+#include <Packages/R4/R4.h>
+#include "Scripts/Core/Game/PlayerAvatar/RequireType/RequireType.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_IGameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Main/Context/Main_SceneContextBase.h"
+#include "Scripts/Core/Game/Scene/Main/Loading/Main_SceneLoadStep.h"
+#include "Scripts/Core/Game/Scene/Main/Main_IGameScene.h"
+#include "Scripts/Core/Game/Scene/Main/Base/Context/Main_GameSceneBaseContext.h"
 
 namespace GameCore::Scene::Main
 {
@@ -139,7 +139,7 @@ namespace GameCore::Scene::Main
     void GameMainSceneBase<ContextT>::Unload()
     {
         if (const auto scene = mainScene_.lock())
-            Core::Application::ApplicationBase::GameWindow()->RemoveContent(scene);
+            NanamiEngine::Core::Application::ApplicationBase::GameWindow()->RemoveContent(scene);
         mainScene_.reset();
 
         baseContext_.ClearSubScenes();
@@ -206,8 +206,8 @@ namespace GameCore::Scene::Main
         const NanamiEngine::R4::CancellationToken token, 
         const SceneType fallback)
     {
-        const double startedSecs = Time::RealtimeSinceStartup();
-        co_await Coroutine::WaitUntil([startedSecs] { return Time::RealtimeSinceStartup() - startedSecs >= 2.0; });
+        const double startedSecs = NanamiEngine::Time::RealtimeSinceStartup();
+        co_await Coroutine::WaitUntil([startedSecs] { return NanamiEngine::Time::RealtimeSinceStartup() - startedSecs >= 2.0; });
         if (token.IsCancellationRequested())
             co_return;
 

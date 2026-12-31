@@ -1,13 +1,13 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
-#include "../JoltPhysics/Jolt/Jolt.h"
-#include <../JoltPhysics/Jolt/Physics/Body/AllowedDOFs.h>
-#include <../JoltPhysics/Jolt/Physics/PhysicsSystem.h>
-#include <../JoltPhysics/Jolt/Core/JobSystemThreadPool.h>
+#include <Jolt/Jolt.h>
+#include <Jolt/Physics/Body/AllowedDOFs.h>
+#include <Jolt/Physics/PhysicsSystem.h>
+#include <Jolt/Core/JobSystemThreadPool.h>
 
-#include "../../Module/Physics/ContactListener/Engine_Physics_ContactListener.h"
-#include "../../Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include "Engine/Module/Physics/ContactListener/Engine_Physics_ContactListener.h"
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
 
 namespace NanamiEngine::Module::Physics
 {

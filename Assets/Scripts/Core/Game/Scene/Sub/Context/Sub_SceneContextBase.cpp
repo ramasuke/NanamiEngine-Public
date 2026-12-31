@@ -1,5 +1,5 @@
 ﻿#include "Sub_SceneContextBase.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Scene::Sub
 {
@@ -10,7 +10,7 @@ namespace GameCore::Scene::Sub
 
     void SceneContextBase::BasedOnDrawgui()
     {
-        ImGuiHelper::OnDrawInputField("sceneFile_", sceneFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("sceneFile_", sceneFile_);
     }
 }
 

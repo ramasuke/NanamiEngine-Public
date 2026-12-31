@@ -1,12 +1,12 @@
 ﻿#include "EnemySpawnPoint.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy
 {
     void EnemySpawnPoint::OnDrawGui()
     {
-        ImGuiHelper::OnDrawEnumField("kind_", kind_, ENEMY_KINDS, ToString);
-        ImGuiHelper::OnDrawInputField("prefab_", prefab_);
+        LibCore::ImGuiHelper::OnDrawEnumField("kind_", kind_, ENEMY_KINDS, ToString);
+        LibCore::ImGuiHelper::OnDrawInputField("prefab_", prefab_);
     }
 }
 

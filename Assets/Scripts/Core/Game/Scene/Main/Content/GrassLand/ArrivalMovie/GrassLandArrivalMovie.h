@@ -2,10 +2,10 @@
 #include <memory>
 #include <optional>
 
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Libs/glm/vec3.hpp"
-#include "Packages/ControlLock/ControlLock.h"
-#include "../../../../../Story/Story_StoryFlag.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <glm/vec3.hpp>
+#include <Packages/ControlLock/ControlLock.h>
+#include "Scripts/Core/Game/Story/Story_StoryFlag.h"
 
 namespace GameCore
 {

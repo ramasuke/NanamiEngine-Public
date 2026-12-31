@@ -5,17 +5,17 @@
 #include <cstdio>
 #include <string>
 
-#include "trigonometric.hpp"
+#include <glm/trigonometric.hpp>
 #include "Ui_SpellSlot.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../Core/Game/Magic/IMagicSpell.h"
-#include "../../../Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
-#include "../../PlayerAvatar/MagicCaster/MagicCasterAvatar.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/ComponentGroup/ComponentGroup.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/Core/Game/Magic/IMagicSpell.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
+#include "Scripts/GamePlay/PlayerAvatar/MagicCaster/MagicCasterAvatar.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -75,14 +75,14 @@ namespace GamePlay::Ui
         const auto slotsObject = slotsRoot_.get();
         for (int i = 0; i < SPELL_LOADOUT_SLOT_COUNT; ++i)
         {
-            const auto slotObject = Scene::GameObject::Instantiate(*slotPrefab_.get(), slotsObject).lock();
+            const auto slotObject = NanamiEngine::Scene::GameObject::Instantiate(*slotPrefab_.get(), slotsObject).lock();
             slotViews_[static_cast<size_t>(i)] = slotObject ? slotObject->Components().Catch<SpellSlot>() : std::weak_ptr<SpellSlot>{};
         }
     }
 
     glm::vec3 SpellPalette::FrontAnchorPos(const int direction) const
     {
-        const FIELD(GameObject::IGameObject)* anchors[] = { &anchorTop_, &anchorRight_, &anchorBottom_, &anchorLeft_ };
+        const FIELD(NanamiEngine::Module::GameObject::IGameObject)* anchors[] = { &anchorTop_, &anchorRight_, &anchorBottom_, &anchorLeft_ };
         const auto anchor = anchors[direction]->get();
         return anchor ? anchor->Transform().GetLocalPos() : glm::vec3(0.0f);
     }
@@ -90,7 +90,7 @@ namespace GamePlay::Ui
     glm::vec3 SpellPalette::BackAnchorPos(const int direction) const
     {
         // NOTE: 奥のページは時計回りに 45° ずらした斜めに置く。入れ替えると陣が回ったように見える
-        const FIELD(GameObject::IGameObject)* anchors[] = { &anchorTopRight_, &anchorBottomRight_, &anchorBottomLeft_, &anchorTopLeft_ };
+        const FIELD(NanamiEngine::Module::GameObject::IGameObject)* anchors[] = { &anchorTopRight_, &anchorBottomRight_, &anchorBottomLeft_, &anchorTopLeft_ };
         const auto anchor = anchors[direction]->get();
         return anchor ? anchor->Transform().GetLocalPos() : glm::vec3(0.0f);
     }
@@ -110,7 +110,7 @@ namespace GamePlay::Ui
 
             const auto spell = resources->LoadoutSpell(i);
             view->SetSpell(spell ? spell->IconSprite() : nullptr,
-                           spell ? std::to_string(static_cast<int>(spell->ManaCost())) : std::string());
+                           spell ? std::to_string(static_cast<int>(spell->ManaCost().AsPrimitive())) : std::string());
             view->SetManaLack(false);
             shownManaLack_[static_cast<size_t>(i)] = false;
         }
@@ -119,8 +119,8 @@ namespace GamePlay::Ui
     void SpellPalette::ApplyDeviceGlyphs()
     {
         const bool isPad = device_ == PlayerAvatarInputDevice::Gamepad;
-        const FIELD(Asset::SpriteFile)* padGlyphs[] = { &padGlyphTop_, &padGlyphRight_, &padGlyphBottom_, &padGlyphLeft_ };
-        const FIELD(Asset::SpriteFile)* keyGlyphs[] = { &keyGlyphTop_, &keyGlyphRight_, &keyGlyphBottom_, &keyGlyphLeft_ };
+        const FIELD(NanamiEngine::Module::Asset::SpriteFile)* padGlyphs[] = { &padGlyphTop_, &padGlyphRight_, &padGlyphBottom_, &padGlyphLeft_ };
+        const FIELD(NanamiEngine::Module::Asset::SpriteFile)* keyGlyphs[] = { &keyGlyphTop_, &keyGlyphRight_, &keyGlyphBottom_, &keyGlyphLeft_ };
 
         for (int i = 0; i < SPELL_LOADOUT_SLOT_COUNT; ++i)
         {
@@ -145,7 +145,7 @@ namespace GamePlay::Ui
             return;
 
         const auto& status = avatar->PlayerStatus();
-        const float mana = status.Mana().CurrentValue().Value();
+        const float mana = status.Mana().CurrentValue().AsPrimitive();
         const float pageBlend = pageSwap_.Value();
 
         for (int i = 0; i < SPELL_LOADOUT_SLOT_COUNT; ++i)
@@ -165,7 +165,7 @@ namespace GamePlay::Ui
             }
 
             const auto spell = resources->LoadoutSpell(i);
-            const bool isLacking = spell && mana < spell->ManaCost();
+            const bool isLacking = spell && mana < spell->ManaCost().AsPrimitive();
             if (isLacking != shownManaLack_[static_cast<size_t>(i)])
             {
                 shownManaLack_[static_cast<size_t>(i)] = isLacking;
@@ -196,7 +196,7 @@ namespace GamePlay::Ui
     {
         const auto avatar = avatar_.lock();
         const auto resources = avatar ? avatar->Resources().lock() : nullptr;
-        const FIELD(NanamiUi::TextRenderer)* names[] = { &nameTop_, &nameRight_, &nameBottom_, &nameLeft_ };
+        const FIELD(NanamiEngine::Module::NanamiUi::TextRenderer)* names[] = { &nameTop_, &nameRight_, &nameBottom_, &nameLeft_ };
         const int nameAlpha = SpellPaletteToBlendRate(groupAlpha * openFade_.Value());
 
         for (int direction = 0; direction < SPELL_SLOTS_PER_PAGE; ++direction)
@@ -218,8 +218,8 @@ namespace GamePlay::Ui
             return;
 
         const auto& status = avatar->PlayerStatus();
-        const float mana = status.Mana().CurrentValue().Value();
-        const float maxMana = status.MaxMana().Value();
+        const float mana = status.Mana().CurrentValue().AsPrimitive();
+        const float maxMana = status.MaxMana().AsPrimitive();
         const float rate = maxMana > 0.0f ? std::clamp(mana / maxMana, 0.0f, 1.0f) : 0.0f;
         const int alpha = SpellPaletteToBlendRate(groupAlpha);
 
@@ -262,7 +262,7 @@ namespace GamePlay::Ui
 
     void SpellPalette::OnUpdate()
     {
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         const auto avatar = avatar_.lock();
         if (!avatar)
         {
@@ -335,55 +335,55 @@ namespace GamePlay::Ui
 
     void SpellPalette::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("slotsRoot_", slotsRoot_);
-        ImGuiHelper::OnDrawInputField("slotPrefab_", slotPrefab_);
-        ImGuiHelper::OnDrawInputField("anchorTop_", anchorTop_);
-        ImGuiHelper::OnDrawInputField("anchorRight_", anchorRight_);
-        ImGuiHelper::OnDrawInputField("anchorBottom_", anchorBottom_);
-        ImGuiHelper::OnDrawInputField("anchorLeft_", anchorLeft_);
-        ImGuiHelper::OnDrawInputField("anchorTopRight_", anchorTopRight_);
-        ImGuiHelper::OnDrawInputField("anchorBottomRight_", anchorBottomRight_);
-        ImGuiHelper::OnDrawInputField("anchorBottomLeft_", anchorBottomLeft_);
-        ImGuiHelper::OnDrawInputField("anchorTopLeft_", anchorTopLeft_);
-        ImGuiHelper::OnDrawInputField("nameTop_", nameTop_);
-        ImGuiHelper::OnDrawInputField("nameRight_", nameRight_);
-        ImGuiHelper::OnDrawInputField("nameBottom_", nameBottom_);
-        ImGuiHelper::OnDrawInputField("nameLeft_", nameLeft_);
-        ImGuiHelper::OnDrawInputField("halo_", halo_);
-        ImGuiHelper::OnDrawInputField("circle_", circle_);
-        ImGuiHelper::OnDrawInputField("manaTrack_", manaTrack_);
-        ImGuiHelper::OnDrawInputField("manaFill_", manaFill_);
-        ImGuiHelper::OnDrawInputField("manaTip_", manaTip_);
-        ImGuiHelper::OnDrawInputField("manaLabel_", manaLabel_);
-        ImGuiHelper::OnDrawInputField("manaValue_", manaValue_);
-        ImGuiHelper::OnDrawInputField("paletteGlyph_", paletteGlyph_);
-        ImGuiHelper::OnDrawInputField("pageGlyph_", pageGlyph_);
-        ImGuiHelper::OnDrawInputField("pageText_", pageText_);
-        ImGuiHelper::OnDrawInputField("padGlyphTop_", padGlyphTop_);
-        ImGuiHelper::OnDrawInputField("padGlyphRight_", padGlyphRight_);
-        ImGuiHelper::OnDrawInputField("padGlyphBottom_", padGlyphBottom_);
-        ImGuiHelper::OnDrawInputField("padGlyphLeft_", padGlyphLeft_);
-        ImGuiHelper::OnDrawInputField("keyGlyphTop_", keyGlyphTop_);
-        ImGuiHelper::OnDrawInputField("keyGlyphRight_", keyGlyphRight_);
-        ImGuiHelper::OnDrawInputField("keyGlyphBottom_", keyGlyphBottom_);
-        ImGuiHelper::OnDrawInputField("keyGlyphLeft_", keyGlyphLeft_);
-        ImGuiHelper::OnDrawInputField("padPaletteSprite_", padPaletteSprite_);
-        ImGuiHelper::OnDrawInputField("keyPaletteSprite_", keyPaletteSprite_);
-        ImGuiHelper::OnDrawInputField("padPageSprite_", padPageSprite_);
-        ImGuiHelper::OnDrawInputField("keyPageSprite_", keyPageSprite_);
-        ImGuiHelper::OnDrawInputField("manaArcRadius_", manaArcRadius_);
-        ImGuiHelper::OnDrawInputField("manaArcStartDeg_", manaArcStartDeg_);
-        ImGuiHelper::OnDrawInputField("manaArcSpanDeg_", manaArcSpanDeg_);
-        ImGuiHelper::OnDrawInputField("idleAlphaRate_", idleAlphaRate_);
-        ImGuiHelper::OnDrawInputField("backScale_", backScale_);
-        ImGuiHelper::OnDrawInputField("backAlphaRate_", backAlphaRate_);
-        ImGuiHelper::OnDrawInputField("manaLackIconRate_", manaLackIconRate_);
-        ImGuiHelper::OnDrawInputField("fadeDuration_secs_", fadeDuration_secs_);
-        ImGuiHelper::OnDrawInputField("pageSwapDuration_secs_", pageSwapDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("slotsRoot_", slotsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("slotPrefab_", slotPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("anchorTop_", anchorTop_);
+        LibCore::ImGuiHelper::OnDrawInputField("anchorRight_", anchorRight_);
+        LibCore::ImGuiHelper::OnDrawInputField("anchorBottom_", anchorBottom_);
+        LibCore::ImGuiHelper::OnDrawInputField("anchorLeft_", anchorLeft_);
+        LibCore::ImGuiHelper::OnDrawInputField("anchorTopRight_", anchorTopRight_);
+        LibCore::ImGuiHelper::OnDrawInputField("anchorBottomRight_", anchorBottomRight_);
+        LibCore::ImGuiHelper::OnDrawInputField("anchorBottomLeft_", anchorBottomLeft_);
+        LibCore::ImGuiHelper::OnDrawInputField("anchorTopLeft_", anchorTopLeft_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameTop_", nameTop_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameRight_", nameRight_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameBottom_", nameBottom_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameLeft_", nameLeft_);
+        LibCore::ImGuiHelper::OnDrawInputField("halo_", halo_);
+        LibCore::ImGuiHelper::OnDrawInputField("circle_", circle_);
+        LibCore::ImGuiHelper::OnDrawInputField("manaTrack_", manaTrack_);
+        LibCore::ImGuiHelper::OnDrawInputField("manaFill_", manaFill_);
+        LibCore::ImGuiHelper::OnDrawInputField("manaTip_", manaTip_);
+        LibCore::ImGuiHelper::OnDrawInputField("manaLabel_", manaLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("manaValue_", manaValue_);
+        LibCore::ImGuiHelper::OnDrawInputField("paletteGlyph_", paletteGlyph_);
+        LibCore::ImGuiHelper::OnDrawInputField("pageGlyph_", pageGlyph_);
+        LibCore::ImGuiHelper::OnDrawInputField("pageText_", pageText_);
+        LibCore::ImGuiHelper::OnDrawInputField("padGlyphTop_", padGlyphTop_);
+        LibCore::ImGuiHelper::OnDrawInputField("padGlyphRight_", padGlyphRight_);
+        LibCore::ImGuiHelper::OnDrawInputField("padGlyphBottom_", padGlyphBottom_);
+        LibCore::ImGuiHelper::OnDrawInputField("padGlyphLeft_", padGlyphLeft_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyGlyphTop_", keyGlyphTop_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyGlyphRight_", keyGlyphRight_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyGlyphBottom_", keyGlyphBottom_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyGlyphLeft_", keyGlyphLeft_);
+        LibCore::ImGuiHelper::OnDrawInputField("padPaletteSprite_", padPaletteSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyPaletteSprite_", keyPaletteSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padPageSprite_", padPageSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyPageSprite_", keyPageSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("manaArcRadius_", manaArcRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("manaArcStartDeg_", manaArcStartDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("manaArcSpanDeg_", manaArcSpanDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("idleAlphaRate_", idleAlphaRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("backScale_", backScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("backAlphaRate_", backAlphaRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("manaLackIconRate_", manaLackIconRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("fadeDuration_secs_", fadeDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("pageSwapDuration_secs_", pageSwapDuration_secs_);
         manaValueColor_.OnDrawGui();
         if (ImGui::Button("Refresh Spells"))
             isSpellsDirty_ = true;
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

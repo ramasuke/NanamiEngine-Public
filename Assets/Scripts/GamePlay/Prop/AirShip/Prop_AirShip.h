@@ -1,15 +1,15 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ParticleRenderer/ParticleSystem.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ParticleRenderer/ParticleSystem.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
 
 namespace GamePlay::Prop
 {
-    class AirShip final : public Component::ComponentBase,
-                          public LifeCycleCallback::IAwakable,
-                          public LifeCycleCallback::IUpdatable
+    class AirShip final : public NanamiEngine::Module::Component::ComponentBase,
+                          public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                          public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void OnShootDown();
@@ -19,8 +19,8 @@ namespace GamePlay::Prop
         void OnUpdate() override;
 
         glm::vec3 originPos_{};
-        [[serialize(1)]] FIELD(Component::ParticleSystem) shootDownParticle_;
-        [[serialize(2)]] FIELD(GameObject::IGameObject) evacuatePoint_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Component::ParticleSystem) shootDownParticle_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) evacuatePoint_;
         [[serialize(2)]] glm::vec3 deckHalfExtents_ = {60.0f, 60.0f, 22.0f};
 
 #pragma region Serialization Function

@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include <../JoltPhysics/Jolt/Jolt.h>
+#include <Jolt/Jolt.h>
 
-#include "../JoltPhysics/Jolt/Physics/Body/BodyID.h"
+#include <Jolt/Physics/Body/BodyID.h>
 
 namespace NanamiEngine::Module::Physics
 {

@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "SwordManAvatarInput.h"
 #include "SwordManAvatarStateAction.h"
-#include "../SwordManAvatarStateType.h"
-#include "../../../State/Transition/PlayerAvatarStateTransition.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/SwordManAvatarStateType.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/Transition/PlayerAvatarStateTransition.h"
 
 namespace GameCore::PlayerAvatar::SwordMan
 {

@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../Engine_Physics_ColliderBase.h"
-#include "../../../../Component/ComponentBase.h"
-#include "../JoltPhysics/Jolt/Jolt.h"
+#include "Engine/Module/Physics/Component/Collider/Engine_Physics_ColliderBase.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include <Jolt/Jolt.h>
 
 namespace NanamiEngine::Module::Component
 {

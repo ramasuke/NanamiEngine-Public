@@ -2,9 +2,9 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
 
-#include "../Interface/IPopupWindow.h"
-#include "../Factory/PopupWindowFactory.h"
-#include "../../../../../Module/AnimationTree/AnimationTree.h"
+#include "Engine/Core/Application/Window/Popup/Interface/IPopupWindow.h"
+#include "Engine/Core/Application/Window/Popup/Factory/PopupWindowFactory.h"
+#include "Engine/Module/AnimationTree/AnimationTree.h"
 
 namespace NanamiEngine::Core::PopupWindow
 {
@@ -15,13 +15,13 @@ namespace NanamiEngine::Core::PopupWindow
         RunningAnimationTreeWindow();
         ::Guid& Guid() override { return guid_; }
         PopupWindowState OnDraw(PopupWindowDrawGuiContext context) override;
-        void TryAddTarget(const std::weak_ptr<AnimationTree::AnimationTree>& tree);
+        void TryAddTarget(const std::weak_ptr<Module::AnimationTree::AnimationTree>& tree);
 
     private:
         static int counter_;
         int id_;
         ::Guid guid_;
-        std::weak_ptr<AnimationTree::AnimationTree> targetTree_;
+        std::weak_ptr<Module::AnimationTree::AnimationTree> targetTree_;
         bool isLockedContent_ = false;
     };
 

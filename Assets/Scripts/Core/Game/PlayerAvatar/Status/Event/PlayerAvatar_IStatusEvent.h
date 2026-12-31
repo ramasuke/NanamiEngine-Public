@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "Packages/R4/R4.h"
+#include <Packages/R4/R4.h>
 
 namespace GameCore::StatusParameter
 {

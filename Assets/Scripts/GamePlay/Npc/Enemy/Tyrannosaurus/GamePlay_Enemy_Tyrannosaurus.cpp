@@ -2,14 +2,14 @@
 
 #include <utility>
 
-#include "Engine/Module/Component/BoneSync/BoneSync.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h"
-#include "../../../Sound/SoundPlayer.h"
-#include "../../../../Core/Game/Npc/Enemy/Behaviour/Enemy_BehaviourTree.h"
-#include "../../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include <Engine/Module/Component/BoneSync/BoneSync.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h>
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Enemy_BehaviourTree.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
 
 namespace GamePlay::Npc::Enemy
 {
@@ -24,7 +24,7 @@ namespace GamePlay::Npc::Enemy
         // NOTE: BT は全ピアで回るが、位置は権威側から同期されるので脱出も権威側だけで行う
         if (GetNetworkObjectId() != NanamiEngine::Core::Network::NetworkObjectId::Invalid() && !HasStateAuthority())
             return;
-        if (Status().Health().Value() <= 0)
+        if (Status().Health().AsPrimitive() <= 0)
             return;
 
         const auto self      = Entity().lock();
@@ -38,7 +38,7 @@ namespace GamePlay::Npc::Enemy
 
     void Tyrannosaurus::TryEmitFootQuake()
     {
-        if (Status().Health().Value() <= 0)
+        if (Status().Health().AsPrimitive() <= 0)
             return;
 
         const auto boneSync = Components().Catch<NanamiEngine::Module::Component::BoneSync>().lock();
@@ -94,19 +94,19 @@ namespace GamePlay::Npc::Enemy
     void Tyrannosaurus::BasedOnDrawgui()
     {
         BossEnemyBase::BasedOnDrawgui();
-        ImGuiHelper::OnDrawInputField("footBoneNames_", footBoneNames_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("footBoneNames_", footBoneNames_, [this]
         {
             if (ImGui::Button("Add Foot Bone"))
                 footBoneNames_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("footContactHeight_", footContactHeight_);
-        ImGuiHelper::OnDrawInputField("footQuakeIntensity_", footQuakeIntensity_);
-        ImGuiHelper::OnDrawInputField("footQuakeDuration_secs_", footQuakeDuration_secs_);
-        ImGuiHelper::OnDrawInputField("footQuakeInnerRadius_", footQuakeInnerRadius_);
-        ImGuiHelper::OnDrawInputField("footQuakeOuterRadius_", footQuakeOuterRadius_);
-        ImGuiHelper::OnDrawInputField("footstepSound_", footstepSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("footContactHeight_", footContactHeight_);
+        LibCore::ImGuiHelper::OnDrawInputField("footQuakeIntensity_", footQuakeIntensity_);
+        LibCore::ImGuiHelper::OnDrawInputField("footQuakeDuration_secs_", footQuakeDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("footQuakeInnerRadius_", footQuakeInnerRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("footQuakeOuterRadius_", footQuakeOuterRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("footstepSound_", footstepSound_);
         stuckRecovery_.DrawGui();
-        ImGuiHelper::OnDrawEnumField("recordKind_", recordKind_, GameCore::Npc::Enemy::ENEMY_KINDS, GameCore::Npc::Enemy::ToString);
+        LibCore::ImGuiHelper::OnDrawEnumField("recordKind_", recordKind_, GameCore::Npc::Enemy::ENEMY_KINDS, GameCore::Npc::Enemy::ToString);
     }
 }
 

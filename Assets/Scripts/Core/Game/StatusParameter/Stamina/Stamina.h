@@ -1,32 +1,21 @@
 ﻿#pragma once
 #include <cstdint>
 
-#include "../cereal/include/cereal/cereal.hpp"
+#include <auto_unit/marker.h>
+#include <cereal/cereal.hpp>
 
 namespace GameCore::StatusParameter
 {
     // NOTE: 値オブジェクト
     struct Stamina final
     {
-        explicit Stamina(float value = 0.0f);
-
-        [[nodiscard]] float Value() const { return value_; }
-
-        Stamina  operator+ (const Stamina& other) const { return Stamina(value_ + other.value_); }
-        Stamina  operator- (const Stamina& other) const { return Stamina(value_ - other.value_); }
-        Stamina& operator+=(const Stamina& other) { value_ += other.value_; return *this; }
-        Stamina& operator-=(const Stamina& other) { value_ -= other.value_; return *this; }
-        auto operator<=>(const Stamina&) const = default;
+        AUTO_UNIT_OF(Stamina, float, Additive | Comparable)
 
         float operator/(const Stamina& rhs) const;
 
         void OnDrawGui();
 
-    private:
-        [[serialize(0)]] float value_;
-
 #pragma region Serialization Function
-    public:
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const {
             archive(CEREAL_NVP(value_));

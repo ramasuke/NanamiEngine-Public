@@ -1,13 +1,13 @@
 ﻿#include "MagicCasterAvatar.h"
 
-#include "../../../Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::PlayerAvatar::MagicCaster
 {
-    PlayerAvatarType MagicCasterAvatar::Type() const
+    GameCore::PlayerAvatar::PlayerAvatarType MagicCasterAvatar::Type() const
     {
-        return PlayerAvatarType::MagicCaster;
+        return GameCore::PlayerAvatar::PlayerAvatarType::MagicCaster;
     }
 
     glm::vec3 MagicCasterAvatar::CastOrigin() const
@@ -16,7 +16,7 @@ namespace GamePlay::PlayerAvatar::MagicCaster
         return castPoint ? castPoint->Transform().GetWorldPos() : Transform().GetWorldPos();
     }
 
-    std::weak_ptr<GameObject::IGameObject> MagicCasterAvatar::AimTarget() const
+    std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> MagicCasterAvatar::AimTarget() const
     {
         const auto cameraGroup = AvatarCameraGroup().lock();
         if (!cameraGroup || !cameraGroup->IsLockedOn())
@@ -24,7 +24,7 @@ namespace GamePlay::PlayerAvatar::MagicCaster
         return cameraGroup->LockOnTarget();
     }
 
-    std::shared_ptr<Asset::PrefabGameObjectFile> MagicCasterAvatar::DealDamageTextPrefab() const
+    std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile> MagicCasterAvatar::DealDamageTextPrefab() const
     {
         const auto resources = resources_.get();
         return resources ? resources->DealDamageTextBillBoardPrefab() : nullptr;
@@ -32,10 +32,10 @@ namespace GamePlay::PlayerAvatar::MagicCaster
 
     void MagicCasterAvatar::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("resources_", resources_);
-        ImGuiHelper::OnDrawInputField("castPoint_", castPoint_);
-        ImGuiHelper::OnDrawInputField("lockOnDetectionArea_", lockOnDetectionArea_);
-        ImGuiHelper::OnDrawInputField("successAvoidRollingParticle_", successAvoidRollingParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("resources_", resources_);
+        LibCore::ImGuiHelper::OnDrawInputField("castPoint_", castPoint_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockOnDetectionArea_", lockOnDetectionArea_);
+        LibCore::ImGuiHelper::OnDrawInputField("successAvoidRollingParticle_", successAvoidRollingParticle_);
     }
 }
 

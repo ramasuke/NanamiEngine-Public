@@ -2,18 +2,18 @@
 #include <memory>
 #include <vector>
 
-#include "vec3.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/PathSpriteTrailRenderer/PathSpriteTrailRenderer.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "../../../Core/Game/PathFinding/HeightGridAstar/Multithread/PathFinding_HeightGridAstar_Multithread.h"
+#include <glm/vec3.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/PathSpriteTrailRenderer/PathSpriteTrailRenderer.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include "Scripts/Core/Game/PathFinding/HeightGridAstar/Multithread/PathFinding_HeightGridAstar_Multithread.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: プレイヤーから目的地への道を求め、renderer_ に渡して蛍を流させる
-    class NavigationTrail final : public Component::ComponentBase,
-                                  public LifeCycleCallback::IUpdatable
+    class NavigationTrail final : public NanamiEngine::Module::Component::ComponentBase,
+                                  public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     private:
         void OnUpdate() override;
@@ -21,7 +21,7 @@ namespace GamePlay::Ui
 
         void RebuildPolyline(const glm::vec3& playerPosition, const glm::vec3& targetPosition, bool hasGridPath);
 
-        [[serialize(1)]] FIELD(Component::PathSpriteTrailRenderer) renderer_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Component::PathSpriteTrailRenderer) renderer_;
         [[serialize(0)]] int                      maxCellRange_ = 400;
         [[serialize(0)]] float                    maxClimbAngle_deg_ = 45.0f;
         [[serialize(0)]] float                    searchInterval_secs_ = 1.0f;

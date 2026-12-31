@@ -7,9 +7,9 @@
 #include <thread>
 #include <vector>
 
-#include "vec2.hpp"
-#include "vec3.hpp"
-#include "../../../../../../Data/HeightGridMap/Data_HeightGridMap.h"
+#include <glm/vec2.hpp>
+#include <glm/vec3.hpp>
+#include "Data/HeightGridMap/Data_HeightGridMap.h"
 
 namespace GameCore::PathFinding
 {

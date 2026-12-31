@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../../Base/Sub_GameSceneBase.h"
-#include "Context/StageReturnUiSceneContext.h"
+#include "Scripts/Core/Game/Scene/Sub/Base/Sub_GameSceneBase.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/StageReturnUI/Context/StageReturnUiSceneContext.h"
 
 namespace GameCore::Scene::Sub
 {

@@ -1,7 +1,7 @@
 #pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../Packet_Dispatch_PacketDispatcherBase.h"
-#include "../../../../ObjectId/Engine_Network_NetworkObjectId.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Packet_Dispatch_PacketDispatcherBase.h"
+#include "Engine/Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
 
 namespace NanamiEngine::Module::AnimationTree
 {

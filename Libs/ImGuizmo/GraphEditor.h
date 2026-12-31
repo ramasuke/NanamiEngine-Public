@@ -28,7 +28,7 @@
 #include <vector>
 #include <stdint.h>
 #include <string>
-#include "ImGuiHelper.h"
+#include "imgui.h"
 #include "imgui_internal.h"
 
 namespace GraphEditor {

@@ -6,8 +6,7 @@
 
 #include "BoardListCursor.h"
 #include "QuestReadLog.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
-#include "../../../../../Data/EventNotice/Data_BoardQuest.h"
+#include "Data/EventNotice/Data_BoardQuest.h"
 
 namespace GameCore::PlayerAvatar
 {
@@ -40,7 +39,7 @@ namespace GamePlay::Ui
     // NOTE: 掲示板に並べる依頼1件。表示用の文字列は開いた時刻で作っておく
     struct QuestBoardEntry
     {
-        std::shared_ptr<Asset::BoardQuest> quest;
+        std::shared_ptr<NanamiEngine::Module::Asset::BoardQuest> quest;
         QuestBoardState state = QuestBoardState::Open;
         bool        isEventQuest = false;
         // NOTE: 未解放なら「？？？」
@@ -59,7 +58,7 @@ namespace GamePlay::Ui
     public:
         // NOTE: takingQuests / completedQuests はプレイヤーがいなければ nullptr。そのときは解放条件も見ず、全部受付中として出す
         QuestBoardModel(
-            const std::vector<std::shared_ptr<Asset::BoardQuest>>& quests,
+            const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::BoardQuest>>& quests,
             std::chrono::sys_seconds now,
             const GameCore::PlayerAvatar::IQuestGroup* takingQuests,
             const GameCore::PlayerAvatar::Quest::ICompleteQuestGroup* completedQuests,

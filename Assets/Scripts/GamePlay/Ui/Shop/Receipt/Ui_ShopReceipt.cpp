@@ -3,10 +3,10 @@
 #include <algorithm>
 #include <string>
 
-#include "../../Format/Ui_MoneyFormat.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Ui/Format/Ui_MoneyFormat.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -32,7 +32,7 @@ namespace GamePlay::Ui
         if (!item)
             return;
 
-        iconRenderer_->SetSprite(std::weak_ptr<Asset::SpriteFile>(item->IconSprite()));
+        iconRenderer_->SetSprite(std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>(item->IconSprite()));
         nameText_->SetText(item->DisplayName());
         ownedText_->SetText("手持ち " + std::to_string(content.owned) + " / " + std::to_string(item->MaxStack()));
 
@@ -54,7 +54,7 @@ namespace GamePlay::Ui
         decreaseMark_->SetBlendRate(content.quantity > 1 ? markActiveBlendRate_ : markInactiveBlendRate_);
         increaseMark_->SetBlendRate(content.quantity < content.maxQuantity ? markActiveBlendRate_ : markInactiveBlendRate_);
 
-        const int total = content.price * content.quantity;
+        const auto total = content.price * content.quantity;
         totalText_->SetText(FormatMoney(total));
 
         const bool isRefused = content.refusal != ShopRefusal::None;
@@ -96,7 +96,7 @@ namespace GamePlay::Ui
         if (!stamp || !stampAlpha_.IsPlaying())
             return;
 
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         stampScale_.Tick(deltaTime);
         const bool finished = stampAlpha_.Tick(deltaTime);
         stamp->Transform().SetLocalScale(stampBaseScale_ * stampScale_.Value());
@@ -111,31 +111,31 @@ namespace GamePlay::Ui
 
     void ShopReceipt::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("contentRoot_", contentRoot_);
-        ImGuiHelper::OnDrawInputField("iconRenderer_", iconRenderer_);
-        ImGuiHelper::OnDrawInputField("nameText_", nameText_);
-        ImGuiHelper::OnDrawInputField("ownedText_", ownedText_);
-        ImGuiHelper::OnDrawInputField("descriptionLines_", descriptionLines_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("contentRoot_", contentRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("iconRenderer_", iconRenderer_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameText_", nameText_);
+        LibCore::ImGuiHelper::OnDrawInputField("ownedText_", ownedText_);
+        LibCore::ImGuiHelper::OnDrawInputField("descriptionLines_", descriptionLines_, [this]
         {
             if (ImGui::Button("Add Line"))
             {
                 descriptionLines_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("unitPriceText_", unitPriceText_);
-        ImGuiHelper::OnDrawInputField("quantityText_", quantityText_);
-        ImGuiHelper::OnDrawInputField("decreaseMark_", decreaseMark_);
-        ImGuiHelper::OnDrawInputField("increaseMark_", increaseMark_);
-        ImGuiHelper::OnDrawInputField("totalText_", totalText_);
-        ImGuiHelper::OnDrawInputField("afterPaymentText_", afterPaymentText_);
-        ImGuiHelper::OnDrawInputField("refusalText_", refusalText_);
-        ImGuiHelper::OnDrawInputField("paidStamp_", paidStamp_);
-        ImGuiHelper::OnDrawInputField("markActiveBlendRate_", markActiveBlendRate_);
-        ImGuiHelper::OnDrawInputField("markInactiveBlendRate_", markInactiveBlendRate_);
-        ImGuiHelper::OnDrawInputField("stampDuration_secs_", stampDuration_secs_);
-        ImGuiHelper::OnDrawInputField("stampStartScale_", stampStartScale_);
-        ImGuiHelper::OnDrawInputField("stampPressRate_", stampPressRate_);
-        ImGuiHelper::OnDrawInputField("stampFadeRate_", stampFadeRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("unitPriceText_", unitPriceText_);
+        LibCore::ImGuiHelper::OnDrawInputField("quantityText_", quantityText_);
+        LibCore::ImGuiHelper::OnDrawInputField("decreaseMark_", decreaseMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("increaseMark_", increaseMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("totalText_", totalText_);
+        LibCore::ImGuiHelper::OnDrawInputField("afterPaymentText_", afterPaymentText_);
+        LibCore::ImGuiHelper::OnDrawInputField("refusalText_", refusalText_);
+        LibCore::ImGuiHelper::OnDrawInputField("paidStamp_", paidStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("markActiveBlendRate_", markActiveBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("markInactiveBlendRate_", markInactiveBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampDuration_secs_", stampDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampStartScale_", stampStartScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampPressRate_", stampPressRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampFadeRate_", stampFadeRate_);
     }
 }
 

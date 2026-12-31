@@ -2,7 +2,7 @@
 
 #include <string>
 
-#include "../../../../Module/Exception/Engine_Module_Exception.h"
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
 
 namespace NanamiEngine::Core::Network
 {

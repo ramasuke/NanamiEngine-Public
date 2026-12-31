@@ -1,34 +1,34 @@
 ﻿#include "Enemy_Behaviour_TickContext.h"
 
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../../../../../Game.h"
-#include "../../../../../../../GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
-#include "../../../../../PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../../PlayerAvatar/PlayerAvatar.h"
-#include "../../../../../PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "../../../../../PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "../../../../../Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../../../Scene/Sub/Content/ChattingUI/ChattingUIScene.h"
-#include "../../../../../Scene/Sub/Group/Sub_GameSceneGroup.h"
-#include "../../../../../Scene/Sub/Type/SubSceneType.h"
-#include "../../../Status/EnemyStatus.h"
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/ChattingUI/ChattingUIScene.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Type/SubSceneType.h"
+#include "Scripts/Core/Game/Npc/Enemy/Status/EnemyStatus.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
     TickContext::TickContext(
-        const std::weak_ptr<GameObject::IGameObject>& enemyGameObject,
-        SyncParam<class EnemyStatus>& enemyStatus,
-        const std::unique_ptr<BlackBoard::ParameterGroup>& parameters,
+        const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& enemyGameObject,
+        NanamiEngine::Core::Network::SyncParam<class EnemyStatus>& enemyStatus,
+        const std::unique_ptr<NanamiEngine::Module::BlackBoard::ParameterGroup>& parameters,
         const std::shared_ptr<std::queue<std::unique_ptr<IDamage>>>& onDamagedStack,
         IShowHealthGaugeProvider* const showHealthGaugeProvider,
-        const Core::Network::NetworkObjectId networkObjectId,
+        const NanamiEngine::Core::Network::NetworkObjectId networkObjectId,
         const bool isNetworkAuthority,
         std::optional<Damage::FlinchPower>& pendingFlinchPower,
         const std::uint64_t tickIndex)
             : enemyGameObject_  (enemyGameObject)
-            , enemyAnimator_    (enemyGameObject.lock()->Components().Catch<Component::Animator>())
-            , enemyRigidBody_   (enemyGameObject.lock()->Components().Catch<Component::RigidBody>())
+            , enemyAnimator_    (enemyGameObject.lock()->Components().Catch<NanamiEngine::Module::Component::Animator>())
+            , enemyRigidBody_   (enemyGameObject.lock()->Components().Catch<NanamiEngine::Module::Component::RigidBody>())
             , enemyStatus_      (enemyStatus       )
             , parameters_       (parameters        )
             , onDamagedStack_   (onDamagedStack    )
@@ -43,7 +43,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
 
     TickContext::~TickContext() = default;
 
-    GameObject::Transform& TickContext::EnemyTransform() const
+    NanamiEngine::Module::GameObject::Transform& TickContext::EnemyTransform() const
     {
         return enemyGameObject_ .lock()->Transform();
     }

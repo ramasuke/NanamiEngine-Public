@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../../../../../../../GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
-#include "../../../Context/Sub_SceneContextBase.h"
+#include "Scripts/GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
+#include "Scripts/Core/Game/Scene/Sub/Context/Sub_SceneContextBase.h"
 
 namespace GameCore::Scene::Sub
 {

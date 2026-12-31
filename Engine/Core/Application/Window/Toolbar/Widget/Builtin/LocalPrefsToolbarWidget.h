@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../IEditorToolbarWidget.h"
+#include "Engine/Core/Application/Window/Toolbar/Widget/IEditorToolbarWidget.h"
 
 namespace NanamiEngine::Core::Toolbar
 {

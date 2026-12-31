@@ -1,18 +1,18 @@
 ﻿#include "Physics.h"
 
-#include <../JoltPhysics/Jolt/RegisterTypes.h>
-#include "../Application/Configuration/Physics/ApplicationConfiguration_Physics.h"
+#include <Jolt/RegisterTypes.h>
+#include "Engine/Core/Application/Configuration/Physics/ApplicationConfiguration_Physics.h"
 
-#include "../../Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "../../Module/Physics/BodyAssembler/Engine_Physics_BodyAssembler.h"
-#include "../../Module/Physics/ContactListener/Engine_Physics_ContactListener.h"
-#include "../../Module/Physics/GroupFilter/Engine_Physics_RigidBodyGroupFilter.h"
-#include "../../Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
-#include "../../Module/Physics/UserData/Engine_Physics_UserData.h"
-#include "Jolt/Physics/Body/BodyCreationSettings.h"
-#include "Sample/SimpleBroadPhaseLayerInterface.h"
-#include "Sample/SimpleObjectLayerPairFilter.h"
-#include "Jolt/Core/Factory.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Module/Physics/BodyAssembler/Engine_Physics_BodyAssembler.h"
+#include "Engine/Module/Physics/ContactListener/Engine_Physics_ContactListener.h"
+#include "Engine/Module/Physics/GroupFilter/Engine_Physics_RigidBodyGroupFilter.h"
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include "Engine/Module/Physics/UserData/Engine_Physics_UserData.h"
+#include <Jolt/Physics/Body/BodyCreationSettings.h>
+#include "Engine/Core/Physics/Sample/SimpleBroadPhaseLayerInterface.h"
+#include "Engine/Core/Physics/Sample/SimpleObjectLayerPairFilter.h"
+#include <Jolt/Core/Factory.h>
 
 namespace NanamiEngine::Core
 {

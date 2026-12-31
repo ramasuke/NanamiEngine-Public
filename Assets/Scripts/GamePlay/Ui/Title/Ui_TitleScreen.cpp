@@ -3,10 +3,10 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -28,13 +28,13 @@ namespace GamePlay::Ui
 
         int TitleBlend(const float rate) { return std::clamp(static_cast<int>(255.0f * rate), 0, 255); }
 
-        void TitleSetBlend(const std::shared_ptr<NanamiUi::BlendImageRenderer>& image, const float rate)
+        void TitleSetBlend(const std::shared_ptr<NanamiEngine::Module::NanamiUi::BlendImageRenderer>& image, const float rate)
         {
             if (image)
                 image->SetBlendRate(TitleBlend(rate));
         }
 
-        void TitleSetBlend(const std::shared_ptr<NanamiUi::TextRenderer>& text, const float rate)
+        void TitleSetBlend(const std::shared_ptr<NanamiEngine::Module::NanamiUi::TextRenderer>& text, const float rate)
         {
             if (text)
                 text->SetBlendRate(TitleBlend(rate));
@@ -103,7 +103,7 @@ namespace GamePlay::Ui
         isCovered_ = isCovered;
     }
 
-    std::shared_ptr<NanamiUi::Button> TitleScreenUi::MenuButton(const int index) const
+    std::shared_ptr<NanamiEngine::Module::NanamiUi::Button> TitleScreenUi::MenuButton(const int index) const
     {
         switch (index)
         {
@@ -114,7 +114,7 @@ namespace GamePlay::Ui
         }
     }
 
-    std::shared_ptr<NanamiUi::TextRenderer> TitleScreenUi::MenuText(const int index) const
+    std::shared_ptr<NanamiEngine::Module::NanamiUi::TextRenderer> TitleScreenUi::MenuText(const int index) const
     {
         switch (index)
         {
@@ -127,7 +127,7 @@ namespace GamePlay::Ui
 
     void TitleScreenUi::OnUpdate()
     {
-        const float deltaSecs = std::min(Time::UnscaledDeltaTime(), 0.25f);
+        const float deltaSecs = std::min(NanamiEngine::Time::UnscaledDeltaTime(), 0.25f);
         const float coverStep = deltaSecs / std::max(coverFade_secs_, 0.01f);
         coverRate_ = std::clamp(coverRate_ + (isCovered_ ? coverStep : -coverStep), 0.0f, 1.0f);
 
@@ -219,35 +219,35 @@ namespace GamePlay::Ui
 
     void TitleScreenUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("veil_", veil_);
-        ImGuiHelper::OnDrawInputField("logo_", logo_);
-        ImGuiHelper::OnDrawInputField("pressText_", pressText_);
-        ImGuiHelper::OnDrawInputField("pressDeco_", pressDeco_);
-        ImGuiHelper::OnDrawInputField("startText_", startText_);
-        ImGuiHelper::OnDrawInputField("exitText_", exitText_);
-        ImGuiHelper::OnDrawInputField("startButton_", startButton_);
-        ImGuiHelper::OnDrawInputField("exitButton_", exitButton_);
-        ImGuiHelper::OnDrawInputField("selectBand_", selectBand_);
-        ImGuiHelper::OnDrawInputField("moveHintTag_", moveHintTag_);
-        ImGuiHelper::OnDrawInputField("moveHintText_", moveHintText_);
-        ImGuiHelper::OnDrawInputField("confirmHintTag_", confirmHintTag_);
-        ImGuiHelper::OnDrawInputField("confirmHintText_", confirmHintText_);
-        ImGuiHelper::OnDrawInputField("veilOpen_secs_", veilOpen_secs_);
-        ImGuiHelper::OnDrawInputField("logoDelay_secs_", logoDelay_secs_);
-        ImGuiHelper::OnDrawInputField("logoFade_secs_", logoFade_secs_);
-        ImGuiHelper::OnDrawInputField("pressDelay_secs_", pressDelay_secs_);
-        ImGuiHelper::OnDrawInputField("pressFade_secs_", pressFade_secs_);
-        ImGuiHelper::OnDrawInputField("pressPulsePeriod_secs_", pressPulsePeriod_secs_);
-        ImGuiHelper::OnDrawInputField("pressPulseMinRate_", pressPulseMinRate_);
-        ImGuiHelper::OnDrawInputField("menuFade_secs_", menuFade_secs_);
-        ImGuiHelper::OnDrawInputField("menuStagger_secs_", menuStagger_secs_);
-        ImGuiHelper::OnDrawInputField("menuSlide_px_", menuSlide_px_);
-        ImGuiHelper::OnDrawInputField("menuInputGuard_secs_", menuInputGuard_secs_);
-        ImGuiHelper::OnDrawInputField("bandFollowRate_", bandFollowRate_);
-        ImGuiHelper::OnDrawInputField("unselectedTextRate_", unselectedTextRate_);
-        ImGuiHelper::OnDrawInputField("settingsText_", settingsText_);
-        ImGuiHelper::OnDrawInputField("settingsButton_", settingsButton_);
-        ImGuiHelper::OnDrawInputField("coverFade_secs_", coverFade_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("veil_", veil_);
+        LibCore::ImGuiHelper::OnDrawInputField("logo_", logo_);
+        LibCore::ImGuiHelper::OnDrawInputField("pressText_", pressText_);
+        LibCore::ImGuiHelper::OnDrawInputField("pressDeco_", pressDeco_);
+        LibCore::ImGuiHelper::OnDrawInputField("startText_", startText_);
+        LibCore::ImGuiHelper::OnDrawInputField("exitText_", exitText_);
+        LibCore::ImGuiHelper::OnDrawInputField("startButton_", startButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("exitButton_", exitButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectBand_", selectBand_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveHintTag_", moveHintTag_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveHintText_", moveHintText_);
+        LibCore::ImGuiHelper::OnDrawInputField("confirmHintTag_", confirmHintTag_);
+        LibCore::ImGuiHelper::OnDrawInputField("confirmHintText_", confirmHintText_);
+        LibCore::ImGuiHelper::OnDrawInputField("veilOpen_secs_", veilOpen_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("logoDelay_secs_", logoDelay_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("logoFade_secs_", logoFade_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("pressDelay_secs_", pressDelay_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("pressFade_secs_", pressFade_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("pressPulsePeriod_secs_", pressPulsePeriod_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("pressPulseMinRate_", pressPulseMinRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("menuFade_secs_", menuFade_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("menuStagger_secs_", menuStagger_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("menuSlide_px_", menuSlide_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("menuInputGuard_secs_", menuInputGuard_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("bandFollowRate_", bandFollowRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedTextRate_", unselectedTextRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("settingsText_", settingsText_);
+        LibCore::ImGuiHelper::OnDrawInputField("settingsButton_", settingsButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("coverFade_secs_", coverFade_secs_);
         ImGui::Text("phase: %d  menu: %.2f  selection: %d", static_cast<int>(phase_), menuRate_, selection_);
     }
 }

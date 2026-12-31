@@ -1,6 +1,6 @@
 ﻿#include "RunningFriendlyBehaviourTreeWindow.h"
 
-#include "ImGuiHelper.h"
+#include <imgui.h>
 
 int Editor::Npc::Friendly::RunningFriendlyBehaviourTreeWindow::counter_ = 0;
 
@@ -11,7 +11,7 @@ namespace Editor::Npc::Friendly
         id_ = counter_++;
     }
 
-    Core::PopupWindow::PopupWindowState RunningFriendlyBehaviourTreeWindow::OnDraw(Core::PopupWindow::PopupWindowDrawGuiContext context)
+    NanamiEngine::Core::PopupWindow::PopupWindowState RunningFriendlyBehaviourTreeWindow::OnDraw(NanamiEngine::Core::PopupWindow::PopupWindowDrawGuiContext context)
     {
         bool isOpen = true;
         ImGui::Begin(("Running BehaviourTree Viewer (Friendly)##" + std::to_string(id_)).c_str(), &isOpen);
@@ -31,7 +31,7 @@ namespace Editor::Npc::Friendly
             tree->OnDrawGui();
         }
 
-        return isOpen ? Core::PopupWindow::PopupWindowState::Open : Core::PopupWindow::PopupWindowState::Closed;
+        return isOpen ? NanamiEngine::Core::PopupWindow::PopupWindowState::Open : NanamiEngine::Core::PopupWindow::PopupWindowState::Closed;
     }
 
     void RunningFriendlyBehaviourTreeWindow::TryAddTarget(const std::weak_ptr<GameCore::Npc::Friendly::BehaviourTree>& tree)

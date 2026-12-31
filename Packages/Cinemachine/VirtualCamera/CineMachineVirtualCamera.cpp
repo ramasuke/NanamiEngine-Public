@@ -2,24 +2,24 @@
 
 #include <algorithm>
 
-#include "../../../Engine/Core/Application/Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
-#include "../../../Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../../Engine/Module/GameObject/Transform/Transform.h"
-#include "../Brain/CinemachineCameraBrain.h"
-#include "Behaviour/Follow/VirtualCameraFollowBehaviour.h"
-#include "Behaviour/LockOn/LockOnCameraBehaviour.h"
-#include "Behaviour/LookAt/VirtualCameraLookAtBehaviour.h"
-#include "Behaviour/Noise/NoiseCameraBehaviour.h"
-#include "Behaviour/Shake/ShakeCameraBehaviour.h"
-#include "Behaviour/ThirdPerson/ThirdPersonCameraBehaviour.h"
-#include "../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Application/Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/Follow/VirtualCameraFollowBehaviour.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/LockOn/LockOnCameraBehaviour.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/LookAt/VirtualCameraLookAtBehaviour.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/Noise/NoiseCameraBehaviour.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/ThirdPerson/ThirdPersonCameraBehaviour.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-void CineMachine::CineMachineVirtualCamera::SetPriority(const int priority)
+void NanamiEngine::CineMachine::CineMachineVirtualCamera::SetPriority(const int priority)
 {
     priority_.Value(priority);
 }
 
-float CineMachine::CineMachineVirtualCamera::Fov() const
+float NanamiEngine::CineMachine::CineMachineVirtualCamera::Fov() const
 {
     if (overrideFov_)
         return fov_;
@@ -28,7 +28,7 @@ float CineMachine::CineMachineVirtualCamera::Fov() const
     return brain ? brain->DefaultFov() : SAMPLE_CAMERA_FOV;
 }
 
-void CineMachine::CineMachineVirtualCamera::UpdateBehaviours() const
+void NanamiEngine::CineMachine::CineMachineVirtualCamera::UpdateBehaviours() const
 {
     for (const auto& cameraBehaviour : cameraBehaviours_)
     {
@@ -37,7 +37,7 @@ void CineMachine::CineMachineVirtualCamera::UpdateBehaviours() const
     }
 }
 
-void CineMachine::CineMachineVirtualCamera::MainCameraCallback() const
+void NanamiEngine::CineMachine::CineMachineVirtualCamera::MainCameraCallback() const
 {
     for (const auto& cameraBehaviour : cameraBehaviours_)
     {
@@ -45,7 +45,7 @@ void CineMachine::CineMachineVirtualCamera::MainCameraCallback() const
     }
 }
 
-void CineMachine::CineMachineVirtualCamera::OnBecameLive() const
+void NanamiEngine::CineMachine::CineMachineVirtualCamera::OnBecameLive() const
 {
     for (const auto& cameraBehaviour : cameraBehaviours_)
     {
@@ -53,21 +53,21 @@ void CineMachine::CineMachineVirtualCamera::OnBecameLive() const
     }
 }
 
-std::optional<CineMachine::BlendIn> CineMachine::CineMachineVirtualCamera::CustomBlendIn() const
+std::optional<NanamiEngine::CineMachine::BlendIn> NanamiEngine::CineMachine::CineMachineVirtualCamera::CustomBlendIn() const
 {
     if (!overrideBlendIn_)
         return std::nullopt;
     return BlendIn{ blendIn_secs_, blendInEase_ };
 }
 
-void CineMachine::CineMachineVirtualCamera::SetBlendIn(const float duration_secs, const LibCore::EaseType ease)
+void NanamiEngine::CineMachine::CineMachineVirtualCamera::SetBlendIn(const float duration_secs, const LibCore::EaseType ease)
 {
     overrideBlendIn_ = true;
     blendIn_secs_    = duration_secs;
     blendInEase_     = ease;
 }
 
-bool CineMachine::CineMachineVirtualCamera::WantsImmediateApply() const
+bool NanamiEngine::CineMachine::CineMachineVirtualCamera::WantsImmediateApply() const
 {
     if (isImmediateApply_)
         return true;
@@ -80,12 +80,12 @@ bool CineMachine::CineMachineVirtualCamera::WantsImmediateApply() const
     return false;
 }
 
-void CineMachine::CineMachineVirtualCamera::OnAwake()
+void NanamiEngine::CineMachine::CineMachineVirtualCamera::OnAwake()
 {
     CinemachineCameraBrain::SubscribeVirtualCamera(Components().Catch<CineMachineVirtualCamera>());
 }
 
-void CineMachine::CineMachineVirtualCamera::OnStart()
+void NanamiEngine::CineMachine::CineMachineVirtualCamera::OnStart()
 {
     // NOTE: Behaviour が OnAwake で RequireComponent した分も拾えるよう、全員の Awake 後に集める
     cameraBehaviours_ = Components().Catches<IVirtualCameraBehaviour>();
@@ -96,22 +96,22 @@ void CineMachine::CineMachineVirtualCamera::OnStart()
     });
 }
 
-void CineMachine::CineMachineVirtualCamera::OnDestroy()
+void NanamiEngine::CineMachine::CineMachineVirtualCamera::OnDestroy()
 {
     CinemachineCameraBrain::UnSubscribeVirtualCamera(Components().Catch<CineMachineVirtualCamera>());
 }
 
-void CineMachine::CineMachineVirtualCamera::OnDrawGui()
+void NanamiEngine::CineMachine::CineMachineVirtualCamera::OnDrawGui()
 {
-    ImGuiHelper::OnDrawInputField("priority_", priority_);
-    ImGuiHelper::OnDrawInputField("overrideFov_", overrideFov_);
+    LibCore::ImGuiHelper::OnDrawInputField("priority_", priority_);
+    LibCore::ImGuiHelper::OnDrawInputField("overrideFov_", overrideFov_);
     if (overrideFov_)
-        ImGuiHelper::OnDrawInputField("fov_", fov_);
-    ImGuiHelper::OnDrawInputField("isImmediateApply_", isImmediateApply_);
-    ImGuiHelper::OnDrawInputField("overrideBlendIn_", overrideBlendIn_);
+        LibCore::ImGuiHelper::OnDrawInputField("fov_", fov_);
+    LibCore::ImGuiHelper::OnDrawInputField("isImmediateApply_", isImmediateApply_);
+    LibCore::ImGuiHelper::OnDrawInputField("overrideBlendIn_", overrideBlendIn_);
     if (overrideBlendIn_)
     {
-        ImGuiHelper::OnDrawInputField("blendIn_secs_", blendIn_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("blendIn_secs_", blendIn_secs_);
         static constexpr const char* EASE_NAMES[] = {
             "Linear", "OutQuad", "InQuad", "InOutQuad", "OutBack", "InBack",
             "InOutSine", "OutCubic", "InCubic", "InOutCubic", "SmoothStep" };
@@ -141,15 +141,15 @@ void CineMachine::CineMachineVirtualCamera::OnDrawGui()
 
     if (ImGui::Button("Move EditorCamera Here"))
     {
-        const auto gameWindow = Core::Application::ApplicationBase::GameWindow();
+        const auto gameWindow = NanamiEngine::Core::Application::ApplicationBase::GameWindow();
         gameWindow->SetCameraPosition(Transform().GetWorldPos());
         gameWindow->SetCameraRotation(Transform().GetWorldRot());
     }
 }
 
-void CineMachine::CineMachineVirtualCamera::OnDebugRender()
+void NanamiEngine::CineMachine::CineMachineVirtualCamera::OnDebugRender()
 {
-    if (!Core::Application::Configuration::DebugDrawConfiguration::ShouldDrawVirtualCameraFrustum())
+    if (!NanamiEngine::Core::Application::Configuration::DebugDrawConfiguration::ShouldDrawVirtualCameraFrustum())
         return;
 
     const glm::vec3 eye     = Transform().GetWorldPos();

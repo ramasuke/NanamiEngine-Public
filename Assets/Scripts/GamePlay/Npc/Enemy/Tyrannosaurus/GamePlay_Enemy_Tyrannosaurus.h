@@ -3,12 +3,12 @@
 #include <string>
 #include <vector>
 
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/NanamiUI/Slider/NanamiUi_Slider.h"
-#include "../../../../Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
-#include "../../../../Core/Game/Npc/Enemy/StuckRecovery/StuckRecovery.h"
-#include "../../../Ui/BossHealthGauge/Ui_BossHealthGauge.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/NanamiUI/Slider/NanamiUi_Slider.h>
+#include "Scripts/Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
+#include "Scripts/Core/Game/Npc/Enemy/StuckRecovery/StuckRecovery.h"
+#include "Scripts/GamePlay/Ui/BossHealthGauge/Ui_BossHealthGauge.h"
 
 namespace GamePlay::Npc::Enemy
 {
@@ -36,7 +36,7 @@ namespace GamePlay::Npc::Enemy
         // NOTE: この距離までは最大強度、footQuakeOuterRadius_ で 0
         [[serialize(5)]] float footQuakeInnerRadius_ = 800.0f;
         [[serialize(5)]] float footQuakeOuterRadius_ = 3000.0f;
-        [[serialize(5)]] FIELD(Asset::SoundFile) footstepSound_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::Asset::SoundFile) footstepSound_;
         std::vector<FootLatch> footLatches_;
         [[serialize(6)]] GameCore::Npc::Enemy::StuckRecovery stuckRecovery_;
         // NOTE: 討伐の記録に使う種別。強化個体の prefab では EnragedTyrannosaurus にして数えを分ける
@@ -63,7 +63,7 @@ namespace GamePlay::Npc::Enemy
             if (version <= 3)
             {
                 archive(cereal::base_class<EnemyBase>(this));
-                [[serialize(1)]] FIELD(NanamiUi::Slider) healthBar_;
+                [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::Slider) healthBar_;
                 if (version == 1) archive(CEREAL_NVP(healthBar_));
                 [[serialize(2)]] FIELD(Ui::BossHealthGauge) bossHealthGauge_;
                 if (version == 2) archive(CEREAL_NVP(bossHealthGauge_));

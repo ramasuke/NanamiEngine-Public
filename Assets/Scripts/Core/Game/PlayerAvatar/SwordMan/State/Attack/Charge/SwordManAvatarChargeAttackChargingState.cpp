@@ -1,11 +1,11 @@
 ﻿#include "SwordManAvatarChargeAttackChargingState.h"
 
-#include "Engine/Module/Component/ParticleRenderer/ParticleSystem.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h"
-#include "../../../../../../../GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
-#include "../../../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../../../../Input/PlayerAvatarInput_void.h"
+#include <Engine/Module/Component/ParticleRenderer/ParticleSystem.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h>
+#include "Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {

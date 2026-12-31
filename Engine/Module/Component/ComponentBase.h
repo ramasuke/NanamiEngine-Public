@@ -2,14 +2,13 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
 
-#include "../LifeCycleCallback/Render/IRenderable.h"
-#include "../cereal/include/cereal/types/polymorphic.hpp"
-#include "../../../Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../../Core/Object/IObject.h"
-#include "../GameObject/ComponentGroup/ComponentGroup.h"
-#include "../GameObject/Interface/IGameObject.h"
-#include "../Namespace/EngineNamespace.h"
-#include "../../../Packages/R4/Core/CancellationToken/R4_CancellationToken.h"
+#include "Engine/Module/LifeCycleCallback/Render/IRenderable.h"
+#include <cereal/types/polymorphic.hpp>
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/Core/Object/IObject.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Packages/R4/Core/CancellationToken/R4_CancellationToken.h"
 
 namespace NanamiEngine::Module::GameObject
 {

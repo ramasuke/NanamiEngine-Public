@@ -2,12 +2,12 @@
 
 #include <filesystem>
 
-#include "../../../Core/Application/Window/Main/PrefabView/PrefabViewWindow.h"
-#include "../../../Core/Network/Object/PrefabRegistry/NetworkPrefabObjectRegistry.h"
-#include "../../Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
-#include "../../Exception/Engine_Module_Exception.h"
-#include "../../Log/NanamiEngine_Module_Log.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Application/Window/Main/PrefabView/PrefabViewWindow.h"
+#include "Engine/Core/Network/Object/PrefabRegistry/NetworkPrefabObjectRegistry.h"
+#include "Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -119,8 +119,8 @@ namespace NanamiEngine::Module::Asset
     
     void PrefabGameObjectFile::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("contentPath_", contentPath_);
-        ImGuiHelper::OnDrawInputField("guid_", guid_);
+        LibCore::ImGuiHelper::OnDrawInputField("contentPath_", contentPath_);
+        LibCore::ImGuiHelper::OnDrawInputField("guid_", guid_);
     
         if (!content_)
             return;

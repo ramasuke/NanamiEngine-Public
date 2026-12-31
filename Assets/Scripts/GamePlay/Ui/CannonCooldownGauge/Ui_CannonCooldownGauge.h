@@ -1,18 +1,18 @@
 ﻿#pragma once
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Font/Ttf/TtfFontFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "../../Sound/UiSoundBank.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Font/Ttf/TtfFontFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: 大砲の再装填ゲージ。満タンになった瞬間と発射時に演出を再生する
-    class CannonCooldownGauge final : public Component::ComponentBase,
-                                      public LifeCycleCallback::IUserInterfaceRenderable,
-                                      public LifeCycleCallback::IUpdatable
+    class CannonCooldownGauge final : public NanamiEngine::Module::Component::ComponentBase,
+                                      public NanamiEngine::Module::LifeCycleCallback::IUserInterfaceRenderable,
+                                      public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void Show();
@@ -48,24 +48,24 @@ namespace GamePlay::Ui
         [[nodiscard]] int GetRenderOrder() const override { return renderOrder_; }
 
         [[nodiscard]] Pose EvaluatePose() const;
-        void DrawCenteredText(const std::string& utf8Text, const glm::vec2& centre, float scale, const Color32& color, float alpha) const;
+        void DrawCenteredText(const std::string& utf8Text, const glm::vec2& centre, float scale, const NanamiEngine::Color32& color, float alpha) const;
 
         [[serialize(0)]] int renderOrder_ = 0;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) frameSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) fillTealSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) fillGoldSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) fillFlashSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) tipSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) haloSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) shockwaveSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) bombSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) sparkSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) emberSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) promptPillSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) promptPillGlowSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) promptMouseSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) promptMouseLitSprite_;
-        [[serialize(0)]] FIELD(Asset::TtfFontFile) font_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) frameSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) fillTealSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) fillGoldSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) fillFlashSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) tipSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) haloSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) shockwaveSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) bombSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) sparkSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) emberSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) promptPillSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) promptPillGlowSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) promptMouseSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) promptMouseLitSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::TtfFontFile) font_;
 
         [[serialize(0)]] float gaugeRadius_ = 67.0f;
         [[serialize(0)]] float shockwaveSpriteRadius_ = 100.0f;
@@ -83,9 +83,9 @@ namespace GamePlay::Ui
         [[serialize(0)]] std::string readyPromptText_ = "\xE7\x99\xBA\xE5\xB0\x84";
         [[serialize(0)]] float promptTextScale_ = 0.42f;
         [[serialize(0)]] float countTextScale_ = 0.97f;
-        [[serialize(0)]] Color32 promptTextColor_ = Color32(170, 180, 186);
-        [[serialize(0)]] Color32 promptReadyTextColor_ = Color32(255, 214, 130);
-        [[serialize(0)]] Color32 countTextColor_ = Color32(255, 255, 255);
+        [[serialize(0)]] NanamiEngine::Color32 promptTextColor_ = NanamiEngine::Color32(170, 180, 186);
+        [[serialize(0)]] NanamiEngine::Color32 promptReadyTextColor_ = NanamiEngine::Color32(255, 214, 130);
+        [[serialize(0)]] NanamiEngine::Color32 countTextColor_ = NanamiEngine::Color32(255, 255, 255);
 
         [[serialize(0)]] float bombDimRate_ = 0.8f;
         [[serialize(0)]] float readyFlashDuration_secs_ = 0.3f;
@@ -105,7 +105,7 @@ namespace GamePlay::Ui
         [[serialize(0)]] float launchDuration_secs_ = 0.28f;
         [[serialize(0)]] glm::vec2 launchOffset_ = glm::vec2(26.0f, -58.0f);
         [[serialize(0)]] float recoilAmplitude_ = 0.1f;
-        [[serialize(1)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
         [[serialize(2)]] float bombBrighten_secs_ = 0.2f;
         [[serialize(2)]] float wobbleSettle_secs_ = 0.35f;
         [[serialize(2)]] float countFadeOut_secs_ = 0.1f;

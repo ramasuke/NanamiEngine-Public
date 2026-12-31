@@ -1,8 +1,8 @@
 ﻿#pragma once
-#include "../../Scripts/GamePlay/Sound/UiSe.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/ScriptableObject/ScriptableObject.h"
+#include "Scripts/GamePlay/Sound/UiSe.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/ScriptableObject/ScriptableObject.h>
 
 namespace NanamiEngine::Module::Asset
 {

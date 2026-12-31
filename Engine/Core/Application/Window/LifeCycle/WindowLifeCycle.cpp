@@ -2,16 +2,16 @@
 
 #include <algorithm>
 
-#include "DxLib.h"
-#include "EffekseerForDXLib.h"
-#include "../../ApplicationBase.h"
-#include "../../Configuration/ApplicationConfiguration.h"
-#include "../../Configuration/Physics/ApplicationConfiguration_Physics.h"
-#include "../../../../Module/Asset/Asset.h"
-#include "../../../Coroutine/Scheduler/CoroutineScheduler.h"
-#include "../../../Physics/Physics.h"
-#include "../../../../Module/Physics/BodyAssembler/Engine_Physics_BodyAssembler.h"
-#include "../../Time/Time.h"
+#include <DxLib.h>
+#include <EffekseerForDXLib.h>
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
+#include "Engine/Core/Application/Configuration/Physics/ApplicationConfiguration_Physics.h"
+#include "Engine/Module/Asset/Asset.h"
+#include "Engine/Core/Coroutine/Scheduler/CoroutineScheduler.h"
+#include "Engine/Core/Physics/Physics.h"
+#include "Engine/Module/Physics/BodyAssembler/Engine_Physics_BodyAssembler.h"
+#include "Engine/Core/Application/Time/Time.h"
 
 namespace NanamiEngine::Core::Application
 {

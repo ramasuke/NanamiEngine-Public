@@ -1,10 +1,10 @@
 ﻿#pragma once
-#include "Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h"
+#include <Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h>
 
 namespace GamePlay::Npc::Enemy
 {
     class NetworkBehaviourTree final : public NanamiEngine::Module::Network::NetworkComponent,
-                                       public LifeCycleCallback::IAwakable
+                                       public NanamiEngine::Module::LifeCycleCallback::IAwakable
     {
     private:
         void OnAwake() override;

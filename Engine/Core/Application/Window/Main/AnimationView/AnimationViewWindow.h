@@ -3,12 +3,13 @@
 #include <memory>
 #include <optional>
 
-#include "../MainWindowBase.h"
-#include "../Factory/MainWindowFactory.h"
-#include "../Preview/ModelPreviewStage.h"
-#include "../../../../Object/Field/Field.h"
-#include "../../../../../Module/Asset/MV1/MV1File.h"
+#include "Engine/Core/Application/Window/Main/MainWindowBase.h"
+#include "Engine/Core/Application/Window/Main/Factory/MainWindowFactory.h"
+#include "Engine/Core/Application/Window/Main/Preview/ModelPreviewStage.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/MV1/MV1File.h"
 #include "AnimationPreviewSlot.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {
@@ -34,9 +35,9 @@ namespace NanamiEngine::Core::MainWindow
         // NOTE: modelFile_ がドラッグ&ドロップ等で差し替わっていたらプレビューに反映する
         void SyncModelField();
         // NOTE: ルートフレームの水平移動を描画オフセットで打ち消し、モデルをその場に留める
-        void UpdateRootMotionLock(int modelHandle);
+        void UpdateRootMotionLock(Platform::ModelHandle modelHandle);
         void DrawTransportGui();
-        void DrawRootMotionGui(int modelHandle);
+        void DrawRootMotionGui(Platform::ModelHandle modelHandle);
 
         ModelPreviewStage             stage_;
         FIELD(Module::Asset::Mv1File) modelFile_;

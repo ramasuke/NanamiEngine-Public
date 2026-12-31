@@ -1,20 +1,20 @@
 ﻿#pragma once
 #include <memory>
 
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/LifeCycleCallback/Start/IStartable.h"
-#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
-#include "../../../Core/Game/Story/Story_Facility.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/LifeCycleCallback/Start/IStartable.h>
+#include <Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h>
+#include "Scripts/Core/Game/Story/Story_Facility.h"
 
 namespace GamePlay::Prop
 {
     // NOTE: facility_ が直っているかどうかで、壊れた見た目と直った見た目の GameObject を切り替える
     // NOTE: 隠すだけだとコライダーが残るため、restoredPrefab_ は建った時だけ子に生成する
-    class RestorationGate final : public Component::ComponentBase,
-                                  public LifeCycleCallback::IStartable
+    class RestorationGate final : public NanamiEngine::Module::Component::ComponentBase,
+                                  public NanamiEngine::Module::LifeCycleCallback::IStartable
     {
     public:
         // NOTE: シーンにある facility の門。無ければ nullptr
@@ -29,14 +29,14 @@ namespace GamePlay::Prop
 
         // NOTE: シーンツールから設定できるよう Story::Facility を int で持つ
         [[serialize(0)]] int facility_ = 0;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) brokenObject_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) restoredObject_;
-        [[serialize(1)]] FIELD(CineMachine::CineMachineVirtualCamera) previewCamera_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) brokenObject_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) restoredObject_;
+        [[serialize(1)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) previewCamera_;
         [[serialize(1)]] int previewPriority_ = 100;
-        [[serialize(2)]] FIELD(Asset::PrefabGameObjectFile) restoredPrefab_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) restoredPrefab_;
 
         bool isPreviewing_ = false;
-        std::weak_ptr<GameObject::IGameObject> spawnedRestored_;
+        std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> spawnedRestored_;
 
 #pragma region Serialization Function
     public:

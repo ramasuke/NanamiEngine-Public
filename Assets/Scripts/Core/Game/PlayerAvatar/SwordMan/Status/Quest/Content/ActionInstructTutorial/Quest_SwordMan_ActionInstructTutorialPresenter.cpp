@@ -3,13 +3,13 @@
 #include <array>
 
 #include "Quest_SwordMan_ActionInstructTutorialModel.h"
-#include "Packages/R4/R4.h"
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForObservable/Coroutine_WaitForObservable.h"
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "../../../../../../../../GamePlay/Ui/ActionInstructTutorial/SwordMan/Ui_SwordMan_ActionInstructTutorial.h"
-#include "../../../ControlGuideFocus/SwordMan_IControlGuideFocusRequest.h"
-#include "../../../Event/IObservableStatusEvent.h"
+#include <Packages/R4/R4.h>
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitForObservable/Coroutine_WaitForObservable.h>
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include "Scripts/GamePlay/Ui/ActionInstructTutorial/SwordMan/Ui_SwordMan_ActionInstructTutorial.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/ControlGuideFocus/SwordMan_IControlGuideFocusRequest.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Event/IObservableStatusEvent.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::Quest
 {
@@ -18,7 +18,7 @@ namespace GameCore::PlayerAvatar::SwordMan::Quest
         struct ActionInstructTutorialStepPlan
         {
             SwordManControlGuideFocus focus;
-            R4::Observable<R4::Unit> (IObservableStatusEvent::*completed)() const;
+            NanamiEngine::R4::Observable<NanamiEngine::R4::Unit> (IObservableStatusEvent::*completed)() const;
         };
 
         constexpr std::array ACTION_INSTRUCT_STEPS = {

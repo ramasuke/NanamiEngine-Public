@@ -5,10 +5,10 @@
 #include <optional>
 #include <vector>
 
-#include "../../Main/Base/Main_GameSceneBase.h"
-#include "../../Main/Context/Main_SceneContextBase.h"
-#include "../Transition/Main_SceneTransitionOptions.h"
-#include "../Type/MainSceneType.h"
+#include "Scripts/Core/Game/Scene/Main/Base/Main_GameSceneBase.h"
+#include "Scripts/Core/Game/Scene/Main/Context/Main_SceneContextBase.h"
+#include "Scripts/Core/Game/Scene/Main/Transition/Main_SceneTransitionOptions.h"
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
 
 namespace GameCore::Scene::Main
 {

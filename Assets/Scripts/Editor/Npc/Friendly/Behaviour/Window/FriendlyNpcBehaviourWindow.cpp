@@ -15,7 +15,7 @@ namespace Editor::Npc::Friendly
         }
     }
     
-    void FriendlyNpcBehaviourWindow::OnDrawGui(Core::MainWindow::MainWindowDrawGuiContext context)
+    void FriendlyNpcBehaviourWindow::OnDrawGui(NanamiEngine::Core::MainWindow::MainWindowDrawGuiContext context)
     {
         std::vector<std::shared_ptr<GameCore::Npc::Friendly::BehaviourTree>> closedContents;
 

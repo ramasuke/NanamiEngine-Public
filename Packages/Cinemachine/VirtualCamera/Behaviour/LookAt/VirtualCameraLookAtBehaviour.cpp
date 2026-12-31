@@ -1,40 +1,40 @@
 ﻿#include "VirtualCameraLookAtBehaviour.h"
 
-#include "../../../../../Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../../../../Engine/Module/GameObject/Transform/Transform.h"
-#include "../IVirtualCameraTarget.h"
-#include "../../../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/IVirtualCameraTarget.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-void CineMachine::Behaviour::VirtualCameraLookAtBehaviour::SetTarget(
-    const std::shared_ptr<GameObject::IGameObject>& target)
+void NanamiEngine::CineMachine::Behaviour::VirtualCameraLookAtBehaviour::SetTarget(
+    const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& target)
 {
     target_ = target;
 }
 
-void CineMachine::Behaviour::VirtualCameraLookAtBehaviour::SetOffsetPos(const glm::vec3 lookAtTargetOffset)
+void NanamiEngine::CineMachine::Behaviour::VirtualCameraLookAtBehaviour::SetOffsetPos(const glm::vec3 lookAtTargetOffset)
 {
     lookAtTargetOffset_ = lookAtTargetOffset;
 }
 
-void CineMachine::Behaviour::VirtualCameraLookAtBehaviour::OnAwake()
+void NanamiEngine::CineMachine::Behaviour::VirtualCameraLookAtBehaviour::OnAwake()
 {
     
 }
 
-void CineMachine::Behaviour::VirtualCameraLookAtBehaviour::OnCameraUpdate()
+void NanamiEngine::CineMachine::Behaviour::VirtualCameraLookAtBehaviour::OnCameraUpdate()
 {
     LookAtTarget();
 }
 
-void CineMachine::Behaviour::VirtualCameraLookAtBehaviour::OnDebugRender()
+void NanamiEngine::CineMachine::Behaviour::VirtualCameraLookAtBehaviour::OnDebugRender()
 {
-    if (!Core::Application::ApplicationBase::GameWindow()->IsPlayMode())
+    if (!NanamiEngine::Core::Application::ApplicationBase::GameWindow()->IsPlayMode())
     {
         LookAtTarget();
     }
 }
 
-void CineMachine::Behaviour::VirtualCameraLookAtBehaviour::LookAtTarget() const
+void NanamiEngine::CineMachine::Behaviour::VirtualCameraLookAtBehaviour::LookAtTarget() const
 {
     if (!target_)
         return;

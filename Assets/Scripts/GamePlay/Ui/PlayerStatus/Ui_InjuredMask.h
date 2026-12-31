@@ -1,12 +1,12 @@
 #pragma once
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
 
 namespace GamePlay::Ui
 {
-    class InjuredMaskUI final : public Component::ComponentBase,
-                                public LifeCycleCallback::IAwakable,
-                                public LifeCycleCallback::IUpdatable
+    class InjuredMaskUI final : public NanamiEngine::Module::Component::ComponentBase,
+                                public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                                public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void OnAwake() override;
@@ -19,7 +19,7 @@ namespace GamePlay::Ui
         [[serialize(0)]] float cycleDuration_secs_ = 1.5f;
 
         bool isActive_ = false;
-        FIELD(NanamiUi::BlendImageRenderer) blendRenderer_;
+        FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) blendRenderer_;
 
 #pragma region Serialization Function
     public:

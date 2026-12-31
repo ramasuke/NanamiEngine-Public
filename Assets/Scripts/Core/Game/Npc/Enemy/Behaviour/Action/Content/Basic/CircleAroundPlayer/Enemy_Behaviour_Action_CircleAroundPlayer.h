@@ -1,10 +1,12 @@
 ﻿#pragma once
 #include <random>
 
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include "Scripts/Core/Game/StatusParameter/MoveSpeed/MoveSpeed.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -16,7 +18,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         void       DoReset() override;
         void       DoDrawGui() override;
 
-        [[serialize(0)]] float moveSpeed_       = 15.0f;
+        [[serialize(0)]] StatusParameter::MoveSpeed moveSpeed_ = StatusParameter::MoveSpeed(15.0f);
         [[serialize(0)]] float rotateSpeed_     = 180.0f;
         [[serialize(0)]] float minSeconds_      = 1.5f;
         [[serialize(0)]] float maxSeconds_      = 3.0f;
@@ -44,7 +46,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         void save(Archive& archive, const std::uint32_t version) const
         {
             archive(cereal::base_class<ActionBase>(this));
-            archive(CEREAL_NVP(moveSpeed_));
+            archive(PRIMITIVE_NVP(moveSpeed_));
             archive(CEREAL_NVP(rotateSpeed_));
             archive(CEREAL_NVP(minSeconds_));
             archive(CEREAL_NVP(maxSeconds_));
@@ -60,7 +62,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         void load(Archive& archive, const std::uint32_t version)
         {
             archive(cereal::base_class<ActionBase>(this));
-            if (version >= 0) archive(CEREAL_NVP(moveSpeed_));
+            if (version >= 0) archive(PRIMITIVE_NVP(moveSpeed_));
             if (version >= 0) archive(CEREAL_NVP(rotateSpeed_));
             if (version >= 0) archive(CEREAL_NVP(minSeconds_));
             if (version >= 0) archive(CEREAL_NVP(maxSeconds_));

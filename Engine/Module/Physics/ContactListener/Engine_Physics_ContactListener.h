@@ -1,13 +1,13 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include <../JoltPhysics/Jolt/Jolt.h>
-#include <../JoltPhysics/Jolt/Physics/Collision/ContactListener.h>
+#include <Jolt/Jolt.h>
+#include <Jolt/Physics/Collision/ContactListener.h>
 
-#include "CollisionEnterGroup/Engine_Physics_CollisionEnterGroup.h"
-#include "CollisionExitGroup/Engine_Physics_CollisionExitGroup.h"
-#include "ContactedData/Engine_Physics_ContactedData.h"
-#include "SensorEnterGroup/Engine_Physics_SensorEnterGroup.h"
-#include "SensorExitGroup/Engine_Physics_SensorExitGroup.h"
+#include "Engine/Module/Physics/ContactListener/CollisionEnterGroup/Engine_Physics_CollisionEnterGroup.h"
+#include "Engine/Module/Physics/ContactListener/CollisionExitGroup/Engine_Physics_CollisionExitGroup.h"
+#include "Engine/Module/Physics/ContactListener/ContactedData/Engine_Physics_ContactedData.h"
+#include "Engine/Module/Physics/ContactListener/SensorEnterGroup/Engine_Physics_SensorEnterGroup.h"
+#include "Engine/Module/Physics/ContactListener/SensorExitGroup/Engine_Physics_SensorExitGroup.h"
 
 namespace JPH
 {

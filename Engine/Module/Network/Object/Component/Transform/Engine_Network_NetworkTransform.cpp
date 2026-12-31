@@ -1,9 +1,9 @@
 ﻿#include "Engine_Network_NetworkTransform.h"
 
-#include "../GameObject/Engine_Network_NetworkGameObject.h"
-#include "../../../../../Core/Network/Packet/Dispatcher/Packet_PacketDispatcherGroup.h"
-#include "../../../../Network/Engine_Network_NetworkRunner.h"
-#include "../../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Packet_PacketDispatcherGroup.h"
+#include "Engine/Module/Network/Engine_Network_NetworkRunner.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Network
 {
@@ -27,5 +27,7 @@ namespace NanamiEngine::Module::Network
 }
 
 #pragma region SerializationMacro
+// NOTE: 登録名は保存済みファイルに型名として残るので綴りを変えず、ここで名前を見えるようにする
+namespace Network = NanamiEngine::Module::Network;
 ENGINE_REGISTER_COMPONENT(Network::NetworkTransform);
 #pragma endregion

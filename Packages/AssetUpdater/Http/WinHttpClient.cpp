@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <winhttp.h>
 
-#include "../Text/Utf8.h"
+#include "Packages/AssetUpdater/Text/Utf8.h"
 
 #pragma comment(lib, "Winhttp.lib")
 

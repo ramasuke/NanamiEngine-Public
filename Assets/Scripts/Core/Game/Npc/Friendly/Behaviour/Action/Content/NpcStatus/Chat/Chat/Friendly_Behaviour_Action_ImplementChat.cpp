@@ -1,8 +1,8 @@
 ﻿#include "Friendly_Behaviour_Action_ImplementChat.h"
 
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "../../../../../../../../../../GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include "Scripts/GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {
@@ -39,7 +39,7 @@ namespace GameCore::Npc::Friendly::Behaviour
 
     void Action::ImplementChat::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("chatData_", chatData_);
+        LibCore::ImGuiHelper::OnDrawInputField("chatData_", chatData_);
     }
 }
 

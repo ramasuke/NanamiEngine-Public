@@ -2,10 +2,10 @@
 #include <algorithm>
 #include <vector>
 #include "LayoutElement.h"
-#include "../../GameObject/ComponentGroup/ComponentGroup.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../GameObject/Interface/IGameObject.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -81,12 +81,12 @@ namespace NanamiEngine::Module::NanamiUi
             cellSize_.x = cellSize[0];
             cellSize_.y = cellSize[1];
         }
-        ImGuiHelper::OnDrawInputField("spacing_", spacing_);
-        ImGuiHelper::OnDrawEnumField("childAlignment_", childAlignment_, LAYOUT_CROSS_ALIGNS, ToString);
-        ImGuiHelper::OnDrawInputField("reverseArrangement_", reverseArrangement_);
-        ImGuiHelper::OnDrawInputField("ignoreDisabledChildren_", ignoreDisabledChildren_);
-        ImGuiHelper::OnDrawInputField("stackUpward_", stackUpward_);
-        ImGuiHelper::OnDrawInputField("centerOnOrigin_", centerOnOrigin_);
+        LibCore::ImGuiHelper::OnDrawInputField("spacing_", spacing_);
+        LibCore::ImGuiHelper::OnDrawEnumField("childAlignment_", childAlignment_, LAYOUT_CROSS_ALIGNS, ToString);
+        LibCore::ImGuiHelper::OnDrawInputField("reverseArrangement_", reverseArrangement_);
+        LibCore::ImGuiHelper::OnDrawInputField("ignoreDisabledChildren_", ignoreDisabledChildren_);
+        LibCore::ImGuiHelper::OnDrawInputField("stackUpward_", stackUpward_);
+        LibCore::ImGuiHelper::OnDrawInputField("centerOnOrigin_", centerOnOrigin_);
     }
 }
 

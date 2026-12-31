@@ -1,6 +1,6 @@
 ﻿#include "BillBoardNpcChatIcon.h"
 
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -107,10 +107,10 @@ namespace GamePlay::Ui
 
     void BillBoardNpcChatIcon::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("chattableIcon_", chattableIcon_);
-        ImGuiHelper::OnDrawInputField("chattingIcon_", chattingIcon_);
-        ImGuiHelper::OnDrawInputField("surpriseIcon_", surpriseIcon_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("chattableIcon_", chattableIcon_);
+        LibCore::ImGuiHelper::OnDrawInputField("chattingIcon_", chattingIcon_);
+        LibCore::ImGuiHelper::OnDrawInputField("surpriseIcon_", surpriseIcon_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

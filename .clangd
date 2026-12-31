@@ -2,8 +2,9 @@ CompileFlags:
   Add:
     - --driver-mode=cl
     - /std:c++20
-    - /ILibs/glm
-    - /ILibs/プロジェクトに追加すべきファイル_VC用
+    - /ILibs
+    - /ILibs/DxLib
+    - /IAssets
     - /ILibs/cereal/include
     - /ILibs/ImGui
     - /ILibs/ImGuizmo

@@ -1,8 +1,8 @@
 ﻿#include "UiFlow_UiScreen.h"
 
 #include "UiFlow_ScreenStack.h"
-#include "../../ControlLock/ControlLock.h"
-#include "../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Packages/ControlLock/ControlLock.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::UiFlow
 {
@@ -111,11 +111,11 @@ namespace NanamiEngine::UiFlow
 
     void UiScreen::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("screenId_", screenId_);
-        ImGuiHelper::OnDrawInputField("locksPlayerControl_", locksPlayerControl_);
-        ImGuiHelper::OnDrawInputField("destroysOnClose_", destroysOnClose_);
-        ImGuiHelper::OnDrawInputField("repeatDelay_secs_", repeatDelay_secs_);
-        ImGuiHelper::OnDrawInputField("repeatInterval_secs_", repeatInterval_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("screenId_", screenId_);
+        LibCore::ImGuiHelper::OnDrawInputField("locksPlayerControl_", locksPlayerControl_);
+        LibCore::ImGuiHelper::OnDrawInputField("destroysOnClose_", destroysOnClose_);
+        LibCore::ImGuiHelper::OnDrawInputField("repeatDelay_secs_", repeatDelay_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("repeatInterval_secs_", repeatInterval_secs_);
         ImGui::Text("state: %d", static_cast<int>(state_));
     }
 }

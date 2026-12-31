@@ -4,8 +4,8 @@
 #include <memory>
 #include <thread>
 
-#include "../../Application/ApplicationBase.h"
-#include "../../Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
 
 namespace Coroutine
 {

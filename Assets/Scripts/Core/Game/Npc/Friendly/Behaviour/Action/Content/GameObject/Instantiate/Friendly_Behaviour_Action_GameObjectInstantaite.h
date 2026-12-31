@@ -1,10 +1,10 @@
 ﻿#pragma once
-#include "vec3.hpp"
-#include "../../../Friendly_Behaviour_ActionBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../../../../../../../Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
-#include "../../../../TickStatus/Friendly_Behaviour_TickStatus.h"
+#include <glm/vec3.hpp>
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/TickStatus/Friendly_Behaviour_TickStatus.h"
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {
@@ -16,7 +16,7 @@ namespace GameCore::Npc::Friendly::Behaviour::Action
         [[serialize(0)]] glm::vec3 offset_ = {};
         [[serialize(0)]] bool useAbsolutePosition_ = false;
         [[serialize(0)]] bool inheritRotation_ = true;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) prefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) prefab_;
 
 #pragma region Serialization
     public:

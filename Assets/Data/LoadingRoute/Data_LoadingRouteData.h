@@ -1,11 +1,11 @@
 ﻿#pragma once
 #include <string>
 
-#include "cereal/types/string.hpp"
-#include "vec2.hpp"
-#include "Engine/Module/ScriptableObject/ScriptableObject.h"
-#include "../../Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
+#include <cereal/types/string.hpp>
+#include <glm/vec2.hpp>
+#include <Engine/Module/ScriptableObject/ScriptableObject.h>
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
 
 namespace NanamiEngine::Module::Asset
 {

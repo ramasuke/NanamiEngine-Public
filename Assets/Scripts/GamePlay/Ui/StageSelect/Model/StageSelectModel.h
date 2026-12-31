@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include <vector>
-#include "../Stage/Ui_StageSelect_StageUI.h"
+#include "Scripts/GamePlay/Ui/StageSelect/Stage/Ui_StageSelect_StageUI.h"
 
 namespace GamePlay::Ui
 {
@@ -17,7 +17,7 @@ namespace GamePlay::Ui
         [[nodiscard]] bool   HasSelection () const { return hasSelection_; }
         [[nodiscard]] size_t SelectedIndex() const { return selectedIndex_; }
         [[nodiscard]] GameCore::Scene::Main::SceneType SelectedSceneType() const;
-        [[nodiscard]] std::shared_ptr<Asset::StageData> SelectedStageData() const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::StageData> SelectedStageData() const;
 
         [[nodiscard]] NanamiEngine::R4::Observable<size_t> OnSelectionChanged() const { return onSelectionChanged_.AsObservable(); }
 

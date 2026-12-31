@@ -3,10 +3,10 @@
 #include <cstdint>
 #include <string>
 
-#include "../Input/UiFlow_UiInputReader.h"
-#include "../../R4/R4.h"
-#include "../../../Engine/Module/Component/ComponentBase.h"
-#include "../../../Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
+#include "Packages/UiFlow/Input/UiFlow_UiInputReader.h"
+#include "Packages/R4/R4.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
 
 namespace NanamiEngine::UiFlow
 {
@@ -17,8 +17,8 @@ namespace NanamiEngine::UiFlow
         Covered,
     };
     
-    class NANAMI_API UiScreen final : public Component::ComponentBase,
-                                      public LifeCycleCallback::IUpdatable
+    class NANAMI_API UiScreen final : public Module::Component::ComponentBase,
+                                      public Module::LifeCycleCallback::IUpdatable
     {
     public:
         UiScreen();
@@ -75,7 +75,7 @@ namespace NanamiEngine::UiFlow
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(screenId_));
             archive(CEREAL_NVP(locksPlayerControl_));
             archive(CEREAL_NVP(destroysOnClose_));
@@ -86,7 +86,7 @@ namespace NanamiEngine::UiFlow
         template<class Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(screenId_));
             if (version >= 0) archive(CEREAL_NVP(locksPlayerControl_));
             if (version >= 0) archive(CEREAL_NVP(destroysOnClose_));

@@ -4,11 +4,11 @@
 #include <exception>
 
 #include <cereal/types/string.hpp>
-#include "DxLib.h"
+#include <DxLib.h>
 
-#include "../Configuration/ApplicationConfiguration.h"
-#include "../../../Module/LocalPrefs/Engine_Module_LocalPrefs.h"
-#include "../../../Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
+#include "Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Core::Application::Display
 {

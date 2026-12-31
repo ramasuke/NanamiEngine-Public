@@ -1,6 +1,6 @@
 ﻿#include "Ui_StageSelect_RoomUi.h"
 
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -50,41 +50,41 @@ namespace GamePlay::Ui
 
     void StageSelectRoomUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("modeText_", modeText_);
-        ImGuiHelper::OnDrawInputField("noteText_", noteText_);
-        ImGuiHelper::OnDrawInputField("hintText_", hintText_);
-        ImGuiHelper::OnDrawInputField("leftArrowButton_", leftArrowButton_);
-        ImGuiHelper::OnDrawInputField("rightArrowButton_", rightArrowButton_);
-        ImGuiHelper::OnDrawInputField("digitsRoot_", digitsRoot_);
-        ImGuiHelper::OnDrawInputField("digitBoxes_", digitBoxes_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("modeText_", modeText_);
+        LibCore::ImGuiHelper::OnDrawInputField("noteText_", noteText_);
+        LibCore::ImGuiHelper::OnDrawInputField("hintText_", hintText_);
+        LibCore::ImGuiHelper::OnDrawInputField("leftArrowButton_", leftArrowButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("rightArrowButton_", rightArrowButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("digitsRoot_", digitsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("digitBoxes_", digitBoxes_, [this]
         {
             if (ImGui::Button("Add Digit Box"))
                 digitBoxes_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("digitTexts_", digitTexts_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("digitTexts_", digitTexts_, [this]
         {
             if (ImGui::Button("Add Digit Text"))
                 digitTexts_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("digitSprite_", digitSprite_);
-        ImGuiHelper::OnDrawInputField("digitFocusSprite_", digitFocusSprite_);
-        ImGuiHelper::OnDrawInputField("codeLength_", codeLength_);
-        ImGuiHelper::OnDrawInputField("modeNames_", modeNames_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("digitSprite_", digitSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("digitFocusSprite_", digitFocusSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("codeLength_", codeLength_);
+        LibCore::ImGuiHelper::OnDrawInputField("modeNames_", modeNames_, [this]
         {
             if (ImGui::Button("Add Mode Name"))
                 modeNames_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("modeNotes_", modeNotes_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("modeNotes_", modeNotes_, [this]
         {
             if (ImGui::Button("Add Mode Note"))
                 modeNotes_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("modeHints_", modeHints_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("modeHints_", modeHints_, [this]
         {
             if (ImGui::Button("Add Mode Hint"))
                 modeHints_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("codeIncompleteHint_", codeIncompleteHint_);
+        LibCore::ImGuiHelper::OnDrawInputField("codeIncompleteHint_", codeIncompleteHint_);
     }
 }
 

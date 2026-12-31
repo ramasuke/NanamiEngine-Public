@@ -1,6 +1,6 @@
 ﻿#include "InputMove.h"
-#include "Engine/Core/Platform/Input/Input.h"
-#include "detail/func_geometric.inl"
+#include <Engine/Core/Platform/Input/Input.h>
+#include <glm/detail/func_geometric.inl>
 
 namespace PlatformInput = NanamiEngine::Platform::Input;
 

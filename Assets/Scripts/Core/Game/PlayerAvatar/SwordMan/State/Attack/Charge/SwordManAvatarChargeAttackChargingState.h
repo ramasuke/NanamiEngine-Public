@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../../SwordManAvatarStateBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/SwordManAvatarStateBase.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {
@@ -28,7 +28,7 @@ namespace GameCore::PlayerAvatar::SwordMan::State
     private:
         bool isFullyCharged_ = false;
         
-        std::weak_ptr<GameObject::IGameObject> chargeHoldParticle_;
+        std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> chargeHoldParticle_;
         AttackTurn attackTurn_;
     };
 }

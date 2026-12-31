@@ -1,18 +1,19 @@
 ﻿#pragma once
-#include "Engine/Core/Network/Object/NetworkObjectBase.h"
-#include "Engine/Core/Network/Object/Creator/NetworkParamCreator.h"
-#include "Packages/R4/R4.h"
-#include "../../../StatusParameter/Health/Health.h"
-#include "cereal/cereal.hpp"
+#include <Engine/Core/Network/Object/NetworkObjectBase.h>
+#include <Engine/Core/Network/Object/Creator/NetworkParamCreator.h>
+#include <Packages/R4/R4.h>
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
+#include <cereal/cereal.hpp>
+#include "Scripts/Core/Game/Damage/Amount/Game_Damage_DamageAmount.h"
 
 namespace GameCore::Npc::Enemy
 {
-    class EnemyStatus final : public NetworkObjectBase
+    class EnemyStatus final : public NanamiEngine::Core::Network::NetworkObjectBase
     {
     public:
         void ManualUpdate();
-        void OnDamage(int damageValue);
-        void ApplyNetworkHealth(int value);
+        void OnDamage(Damage::DamageAmount damageAmount);
+        void ApplyNetworkHealth(StatusParameter::Health health);
 
         [[nodiscard]] const StatusParameter::Health& MaxHealth() const { return maxHealth_; }
         [[nodiscard]] NanamiEngine::R4::Observable<StatusParameter::Health> HealthObservable() const { return onHealth_.AsObservable(); }
@@ -22,7 +23,7 @@ namespace GameCore::Npc::Enemy
     private:
         [[serialize(0)]] StatusParameter::Health maxHealth_ = StatusParameter::Health(1);
         NanamiEngine::R4::Subject<StatusParameter::Health> onHealth_;
-        [[serialize(3)]] SyncParam<StatusParameter::Health> currentHealth_ = SyncParamFactory::Create<StatusParameter::Health>(this, StatusParameter::Health(1));
+        [[serialize(3)]] NanamiEngine::Core::Network::SyncParam<StatusParameter::Health> currentHealth_ = NanamiEngine::Core::Network::SyncParamFactory::Create<StatusParameter::Health>(this, StatusParameter::Health(1));
         float arriveDuring_secs_ = 0.0f;
         
 #pragma region Serialization Function

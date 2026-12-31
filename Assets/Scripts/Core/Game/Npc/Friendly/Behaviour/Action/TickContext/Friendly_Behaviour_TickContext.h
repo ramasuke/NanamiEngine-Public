@@ -1,7 +1,6 @@
 ﻿#pragma once
 #include <memory>
 #include <string>
-#include "Engine/Module/Namespace/EngineNamespace.h"
 
 namespace GameCore::PlayerAvatar::Quest
 {
@@ -59,32 +58,32 @@ namespace GameCore::Npc::Friendly::Behaviour::Action
     {
         explicit TickContext(
             std::string npcName,
-            const std::weak_ptr<GameObject::IGameObject>& ownGameObject,
+            const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& ownGameObject,
             const std::weak_ptr<GamePlay::Ui::BillBoardNpcChatIcon>& ownChatIcon,
             bool& isChatting,
-            const std::unique_ptr<BlackBoard::ParameterGroup>& parameters);
+            const std::unique_ptr<NanamiEngine::Module::BlackBoard::ParameterGroup>& parameters);
         ~TickContext();
 
         [[nodiscard]] bool&                                  IsChatting   () const { return isChatting_;      }
         [[nodiscard]] GamePlay::Ui::BillBoardNpcChatIcon&    OwnChatIcon  () const { return *ownChatIcon_  .lock(); }
-        [[nodiscard]] GameObject::IGameObject&         NpcGameObject() const { return *ownGameObject_.lock(); }
-        [[nodiscard]] GameObject::Transform&           NpcTransform () const;
-        [[nodiscard]] Component::Animator&             NpcAnimator  () const { return *npcAnimator_.lock(); }
-        [[nodiscard]] Component::RigidBody&            NpcRigidBody () const { return *npcRigidBody_.lock(); }
+        [[nodiscard]] NanamiEngine::Module::GameObject::IGameObject&         NpcGameObject() const { return *ownGameObject_.lock(); }
+        [[nodiscard]] NanamiEngine::Module::GameObject::Transform&           NpcTransform () const;
+        [[nodiscard]] NanamiEngine::Module::Component::Animator&             NpcAnimator  () const { return *npcAnimator_.lock(); }
+        [[nodiscard]] NanamiEngine::Module::Component::RigidBody&            NpcRigidBody () const { return *npcRigidBody_.lock(); }
         [[nodiscard]] const std::string              & NpcName      () const { return npcName_;             }
         [[nodiscard]] const GamePlay::Ui::NpcChatting& ChatUi   () const;
-        [[nodiscard]] const std::unique_ptr<BlackBoard::ParameterGroup>& Parameter() const { return parameters_; }
+        [[nodiscard]] const std::unique_ptr<NanamiEngine::Module::BlackBoard::ParameterGroup>& Parameter() const { return parameters_; }
         [[nodiscard]] std::shared_ptr<IPlayerAvatar> Player() const;
         [[nodiscard]] const PlayerAvatar::IQuestGroup& PlayerQuest() const;
         [[nodiscard]] const PlayerAvatar::Quest::ICompleteQuestGroup& PlayerCompleteQuest() const;
         
     private:
         const std::string npcName_;
-        const std::weak_ptr<GameObject::IGameObject> ownGameObject_;
+        const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> ownGameObject_;
         const std::weak_ptr<GamePlay::Ui::BillBoardNpcChatIcon> ownChatIcon_;
-        const std::weak_ptr<Component::Animator> npcAnimator_;
-        const std::weak_ptr<Component::RigidBody> npcRigidBody_;
+        const std::weak_ptr<NanamiEngine::Module::Component::Animator> npcAnimator_;
+        const std::weak_ptr<NanamiEngine::Module::Component::RigidBody> npcRigidBody_;
         bool& isChatting_;
-        const std::unique_ptr<BlackBoard::ParameterGroup>& parameters_;
+        const std::unique_ptr<NanamiEngine::Module::BlackBoard::ParameterGroup>& parameters_;
     };
 }

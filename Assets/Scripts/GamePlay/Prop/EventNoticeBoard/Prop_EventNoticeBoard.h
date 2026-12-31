@@ -1,19 +1,19 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Start/IStartable.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "../../../../Data/EventNotice/Data_EventBoard.h"
-#include "../../../Core/Game/PlayerAvatar/Interactable/IPlayerInteractable.h"
-#include "../../Ui/BillBoardNpcChatIcon/BillBoardNpcChatIcon.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Start/IStartable.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include "Data/EventNotice/Data_EventBoard.h"
+#include "Scripts/Core/Game/PlayerAvatar/Interactable/IPlayerInteractable.h"
+#include "Scripts/GamePlay/Ui/BillBoardNpcChatIcon/BillBoardNpcChatIcon.h"
 
 namespace GamePlay::Prop
 {
     // NOTE: イベント掲示板。調べると告知一覧のUIを開き、未読のメイン依頼があればビックリマークを出す
-    class EventNoticeBoard final : public Component::ComponentBase,
-                                   public LifeCycleCallback::IStartable,
-                                   public LifeCycleCallback::IUpdatable,
+    class EventNoticeBoard final : public NanamiEngine::Module::Component::ComponentBase,
+                                   public NanamiEngine::Module::LifeCycleCallback::IStartable,
+                                   public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
                                    public GameCore::PlayerAvatar::IPlayerInteractable
     {
     private:
@@ -22,7 +22,7 @@ namespace GamePlay::Prop
         void OnInteractable    () override;
         void OnExitInteractable() override;
         void OnInteract        () override;
-        [[nodiscard]] const GameObject::Transform& InteractableTransform() const override;
+        [[nodiscard]] const NanamiEngine::Module::GameObject::Transform& InteractableTransform() const override;
         [[nodiscard]] GameCore::PlayerAvatar::PlayerInteractKind InteractKind() const override { return GameCore::PlayerAvatar::PlayerInteractKind::Read; }
         // NOTE: プレイヤーがまだいなくて判定できなければ isResolved_ を立てない
         void ResolveHasUnread();
@@ -32,9 +32,9 @@ namespace GamePlay::Prop
         bool hasUnread_      = false;
         bool isInteractable_ = false;
 
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) eventBoardUiPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) eventBoardUiPrefab_;
         [[serialize(0)]] FIELD(Ui::BillBoardNpcChatIcon) chatIcon_;
-        [[serialize(1)]] FIELD(Asset::EventBoardData) board_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::EventBoardData) board_;
 
 #pragma region Serialization Function
     public:

@@ -1,9 +1,9 @@
 ﻿#include "Enemy_Behaviour_Action_MoveToPlayerPos.h"
 
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../../../../../../../PlayerAvatar/IPlayerAvatar.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -20,7 +20,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             return TickStatus::Failure;
 
         moveDirection = glm::normalize(moveDirection);
-        glm::vec3 moveVelocity = moveDirection * moveSpeed_;
+        glm::vec3 moveVelocity = moveSpeed_ * moveDirection;
         moveVelocity.y = context.EnemyRigidBody().LinearVelocity().y; 
         context.EnemyRigidBody().SetLinearVelocity(moveVelocity);
         context.EnemyAnimator().Param<int>(ANIMATOR_PARAM_NAME).Set(animationNumber_);
@@ -30,9 +30,9 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::MoveToPlayerPos::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);
-        ImGuiHelper::OnDrawInputField("moveStartDistance_", moveStartDistance_);
-        ImGuiHelper::OnDrawInputField("animationNumber_", animationNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveStartDistance_", moveStartDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("animationNumber_", animationNumber_);
     }
 }
 

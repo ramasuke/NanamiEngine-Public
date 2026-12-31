@@ -3,10 +3,10 @@
 #include <algorithm>
 
 #include "UiFlow_UiScreen.h"
-#include "../../../Engine/Module/GameObject/Interface/IGameObject.h"
-#include "../../../Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../Engine/Core/Application/Time/Time.h"
-#include "../../../Engine/Module/NanamiUI/Button/NanamiUi_Button.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Module/NanamiUI/Button/NanamiUi_Button.h"
 
 namespace NanamiEngine::UiFlow
 {

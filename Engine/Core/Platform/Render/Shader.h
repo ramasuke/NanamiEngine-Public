@@ -2,12 +2,13 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <cstdint>
 
-#include "vec3.hpp"
-#include "vec4.hpp"
-#include "mat4x4.hpp"
-#include "../../../Module/Color/Color32.h"
+#include <glm/vec3.hpp>
+#include <glm/vec4.hpp>
+#include <glm/mat4x4.hpp>
+#include "Engine/Module/Color/Color32.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
-// NOTE: カスタムシェーダー描画の DxLib を出さない入口。ハンドルはすべて DxLib の int
+// NOTE: カスタムシェーダー描画の DxLib を出さない入口。ハンドルは DxHandle.h の種類ごとの型
 namespace NanamiEngine::Platform::Render
 {
     enum class ShaderStage : int
@@ -42,35 +43,35 @@ namespace NanamiEngine::Platform::Render
     namespace ConstantBuffer
     {
         // NOTE: 非同期読み込みが有効でも完了待ちにならないよう、定数バッファを同期で作る。失敗で -1
-        [[nodiscard]] NANAMI_API int   Create(int sizeInBytes);
+        [[nodiscard]] NANAMI_API ConstantBufferHandle Create(int sizeInBytes);
         // NOTE: CPU 側の書き込み先。書いたら Update を呼ぶ
-        [[nodiscard]] NANAMI_API void* Map(int handle);
-        NANAMI_API void                Update(int handle);
-        NANAMI_API void                Delete(int handle);
-        NANAMI_API void                Bind(int handle, ShaderStage stage, int slot);
+        [[nodiscard]] NANAMI_API void* Map(ConstantBufferHandle handle);
+        NANAMI_API void                Update(ConstantBufferHandle handle);
+        NANAMI_API void                Delete(ConstantBufferHandle handle);
+        NANAMI_API void                Bind(ConstantBufferHandle handle, ShaderStage stage, int slot);
     }
 
     namespace VertexBuffer
     {
         // NOTE: ShaderVertex3D 用の頂点バッファ。失敗で -1
-        [[nodiscard]] NANAMI_API int Create(int vertexCount);
-        NANAMI_API bool              SetData(int handle, const ShaderVertex3D* vertices, int count, int offset = 0);
-        NANAMI_API void              Delete(int handle);
+        [[nodiscard]] NANAMI_API VertexBufferHandle Create(int vertexCount);
+        NANAMI_API bool              SetData(VertexBufferHandle handle, const ShaderVertex3D* vertices, int count, int offset = 0);
+        NANAMI_API void              Delete(VertexBufferHandle handle);
     }
 
     namespace IndexBuffer
     {
         // NOTE: 32bit インデックスバッファ。失敗で -1
-        [[nodiscard]] NANAMI_API int Create(int indexCount);
-        NANAMI_API bool              SetData(int handle, const std::uint32_t* indices, int count, int offset = 0);
-        NANAMI_API void              Delete(int handle);
+        [[nodiscard]] NANAMI_API IndexBufferHandle Create(int indexCount);
+        NANAMI_API bool              SetData(IndexBufferHandle handle, const std::uint32_t* indices, int count, int offset = 0);
+        NANAMI_API void              Delete(IndexBufferHandle handle);
     }
 
     // NOTE: -1 で標準シェーダーに戻す
-    NANAMI_API void SetVertexShader(int handle);
-    NANAMI_API void SetPixelShader(int handle);
+    NANAMI_API void SetVertexShader(VertexShaderHandle handle);
+    NANAMI_API void SetPixelShader(PixelShaderHandle handle);
     // NOTE: 設定中の頂点 / ピクセルシェーダーで三角形リストを描く
-    NANAMI_API void DrawIndexedTriangles(int vertexBufferHandle, int indexBufferHandle);
+    NANAMI_API void DrawIndexedTriangles(VertexBufferHandle vertexBufferHandle, IndexBufferHandle indexBufferHandle);
 
     namespace RenderState
     {

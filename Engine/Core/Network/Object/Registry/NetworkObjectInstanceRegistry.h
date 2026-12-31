@@ -3,7 +3,7 @@
 #include <unordered_map>
 
 #include "INetworkObjectInstanceRegistry.h"
-#include "../Tickable/NetworkTickableRegistry.h"
+#include "Engine/Core/Network/Object/Tickable/NetworkTickableRegistry.h"
 
 namespace NanamiEngine::Core::Network
 {

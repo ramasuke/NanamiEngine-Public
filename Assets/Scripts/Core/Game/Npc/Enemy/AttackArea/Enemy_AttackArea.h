@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../../../../../GamePlay/AttackArea/AttackArea.h"
-#include "../ITakableEnemyAttack/ITakableEnemyAttack.h"
-#include "cereal/cereal.hpp"
+#include "Scripts/GamePlay/AttackArea/AttackArea.h"
+#include "Scripts/Core/Game/Npc/Enemy/ITakableEnemyAttack/ITakableEnemyAttack.h"
+#include <cereal/cereal.hpp>
 
 namespace GameCore::Npc::Enemy
 {

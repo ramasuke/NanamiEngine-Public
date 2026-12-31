@@ -1,6 +1,6 @@
 ﻿#include "RunningEnemyBehaviourTreeWindow.h"
 
-#include "ImGuiHelper.h"
+#include <imgui.h>
 
 int Editor::Npc::Enemy::RunningEnemyBehaviourTreeWindow::counter_ = 0;
 
@@ -11,7 +11,7 @@ namespace Editor::Npc::Enemy
         id_ = counter_++;
     }
 
-    Core::PopupWindow::PopupWindowState RunningEnemyBehaviourTreeWindow::OnDraw(Core::PopupWindow::PopupWindowDrawGuiContext context)
+    NanamiEngine::Core::PopupWindow::PopupWindowState RunningEnemyBehaviourTreeWindow::OnDraw(NanamiEngine::Core::PopupWindow::PopupWindowDrawGuiContext context)
     {
         bool isOpen = true;
         ImGui::Begin(("Running BehaviourTree Viewer (Enemy)##" + std::to_string(id_)).c_str(), &isOpen);
@@ -31,7 +31,7 @@ namespace Editor::Npc::Enemy
             tree->OnDrawGui();
         }
 
-        return isOpen ? Core::PopupWindow::PopupWindowState::Open : Core::PopupWindow::PopupWindowState::Closed;
+        return isOpen ? NanamiEngine::Core::PopupWindow::PopupWindowState::Open : NanamiEngine::Core::PopupWindow::PopupWindowState::Closed;
     }
 
     void RunningEnemyBehaviourTreeWindow::TryAddTarget(const std::weak_ptr<GameCore::Npc::Enemy::BehaviourTree>& tree)

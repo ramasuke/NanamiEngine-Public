@@ -4,14 +4,14 @@
 #include <filesystem>
 #include <string>
 
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
-#include "Engine/Core/Application/Configuration/Build/ApplicationConfiguration_Build.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "Packages/AssetUpdater/Http/HttpAssetUpdater.h"
-#include "Packages/AssetUpdater/Null/NullAssetUpdater.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Configuration/ApplicationConfiguration.h>
+#include <Engine/Core/Application/Configuration/Build/ApplicationConfiguration_Build.h>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include <Packages/AssetUpdater/Http/HttpAssetUpdater.h>
+#include <Packages/AssetUpdater/Null/NullAssetUpdater.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -38,33 +38,33 @@ namespace GamePlay::Ui
     void AssetUpdatePresenter::OnStart()
     {
         view_   = RequireComponent<AssetUpdateTagUi>();
-        screen_ = RequireComponent<UiFlow::UiScreen>();
+        screen_ = RequireComponent<NanamiEngine::UiFlow::UiScreen>();
         view_->SubscribeHintClicks([this] { Confirm(); }, [this] { Cancel(); });
 
         const std::filesystem::path           gameRoot = std::filesystem::current_path();
-        const AssetUpdater::AssetUpdaterPaths paths{.gameRoot = gameRoot, .installedState = gameRoot / "installed.json", .stagingDirectory = gameRoot / ".update"};
-        task_ = std::make_unique<AssetUpdater::AssetUpdateTask>(CreateAssetUpdater(paths), paths);
+        const NanamiEngine::AssetUpdater::AssetUpdaterPaths paths{.gameRoot = gameRoot, .installedState = gameRoot / "installed.json", .stagingDirectory = gameRoot / ".update"};
+        task_ = std::make_unique<NanamiEngine::AssetUpdater::AssetUpdateTask>(CreateAssetUpdater(paths), paths);
         task_->BeginCheck();
     }
 
-    std::unique_ptr<AssetUpdater::IAssetUpdater> AssetUpdatePresenter::CreateAssetUpdater(const AssetUpdater::AssetUpdaterPaths& paths) const
+    std::unique_ptr<NanamiEngine::AssetUpdater::IAssetUpdater> AssetUpdatePresenter::CreateAssetUpdater(const NanamiEngine::AssetUpdater::AssetUpdaterPaths& paths) const
     {
-        using Core::Application::Configuration::APPLICATION_MODE;
-        using Core::Application::Configuration::ApplicationMode;
-        using Core::Application::Configuration::BuildConfiguration;
+        using NanamiEngine::Core::Application::Configuration::APPLICATION_MODE;
+        using NanamiEngine::Core::Application::Configuration::ApplicationMode;
+        using NanamiEngine::Core::Application::Configuration::BuildConfiguration;
 
         if constexpr (APPLICATION_MODE == ApplicationMode::Game)
         {
-            AssetUpdater::HttpAssetUpdaterSettings settings;
+            NanamiEngine::AssetUpdater::HttpAssetUpdaterSettings settings;
             settings.manifestUrl         = ASSET_UPDATE_MANIFEST_URL;
             settings.paths               = paths;
             settings.clientVersion       = BuildConfiguration::ClientVersion();
             settings.timeoutMilliSeconds = ASSET_UPDATE_HTTP_TIMEOUT_MS;
-            return std::make_unique<AssetUpdater::HttpAssetUpdater>(settings);
+            return std::make_unique<NanamiEngine::AssetUpdater::HttpAssetUpdater>(settings);
         }
         else
         {
-            return std::make_unique<AssetUpdater::NullAssetUpdater>();
+            return std::make_unique<NanamiEngine::AssetUpdater::NullAssetUpdater>();
         }
     }
 
@@ -79,13 +79,13 @@ namespace GamePlay::Ui
         }
         else
         {
-            const AssetUpdater::AssetUpdateState state = task_->State();
+            const NanamiEngine::AssetUpdater::AssetUpdateState state = task_->State();
             if (state != shownState_)
             {
                 shownState_ = state;
                 OnStateChanged(state);
             }
-            if (state == AssetUpdater::AssetUpdateState::Downloading)
+            if (state == NanamiEngine::AssetUpdater::AssetUpdateState::Downloading)
             {
                 ShowProgress();
             }
@@ -94,9 +94,9 @@ namespace GamePlay::Ui
         SyncScreen();
 
         auto& input = screen_->Input();
-        if (input.IsPressed(UiFlow::UiAction::Submit))
+        if (input.IsPressed(NanamiEngine::UiFlow::UiAction::Submit))
             Confirm();
-        else if (input.IsPressed(UiFlow::UiAction::Cancel))
+        else if (input.IsPressed(NanamiEngine::UiFlow::UiAction::Cancel))
             Cancel();
     }
 
@@ -115,7 +115,7 @@ namespace GamePlay::Ui
         if (task_->CanStartGame())
             return true;
 
-        using AssetUpdater::AssetUpdateState;
+        using NanamiEngine::AssetUpdater::AssetUpdateState;
         switch (const AssetUpdateState state = task_->State())
         {
         case AssetUpdateState::UpdateAvailable:
@@ -136,34 +136,34 @@ namespace GamePlay::Ui
         return view_ && view_->IsShown();
     }
 
-    void AssetUpdatePresenter::OnStateChanged(const AssetUpdater::AssetUpdateState state)
+    void AssetUpdatePresenter::OnStateChanged(const NanamiEngine::AssetUpdater::AssetUpdateState state)
     {
-        using AssetUpdater::AssetUpdateState;
+        using NanamiEngine::AssetUpdater::AssetUpdateState;
         switch (state)
         {
         case AssetUpdateState::NotInstalled:
-            Module::Log("[AssetUpdater] installed.json が無いので、配信の更新は確認しません");
+            NanamiEngine::Module::Log("[AssetUpdater] installed.json が無いので、配信の更新は確認しません");
             return;
         case AssetUpdateState::CheckFailed:
-            Module::LogWarning("[AssetUpdater] 更新を確認できませんでした。今のアセットで遊べます: " + task_->ErrorMessage());
+            NanamiEngine::Module::LogWarning("[AssetUpdater] 更新を確認できませんでした。今のアセットで遊べます: " + task_->ErrorMessage());
             return;
         case AssetUpdateState::UpToDate:
-            Module::Log("[AssetUpdater] 最新です (" + task_->CheckResult().remote.version + ")");
+            NanamiEngine::Module::Log("[AssetUpdater] 最新です (" + task_->CheckResult().remote.version + ")");
             return;
         case AssetUpdateState::UpdateAvailable:
         {
-            const AssetUpdater::UpdateCheckResult& check = task_->CheckResult();
-            Module::Log("[AssetUpdater] 更新があります: " + check.remote.version + " / " + std::to_string(check.diff.UpdateCount())
+            const NanamiEngine::AssetUpdater::UpdateCheckResult& check = task_->CheckResult();
+            NanamiEngine::Module::Log("[AssetUpdater] 更新があります: " + check.remote.version + " / " + std::to_string(check.diff.UpdateCount())
                       + " 件 / " + FormatAssetUpdateBytes(check.diff.downloadBytes));
             ShowPromptFor(state);
             return;
         }
         case AssetUpdateState::ClientTooOld:
-            Module::LogWarning("[AssetUpdater] " + task_->ErrorMessage());
+            NanamiEngine::Module::LogWarning("[AssetUpdater] " + task_->ErrorMessage());
             ShowPromptFor(state);
             return;
         case AssetUpdateState::Failed:
-            Module::LogWarning("[AssetUpdater] 更新できませんでした: " + task_->ErrorMessage());
+            NanamiEngine::Module::LogWarning("[AssetUpdater] 更新できませんでした: " + task_->ErrorMessage());
             ShowPromptFor(state);
             return;
         case AssetUpdateState::Downloading:
@@ -173,7 +173,7 @@ namespace GamePlay::Ui
             view_->ShowUnpacking();
             return;
         case AssetUpdateState::ReadyToRestart:
-            Module::Log("[AssetUpdater] 更新が終わりました");
+            NanamiEngine::Module::Log("[AssetUpdater] 更新が終わりました");
             ShowPromptFor(state);
             return;
         case AssetUpdateState::Idle:
@@ -182,9 +182,9 @@ namespace GamePlay::Ui
         }
     }
 
-    void AssetUpdatePresenter::ShowPromptFor(const AssetUpdater::AssetUpdateState state)
+    void AssetUpdatePresenter::ShowPromptFor(const NanamiEngine::AssetUpdater::AssetUpdateState state)
     {
-        using AssetUpdater::AssetUpdateState;
+        using NanamiEngine::AssetUpdater::AssetUpdateState;
         switch (state)
         {
         case AssetUpdateState::UpdateAvailable:
@@ -210,7 +210,7 @@ namespace GamePlay::Ui
 
     void AssetUpdatePresenter::ShowProgress()
     {
-        const AssetUpdater::DownloadProgress& progress = task_->Progress();
+        const NanamiEngine::AssetUpdater::DownloadProgress& progress = task_->Progress();
         const std::uint64_t total    = progress.totalBytes.load();
         const std::uint64_t received = (std::min)(progress.receivedBytes.load(), total);
         const float         rate     = total == 0 ? 0.0f : static_cast<float>(static_cast<double>(received) / static_cast<double>(total));
@@ -244,11 +244,11 @@ namespace GamePlay::Ui
 
         switch (task_->State())
         {
-        case AssetUpdater::AssetUpdateState::UpdateAvailable:
-        case AssetUpdater::AssetUpdateState::Failed:
+        case NanamiEngine::AssetUpdater::AssetUpdateState::UpdateAvailable:
+        case NanamiEngine::AssetUpdater::AssetUpdateState::Failed:
             task_->BeginInstall();
             return;
-        case AssetUpdater::AssetUpdateState::ReadyToRestart:
+        case NanamiEngine::AssetUpdater::AssetUpdateState::ReadyToRestart:
             Quit();
             return;
         default:
@@ -269,7 +269,7 @@ namespace GamePlay::Ui
     void AssetUpdatePresenter::Quit() const
     {
         // NOTE: 読み込み済みのアセットは古いままなので、このまま遊ばせずに終了し、起動し直してもらう
-        Core::Application::ApplicationBase::RequestClose();
+        NanamiEngine::Core::Application::ApplicationBase::RequestClose();
     }
 
     AssetUpdateParcel AssetUpdatePresenter::Parcel() const
@@ -277,11 +277,11 @@ namespace GamePlay::Ui
         if (preview_ != Preview::None)
             return AssetUpdateParcel{ASSET_UPDATE_PREVIEW_FILES, ASSET_UPDATE_PREVIEW_BYTES, "0.9.3"};
 
-        const AssetUpdater::UpdateCheckResult& check = task_->CheckResult();
+        const NanamiEngine::AssetUpdater::UpdateCheckResult& check = task_->CheckResult();
         return AssetUpdateParcel{check.diff.UpdateCount(), check.diff.downloadBytes, check.remote.version};
     }
 
-    void AssetUpdatePresenter::PlaySound(const FIELD(Asset::SoundFile)& sound) const
+    void AssetUpdatePresenter::PlaySound(const FIELD(NanamiEngine::Module::Asset::SoundFile)& sound) const
     {
         Sound::UiSoundBank::Play(sound.get());
     }
@@ -291,7 +291,7 @@ namespace GamePlay::Ui
         if (preview_ != Preview::Receiving)
             return;
 
-        const bool isFinished = previewDownloadTween_.Tick(Time::DeltaTime());
+        const bool isFinished = previewDownloadTween_.Tick(NanamiEngine::Time::DeltaTime());
         const float rate = previewDownloadTween_.Value();
         const auto received = static_cast<std::uint64_t>(static_cast<double>(ASSET_UPDATE_PREVIEW_BYTES) * rate);
         const auto files = static_cast<std::uint32_t>(static_cast<float>(ASSET_UPDATE_PREVIEW_FILES) * rate);
@@ -312,8 +312,8 @@ namespace GamePlay::Ui
 
     void AssetUpdatePresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("stampSound_", stampSound_);
-        ImGuiHelper::OnDrawInputField("confirmSound_", confirmSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampSound_", stampSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("confirmSound_", confirmSound_);
 
         if (!view_)
             return;
@@ -345,7 +345,7 @@ namespace GamePlay::Ui
         ImGui::SameLine();
         if (ImGui::Button("Hide"))
             preview(Preview::None, [this] { view_->Hide(); });
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

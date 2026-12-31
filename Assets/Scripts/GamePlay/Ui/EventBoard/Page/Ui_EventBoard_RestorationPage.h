@@ -4,23 +4,23 @@
 #include <string>
 #include <vector>
 
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ImageRenderer/ImageRenderer.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "../Model/RestorationBoardModel.h"
-#include "../Row/Ui_EventBoard_RestorationRow.h"
-#include "../Row/EventBoardRowPool.h"
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ImageRenderer/ImageRenderer.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include "Scripts/GamePlay/Ui/EventBoard/Model/RestorationBoardModel.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Row/Ui_EventBoard_RestorationRow.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Row/EventBoardRowPool.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: 掲示板の「復興」の頁。普請の札の一覧と、選んだ普請の詳細
-    class EventBoardRestorationPage final : public Component::ComponentBase
+    class EventBoardRestorationPage final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         void BuildRows(size_t count);
@@ -31,33 +31,33 @@ namespace GamePlay::Ui
 
     private:
         // NOTE: entry が nullptr なら「まだ普請の段取りがない」を出す
-        void ShowDetail(const RestorationBoardEntry* entry, int balance) const;
+        void ShowDetail(const RestorationBoardEntry* entry, GameCore::StatusParameter::Money balance) const;
 
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) rowPrefab_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) rowsRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) rowPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) rowsRoot_;
         [[serialize(0)]] float rowSpacing_px_ = 150.0f;
         [[serialize(0)]] int maxVisibleRows_ = 4;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) moreAboveMark_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) moreBelowMark_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) moreAboveMark_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) moreBelowMark_;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) detailRoot_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailNameText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailStateText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailConditionText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailCostText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailBalanceText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailRemainText_;
-        [[serialize(0)]] std::vector<FIELD(NanamiUi::TextRenderer)> detailDescriptionLines_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) detailSeal_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) emptyText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) detailRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailNameText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailStateText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailConditionText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailCostText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailBalanceText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailRemainText_;
+        [[serialize(0)]] std::vector<FIELD(NanamiEngine::Module::NanamiUi::TextRenderer)> detailDescriptionLines_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) detailSeal_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) emptyText_;
 
-        [[serialize(0)]] FIELD(Asset::SpriteFile) openSealSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) lockedSealSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) restoredSealSprite_;
-        [[serialize(0)]] Color32 defaultColor_ = Color32(48, 30, 20);
-        [[serialize(0)]] Color32 fadedColor_   = Color32(104, 78, 54);
-        [[serialize(0)]] Color32 refusedColor_ = Color32(146, 38, 30);
-        [[serialize(0)]] Color32 remainColor_  = Color32(150, 84, 26);
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) openSealSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) lockedSealSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) restoredSealSprite_;
+        [[serialize(0)]] NanamiEngine::Color32 defaultColor_ = NanamiEngine::Color32(48, 30, 20);
+        [[serialize(0)]] NanamiEngine::Color32 fadedColor_   = NanamiEngine::Color32(104, 78, 54);
+        [[serialize(0)]] NanamiEngine::Color32 refusedColor_ = NanamiEngine::Color32(146, 38, 30);
+        [[serialize(0)]] NanamiEngine::Color32 remainColor_  = NanamiEngine::Color32(150, 84, 26);
         // NOTE: 残りの欄は筆のフォントで書く。本文のフォントには「―」が無い
         [[serialize(0)]] std::string notApplicableText_ = "―";
         [[serialize(0)]] std::string noConditionText_   = "なし";
@@ -71,7 +71,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(rowPrefab_));
             archive(CEREAL_NVP(rowsRoot_));
             archive(CEREAL_NVP(rowSpacing_px_));
@@ -102,7 +102,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(rowPrefab_));
             if (version >= 0) archive(CEREAL_NVP(rowsRoot_));
             if (version >= 0) archive(CEREAL_NVP(rowSpacing_px_));

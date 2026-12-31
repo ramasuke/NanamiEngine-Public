@@ -2,33 +2,33 @@
 
 #include <algorithm>
 
-#include "DxLib.h"
-#include "../../../../Core/Application/Time/Time.h"
-#include "../../../../Core/Application/Window/Popup/Inspector/InspectorWindow.h"
-#include "../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <DxLib.h>
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Core/Application/Window/Popup/Inspector/InspectorWindow.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-AnimationTree::AnimationClipNode::AnimationClipNode(const glm::vec2 position)
+NanamiEngine::Module::AnimationTree::AnimationClipNode::AnimationClipNode(const glm::vec2 position)
     : position_(position)
 {
 
 }
 
-AnimationTree::AnimationClipNode::~AnimationClipNode()
+NanamiEngine::Module::AnimationTree::AnimationClipNode::~AnimationClipNode()
 {
     ReleaseAnimationModel();
 }
 
-void AnimationTree::AnimationClipNode::ReleaseAnimationModel()
+void NanamiEngine::Module::AnimationTree::AnimationClipNode::ReleaseAnimationModel()
 {
-    if (dxlibAnimationIndex_ == -1)
+    if (!dxlibAnimationIndex_.IsValid())
         return;
 
     // NOTE: InitForGamePlay で得たハンドルはノードごとの複製なので、ノードが自分で消す
-    MV1DeleteModel(dxlibAnimationIndex_);
-    dxlibAnimationIndex_ = -1;
+    MV1DeleteModel(dxlibAnimationIndex_.AsPrimitive());
+    dxlibAnimationIndex_ = Platform::ModelHandle::Invalid();
 }
 
-void AnimationTree::AnimationClipNode::InitForGamePlay(const int modelHandle)
+void NanamiEngine::Module::AnimationTree::AnimationClipNode::InitForGamePlay(const Platform::ModelHandle modelHandle)
 {
     ReleaseAnimationModel();
 
@@ -36,7 +36,7 @@ void AnimationTree::AnimationClipNode::InitForGamePlay(const int modelHandle)
     if (animationFile_)
     {
         dxlibAnimationIndex_ = animationFile_->LoadDxLibHandle();
-        duration_secs_ = MV1GetAnimTotalTime(dxlibAnimationIndex_, modelAnimationIndex_);
+        duration_secs_ = MV1GetAnimTotalTime(dxlibAnimationIndex_.AsPrimitive(), modelAnimationIndex_);
         printf("アニメーションの再生時間: %.2f 秒\n", duration_secs_);
     }
     else
@@ -45,14 +45,14 @@ void AnimationTree::AnimationClipNode::InitForGamePlay(const int modelHandle)
     }
 }
 
-float AnimationTree::AnimationClipNode::ClipEndTime() const
+float NanamiEngine::Module::AnimationTree::AnimationClipNode::ClipEndTime() const
 {
     if (clipEndTime_ <= 0.0f || clipEndTime_ > duration_secs_)
         return duration_secs_;
     return clipEndTime_;
 }
 
-void AnimationTree::AnimationClipNode::OnUpdateAnimation(const int modelHandle, const float timeScale)
+void NanamiEngine::Module::AnimationTree::AnimationClipNode::OnUpdateAnimation(const Platform::ModelHandle modelHandle, const float timeScale)
 {
     const float clipEndTime = ClipEndTime();
 
@@ -60,39 +60,39 @@ void AnimationTree::AnimationClipNode::OnUpdateAnimation(const int modelHandle, 
     if (during_secs_ < clipStartTime_)
         during_secs_ = clipStartTime_;
 
-    during_secs_ += Time::DeltaTime() * speed_ * timeScale;
+    during_secs_ += NanamiEngine::Time::DeltaTime() * speed_ * timeScale;
 
     if (!isLoop_ && during_secs_ > clipEndTime)
         during_secs_ = clipEndTime;
 
     if (attachedAnimationIndex_ != -1)
     {
-        MV1DetachAnim(modelHandle, attachedAnimationIndex_);
+        MV1DetachAnim(modelHandle.AsPrimitive(), attachedAnimationIndex_);
     }
-    attachedAnimationIndex_ = MV1AttachAnim(modelHandle, modelAnimationIndex_, dxlibAnimationIndex_, nameCheck_ ? TRUE : FALSE);
+    attachedAnimationIndex_ = MV1AttachAnim(modelHandle.AsPrimitive(), modelAnimationIndex_, dxlibAnimationIndex_.AsPrimitive(), nameCheck_ ? TRUE : FALSE);
 
-    MV1SetAttachAnimTime(modelHandle, attachedAnimationIndex_, during_secs_);
-    MV1SetAttachAnimBlendRate(modelHandle, attachedAnimationIndex_, blendRate_);
-    onUpdate_.OnNext(UpdateCallbackContext(during_secs_, Time::DeltaTime() * speed_ * timeScale, timeScale));
+    MV1SetAttachAnimTime(modelHandle.AsPrimitive(), attachedAnimationIndex_, during_secs_);
+    MV1SetAttachAnimBlendRate(modelHandle.AsPrimitive(), attachedAnimationIndex_, blendRate_);
+    onUpdate_.OnNext(UpdateCallbackContext(during_secs_, NanamiEngine::Time::DeltaTime() * speed_ * timeScale, timeScale));
     if (isLoop_ && during_secs_ >= clipEndTime)
     {
         during_secs_ = clipStartTime_;
     }
 }
 
-void AnimationTree::AnimationClipNode::OnExitNode(const int modelHandle)
+void NanamiEngine::Module::AnimationTree::AnimationClipNode::OnExitNode(const Platform::ModelHandle modelHandle)
 {
-    MV1DetachAnim(modelHandle, attachedAnimationIndex_);
+    MV1DetachAnim(modelHandle.AsPrimitive(), attachedAnimationIndex_);
     during_secs_ = 0;
     attachedAnimationIndex_ = -1;
 }
 
-void AnimationTree::AnimationClipNode::OnUpdateBlendRate(const float blendRate)
+void NanamiEngine::Module::AnimationTree::AnimationClipNode::OnUpdateBlendRate(const float blendRate)
 {
     blendRate_ = blendRate;
 }
 
-AnimationTree::ClipProgress AnimationTree::AnimationClipNode::GetClipProgress() const
+NanamiEngine::Module::AnimationTree::ClipProgress NanamiEngine::Module::AnimationTree::AnimationClipNode::GetClipProgress() const
 {
     const float clipEndTime = ClipEndTime();
     const float clipLength  = clipEndTime - clipStartTime_;
@@ -106,19 +106,19 @@ AnimationTree::ClipProgress AnimationTree::AnimationClipNode::GetClipProgress() 
     return progress;
 }
 
-std::string AnimationTree::AnimationClipNode::GraphNodeDetail() const
+std::string NanamiEngine::Module::AnimationTree::AnimationClipNode::GraphNodeDetail() const
 {
     char detail[64];
     snprintf(detail, sizeof(detail), "x%.2f  %s", speed_, isLoop_ ? "Loop" : "Once");
     return detail;
 }
 
-R4::Observable<AnimationTree::IAnimationNode::UpdateCallbackContext> AnimationTree::AnimationClipNode::OnUpdated()
+NanamiEngine::R4::Observable<NanamiEngine::Module::AnimationTree::IAnimationNode::UpdateCallbackContext> NanamiEngine::Module::AnimationTree::AnimationClipNode::OnUpdated()
 {
     return onUpdate_.AsObservable();
 }
 
-void AnimationTree::AnimationClipNode::OnDrawGui()
+void NanamiEngine::Module::AnimationTree::AnimationClipNode::OnDrawGui()
 {
     LibCore::ImGuiHelper::OnDrawInputField("animationFile_", animationFile_);
     LibCore::ImGuiHelper::OnDrawInputField("name_"         , name_         );

@@ -1,7 +1,7 @@
 ﻿#include "EnemyStatus.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
 
 namespace GameCore::Npc::Enemy
 {
@@ -10,15 +10,15 @@ namespace GameCore::Npc::Enemy
         arriveDuring_secs_ += NanamiEngine::Time::DeltaTime();
     }
 
-    void EnemyStatus::OnDamage(const int damageValue)
+    void EnemyStatus::OnDamage(const Damage::DamageAmount damageAmount)
     {
-        currentHealth_->Set(StatusParameter::Health(currentHealth_->Get().Value() - damageValue));
+        currentHealth_->Set(StatusParameter::Health(currentHealth_->Get().AsPrimitive() - damageAmount.AsPrimitive()));
         onHealth_.OnNext(currentHealth_->Get());
     }
 
-    void EnemyStatus::ApplyNetworkHealth(const int value)
+    void EnemyStatus::ApplyNetworkHealth(const StatusParameter::Health health)
     {
-        currentHealth_->Get() = StatusParameter::Health(value);
+        currentHealth_->Get() = health;
         onHealth_.OnNext(currentHealth_->Get());
     }
 

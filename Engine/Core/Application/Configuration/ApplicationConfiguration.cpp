@@ -1,13 +1,13 @@
 ﻿#include "ApplicationConfiguration.h"
-#include "../Display/WindowDisplayModeController.h"
+#include "Engine/Core/Application/Display/WindowDisplayModeController.h"
 
 #include <algorithm>
 
-#include "../../../Module/Log/NanamiEngine_Module_Log.h"
-#include "../../../Module/ProjectConfig/Engine_Module_ProjectConfig.h"
-#include "../../../Module/SafeExecute/Engine_Module_SafeExecute.h"
-#include "ImGuiHelper.h"
-#include "DxLib.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/ProjectConfig/Engine_Module_ProjectConfig.h"
+#include "Engine/Module/SafeExecute/Engine_Module_SafeExecute.h"
+#include <imgui.h>
+#include <DxLib.h>
 
 namespace NanamiEngine::Core::Application::Configuration
 {

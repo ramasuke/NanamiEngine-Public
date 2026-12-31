@@ -1,9 +1,9 @@
 ﻿#include "Rpc_PlayerControlLock.h"
 
-#include "../../Custom_RpcType.h"
-#include "../../../../Game/PlayerAvatar/ControlLock/PlayerAvatar_ControlLock.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include "Scripts/Core/Game/PlayerAvatar/ControlLock/PlayerAvatar_ControlLock.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h>
 
 namespace
 {

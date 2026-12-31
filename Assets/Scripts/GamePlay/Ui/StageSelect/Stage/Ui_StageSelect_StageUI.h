@@ -1,21 +1,21 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Scene/SceneFile.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ImageRenderer/ImageRenderer.h"
-#include "Engine/Module/Component/ImageRenderer/Animation/ImageAnimationRenderer.h"
-#include "Engine/Module/NanamiUI/Button/NanamiUi_Button.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "../../../../Core/Game/Scene/Main/Type/MainSceneType.h"
-#include "../../../../../../Assets/Data/Stage/Data_StageData.h"
-#include "../Difficulty/StageDifficultyPips.h"
-#include "../../../Sound/UiSoundBank.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Scene/SceneFile.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ImageRenderer/ImageRenderer.h>
+#include <Engine/Module/Component/ImageRenderer/Animation/ImageAnimationRenderer.h>
+#include <Engine/Module/NanamiUI/Button/NanamiUi_Button.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
+#include "Data/Stage/Data_StageData.h"
+#include "Scripts/GamePlay/Ui/StageSelect/Difficulty/StageDifficultyPips.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
-    class StageSelectStageUi final : public Component::ComponentBase,
-                                     public LifeCycleCallback::IAwakable
+    class StageSelectStageUi final : public NanamiEngine::Module::Component::ComponentBase,
+                                     public NanamiEngine::Module::LifeCycleCallback::IAwakable
     {
     public:
         void SubscribeOnClickSelectButton(std::function<void()> onClick);
@@ -23,7 +23,7 @@ namespace GamePlay::Ui
         [[nodiscard]] const std::string&               DisplayName       () const { return stageData_->DisplayName();        }
         [[nodiscard]] const glm::vec2&                 MapMarkerPosition () const { return stageData_->MapMarkerPosition();  }
         [[nodiscard]] bool                              IsCleared        () const { return stageData_->IsCleared();          }
-        [[nodiscard]] std::shared_ptr<Asset::StageData> Data             () const { return stageData_.get();                 }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::StageData> Data             () const { return stageData_.get();                 }
 
         [[nodiscard]] bool                              IsLocked         () const { return isLocked_;                        }
 
@@ -36,20 +36,20 @@ namespace GamePlay::Ui
         void RefreshAppearance();
 
     private:
-        FIELD(NanamiUi::Button) selectButton_;
-        FIELD(Component::ImageRenderer) imageRenderer_;
-        FIELD(NanamiUi::ImageAnimationRenderer) glowAnimation_;
-        [[serialize(3)]] FIELD(NanamiUi::TextRenderer) nameText_;
-        [[serialize(3)]] FIELD(Component::ImageRenderer) elementIcon_;
+        FIELD(NanamiEngine::Module::NanamiUi::Button) selectButton_;
+        FIELD(NanamiEngine::Module::Component::ImageRenderer) imageRenderer_;
+        FIELD(NanamiEngine::Module::NanamiUi::ImageAnimationRenderer) glowAnimation_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) nameText_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) elementIcon_;
         [[serialize(3)]] FIELD(StageDifficultyPips) difficultyPips_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) selectButtonHoverSound_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) selectButtonClickSound_;
-        [[serialize(1)]] FIELD(Asset::StageData) stageData_;
-        [[serialize(1)]] FIELD(Asset::SpriteFile) selectedRowSprite_;
-        [[serialize(1)]] FIELD(Asset::SpriteFile) unselectedRowSprite_;
-        [[serialize(4)]] FIELD(Asset::UiSoundBankData) uiSounds_;
-        [[serialize(5)]] FIELD(Asset::SpriteFile) lockedRowSprite_;
-        [[serialize(5)]] FIELD(Asset::SpriteFile) lockedElementSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) selectButtonHoverSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) selectButtonClickSound_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::StageData) stageData_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) selectedRowSprite_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) unselectedRowSprite_;
+        [[serialize(4)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) lockedRowSprite_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) lockedElementSprite_;
         bool isHighlighted_ = false;
         bool isLocked_ = false;
         bool isHovering_ = false;
@@ -60,7 +60,7 @@ namespace GamePlay::Ui
 
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(nameText_));
             archive(CEREAL_NVP(selectButtonHoverSound_));
             archive(CEREAL_NVP(selectButtonClickSound_));
@@ -76,7 +76,7 @@ namespace GamePlay::Ui
 
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version) {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 3) archive(CEREAL_NVP(nameText_));
             if (version >= 0) archive(CEREAL_NVP(selectButtonHoverSound_));
             if (version >= 0) archive(CEREAL_NVP(selectButtonClickSound_));

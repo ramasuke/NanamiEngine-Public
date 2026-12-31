@@ -1,10 +1,10 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include "Network_INetworkSyncParameter.h"
-#include "Id/Network_SyncParameter_Id.h"
-#include "../../Packet/ByteBuffer/Packet_ByteBuffer.h"
-#include "../NetworkObjectBase.h"
-#include "../../../../../Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/Core/Network/Object/SyncParameter/Id/Network_SyncParameter_Id.h"
+#include "Engine/Core/Network/Packet/ByteBuffer/Packet_ByteBuffer.h"
+#include "Engine/Core/Network/Object/NetworkObjectBase.h"
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
 
 namespace NanamiEngine::Core::Network
 {
@@ -51,7 +51,7 @@ namespace NanamiEngine::Core::Network
     private:
         void NetworkAwake(const NetworkObjectId objectId, uint32_t& localIndex) override
         {
-            const uint64_t rawId = static_cast<uint64_t>(objectId.Value()) << 32 | localIndex++;
+            const uint64_t rawId = static_cast<uint64_t>(objectId.AsPrimitive()) << 32 | localIndex++;
             id_ = ParameterId(rawId);
             RegisterSyncParam(*this, id_);
             NetworkObjectBase::NetworkAwake(objectId, localIndex);

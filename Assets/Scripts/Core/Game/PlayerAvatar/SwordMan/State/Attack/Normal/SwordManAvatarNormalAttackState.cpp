@@ -1,12 +1,12 @@
 ﻿#include "SwordManAvatarNormalAttackState.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/ParticleRenderer/ParticleSystem.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h"
-#include "../../../../../../../GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
-#include "../../../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../../../../Input/PlayerAvatarInput_void.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/ParticleRenderer/ParticleSystem.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h>
+#include "Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {
@@ -43,7 +43,7 @@ namespace GameCore::PlayerAvatar::SwordMan::State
         if (Input().NormalAttack().IsPressed())
             bufferedAttackTimer_secs_ = Status().ComboInputBufferWindow_secs();
         else if (bufferedAttackTimer_secs_ > 0.0f)
-            bufferedAttackTimer_secs_ -= Time::DeltaTime();
+            bufferedAttackTimer_secs_ -= NanamiEngine::Time::DeltaTime();
 
         TryComboAttack();
 

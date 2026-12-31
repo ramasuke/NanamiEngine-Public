@@ -2,10 +2,10 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -98,7 +98,7 @@ namespace GamePlay::Ui
             return;
 
         // NOTE: 重いフレームで一気に進みすぎないよう上限を掛ける
-        const float deltaSecs = std::min(Time::UnscaledDeltaTime(), 0.25f);
+        const float deltaSecs = std::min(NanamiEngine::Time::UnscaledDeltaTime(), 0.25f);
         elapsedSecs_ += deltaSecs;
         TickContentTweens(deltaSecs);
         TickButtons(deltaSecs);
@@ -257,13 +257,13 @@ namespace GamePlay::Ui
             visualRoot->SetEnable(isEnabled);
     }
 
-    void GameOverScreenUi::PlaySe(const std::shared_ptr<Asset::SoundFile>& sound) const
+    void GameOverScreenUi::PlaySe(const std::shared_ptr<NanamiEngine::Module::Asset::SoundFile>& sound) const
     {
         if (!sound)
             return;
 
-        const int handle = sound->GetDxLibHandle();
-        if (handle == -1)
+        const NanamiEngine::Platform::SoundHandle handle = sound->GetDxLibHandle();
+        if (!handle.IsValid())
             return;
 
         sound->Play(false, true);
@@ -271,34 +271,34 @@ namespace GamePlay::Ui
 
     void GameOverScreenUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
-        ImGuiHelper::OnDrawInputField("veil_", veil_);
-        ImGuiHelper::OnDrawInputField("slab_", slab_);
-        ImGuiHelper::OnDrawInputField("slabDirt_", slabDirt_);
-        ImGuiHelper::OnDrawInputField("retryButton_", retryButton_);
-        ImGuiHelper::OnDrawInputField("titleButton_", titleButton_);
-        ImGuiHelper::OnDrawInputField("moveHintTag_", moveHintTag_);
-        ImGuiHelper::OnDrawInputField("moveHintText_", moveHintText_);
-        ImGuiHelper::OnDrawInputField("confirmHintTag_", confirmHintTag_);
-        ImGuiHelper::OnDrawInputField("confirmHintText_", confirmHintText_);
-        ImGuiHelper::OnDrawInputField("stingSound_", stingSound_);
-        ImGuiHelper::OnDrawInputField("slabLandSound_", slabLandSound_);
-        ImGuiHelper::OnDrawInputField("veilBlendRate_", veilBlendRate_);
-        ImGuiHelper::OnDrawInputField("veilFadeSecs_", veilFadeSecs_);
-        ImGuiHelper::OnDrawInputField("stingDelaySecs_", stingDelaySecs_);
-        ImGuiHelper::OnDrawInputField("slabDelaySecs_", slabDelaySecs_);
-        ImGuiHelper::OnDrawInputField("slabRiseSecs_", slabRiseSecs_);
-        ImGuiHelper::OnDrawInputField("slabRiseDistance_px_", slabRiseDistance_px_);
-        ImGuiHelper::OnDrawInputField("slabOvershoot_px_", slabOvershoot_px_);
-        ImGuiHelper::OnDrawInputField("dirtFadeSecs_", dirtFadeSecs_);
-        ImGuiHelper::OnDrawInputField("buttonsDelaySecs_", buttonsDelaySecs_);
-        ImGuiHelper::OnDrawInputField("buttonsRiseSecs_", buttonsRiseSecs_);
-        ImGuiHelper::OnDrawInputField("buttonStaggerSecs_", buttonStaggerSecs_);
-        ImGuiHelper::OnDrawInputField("buttonRiseDistance_px_", buttonRiseDistance_px_);
-        ImGuiHelper::OnDrawInputField("inputGuardSecs_", inputGuardSecs_);
-        ImGuiHelper::OnDrawInputField("curtainCloseSecs_", curtainCloseSecs_);
-        ImGuiHelper::OnDrawInputField("curtainOpenSecs_", curtainOpenSecs_);
-        ImGuiHelper::OnDrawInputField("slabPeakRate_", slabPeakRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("veil_", veil_);
+        LibCore::ImGuiHelper::OnDrawInputField("slab_", slab_);
+        LibCore::ImGuiHelper::OnDrawInputField("slabDirt_", slabDirt_);
+        LibCore::ImGuiHelper::OnDrawInputField("retryButton_", retryButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("titleButton_", titleButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveHintTag_", moveHintTag_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveHintText_", moveHintText_);
+        LibCore::ImGuiHelper::OnDrawInputField("confirmHintTag_", confirmHintTag_);
+        LibCore::ImGuiHelper::OnDrawInputField("confirmHintText_", confirmHintText_);
+        LibCore::ImGuiHelper::OnDrawInputField("stingSound_", stingSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("slabLandSound_", slabLandSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("veilBlendRate_", veilBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("veilFadeSecs_", veilFadeSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("stingDelaySecs_", stingDelaySecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("slabDelaySecs_", slabDelaySecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("slabRiseSecs_", slabRiseSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("slabRiseDistance_px_", slabRiseDistance_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("slabOvershoot_px_", slabOvershoot_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("dirtFadeSecs_", dirtFadeSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("buttonsDelaySecs_", buttonsDelaySecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("buttonsRiseSecs_", buttonsRiseSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("buttonStaggerSecs_", buttonStaggerSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("buttonRiseDistance_px_", buttonRiseDistance_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("inputGuardSecs_", inputGuardSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("curtainCloseSecs_", curtainCloseSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("curtainOpenSecs_", curtainOpenSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("slabPeakRate_", slabPeakRate_);
 
         if (ImGui::Button("Show (preview)"))
             Show();

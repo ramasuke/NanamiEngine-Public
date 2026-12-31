@@ -3,12 +3,13 @@
 #include <string>
 
 #include "AutoMcpJson.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {
     struct NANAMI_API AutoMcpCapture
     {
-        int sourceHandle = -1;
+        Platform::GraphHandle sourceHandle = Platform::GraphHandle::Invalid();
         int width        = 0;
         int height       = 0;
     };

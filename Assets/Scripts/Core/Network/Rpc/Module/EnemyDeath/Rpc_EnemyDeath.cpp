@@ -1,6 +1,6 @@
 ﻿#include "../../Custom_RpcType.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "../../../../Game/Npc/Enemy/EnemyBase.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include "Scripts/Core/Game/Npc/Enemy/EnemyBase.h"
 
 namespace
 {

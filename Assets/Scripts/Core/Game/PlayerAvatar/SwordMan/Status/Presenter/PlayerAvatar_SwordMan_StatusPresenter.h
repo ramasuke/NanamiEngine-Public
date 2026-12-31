@@ -1,8 +1,8 @@
 ﻿#pragma once
-#include "../../../Status/Presenter/PlayerAvatar_StatusPresenterBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../../../../GamePlay/Ui/PlayerStatus/Ui_LowHealthScreenEffect.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/Presenter/PlayerAvatar_StatusPresenterBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/GamePlay/Ui/PlayerStatus/Ui_LowHealthScreenEffect.h"
 
 namespace GameCore::PlayerAvatar::SwordMan
 {
@@ -33,8 +33,8 @@ namespace GamePlay::PlayerAvatar::SwordMan
         
     private:
         [[serialize(3)]] FIELD(Ui::LowHealthScreenEffect) lowHealthScreenEffect_;
-        [[serialize(2)]] FIELD(Asset::PrefabGameObjectFile) controlGuidePrefab_;
-        [[serialize(4)]] FIELD(Asset::PrefabGameObjectFile) itemBarPrefab_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) controlGuidePrefab_;
+        [[serialize(4)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) itemBarPrefab_;
 
 #pragma region Serialization Function
     public:
@@ -57,7 +57,7 @@ namespace GamePlay::PlayerAvatar::SwordMan
             if (version >= 4) archive(CEREAL_NVP(itemBarPrefab_));
             if (version == 5)
             {
-                FIELD(Asset::PrefabGameObjectFile) pauseMenuPrefab_;
+                FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) pauseMenuPrefab_;
                 archive(CEREAL_NVP(pauseMenuPrefab_));
             }
         }

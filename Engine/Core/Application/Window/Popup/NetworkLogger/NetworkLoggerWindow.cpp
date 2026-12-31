@@ -11,8 +11,8 @@
 #include <sstream>
 #include <string_view>
 
-#include "ImGuiHelper.h"
-#include "../../../../../Module/Log/NanamiEngine_Module_Log.h"
+#include <imgui.h>
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace
 {

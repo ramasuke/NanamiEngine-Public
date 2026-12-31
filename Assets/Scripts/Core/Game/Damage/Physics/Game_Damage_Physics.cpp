@@ -1,14 +1,14 @@
 ﻿#include "Game_Damage_Physics.h"
 
-#include "ext/quaternion_geometric.hpp"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
+#include <glm/ext/quaternion_geometric.hpp>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
 
 namespace GameCore
 {
     Damage::Physics::Physics(
-        GameObject::IGameObject& from,
-        GameObject::IGameObject& to,
+        NanamiEngine::Module::GameObject::IGameObject& from,
+        NanamiEngine::Module::GameObject::IGameObject& to,
         const PhysicsPower damageValue)
         : damageDirection_(from.Transform().GetWorldPos() - to.Transform().GetWorldPos())
         , damageValue_(damageValue)
@@ -16,7 +16,7 @@ namespace GameCore
 
     }
 
-    int Damage::Physics::DamageValue()
+    Damage::DamageAmount Damage::Physics::DamageValue()
     {
         return damageValue_.Value();
     }

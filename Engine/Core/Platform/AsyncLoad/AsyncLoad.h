@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 // NOTE: DxLib の非同期読み込みフラグの扱い。SetUseASyncLoadFlag / CheckHandleASyncLoad の、DxLib を出さない入口
 namespace NanamiEngine::Platform::AsyncLoad
@@ -19,5 +20,7 @@ namespace NanamiEngine::Platform::AsyncLoad
 
     [[nodiscard]] NANAMI_API bool IsEnabled();
     // NOTE: ハンドルがまだ読み込み中か
-    [[nodiscard]] NANAMI_API bool IsHandleLoading(int handle);
+    [[nodiscard]] NANAMI_API bool IsHandleLoading(ModelHandle handle);
+    [[nodiscard]] NANAMI_API bool IsHandleLoading(GraphHandle handle);
+    [[nodiscard]] NANAMI_API bool IsHandleLoading(SoundHandle handle);
 }

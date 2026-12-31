@@ -1,9 +1,11 @@
 ﻿#pragma once
 #include <cstdint>
 
-#include "../Item/Data_ItemData.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Data/Item/Data_ItemData.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include "Scripts/Core/Game/StatusParameter/Money/Money.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -11,11 +13,11 @@ namespace NanamiEngine::Module::Asset
     struct ShopEntry final
     {
         [[nodiscard]] std::shared_ptr<ItemData> Item () const { return item_.get(); }
-        [[nodiscard]] int                       Price() const { return price_; }
+        [[nodiscard]] GameCore::StatusParameter::Money Price() const { return price_; }
 
     private:
         [[serialize(0)]] FIELD(ItemData) item_;
-        [[serialize(0)]] int             price_ = 0;
+        [[serialize(0)]] GameCore::StatusParameter::Money price_;
 
 #pragma region Serialization Function
     public:
@@ -29,14 +31,14 @@ namespace NanamiEngine::Module::Asset
         void save(Archive& archive, const std::uint32_t version) const
         {
             archive(CEREAL_NVP(item_));
-            archive(CEREAL_NVP(price_));
+            archive(PRIMITIVE_NVP(price_));
         }
 
         template<class Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
             if (version >= 0) archive(CEREAL_NVP(item_));
-            if (version >= 0) archive(CEREAL_NVP(price_));
+            if (version >= 0) archive(PRIMITIVE_NVP(price_));
         }
 #pragma endregion
     };

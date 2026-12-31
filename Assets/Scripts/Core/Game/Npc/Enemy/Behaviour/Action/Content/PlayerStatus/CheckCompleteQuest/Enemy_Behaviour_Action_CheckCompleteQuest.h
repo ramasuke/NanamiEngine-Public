@@ -1,11 +1,11 @@
 ﻿#pragma once
 #include <string>
 
-#include <../cereal/include/cereal/types/string.hpp>
+#include <cereal/types/string.hpp>
 
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
-#include "../../../../../../../PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {

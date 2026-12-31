@@ -3,10 +3,10 @@
 #include <cmath>
 #include <numbers>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/ModelRenderer/ModelRenderer.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/ModelRenderer/ModelRenderer.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::PlayerAvatar
 {
@@ -14,7 +14,7 @@ namespace GamePlay::PlayerAvatar
     {
         // NOTE: 他のコンポーネントの OnAwake 中に動的追加されることがあるので、Awake に頼らずここで取得する
         if (modelRenderer_.expired())
-            modelRenderer_ = Components().Catch<Component::ModelRenderer>();
+            modelRenderer_ = Components().Catch<NanamiEngine::Module::Component::ModelRenderer>();
 
         direction_     = direction;
         duration_secs_ = duration_secs;
@@ -42,7 +42,7 @@ namespace GamePlay::PlayerAvatar
             return;
         }
 
-        if (envelope_.Tick(Time::DeltaTime()))
+        if (envelope_.Tick(NanamiEngine::Time::DeltaTime()))
         {
             modelRenderer->SetRenderOffset(glm::vec3(0.0f));
             return;
@@ -55,7 +55,7 @@ namespace GamePlay::PlayerAvatar
 
     void PlayerHitShakeReceiver::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("shakeFrequency_hz_", shakeFrequency_hz_);
+        LibCore::ImGuiHelper::OnDrawInputField("shakeFrequency_hz_", shakeFrequency_hz_);
         ImGui::Text("isPlaying: %s", envelope_.IsPlaying() ? "true" : "false");
         ImGui::Text("elapsed / duration: %.3f / %.3f", envelope_.Progress() * duration_secs_, duration_secs_);
     }

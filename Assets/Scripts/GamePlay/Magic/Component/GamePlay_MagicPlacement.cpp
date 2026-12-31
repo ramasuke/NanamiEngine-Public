@@ -1,8 +1,8 @@
 ﻿#include "GamePlay_MagicPlacement.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "../../Spawn/GamePlay_PrefabSpawner.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Magic
 {
@@ -17,7 +17,7 @@ namespace GamePlay::Magic
         if (!isPlaced_)
             return;
 
-        remainingLifeTime_secs_ -= Time::DeltaTime();
+        remainingLifeTime_secs_ -= NanamiEngine::Time::DeltaTime();
         if (remainingLifeTime_secs_ > 0.0f)
             return;
 
@@ -31,8 +31,8 @@ namespace GamePlay::Magic
 
     void MagicPlacement::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("vanishPrefab_", vanishPrefab_);
-        ImGuiHelper::OnDrawInputField("vanishEffectLifeTime_secs_", vanishEffectLifeTime_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("vanishPrefab_", vanishPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("vanishEffectLifeTime_secs_", vanishEffectLifeTime_secs_);
         ImGui::Text("placed: %s  remaining: %.2f", isPlaced_ ? "true" : "false", remainingLifeTime_secs_);
     }
 }

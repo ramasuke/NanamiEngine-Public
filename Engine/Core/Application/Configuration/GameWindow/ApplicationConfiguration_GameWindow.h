@@ -2,7 +2,7 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <array>
 
-#include "../../../../Module/GameObject/Mark/GameObjectMark.h"
+#include "Engine/Module/GameObject/Mark/GameObjectMark.h"
 
 namespace NanamiEngine::Core::Application::Configuration
 {

@@ -3,7 +3,7 @@
 #include <cctype>
 #include <string_view>
 
-#include "../Text/Utf8.h"
+#include "Packages/AssetUpdater/Text/Utf8.h"
 
 namespace NanamiEngine::AssetUpdater
 {

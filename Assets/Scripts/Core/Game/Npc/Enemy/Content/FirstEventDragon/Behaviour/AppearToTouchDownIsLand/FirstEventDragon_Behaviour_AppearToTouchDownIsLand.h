@@ -1,9 +1,9 @@
 ﻿#pragma once
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "../../../../../../../../../Data/EventNpcWalkingRoute/Data_EventNpcWalkingRoute.h"
-#include "../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
-#include "../../../../Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include "Data/EventNpcWalkingRoute/Data_EventNpcWalkingRoute.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
 
 namespace GameCore::Npc::Enemy::FirstEventDragon
 {
@@ -16,8 +16,8 @@ namespace GameCore::Npc::Enemy::FirstEventDragon
         Coroutine::Task<void> StartTween(const Data::EventNpcWalkingRoute::RoutePoint& throughRoute, const Behaviour::Action::TickContext context);
         void DoDrawGui() override;
 
-        FIELD(Asset::EventNpcWalkingRoute) toDestroyAirShipRoute_;
-        FIELD(Asset::EventNpcWalkingRoute) toTouchDownIsLandRoute_;
+        FIELD(NanamiEngine::Module::Asset::EventNpcWalkingRoute) toDestroyAirShipRoute_;
+        FIELD(NanamiEngine::Module::Asset::EventNpcWalkingRoute) toTouchDownIsLandRoute_;
         bool isRunning_  = false;
         bool isFinished_ = false;
         

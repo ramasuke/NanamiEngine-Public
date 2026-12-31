@@ -1,6 +1,6 @@
 ﻿#include "MagicCasterAvatarDisableState.h"
 
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/ThirdPerson/ThirdPersonCameraBehaviour.h"
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/ThirdPerson/ThirdPersonCameraBehaviour.h>
 
 void GameCore::PlayerAvatar::MagicCaster::State::DisableState::DoEnter()
 {
@@ -15,7 +15,7 @@ void GameCore::PlayerAvatar::MagicCaster::State::DisableState::DoEnter()
 
     if (const auto camera = CameraGroup().FollowFromBehind().lock())
     {
-        if (const auto thirdPerson = camera->Components().Catch<CineMachine::Behaviour::ThirdPersonCameraBehaviour>().lock())
+        if (const auto thirdPerson = camera->Components().Catch<NanamiEngine::CineMachine::Behaviour::ThirdPersonCameraBehaviour>().lock())
         {
             thirdPerson->SetEnable(false);
             thirdPerson->SetEnableLockMousePos(false);
@@ -39,7 +39,7 @@ void GameCore::PlayerAvatar::MagicCaster::State::DisableState::DoExit()
 
     if (const auto camera = CameraGroup().FollowFromBehind().lock())
     {
-        if (const auto thirdPerson = camera->Components().Catch<CineMachine::Behaviour::ThirdPersonCameraBehaviour>().lock())
+        if (const auto thirdPerson = camera->Components().Catch<NanamiEngine::CineMachine::Behaviour::ThirdPersonCameraBehaviour>().lock())
             thirdPerson->SetEnable(true);
     }
 }

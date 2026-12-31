@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Reward_IReward.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "../../../../Data/Decoration/Data_DecorationData.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include "Data/Decoration/Data_DecorationData.h"
 
 namespace GameCore::Reward
 {

@@ -2,10 +2,10 @@
 #include <functional>
 #include <memory>
 
-#include "../../../../MainProgression/MainProgression.h"
-#include "../../../../../../GamePlay/Ui/Loading/Ui_LoadingScreen.h"
-#include "../../Transition/Main_SceneTransitionOptions.h"
-#include "../../Type/MainSceneType.h"
+#include "Scripts/Core/Game/MainProgression/MainProgression.h"
+#include "Scripts/GamePlay/Ui/Loading/Ui_LoadingScreen.h"
+#include "Scripts/Core/Game/Scene/Main/Transition/Main_SceneTransitionOptions.h"
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
 
 namespace GameCore::Scene::Sub
 {

@@ -3,16 +3,16 @@
 #include <vector>
 #include <memory>
 
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Network/Engine_Network_NetworkRunner.h"
-#include "Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h"
-#include "Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "Engine/Module/Physics/Component/Collider/Engine_Physics_ColliderBase.h"
-#include "Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h"
-#include "Engine/Module/Physics/ContactCallback/SensorExitable/Engine_Physics_ISensorExitable.h"
-#include "../../Core/Game/Damage/Physics/Game_Damage_Physics.h"
-#include "../../Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Network/Engine_Network_NetworkRunner.h>
+#include <Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h>
+#include <Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include <Engine/Module/Physics/Component/Collider/Engine_Physics_ColliderBase.h>
+#include <Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h>
+#include <Engine/Module/Physics/ContactCallback/SensorExitable/Engine_Physics_ISensorExitable.h>
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_Physics.h"
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
 
 namespace GameCore
 {
@@ -25,16 +25,16 @@ namespace GamePlay
     // NOTE: ダメージは対象をこのピアが所有しているときだけ入る。ネットワーク生成でない対象には常に入る
     template<typename AttackTargetT>
     class AttackArea : public NanamiEngine::Module::Network::NetworkComponent,
-                       public Physics::Callback::ISensorEnterable,
-                       public Physics::Callback::ISensorExitable
+                       public NanamiEngine::Module::Physics::Callback::ISensorEnterable,
+                       public NanamiEngine::Module::Physics::Callback::ISensorExitable
     {
     public:
         struct AttackTarget final
         {
             explicit AttackTarget(
-                const std::weak_ptr<GameObject::IGameObject>& gameObject,
+                const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject,
                 const std::weak_ptr<AttackTargetT>&           target,
-                const std::weak_ptr<GameObject::IGameObject>& part)
+                const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& part)
                 : gameObject_(gameObject)
                 , target_(target)
                 , parts_{ part }
@@ -42,20 +42,20 @@ namespace GamePlay
             }
 
             [[nodiscard]] bool IsExpired() const { return gameObject_.expired() || target_.expired(); }
-            [[nodiscard]] bool IsGameObject(const std::shared_ptr<GameObject::IGameObject>& gameObject) const { return gameObject_.lock() == gameObject; }
+            [[nodiscard]] bool IsGameObject(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject) const { return gameObject_.lock() == gameObject; }
             [[nodiscard]] bool HasPart() const { return !parts_.empty(); }
-            [[nodiscard]] GameObject::IGameObject& GameObject() const { return *gameObject_.lock(); }
+            [[nodiscard]] NanamiEngine::Module::GameObject::IGameObject& GameObject() const { return *gameObject_.lock(); }
             [[nodiscard]] AttackTargetT& Target() { return *target_.lock(); }
 
-            void AddPart(const std::shared_ptr<GameObject::IGameObject>& part)
+            void AddPart(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& part)
             {
-                if (std::ranges::none_of(parts_, [&](const std::weak_ptr<GameObject::IGameObject>& p) { return p.lock() == part; }))
+                if (std::ranges::none_of(parts_, [&](const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& p) { return p.lock() == part; }))
                     parts_.emplace_back(part);
             }
 
-            void RemovePart(const std::shared_ptr<GameObject::IGameObject>& part)
+            void RemovePart(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& part)
             {
-                std::erase_if(parts_, [&](const std::weak_ptr<GameObject::IGameObject>& p)
+                std::erase_if(parts_, [&](const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& p)
                 {
                     const auto locked = p.lock();
                     return !locked || locked == part;
@@ -63,30 +63,30 @@ namespace GamePlay
             }
 
         private:
-            std::weak_ptr<GameObject::IGameObject> gameObject_;
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> gameObject_;
             std::weak_ptr<AttackTargetT>           target_;
             // NOTE: 範囲に入っている Body の GameObject。isPartOfParent_ が立った手足ごとに出入りするので、全部出た時に対象から外す
-            std::vector<std::weak_ptr<GameObject::IGameObject>> parts_;
+            std::vector<std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>> parts_;
         };
 
         virtual ~AttackArea() = default;
-        void PhysicsAttack   (GameObject::IGameObject& fromObject, GameCore::Damage::PhysicsPower damagePower);
-        bool TryPhysicsAttack(GameObject::IGameObject& fromObject, GameCore::Damage::PhysicsPower damagePower);
+        void PhysicsAttack   (NanamiEngine::Module::GameObject::IGameObject& fromObject, GameCore::Damage::PhysicsPower damagePower);
+        bool TryPhysicsAttack(NanamiEngine::Module::GameObject::IGameObject& fromObject, GameCore::Damage::PhysicsPower damagePower);
         [[nodiscard]] const std::vector<AttackTarget>& Targets          () const;
         [[nodiscard]] int                              AttackTargetCount() const { return static_cast<int>(attackTargets_.size()); }
-        [[nodiscard]] Core::Network::NetworkObjectId   NetworkObjectId  () const { return GetNetworkObjectId(); }
+        [[nodiscard]] NanamiEngine::Core::Network::NetworkObjectId   NetworkObjectId  () const { return GetNetworkObjectId(); }
         // NOTE: 被弾側判定: 対象がネットワーク上で他ピアの所有物ならダメージを適用しない
-        [[nodiscard]] static bool IsDamageApplicableTarget(GameObject::IGameObject& targetObject);
+        [[nodiscard]] static bool IsDamageApplicableTarget(NanamiEngine::Module::GameObject::IGameObject& targetObject);
 
     protected:
         virtual void DoAttack(AttackTarget attackTarget, std::unique_ptr<GameCore::IDamage> context) = 0;
         // NOTE: 対象を他のピアが所有していてダメージを適用しなかったときに呼ばれる
-        virtual void OnRemoteOwnedTarget(AttackTarget& attackTarget, GameObject::IGameObject& fromObject, GameCore::Damage::PhysicsPower damagePower) {}
+        virtual void OnRemoteOwnedTarget(AttackTarget& attackTarget, NanamiEngine::Module::GameObject::IGameObject& fromObject, GameCore::Damage::PhysicsPower damagePower) {}
 
     private:
-        void ApplyPhysicsAttack(GameObject::IGameObject& fromObject, GameCore::Damage::PhysicsPower damagePower);
-        void OnTriggerEnter(const Physics::Manifold&, const std::shared_ptr<GameObject::IGameObject>& gameObject) override;
-        void OnTriggerExit (const std::shared_ptr<GameObject::IGameObject>& gameObject) override;
+        void ApplyPhysicsAttack(NanamiEngine::Module::GameObject::IGameObject& fromObject, GameCore::Damage::PhysicsPower damagePower);
+        void OnTriggerEnter(const NanamiEngine::Module::Physics::Manifold&, const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject) override;
+        void OnTriggerExit (const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject) override;
 
         std::vector<AttackTarget> attackTargets_;
 
@@ -111,7 +111,7 @@ namespace GamePlay
 
     template <typename AttackTargetT>
     void AttackArea<AttackTargetT>::ApplyPhysicsAttack(
-        GameObject::IGameObject& fromObject,
+        NanamiEngine::Module::GameObject::IGameObject& fromObject,
         const GameCore::Damage::PhysicsPower damagePower)
     {
         for (auto attackTarget : Targets())
@@ -131,21 +131,21 @@ namespace GamePlay
 
     template <typename AttackTargetT>
     void AttackArea<AttackTargetT>::PhysicsAttack(
-        GameObject::IGameObject& fromObject,
+        NanamiEngine::Module::GameObject::IGameObject& fromObject,
         const GameCore::Damage::PhysicsPower damagePower)
     {
         ApplyPhysicsAttack(fromObject, damagePower);
     }
 
     template <typename AttackTargetT>
-    bool AttackArea<AttackTargetT>::IsDamageApplicableTarget(GameObject::IGameObject& targetObject)
+    bool AttackArea<AttackTargetT>::IsDamageApplicableTarget(NanamiEngine::Module::GameObject::IGameObject& targetObject)
     {
         const auto networkGameObject = targetObject.Components().Catch<NanamiEngine::Module::Network::NetworkGameObject>().lock();
         if (!networkGameObject)
             return true;
 
         const auto targetId = networkGameObject->GetNetworkObjectId();
-        if (targetId == Core::Network::NetworkObjectId::Invalid())
+        if (targetId == NanamiEngine::Core::Network::NetworkObjectId::Invalid())
             return true;
 
         const auto* runner = NanamiEngine::Module::Network::NetworkRunnerBase::TryGetInstance();
@@ -157,7 +157,7 @@ namespace GamePlay
 
     template <typename AttackTargetT>
     bool AttackArea<AttackTargetT>::TryPhysicsAttack(
-        GameObject::IGameObject& fromObject,
+        NanamiEngine::Module::GameObject::IGameObject& fromObject,
         const GameCore::Damage::PhysicsPower damagePower)
     {
         ApplyPhysicsAttack(fromObject, damagePower);
@@ -186,10 +186,10 @@ namespace GamePlay
 
     template <typename AttackTargetT>
     void AttackArea<AttackTargetT>::OnTriggerEnter(
-        const Physics::Manifold& maniFold,
-        const std::shared_ptr<GameObject::IGameObject>& gameObject)
+        const NanamiEngine::Module::Physics::Manifold& maniFold,
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
     {
-        const auto owner  = Physics::FindBodyOwner(gameObject);
+        const auto owner  = NanamiEngine::Module::Physics::FindBodyOwner(gameObject);
         const auto target = owner->Components().Catch<AttackTargetT>();
         if (target.expired())
             return;
@@ -206,7 +206,7 @@ namespace GamePlay
 
     template <typename AttackTargetT>
     void AttackArea<AttackTargetT>::OnTriggerExit(
-        const std::shared_ptr<GameObject::IGameObject>& gameObject)
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
     {
         for (auto& entry : attackTargets_)
             entry.RemovePart(gameObject);

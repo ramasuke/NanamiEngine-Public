@@ -2,8 +2,8 @@
 #include <memory>
 #include <string>
 
-#include "Engine/Module/Component/ComponentBase.h"
-#include "../../Sound/UiSoundBank.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GameCore::Npc
 {
@@ -14,7 +14,7 @@ namespace GamePlay::Ui
 {
     class BossHealthGauge;
     
-    class BossHealthGaugePresenter final : public Component::ComponentBase
+    class BossHealthGaugePresenter final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         void Initialize(const std::weak_ptr<BossHealthGauge>& view, GameCore::Npc::BossEnemyBase& boss);
@@ -26,7 +26,7 @@ namespace GamePlay::Ui
         std::weak_ptr<BossHealthGauge> view_;
         std::string bossName_;
 
-        [[serialize(1)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
 
 #pragma region Serialization Function
     public:

@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../glm/vec3.hpp"
-#include "Engine/Core/Object/Field/Field.h"
+#include <glm/vec3.hpp>
+#include <Engine/Core/Object/Field/Field.h>
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -26,7 +26,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         glm::vec3 offset_ = {};
         glm::vec3 offsetRotation_ = {};
         Mode mode_ = Mode::EnemyOffset;
-        FIELD(GameObject::IGameObject) targetObject_;
+        FIELD(NanamiEngine::Module::GameObject::IGameObject) targetObject_;
 
     public:
         template<class Archive>

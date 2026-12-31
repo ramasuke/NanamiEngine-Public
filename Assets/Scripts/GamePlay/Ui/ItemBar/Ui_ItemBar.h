@@ -4,17 +4,17 @@
 #include <memory>
 #include <vector>
 
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
-#include "../../../Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputDevice.h"
-#include "../../../Core/Game/PlayerAvatar/Item/ItemPouch.h"
-#include "../../Sound/UiSoundBank.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include "Scripts/Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputDevice.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/ItemPouch.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
@@ -22,8 +22,8 @@ namespace GamePlay::Ui
     class ItemSlot;
 
     // NOTE: 画面右下のアイテム欄
-    class ItemBar final : public Component::ComponentBase,
-                          public LifeCycleCallback::IUpdatable
+    class ItemBar final : public NanamiEngine::Module::Component::ComponentBase,
+                          public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void Initialize(const std::shared_ptr<IItemBarSource>& source);
@@ -44,19 +44,19 @@ namespace GamePlay::Ui
         [[nodiscard]] std::size_t PouchIndexOf(const GameCore::PlayerAvatar::ItemPouch& pouch, std::size_t slotIndex) const;
         [[nodiscard]] std::size_t CenterSlotIndex() const { return visibleCount_ / 2; }
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) slots_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) slotPrefab_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) namePlate_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) nameText_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) cycleGlyph_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) cycleLabel_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) useGlyph_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) useLabel_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) slots_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) slotPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) namePlate_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) nameText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) cycleGlyph_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) cycleLabel_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) useGlyph_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) useLabel_;
 
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padCycleSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyCycleSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padUseSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyUseSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padCycleSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyCycleSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padUseSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyUseSprite_;
 
         [[serialize(0)]] int   maxVisibleSlots_ = 5;
         // NOTE: 枠の間隔。帯の右端を固定するために HorizontalLayoutGroup の cellSize_.x と揃える
@@ -73,7 +73,7 @@ namespace GamePlay::Ui
         [[serialize(0)]] int   selectGlowMaxAlpha_ = 210;
         [[serialize(1)]] float slideDuration_secs_ = 0.18f;
         [[serialize(1)]] float selectPopRate_ = 0.12f;
-        [[serialize(2)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
 
         std::shared_ptr<IItemBarSource> source_;
         std::vector<std::weak_ptr<ItemSlot>> slotViews_;

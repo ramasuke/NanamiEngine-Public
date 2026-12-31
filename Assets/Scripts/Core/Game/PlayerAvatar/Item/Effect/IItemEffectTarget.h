@@ -1,5 +1,6 @@
 ﻿#pragma once
-#include "../../../StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/StatusParameter/Stamina/Stamina.h"
 
 namespace GameCore::PlayerAvatar::Item
 {
@@ -9,7 +10,7 @@ namespace GameCore::PlayerAvatar::Item
     public:
         virtual ~IItemEffectTarget() = default;
         virtual void Heal(StatusParameter::Health amount) = 0;
-        virtual void RestoreStamina(float amount) = 0;
+        virtual void RestoreStamina(StatusParameter::Stamina amount) = 0;
         virtual void ApplyAttackBuff(float rate, float duration_secs) = 0;
     };
 }

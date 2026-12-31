@@ -1,17 +1,17 @@
 ﻿#include "SwordManAvatar.h"
 
-#include "../../../Core/Game/PlayerAvatar/AttackArea/PlayerAvatarAttackArea.h"
-#include "../../../Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/AttackArea/PlayerAvatarAttackArea.h"
+#include "Scripts/Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::PlayerAvatar::SwordMan
 {
-    std::weak_ptr<PlayerAttackArea> SwordManAvatar::CatchNormalAttackArea() const
+    std::weak_ptr<GameCore::PlayerAvatar::PlayerAttackArea> SwordManAvatar::CatchNormalAttackArea() const
     {
         return normalAttackArea_.get();
     }
 
-    std::weak_ptr<PlayerAttackArea> SwordManAvatar::CatchDashAttackArea() const
+    std::weak_ptr<GameCore::PlayerAvatar::PlayerAttackArea> SwordManAvatar::CatchDashAttackArea() const
     {
         return dashAttackArea_.get();
     }
@@ -21,23 +21,23 @@ namespace GamePlay::PlayerAvatar::SwordMan
         return lockOnDetectionArea_.get();
     }
 
-    std::weak_ptr<Component::ParticleSystem> SwordManAvatar::CatchSuccessAvoidRollingParticle() const
+    std::weak_ptr<NanamiEngine::Module::Component::ParticleSystem> SwordManAvatar::CatchSuccessAvoidRollingParticle() const
     {
         return successAvoidRollingParticle_.get();
     }
 
-    PlayerAvatarType SwordManAvatar::Type() const
+    GameCore::PlayerAvatar::PlayerAvatarType SwordManAvatar::Type() const
     {
-        return PlayerAvatarType::SwordMan;
+        return GameCore::PlayerAvatar::PlayerAvatarType::SwordMan;
     }
 
     void SwordManAvatar::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("resources_", resources_);
-        ImGuiHelper::OnDrawInputField("normalAttackArea_", normalAttackArea_);
-        ImGuiHelper::OnDrawInputField("dashAttackArea_", dashAttackArea_);
-        ImGuiHelper::OnDrawInputField("lockOnDetectionArea_", lockOnDetectionArea_);
-        ImGuiHelper::OnDrawInputField("successAvoidRollingParticle_", successAvoidRollingParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("resources_", resources_);
+        LibCore::ImGuiHelper::OnDrawInputField("normalAttackArea_", normalAttackArea_);
+        LibCore::ImGuiHelper::OnDrawInputField("dashAttackArea_", dashAttackArea_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockOnDetectionArea_", lockOnDetectionArea_);
+        LibCore::ImGuiHelper::OnDrawInputField("successAvoidRollingParticle_", successAvoidRollingParticle_);
     }
 }
 

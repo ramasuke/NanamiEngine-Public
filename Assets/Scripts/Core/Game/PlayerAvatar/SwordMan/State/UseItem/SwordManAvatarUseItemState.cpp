@@ -1,6 +1,6 @@
 ﻿#include "SwordManAvatarUseItemState.h"
 
-#include "../../../Input/PlayerAvatarInput_void.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {

@@ -1,6 +1,6 @@
 ﻿#include "SpriteFile.h"
-#include "DxLib.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <DxLib.h>
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -11,17 +11,17 @@ namespace NanamiEngine::Module::Asset
 
     SpriteFile::~SpriteFile()
     {
-        if (dxLibId_ == -1)
+        if (!dxLibId_.IsValid())
             return;
 
-        DeleteGraph(dxLibId_);
+        DeleteGraph(dxLibId_.AsPrimitive());
     }
 
     void SpriteFile::OnEnableAsset()
     {
     }
 
-    int SpriteFile::GetDxLibHandle() const
+    Platform::GraphHandle SpriteFile::GetDxLibHandle() const
     {
         if (!isLoadAttempted_)
         {
@@ -45,23 +45,23 @@ namespace NanamiEngine::Module::Asset
 
     void SpriteFile::Unload()
     {
-        if (dxLibId_ != -1)
-            DeleteGraph(dxLibId_);
+        if (dxLibId_.IsValid())
+            DeleteGraph(dxLibId_.AsPrimitive());
 
-        dxLibId_         = -1;
+        dxLibId_         = Platform::GraphHandle::Invalid();
         isLoadAttempted_ = false;
     }
 
-    int SpriteFile::LoadGraph() const
+    Platform::GraphHandle SpriteFile::LoadGraph() const
     {
-        return DxLib::LoadGraph(contentPath_.c_str());
+        return Platform::GraphHandle(DxLib::LoadGraph(contentPath_.c_str()));
     }
 
     void SpriteFile::OnDrawGui()
     {
         LibCore::ImGuiHelper::OnDrawInputField("contentPath_", contentPath_);
         LibCore::ImGuiHelper::OnDrawInputField("guid_", guid_);
-        ImGui::Text(("dxLibId: " + std::to_string(dxLibId_)).c_str());
+        ImGui::Text(("dxLibId: " + std::to_string(dxLibId_.AsPrimitive())).c_str());
     }
 
     std::string SpriteFile::GetContentPath() const

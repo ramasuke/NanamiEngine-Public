@@ -1,12 +1,12 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../IVirtualCameraBehaviour.h"
-#include "../../../../../Engine/Module/Component/ComponentBase.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/IVirtualCameraBehaviour.h"
+#include "Engine/Module/Component/ComponentBase.h"
 
 namespace NanamiEngine::CineMachine::Behaviour
 {
     // NOTE: Basic Multi Channel Perlin に相当する、手持ちカメラのような微小な揺れを常時加える
-    class NANAMI_API NoiseCameraBehaviour final : public Component::ComponentBase,
+    class NANAMI_API NoiseCameraBehaviour final : public Module::Component::ComponentBase,
                                        public IVirtualCameraBehaviour
     {
     public:
@@ -37,7 +37,7 @@ namespace NanamiEngine::CineMachine::Behaviour
         template <class Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<Module::Component::ComponentBase>(this));
             archive(cereal::base_class<IVirtualCameraBehaviour>(this));
             archive(CEREAL_NVP(rotationAmplitude_deg_));
             archive(CEREAL_NVP(positionAmplitude_));
@@ -52,7 +52,7 @@ namespace NanamiEngine::CineMachine::Behaviour
         template <class Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<Module::Component::ComponentBase>(this));
             archive(cereal::base_class<IVirtualCameraBehaviour>(this));
             if (version >= 0) archive(CEREAL_NVP(rotationAmplitude_deg_));
             if (version >= 0) archive(CEREAL_NVP(positionAmplitude_));
@@ -67,4 +67,4 @@ namespace NanamiEngine::CineMachine::Behaviour
     };
 }
 
-CEREAL_CLASS_VERSION(CineMachine::Behaviour::NoiseCameraBehaviour, 0);
+CEREAL_CLASS_VERSION(NanamiEngine::CineMachine::Behaviour::NoiseCameraBehaviour, 0);

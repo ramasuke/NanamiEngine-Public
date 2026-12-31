@@ -1,8 +1,8 @@
 ﻿#include "Friendly_Behaviour_Action_SampleFirstEventDragonChat.h"
-#include "../../../../../../../Game.h"
-#include "../../../../../../../Scene/Main/Content/FirstTouchDownMainIsLand/Context/FirstTouchDownMainIsLandSceneContext.h"
-#include "../../../../../../../Scene/Main/Group/Main_GameSceneGroup.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Content/FirstTouchDownMainIsLand/Context/FirstTouchDownMainIsLandSceneContext.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {
@@ -26,8 +26,8 @@ namespace GameCore::Npc::Friendly::Behaviour::Action
 
     void SampleFirstEventDragonChat::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("enemyFactory_", enemyFactory_);
-        ImGuiHelper::OnDrawEnumField("enemyKind_", enemyKind_, Enemy::ENEMY_KINDS, Enemy::ToString);
+        LibCore::ImGuiHelper::OnDrawInputField("enemyFactory_", enemyFactory_);
+        LibCore::ImGuiHelper::OnDrawEnumField("enemyKind_", enemyKind_, Enemy::ENEMY_KINDS, Enemy::ToString);
     }
 }
 

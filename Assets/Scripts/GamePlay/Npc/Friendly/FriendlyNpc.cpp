@@ -1,13 +1,13 @@
 ﻿#include "FriendlyNpc.h"
 
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Module/Component/LookAtBone/LookAtBone.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../Core/Game/Npc/Friendly/Behaviour/Friendly_BehaviourTree.h"
-#include "../../../Editor/Npc/Friendly/Behaviour/Window/RunningFriendlyBehaviourTreeWindow.h"
-#include "../../PlayerAvatar/HitShakeReceiver/PlayerHitShakeReceiver.h"
-#include "Reaction/FriendlyNpcReaction.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Module/Component/LookAtBone/LookAtBone.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Friendly_BehaviourTree.h"
+#include "Scripts/Editor/Npc/Friendly/Behaviour/Window/RunningFriendlyBehaviourTreeWindow.h"
+#include "Scripts/GamePlay/PlayerAvatar/HitShakeReceiver/PlayerHitShakeReceiver.h"
+#include "Scripts/GamePlay/Npc/Friendly/Reaction/FriendlyNpcReaction.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Npc::Friendly
 {
@@ -17,7 +17,7 @@ namespace GamePlay::Npc::Friendly
     void FriendlyNpc::OnAwake()
     {
         reaction_ = RequireComponent<FriendlyNpcReaction>();
-        RequireComponent<Component::LookAtBone>();
+        RequireComponent<NanamiEngine::Module::Component::LookAtBone>();
         RequireComponent<PlayerAvatar::PlayerHitShakeReceiver>();
 
         if (friendlyNpcBehaviourFile_)
@@ -55,21 +55,21 @@ namespace GamePlay::Npc::Friendly
         isChatting_ = true;
     }
 
-    const GameObject::Transform& FriendlyNpc::InteractableTransform() const
+    const NanamiEngine::Module::GameObject::Transform& FriendlyNpc::InteractableTransform() const
     {
         return Transform();
     }
 
     void FriendlyNpc::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("name_"                    , name_                    );
-        ImGuiHelper::OnDrawInputField("friendlyNpcBehaviourFile_", friendlyNpcBehaviourFile_);
-        ImGuiHelper::OnDrawInputField("baseStatus_"              , baseStatus_              );
-        ImGuiHelper::OnDrawInputField("billboardNpcChatIcon_"    , billboardNpcChatIcon_    );
+        LibCore::ImGuiHelper::OnDrawInputField("name_"                    , name_                    );
+        LibCore::ImGuiHelper::OnDrawInputField("friendlyNpcBehaviourFile_", friendlyNpcBehaviourFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("baseStatus_"              , baseStatus_              );
+        LibCore::ImGuiHelper::OnDrawInputField("billboardNpcChatIcon_"    , billboardNpcChatIcon_    );
 
         if (behaviour_ && ImGui::Button("実行中のBehaviourTreeを表示"))
         {
-            for (auto* window : Core::Application::ApplicationBase::PopupWindows().Catch<Editor::Npc::Friendly::RunningFriendlyBehaviourTreeWindow>())
+            for (auto* window : NanamiEngine::Core::Application::ApplicationBase::PopupWindows().Catch<Editor::Npc::Friendly::RunningFriendlyBehaviourTreeWindow>())
                 window->TryAddTarget(behaviour_);
         }
     }

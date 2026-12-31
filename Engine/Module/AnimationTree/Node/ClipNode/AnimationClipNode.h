@@ -1,11 +1,12 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "vec2.hpp"
-#include "../../../Asset/MV1/MV1File.h"
-#include "../../../../Core/Object/Field/Field.h"
-#include "../LibCore/cereal/glm/GlmHelper.h"
-#include "../IAnimationNode.h"
-#include "../LibCore/ImGui/Helper/ImGuiHelper.h"
+#include <glm/vec2.hpp>
+#include "Engine/Module/Asset/MV1/MV1File.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/LibCore/cereal/glm/GlmHelper.h"
+#include "Engine/Module/AnimationTree/Node/IAnimationNode.h"
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::AnimationTree
 {
@@ -16,9 +17,9 @@ namespace NanamiEngine::Module::AnimationTree
         ~AnimationClipNode() override;
         AnimationClipNode(const AnimationClipNode&)            = delete;
         AnimationClipNode& operator=(const AnimationClipNode&) = delete;
-        void InitForGamePlay  (int   modelHandle) override;
-        void OnUpdateAnimation(int   modelHandle, float timeScale) override;
-        void OnExitNode       (int   modelHandle) override;
+        void InitForGamePlay  (Platform::ModelHandle   modelHandle) override;
+        void OnUpdateAnimation(Platform::ModelHandle   modelHandle, float timeScale) override;
+        void OnExitNode       (Platform::ModelHandle   modelHandle) override;
         void OnUpdateBlendRate(float blendRate  ) override;
 
         [[nodiscard]] const Guid& GetGuid             () const override { return guid_;                                       }
@@ -54,7 +55,7 @@ namespace NanamiEngine::Module::AnimationTree
 
         float                 blendRate_              = 1.0f;
         int                   attachedAnimationIndex_ = -1;
-        int                   dxlibAnimationIndex_    = -1; 
+        Platform::ModelHandle                   dxlibAnimationIndex_    = Platform::ModelHandle::Invalid(); 
         float                 duration_secs_          = 0;
         float                 during_secs_            = 0;
         int                   modelAnimationIndex_    = 0;

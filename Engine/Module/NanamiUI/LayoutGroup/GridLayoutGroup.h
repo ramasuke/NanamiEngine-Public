@@ -2,9 +2,9 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <array>
 #include <string_view>
-#include "vec2.hpp"
-#include "../../Component/ComponentBase.h"
-#include "../../LifeCycleCallback/LateUpdate/LateUpdate.h"
+#include <glm/vec2.hpp>
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/LifeCycleCallback/LateUpdate/LateUpdate.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {

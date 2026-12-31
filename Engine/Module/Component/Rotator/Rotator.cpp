@@ -1,22 +1,22 @@
 ﻿#include "Rotator.h"
 
-#include "../../../Core/Application/Time/Time.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-void Component::Rotator::OnUpdate()
+void NanamiEngine::Module::Component::Rotator::OnUpdate()
 {
     if (!IsEnable())
         return;
 
-    const float angleRad = glm::radians(rotateSpeedDegPerSec_) * Time::DeltaTime();
+    const float angleRad = glm::radians(rotateSpeedDegPerSec_) * NanamiEngine::Time::DeltaTime();
     Transform().Rotate(glm::angleAxis(angleRad, glm::normalize(rotateAxis_)));
 }
 
-void Component::Rotator::OnDrawGui()
+void NanamiEngine::Module::Component::Rotator::OnDrawGui()
 {
-    ImGuiHelper::OnDrawInputField("rotateAxis_", rotateAxis_);
-    ImGuiHelper::OnDrawInputField("rotateSpeedDegPerSec_", rotateSpeedDegPerSec_);
+    LibCore::ImGuiHelper::OnDrawInputField("rotateAxis_", rotateAxis_);
+    LibCore::ImGuiHelper::OnDrawInputField("rotateSpeedDegPerSec_", rotateSpeedDegPerSec_);
 }
 
 #pragma region SerializationMacro

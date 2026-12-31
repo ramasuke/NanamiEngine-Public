@@ -1,9 +1,9 @@
 ﻿#include "Packet_Dispatch_PacketDispatcherBase.h"
 
-#include "../../IPacketSender.h"
-#include "../../IPlayerIdProvider.h"
-#include "../../../Application/ApplicationBase.h"
-#include "../../../Application/Configuration/Network/ApplicationConfiguration_Network.h"
+#include "Engine/Core/Network/IPacketSender.h"
+#include "Engine/Core/Network/IPlayerIdProvider.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Configuration/Network/ApplicationConfiguration_Network.h"
 
 namespace NanamiEngine::Core::Network
 {

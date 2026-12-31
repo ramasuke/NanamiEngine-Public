@@ -9,10 +9,10 @@
 
 #include "DistManifestBuilder.h"
 #include "DistScan.h"
-#include "../DistStepContext.h"
-#include "../../Text/ByteSize.h"
-#include "../../Text/Utf8.h"
-#include "../../Text/VersionString.h"
+#include "Packages/AssetUpdater/Dist/DistStepContext.h"
+#include "Packages/AssetUpdater/Text/ByteSize.h"
+#include "Packages/AssetUpdater/Text/Utf8.h"
+#include "Packages/AssetUpdater/Text/VersionString.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

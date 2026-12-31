@@ -1,11 +1,11 @@
 ﻿#pragma once
-#include "cereal/archives/json.hpp"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../Core/Game/Magic/IMagicSpellEffect.h"
-#include "../../../Core/Game/Magic/MagicSpellEffectFactory.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Core/Game/Magic/IMagicSpellEffect.h"
+#include "Scripts/Core/Game/Magic/MagicSpellEffectFactory.h"
 
 namespace GamePlay::Magic
 {
@@ -20,7 +20,7 @@ namespace GamePlay::Magic
         [[serialize(0)]] float rate_ = 1.3f;
         [[serialize(0)]] float duration_secs_ = 20.0f;
         [[serialize(0)]] float radius_ = 60.0f;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) effectPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) effectPrefab_;
         [[serialize(0)]] float effectLifeTime_secs_ = 2.0f;
 
 #pragma region Serialization Function

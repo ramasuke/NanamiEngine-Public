@@ -1,7 +1,7 @@
 ﻿#include "MagicCasterAvatarChattingState.h"
 
-#include "../../../../../../GamePlay/PlayerAvatar/InteractableArea/InteractableArea.h"
-#include "../../../Interactable/IPlayerInteractable.h"
+#include "Scripts/GamePlay/PlayerAvatar/InteractableArea/InteractableArea.h"
+#include "Scripts/Core/Game/PlayerAvatar/Interactable/IPlayerInteractable.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster::State
 {

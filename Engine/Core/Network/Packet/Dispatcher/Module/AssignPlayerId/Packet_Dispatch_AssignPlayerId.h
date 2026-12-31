@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../Packet_Dispatch_PacketDispatcherBase.h"
-#include "../../../../../../../Packages/R4/R4.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Packet_Dispatch_PacketDispatcherBase.h"
+#include "Packages/R4/R4.h"
 
 namespace NanamiEngine::Core::Network
 {

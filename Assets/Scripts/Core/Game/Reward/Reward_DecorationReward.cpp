@@ -1,9 +1,9 @@
 ﻿#include "Reward_DecorationReward.h"
 
 #include "Reward_RewardFactory.h"
-#include "../Decoration/Decoration_DecorationCollection.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Decoration/Decoration_DecorationCollection.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Reward
 {

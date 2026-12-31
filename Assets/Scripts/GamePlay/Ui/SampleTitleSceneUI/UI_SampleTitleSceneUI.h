@@ -1,27 +1,27 @@
 ﻿#pragma once
 #include <memory>
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/NanamiUI/Button/NanamiUi_Button.h"
-#include "../../Sound/UiSoundBank.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/NanamiUI/Button/NanamiUi_Button.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
     class AssetUpdatePresenter;
 
-    class SampleTitleScene final : public Component::ComponentBase,
-                                   public LifeCycleCallback::IStartable
+    class SampleTitleScene final : public NanamiEngine::Module::Component::ComponentBase,
+                                   public NanamiEngine::Module::LifeCycleCallback::IStartable
     {
     private:
         void OnStart() override;
         void OnGameStart();
 
-        [[serialize(0)]] FIELD(NanamiUi::Button) gameStartButton_;
-        [[serialize(0)]] FIELD(NanamiUi::Button) gameExitButton_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::Button) gameStartButton_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::Button) gameExitButton_;
         // NOTE: 配信アセットの更新画面。更新が済むまではゲームを始めさせない
-        [[serialize(1)]] FIELD(Asset::PrefabGameObjectFile) assetUpdatePrefab_;
-        [[serialize(2)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) assetUpdatePrefab_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
 
         std::weak_ptr<AssetUpdatePresenter> assetUpdate_;
 

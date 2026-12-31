@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../ComponentBase.h"
-#include "../../LifeCycleCallback/InitRenderable/IInitRenderable.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/LifeCycleCallback/InitRenderable/IInitRenderable.h"
 
 namespace NanamiEngine::Module::Component
 {

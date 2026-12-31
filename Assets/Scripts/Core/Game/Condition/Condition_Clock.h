@@ -1,10 +1,10 @@
 ﻿#pragma once
 #include <chrono>
 
-#include "Packages/DebugSheet/DebugSheetConfig.h"
+#include <Packages/DebugSheet/DebugSheetConfig.h>
 
 #if NANAMI_DEBUG_SHEET_ENABLED
-#include "Packages/R4/R4.h"
+#include <Packages/R4/R4.h>
 #endif
 
 namespace GameCore::Condition::Clock

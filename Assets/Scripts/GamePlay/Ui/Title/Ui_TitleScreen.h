@@ -3,21 +3,21 @@
 #include <cstdint>
 #include <string>
 
-#include "vec3.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Start/IStartable.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/NanamiUI/Button/NanamiUi_Button.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <glm/vec3.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Start/IStartable.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/NanamiUI/Button/NanamiUi_Button.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 
 namespace GamePlay::Ui
 {
-    class TitleScreenUi final : public Component::ComponentBase,
-                                public LifeCycleCallback::IStartable,
-                                public LifeCycleCallback::IUpdatable
+    class TitleScreenUi final : public NanamiEngine::Module::Component::ComponentBase,
+                                public NanamiEngine::Module::LifeCycleCallback::IStartable,
+                                public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         static constexpr int START_INDEX    = 0;
@@ -34,7 +34,7 @@ namespace GamePlay::Ui
 
         [[nodiscard]] bool IsIntroFinished() const { return phase_ != Phase::Intro; }
         [[nodiscard]] bool IsMenuReady() const { return phase_ == Phase::Menu && menuElapsed_secs_ >= menuInputGuard_secs_; }
-        [[nodiscard]] std::shared_ptr<NanamiUi::Button> MenuButton(int index) const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::NanamiUi::Button> MenuButton(int index) const;
 
     private:
         enum class Phase : std::uint8_t
@@ -50,23 +50,23 @@ namespace GamePlay::Ui
         void ApplyIntro() const;
         void ApplyPress(float deltaSecs);
         void ApplyMenu(float deltaSecs);
-        [[nodiscard]] std::shared_ptr<NanamiUi::TextRenderer> MenuText(int index) const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::NanamiUi::TextRenderer> MenuText(int index) const;
 
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) veil_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) logo_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) pressText_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) pressDeco_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) startText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) exitText_;
-        [[serialize(0)]] FIELD(NanamiUi::Button) startButton_;
-        [[serialize(0)]] FIELD(NanamiUi::Button) exitButton_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) selectBand_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) moveHintTag_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) moveHintText_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) confirmHintTag_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) confirmHintText_;
-        [[serialize(1)]] FIELD(NanamiUi::TextRenderer) settingsText_;
-        [[serialize(1)]] FIELD(NanamiUi::Button) settingsButton_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) veil_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) logo_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) pressText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) pressDeco_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) startText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) exitText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::Button) startButton_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::Button) exitButton_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) selectBand_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) moveHintTag_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) moveHintText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) confirmHintTag_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) confirmHintText_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) settingsText_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::Button) settingsButton_;
 
         [[serialize(0)]] float veilOpen_secs_ = 2.2f;
         [[serialize(0)]] float logoDelay_secs_ = 1.4f;
@@ -108,7 +108,7 @@ namespace GamePlay::Ui
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(veil_));
             archive(CEREAL_NVP(logo_));
             archive(CEREAL_NVP(pressText_));
@@ -143,7 +143,7 @@ namespace GamePlay::Ui
         template<class Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(veil_));
             if (version >= 0) archive(CEREAL_NVP(logo_));
             if (version >= 0) archive(CEREAL_NVP(pressText_));

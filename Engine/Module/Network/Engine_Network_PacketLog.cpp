@@ -4,8 +4,8 @@
 #include <mutex>
 
 #include "Engine_Network_PacketTypeNameRegistry.h"
-#include "../Log/NanamiEngine_Module_Log.h"
-#include "../../Core/Application/Time/Time.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Core/Application/Time/Time.h"
 
 namespace NanamiEngine::Module::Network
 {

@@ -1,9 +1,9 @@
 ﻿#include "Engine_Physics_SensorEnterGroup.h"
 
-#include "../../../Engine/Module/Component/ComponentBase.h"
-#include "../../../GameObject/ComponentGroup/ComponentGroup.h"
-#include "../../ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h"
-#include "../../UserData/Engine_Physics_UserData.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h"
+#include "Engine/Module/Physics/UserData/Engine_Physics_UserData.h"
 
 namespace NanamiEngine::Module::Physics
 {

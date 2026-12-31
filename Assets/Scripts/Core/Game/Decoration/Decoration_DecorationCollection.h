@@ -7,8 +7,8 @@
 #include <cereal/types/set.hpp>
 #include <cereal/types/string.hpp>
 
-#include "Libs/Singleton/LibCore_SingletonBase.h"
-#include "Packages/R4/R4.h"
+#include <Engine/LibCore/Singleton/LibCore_SingletonBase.h>
+#include <Packages/R4/R4.h>
 
 class Guid;
 

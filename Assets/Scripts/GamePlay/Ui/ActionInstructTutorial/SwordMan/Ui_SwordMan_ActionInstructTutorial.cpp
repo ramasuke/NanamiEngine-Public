@@ -4,14 +4,14 @@
 #include <cmath>
 #include <optional>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForSeconds/Coroutine_WaitForSeconds.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "../../../../Core/Game/PlayerAvatar/SwordMan/Status/ControlGuideFocus/SwordMan_IControlGuideFocusRequest.h"
-#include "../../../Sound/UiSoundBank.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitForSeconds/Coroutine_WaitForSeconds.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/ControlGuideFocus/SwordMan_IControlGuideFocusRequest.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -123,7 +123,7 @@ namespace GamePlay::Ui
     {
         CatchParts();
 
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         TutorialFade(appearFade_, isShown_,   deltaTime);
         TutorialFade(textFade_,   isShown_,   deltaTime);
         TutorialFade(clearFade_,  isCleared_, deltaTime);
@@ -186,16 +186,16 @@ namespace GamePlay::Ui
         ImGui::Text("step: %d / %d", static_cast<int>(stepIndex_ + 1), static_cast<int>(steps_.size()));
         ImGui::Text("appear %.2f  text %.2f  clear %.2f", appearFade_.Value(), textFade_.Value(), clearFade_.Value());
 
-        ImGuiHelper::OnDrawInputField("card_", card_);
-        ImGuiHelper::OnDrawInputField("panel_", panel_);
-        ImGuiHelper::OnDrawInputField("tail_", tail_);
-        ImGuiHelper::OnDrawInputField("accent_", accent_);
-        ImGuiHelper::OnDrawInputField("accentCleared_", accentCleared_);
-        ImGuiHelper::OnDrawInputField("clearMark_", clearMark_);
-        ImGuiHelper::OnDrawInputField("stepText_", stepText_);
-        ImGuiHelper::OnDrawInputField("titleText_", titleText_);
-        ImGuiHelper::OnDrawInputField("bodyText_", bodyText_);
-        ImGuiHelper::OnDrawInputField("clearText_", clearText_);
+        LibCore::ImGuiHelper::OnDrawInputField("card_", card_);
+        LibCore::ImGuiHelper::OnDrawInputField("panel_", panel_);
+        LibCore::ImGuiHelper::OnDrawInputField("tail_", tail_);
+        LibCore::ImGuiHelper::OnDrawInputField("accent_", accent_);
+        LibCore::ImGuiHelper::OnDrawInputField("accentCleared_", accentCleared_);
+        LibCore::ImGuiHelper::OnDrawInputField("clearMark_", clearMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("stepText_", stepText_);
+        LibCore::ImGuiHelper::OnDrawInputField("titleText_", titleText_);
+        LibCore::ImGuiHelper::OnDrawInputField("bodyText_", bodyText_);
+        LibCore::ImGuiHelper::OnDrawInputField("clearText_", clearText_);
 
         for (std::size_t i = 0; i < steps_.size(); ++i)
         {
@@ -205,19 +205,19 @@ namespace GamePlay::Ui
             ImGui::PopID();
         }
 
-        ImGuiHelper::OnDrawInputField("stepLabelPrefix_", stepLabelPrefix_);
-        ImGuiHelper::OnDrawInputField("clearedText_", clearedText_);
-        ImGuiHelper::OnDrawInputField("anchorOffset_px_", anchorOffset_px_);
-        ImGuiHelper::OnDrawInputField("fallbackPos_px_", fallbackPos_px_);
-        ImGuiHelper::OnDrawInputField("anchorFollowSpeed_pxPerSec_", anchorFollowSpeed_pxPerSec_);
-        ImGuiHelper::OnDrawInputField("appearDuration_secs_", appearDuration_secs_);
-        ImGuiHelper::OnDrawInputField("appearSlide_px_", appearSlide_px_);
-        ImGuiHelper::OnDrawInputField("textFadeDuration_secs_", textFadeDuration_secs_);
-        ImGuiHelper::OnDrawInputField("clearPopDuration_secs_", clearPopDuration_secs_);
-        ImGuiHelper::OnDrawInputField("clearHoldDuration_secs_", clearHoldDuration_secs_);
-        ImGuiHelper::OnDrawInputField("clearMarkPopScale_", clearMarkPopScale_);
-        ImGuiHelper::OnDrawInputField("bodyAlphaRate_", bodyAlphaRate_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("stepLabelPrefix_", stepLabelPrefix_);
+        LibCore::ImGuiHelper::OnDrawInputField("clearedText_", clearedText_);
+        LibCore::ImGuiHelper::OnDrawInputField("anchorOffset_px_", anchorOffset_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("fallbackPos_px_", fallbackPos_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("anchorFollowSpeed_pxPerSec_", anchorFollowSpeed_pxPerSec_);
+        LibCore::ImGuiHelper::OnDrawInputField("appearDuration_secs_", appearDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("appearSlide_px_", appearSlide_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("textFadeDuration_secs_", textFadeDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("clearPopDuration_secs_", clearPopDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("clearHoldDuration_secs_", clearHoldDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("clearMarkPopScale_", clearMarkPopScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("bodyAlphaRate_", bodyAlphaRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

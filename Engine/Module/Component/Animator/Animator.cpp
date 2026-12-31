@@ -1,22 +1,22 @@
 ﻿#include "Animator.h"
 
 #include "IAnimationPoseModifier.h"
-#include "../ModelRenderer/ModelRenderer.h"
-#include "../../../Core/Application/ApplicationBase.h"
-#include "../../../Core/Application/Window/Popup/RunningAnimationTree/RunningAnimationTreeWindow.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Component/ModelRenderer/ModelRenderer.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Popup/RunningAnimationTree/RunningAnimationTreeWindow.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-void Component::Animator::OnAwake()
+void NanamiEngine::Module::Component::Animator::OnAwake()
 {
     InitAnimationTree();
 }
 
-void Component::Animator::OnStart()
+void NanamiEngine::Module::Component::Animator::OnStart()
 {
     modelDxLibHandle_ = Entity().lock()->Components().Catch<ModelRenderer>().lock()->modelDxLibHandle_;
 }
 
-void Component::Animator::OnLateUpdate()
+void NanamiEngine::Module::Component::Animator::OnLateUpdate()
 {
     if (!animationTree_)
         return;
@@ -24,7 +24,7 @@ void Component::Animator::OnLateUpdate()
     modelDxLibHandle_ = Entity().lock()->Components().Catch<ModelRenderer>().lock()->modelDxLibHandle_;
     animationTree_->OnUpdate(modelDxLibHandle_, timeScale_);
 
-    if (modelDxLibHandle_ == -1)
+    if (!modelDxLibHandle_.IsValid())
         return;
 
     for (const auto& weakModifier : Components().Catches<IAnimationPoseModifier>())
@@ -34,7 +34,7 @@ void Component::Animator::OnLateUpdate()
     }
 }
 
-void Component::Animator::InitAnimationTree()
+void NanamiEngine::Module::Component::Animator::InitAnimationTree()
 {
     if (animationTreeFile_)
     {
@@ -47,7 +47,7 @@ void Component::Animator::InitAnimationTree()
     }
 }
 
-std::optional<AnimationTree::ClipProgress> Component::Animator::GetClipProgress(const std::string& clipName) const
+std::optional<NanamiEngine::Module::AnimationTree::ClipProgress> NanamiEngine::Module::Component::Animator::GetClipProgress(const std::string& clipName) const
 {
     if (!animationTree_)
         return std::nullopt;
@@ -55,7 +55,7 @@ std::optional<AnimationTree::ClipProgress> Component::Animator::GetClipProgress(
     return animationTree_->GetClipProgress(clipName);
 }
 
-std::optional<AnimationTree::ClipProgress> Component::Animator::GetCurrentClipProgress() const
+std::optional<NanamiEngine::Module::AnimationTree::ClipProgress> NanamiEngine::Module::Component::Animator::GetCurrentClipProgress() const
 {
     if (!animationTree_)
         return std::nullopt;
@@ -63,14 +63,14 @@ std::optional<AnimationTree::ClipProgress> Component::Animator::GetCurrentClipPr
     return animationTree_->GetCurrentClipProgress();
 }
 
-void Component::Animator::OnDrawGui()
+void NanamiEngine::Module::Component::Animator::OnDrawGui()
 {
-    ImGuiHelper::OnDrawInputField("animationTreeFile_", animationTreeFile_);
-    ImGuiHelper::OnDrawInputField("timeScale_", timeScale_);
+    LibCore::ImGuiHelper::OnDrawInputField("animationTreeFile_", animationTreeFile_);
+    LibCore::ImGuiHelper::OnDrawInputField("timeScale_", timeScale_);
 
     if (animationTree_ && ImGui::Button("Show Running AnimationTree"))
     {
-        for (auto* window : Core::Application::ApplicationBase::PopupWindows().Catch<Core::PopupWindow::RunningAnimationTreeWindow>())
+        for (auto* window : NanamiEngine::Core::Application::ApplicationBase::PopupWindows().Catch<NanamiEngine::Core::PopupWindow::RunningAnimationTreeWindow>())
             window->TryAddTarget(animationTree_);
     }
 

@@ -1,8 +1,8 @@
 ﻿#include "ItemUseAction.h"
 
 #include "ItemPouch.h"
-#include "../../../../../Data/Item/Data_ItemData.h"
-#include "../../../../GamePlay/Item/GamePlay_ItemUseCue.h"
+#include "Data/Item/Data_ItemData.h"
+#include "Scripts/GamePlay/Item/GamePlay_ItemUseCue.h"
 
 namespace GameCore::PlayerAvatar::Item
 {
@@ -16,7 +16,7 @@ namespace GameCore::PlayerAvatar::Item
         const float during_secs, 
         ItemPouch& pouch,
         IItemEffectTarget& target,
-        const std::shared_ptr<GameObject::IGameObject>& user)
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& user)
     {
         if (!item_ || hasUsed_ || during_secs < item_->UseEffectTime_secs())
             return;

@@ -1,25 +1,25 @@
 ﻿#include "AudioSource.h"
 
-#include "DxLib.h"
-#include "../../Asset/Sound/SoundFile.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../../../Libs/LibCore/DxLib/DxMath.h"
+#include <DxLib.h>
+#include "Engine/Module/Asset/Sound/SoundFile.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/LibCore/DxLib/DxMath.h"
 
 namespace NanamiEngine::Module::Component
 {
     void AudioSource::Play(const Asset::SoundFile& soundFile, const glm::vec3& soundPos) const
     {
-        Set3DRadiusSoundMem(listenableRadius_, soundFile.GetDxLibHandle());
-        Set3DPositionSoundMem({soundPos.x, soundPos.y, soundPos.z}, soundFile.GetDxLibHandle());
+        Set3DRadiusSoundMem(listenableRadius_, soundFile.GetDxLibHandle().AsPrimitive());
+        Set3DPositionSoundMem({soundPos.x, soundPos.y, soundPos.z}, soundFile.GetDxLibHandle().AsPrimitive());
         
         if (isLoop_)
         {
-            PlaySoundMem(soundFile.GetDxLibHandle(), DX_PLAYTYPE_LOOP);
+            PlaySoundMem(soundFile.GetDxLibHandle().AsPrimitive(), DX_PLAYTYPE_LOOP);
         }
         else
         {
-            PlaySoundMem(soundFile.GetDxLibHandle(), DX_PLAYTYPE_BACK);
+            PlaySoundMem(soundFile.GetDxLibHandle().AsPrimitive(), DX_PLAYTYPE_BACK);
         }
     }
 
@@ -41,7 +41,7 @@ namespace NanamiEngine::Module::Component
 
     void AudioSource::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("isRoop_", isLoop_);
+        LibCore::ImGuiHelper::OnDrawInputField("isRoop_", isLoop_);
         ImGui::SliderInt("volume_", &volume_, 0, 255);
     }
 }

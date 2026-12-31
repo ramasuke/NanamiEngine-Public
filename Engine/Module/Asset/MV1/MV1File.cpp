@@ -1,9 +1,9 @@
 ﻿#include "MV1File.h"
-#include "DxLib.h"
+#include <DxLib.h>
 
-#include "../../../Core/Application/Window/Main/ModelView/ModelViewWindow.h"
-#include "../../Log/NanamiEngine_Module_Log.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Application/Window/Main/ModelView/ModelViewWindow.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -14,11 +14,11 @@ namespace NanamiEngine::Module::Asset
 
     Mv1File::~Mv1File()
     {
-        if (dxLibHandle_ == -1)
+        if (!dxLibHandle_.IsValid())
             return;
 
         // NOTE: LoadDxLibHandle で複製されたモデルは DxLib 側で基底データを参照カウントしているため、元を先に消しても壊れない
-        MV1DeleteModel(dxLibHandle_);
+        MV1DeleteModel(dxLibHandle_.AsPrimitive());
     }
 
     void Mv1File::OnEnableAsset() { }
@@ -30,16 +30,16 @@ namespace NanamiEngine::Module::Asset
             return;
 
         isLoadAttempted_ = true;
-        dxLibHandle_ = MV1LoadModel(contentPath_.c_str());
+        dxLibHandle_ = Platform::ModelHandle(MV1LoadModel(contentPath_.c_str()));
     }
 
     void Mv1File::Unload()
     {
         // NOTE: 複製済みのモデルは DxLib 側の参照カウントで生き残る
-        if (dxLibHandle_ != -1)
-            MV1DeleteModel(dxLibHandle_);
+        if (dxLibHandle_.IsValid())
+            MV1DeleteModel(dxLibHandle_.AsPrimitive());
 
-        dxLibHandle_     = -1;
+        dxLibHandle_     = Platform::ModelHandle::Invalid();
         isLoadAttempted_ = false;
     }
 
@@ -69,25 +69,25 @@ namespace NanamiEngine::Module::Asset
     {
         RequestLoad();
         // NOTE: 非同期ロード中は dxLibHandle_ が -1 ではないので CheckHandleASyncLoad で完了を判定する。TRUE ならまだロード中
-        return dxLibHandle_ != -1 && CheckHandleASyncLoad(dxLibHandle_) == FALSE;
+        return dxLibHandle_.IsValid() && CheckHandleASyncLoad(dxLibHandle_.AsPrimitive()) == FALSE;
     }
 
     void Mv1File::OnDrawGui()
     {
         LibCore::ImGuiHelper::OnDrawInputField("contentPath_", contentPath_);
         LibCore::ImGuiHelper::OnDrawInputField("guid_", guid_);
-        LibCore::ImGuiHelper::OnDrawInputField("dxLibHandle_", dxLibHandle_);
+        ImGui::Text("dxLibHandle_: %d", dxLibHandle_.AsPrimitive());
     }
 
-    int Mv1File::LoadDxLibHandle() const
+    Platform::ModelHandle Mv1File::LoadDxLibHandle() const
     {
         const int useASyncLoad = GetUseASyncLoadFlag();
         SetUseASyncLoadFlag(FALSE);
         RequestLoad();
         // NOTE: IsLoadCompleted が先に非同期で読み始めていると元がまだロード中で、複製すると中身の無いハンドルになる
-        if (dxLibHandle_ != -1 && CheckHandleASyncLoad(dxLibHandle_) == TRUE)
-            WaitHandleASyncLoad(dxLibHandle_);
-        const int handle = dxLibHandle_ == -1 ? -1 : MV1DuplicateModel(dxLibHandle_);
+        if (dxLibHandle_.IsValid() && CheckHandleASyncLoad(dxLibHandle_.AsPrimitive()) == TRUE)
+            WaitHandleASyncLoad(dxLibHandle_.AsPrimitive());
+        const auto handle = dxLibHandle_.IsValid() ? Platform::ModelHandle(MV1DuplicateModel(dxLibHandle_.AsPrimitive())) : Platform::ModelHandle::Invalid();
         SetUseASyncLoadFlag(useASyncLoad);
         return handle;
     }

@@ -1,7 +1,7 @@
 ﻿#include "Ui_EventBoard_RestorationPage.h"
 
-#include "../../Format/Ui_MoneyFormat.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Ui/Format/Ui_MoneyFormat.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -21,7 +21,7 @@ namespace GamePlay::Ui
         ShowDetail(model.Selected(), model.Balance());
     }
 
-    void EventBoardRestorationPage::ShowDetail(const RestorationBoardEntry* entry, const int balance) const
+    void EventBoardRestorationPage::ShowDetail(const RestorationBoardEntry* entry, const GameCore::StatusParameter::Money balance) const
     {
         if (const auto root = detailRoot_.get())
             root->SetEnable(entry != nullptr);
@@ -71,37 +71,37 @@ namespace GamePlay::Ui
 
     void EventBoardRestorationPage::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
-        ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
-        ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
-        ImGuiHelper::OnDrawInputField("maxVisibleRows_", maxVisibleRows_);
-        ImGuiHelper::OnDrawInputField("moreAboveMark_", moreAboveMark_);
-        ImGuiHelper::OnDrawInputField("moreBelowMark_", moreBelowMark_);
-        ImGuiHelper::OnDrawInputField("detailRoot_", detailRoot_);
-        ImGuiHelper::OnDrawInputField("detailNameText_", detailNameText_);
-        ImGuiHelper::OnDrawInputField("detailStateText_", detailStateText_);
-        ImGuiHelper::OnDrawInputField("detailConditionText_", detailConditionText_);
-        ImGuiHelper::OnDrawInputField("detailCostText_", detailCostText_);
-        ImGuiHelper::OnDrawInputField("detailBalanceText_", detailBalanceText_);
-        ImGuiHelper::OnDrawInputField("detailRemainText_", detailRemainText_);
-        ImGuiHelper::OnDrawInputField("detailDescriptionLines_", detailDescriptionLines_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxVisibleRows_", maxVisibleRows_);
+        LibCore::ImGuiHelper::OnDrawInputField("moreAboveMark_", moreAboveMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("moreBelowMark_", moreBelowMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailRoot_", detailRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailNameText_", detailNameText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailStateText_", detailStateText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailConditionText_", detailConditionText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailCostText_", detailCostText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailBalanceText_", detailBalanceText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailRemainText_", detailRemainText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailDescriptionLines_", detailDescriptionLines_, [this]
         {
             if (ImGui::Button("Add Line"))
             {
                 detailDescriptionLines_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("detailSeal_", detailSeal_);
-        ImGuiHelper::OnDrawInputField("emptyText_", emptyText_);
-        ImGuiHelper::OnDrawInputField("openSealSprite_", openSealSprite_);
-        ImGuiHelper::OnDrawInputField("lockedSealSprite_", lockedSealSprite_);
-        ImGuiHelper::OnDrawInputField("restoredSealSprite_", restoredSealSprite_);
-        ImGuiHelper::OnDrawInputField("defaultColor_", defaultColor_);
-        ImGuiHelper::OnDrawInputField("fadedColor_", fadedColor_);
-        ImGuiHelper::OnDrawInputField("refusedColor_", refusedColor_);
-        ImGuiHelper::OnDrawInputField("remainColor_", remainColor_);
-        ImGuiHelper::OnDrawInputField("notApplicableText_", notApplicableText_);
-        ImGuiHelper::OnDrawInputField("noConditionText_", noConditionText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailSeal_", detailSeal_);
+        LibCore::ImGuiHelper::OnDrawInputField("emptyText_", emptyText_);
+        LibCore::ImGuiHelper::OnDrawInputField("openSealSprite_", openSealSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockedSealSprite_", lockedSealSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("restoredSealSprite_", restoredSealSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("defaultColor_", defaultColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("fadedColor_", fadedColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("refusedColor_", refusedColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("remainColor_", remainColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("notApplicableText_", notApplicableText_);
+        LibCore::ImGuiHelper::OnDrawInputField("noConditionText_", noConditionText_);
     }
 }
 

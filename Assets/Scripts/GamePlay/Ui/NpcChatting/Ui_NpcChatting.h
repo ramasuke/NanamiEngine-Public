@@ -1,9 +1,9 @@
 ﻿#pragma once
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "../../Sound/UiSoundBank.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Data
 {
@@ -17,22 +17,22 @@ namespace NanamiEngine::Module::Asset
 
 namespace GamePlay::Ui
 {
-    class NpcChatting final : public Component::ComponentBase
+    class NpcChatting final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         // NOTE: followsAdvanceSetting が false なら、戦闘中の台詞や他のピアへの表示のように設定の送り方によらず自動で送る
         Coroutine::Task<void> OnDisplayChatAsync(
             const std::string & npcName,
-            const Asset::NpcChat& npcChat,
+            const NanamiEngine::Module::Asset::NpcChat& npcChat,
             bool followsAdvanceSetting = false) const;
 
         [[nodiscard]] bool IsDisplaying() const { return isDisplaying_; }
 
     private:
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) textRenderer_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) npcNameTextBox_;
-        [[serialize(2)]] FIELD(Asset::UiSoundBankData) uiSounds_;
-        [[serialize(3)]] FIELD(NanamiUi::TextRenderer) pageText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) textRenderer_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) npcNameTextBox_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) pageText_;
 
         mutable bool isDisplaying_ = false;
 

@@ -5,9 +5,9 @@
 #include <functional>
 #include <unordered_map>
 
-#include "../../../../Libs/Singleton/LibCore_SingletonBase.h"
-#include "../../../Core/Network/RpcId/Engine_Network_RpcId.h"
-#include "../../../Core/Network/Packet/ByteBuffer/Packet_ByteBuffer.h"
+#include "Engine/LibCore/Singleton/LibCore_SingletonBase.h"
+#include "Engine/Core/Network/RpcId/Engine_Network_RpcId.h"
+#include "Engine/Core/Network/Packet/ByteBuffer/Packet_ByteBuffer.h"
 
 namespace NanamiEngine::Module::Network
 {

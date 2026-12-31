@@ -4,10 +4,10 @@
 #include <cmath>
 #include <cstdio>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -201,7 +201,7 @@ namespace GamePlay::Ui
     {
         if (const auto button = confirmButton_.get())
         {
-            button->OnClick().Subscribe([this, onConfirm](NanamiUi::MouseState)
+            button->OnClick().Subscribe([this, onConfirm](NanamiEngine::Module::NanamiUi::MouseState)
             {
                 if (IsShown() && hasConfirm_)
                     onConfirm();
@@ -209,7 +209,7 @@ namespace GamePlay::Ui
         }
         if (const auto button = cancelButton_.get())
         {
-            button->OnClick().Subscribe([this, onCancel](NanamiUi::MouseState)
+            button->OnClick().Subscribe([this, onCancel](NanamiEngine::Module::NanamiUi::MouseState)
             {
                 if (IsShown() && hasCancel_)
                     onCancel();
@@ -280,7 +280,7 @@ namespace GamePlay::Ui
             text->SetText(AssetUpdateWrap(error, errorLineUnits_, errorMaxLines_));
     }
 
-    void AssetUpdateTagUi::PressStamp(const FIELD(NanamiUi::BlendImageRenderer)& stamp)
+    void AssetUpdateTagUi::PressStamp(const FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer)& stamp)
     {
         const auto renderer = stamp.get();
         if (!renderer)
@@ -322,7 +322,7 @@ namespace GamePlay::Ui
                 continue;
 
             const bool isLit = static_cast<int>(i) < litCount;
-            print->SetSprite(std::weak_ptr<Asset::SpriteFile>(isLit ? hoofFilledSprite_.get() : hoofEmptySprite_.get()));
+            print->SetSprite(std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>(isLit ? hoofFilledSprite_.get() : hoofEmptySprite_.get()));
             print->Transform().SetLocalScale(glm::vec3(1.0f));
             if (i < hoofPopTweens_.size())
                 hoofPopTweens_[i].Stop();
@@ -334,7 +334,7 @@ namespace GamePlay::Ui
         if (phase_ == Phase::Hidden)
             return;
 
-        const float deltaSecs = Time::DeltaTime();
+        const float deltaSecs = NanamiEngine::Time::DeltaTime();
         UpdateMotion(deltaSecs);
         if (phase_ == Phase::Hidden)
             return;
@@ -394,7 +394,7 @@ namespace GamePlay::Ui
             const auto print = hoofPrints_[static_cast<size_t>(i)].get();
             if (!print)
                 continue;
-            print->SetSprite(std::weak_ptr<Asset::SpriteFile>(hoofFilledSprite_.get()));
+            print->SetSprite(std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>(hoofFilledSprite_.get()));
             if (static_cast<size_t>(i) < hoofPopTweens_.size())
             {
                 hoofPopTweens_[static_cast<size_t>(i)].Play(tweeny::from(hoofPopScale_).to(1.0f)
@@ -452,60 +452,60 @@ namespace GamePlay::Ui
 
     void AssetUpdateTagUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
-        ImGuiHelper::OnDrawInputField("tagRoot_", tagRoot_);
-        ImGuiHelper::OnDrawInputField("veilBlack_", veilBlack_);
-        ImGuiHelper::OnDrawInputField("veil_", veil_);
-        ImGuiHelper::OnDrawInputField("headlineText_", headlineText_);
-        ImGuiHelper::OnDrawInputField("detailsRoot_", detailsRoot_);
-        ImGuiHelper::OnDrawInputField("fileCountText_", fileCountText_);
-        ImGuiHelper::OnDrawInputField("sizeText_", sizeText_);
-        ImGuiHelper::OnDrawInputField("versionText_", versionText_);
-        ImGuiHelper::OnDrawInputField("noteText_", noteText_);
-        ImGuiHelper::OnDrawInputField("progressRoot_", progressRoot_);
-        ImGuiHelper::OnDrawInputField("hoofPrints_", hoofPrints_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("tagRoot_", tagRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("veilBlack_", veilBlack_);
+        LibCore::ImGuiHelper::OnDrawInputField("veil_", veil_);
+        LibCore::ImGuiHelper::OnDrawInputField("headlineText_", headlineText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailsRoot_", detailsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("fileCountText_", fileCountText_);
+        LibCore::ImGuiHelper::OnDrawInputField("sizeText_", sizeText_);
+        LibCore::ImGuiHelper::OnDrawInputField("versionText_", versionText_);
+        LibCore::ImGuiHelper::OnDrawInputField("noteText_", noteText_);
+        LibCore::ImGuiHelper::OnDrawInputField("progressRoot_", progressRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("hoofPrints_", hoofPrints_, [this]
         {
             if (ImGui::Button("Add Hoof Print"))
             {
                 hoofPrints_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("hoofFilledSprite_", hoofFilledSprite_);
-        ImGuiHelper::OnDrawInputField("hoofEmptySprite_", hoofEmptySprite_);
-        ImGuiHelper::OnDrawInputField("percentText_", percentText_);
-        ImGuiHelper::OnDrawInputField("amountText_", amountText_);
-        ImGuiHelper::OnDrawInputField("waitText_", waitText_);
-        ImGuiHelper::OnDrawInputField("failureRoot_", failureRoot_);
-        ImGuiHelper::OnDrawInputField("warningText_", warningText_);
-        ImGuiHelper::OnDrawInputField("errorText_", errorText_);
-        ImGuiHelper::OnDrawInputField("receivedStamp_", receivedStamp_);
-        ImGuiHelper::OnDrawInputField("undeliveredStamp_", undeliveredStamp_);
-        ImGuiHelper::OnDrawInputField("wrongVersionStamp_", wrongVersionStamp_);
-        ImGuiHelper::OnDrawInputField("confirmHint_", confirmHint_);
-        ImGuiHelper::OnDrawInputField("confirmLabel_", confirmLabel_);
-        ImGuiHelper::OnDrawInputField("confirmButton_", confirmButton_);
-        ImGuiHelper::OnDrawInputField("cancelHint_", cancelHint_);
-        ImGuiHelper::OnDrawInputField("cancelLabel_", cancelLabel_);
-        ImGuiHelper::OnDrawInputField("cancelButton_", cancelButton_);
-        ImGuiHelper::OnDrawInputField("veilBlendRate_", veilBlendRate_);
-        ImGuiHelper::OnDrawInputField("veilBlackBlendRate_", veilBlackBlendRate_);
-        ImGuiHelper::OnDrawInputField("dropDistance_px_", dropDistance_px_);
-        ImGuiHelper::OnDrawInputField("dropDuration_secs_", dropDuration_secs_);
-        ImGuiHelper::OnDrawInputField("stampDuration_secs_", stampDuration_secs_);
-        ImGuiHelper::OnDrawInputField("stampStartScale_", stampStartScale_);
-        ImGuiHelper::OnDrawInputField("hoofPopDuration_secs_", hoofPopDuration_secs_);
-        ImGuiHelper::OnDrawInputField("hoofPopScale_", hoofPopScale_);
-        ImGuiHelper::OnDrawInputField("progressFollowRate_", progressFollowRate_);
-        ImGuiHelper::OnDrawInputField("errorLineUnits_", errorLineUnits_);
-        ImGuiHelper::OnDrawInputField("errorMaxLines_", errorMaxLines_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
-        ImGuiHelper::OnDrawInputField("dropOvershoot_", dropOvershoot_);
-        ImGuiHelper::OnDrawInputField("offerNoteText_", offerNoteText_);
-        ImGuiHelper::OnDrawInputField("receivedNoteText_", receivedNoteText_);
-        ImGuiHelper::OnDrawInputField("receivingWaitText_", receivingWaitText_);
-        ImGuiHelper::OnDrawInputField("unpackingWaitText_", unpackingWaitText_);
-        ImGuiHelper::OnDrawInputField("failedWarningText_", failedWarningText_);
-        ImGuiHelper::OnDrawInputField("tooOldWarningText_", tooOldWarningText_);
+        LibCore::ImGuiHelper::OnDrawInputField("hoofFilledSprite_", hoofFilledSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("hoofEmptySprite_", hoofEmptySprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("percentText_", percentText_);
+        LibCore::ImGuiHelper::OnDrawInputField("amountText_", amountText_);
+        LibCore::ImGuiHelper::OnDrawInputField("waitText_", waitText_);
+        LibCore::ImGuiHelper::OnDrawInputField("failureRoot_", failureRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("warningText_", warningText_);
+        LibCore::ImGuiHelper::OnDrawInputField("errorText_", errorText_);
+        LibCore::ImGuiHelper::OnDrawInputField("receivedStamp_", receivedStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("undeliveredStamp_", undeliveredStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("wrongVersionStamp_", wrongVersionStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("confirmHint_", confirmHint_);
+        LibCore::ImGuiHelper::OnDrawInputField("confirmLabel_", confirmLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("confirmButton_", confirmButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("cancelHint_", cancelHint_);
+        LibCore::ImGuiHelper::OnDrawInputField("cancelLabel_", cancelLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("cancelButton_", cancelButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("veilBlendRate_", veilBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("veilBlackBlendRate_", veilBlackBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("dropDistance_px_", dropDistance_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("dropDuration_secs_", dropDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampDuration_secs_", stampDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampStartScale_", stampStartScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("hoofPopDuration_secs_", hoofPopDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("hoofPopScale_", hoofPopScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("progressFollowRate_", progressFollowRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("errorLineUnits_", errorLineUnits_);
+        LibCore::ImGuiHelper::OnDrawInputField("errorMaxLines_", errorMaxLines_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("dropOvershoot_", dropOvershoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("offerNoteText_", offerNoteText_);
+        LibCore::ImGuiHelper::OnDrawInputField("receivedNoteText_", receivedNoteText_);
+        LibCore::ImGuiHelper::OnDrawInputField("receivingWaitText_", receivingWaitText_);
+        LibCore::ImGuiHelper::OnDrawInputField("unpackingWaitText_", unpackingWaitText_);
+        LibCore::ImGuiHelper::OnDrawInputField("failedWarningText_", failedWarningText_);
+        LibCore::ImGuiHelper::OnDrawInputField("tooOldWarningText_", tooOldWarningText_);
     }
 }
 

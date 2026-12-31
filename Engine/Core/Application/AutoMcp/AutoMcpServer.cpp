@@ -5,9 +5,9 @@
 #include <winsock2.h>
 #include <ws2tcpip.h>
 
-#include "../Configuration/AutoMcp/ApplicationConfiguration_AutoMcp.h"
-#include "../../../Module/Log/NanamiEngine_Module_Log.h"
-#include "../../../Module/SafeExecute/Engine_Module_SafeExecute.h"
+#include "Engine/Core/Application/Configuration/AutoMcp/ApplicationConfiguration_AutoMcp.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/SafeExecute/Engine_Module_SafeExecute.h"
 
 #pragma comment(lib, "Ws2_32.lib")
 

@@ -10,10 +10,10 @@
 #include <windows.h>
 
 #include "DistExclusion.h"
-#include "../../Hash/Sha256.h"
-#include "../../Text/Ascii.h"
-#include "../../Text/Utf8.h"
-#include "../cereal/include/cereal/external/rapidjson/document.h"
+#include "Packages/AssetUpdater/Hash/Sha256.h"
+#include "Packages/AssetUpdater/Text/Ascii.h"
+#include "Packages/AssetUpdater/Text/Utf8.h"
+#include <cereal/external/rapidjson/document.h>
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

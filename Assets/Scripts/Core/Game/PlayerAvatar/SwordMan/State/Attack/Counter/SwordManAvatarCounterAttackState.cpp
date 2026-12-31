@@ -1,9 +1,9 @@
 ﻿#include "SwordManAvatarCounterAttackState.h"
 
-#include "ext/quaternion_geometric.hpp"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h"
-#include "../../../../../../../GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
+#include <glm/ext/quaternion_geometric.hpp>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h>
+#include "Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {

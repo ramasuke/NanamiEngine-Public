@@ -1,15 +1,15 @@
 ﻿#include "Packages/DebugSheet/DebugSheet.h"
 
 #if NANAMI_DEBUG_SHEET_ENABLED
-#include "../../../Core/Game/Game.h"
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
-#include "../../../Core/Game/Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
-#include "../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../Core/Game/Scene/Main/Type/MainSceneType.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
+#include "Scripts/Core/Game/Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
 
 namespace GamePlay::Debug
 {

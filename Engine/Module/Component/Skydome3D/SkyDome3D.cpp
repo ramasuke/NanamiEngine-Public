@@ -1,9 +1,9 @@
 ﻿#include "SkyDome3D.h"
 
-#include "../../../Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../../../Libs/LibCore/DxLib/DxMath.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/LibCore/DxLib/DxMath.h"
 
 namespace
 {
@@ -22,7 +22,7 @@ namespace
     }
 }
 
-void Component::SkyDome3D::InitRenderer()
+void NanamiEngine::Module::Component::SkyDome3D::InitRenderer()
 {
     if (skyDomeModel_)
     {
@@ -32,7 +32,7 @@ void Component::SkyDome3D::InitRenderer()
     }
 }
 
-void Component::SkyDome3D::SetTint(const glm::vec3& tint)
+void NanamiEngine::Module::Component::SkyDome3D::SetTint(const glm::vec3& tint)
 {
     if (tint == tint_)
         return;
@@ -41,29 +41,29 @@ void Component::SkyDome3D::SetTint(const glm::vec3& tint)
     ApplyTint();
 }
 
-void Component::SkyDome3D::CacheBaseMaterialColors()
+void NanamiEngine::Module::Component::SkyDome3D::CacheBaseMaterialColors()
 {
     baseDifColors_.clear();
     baseAmbColors_.clear();
     baseEmiColors_.clear();
-    if (skyDomeModelDxLibHandle_ == -1)
+    if (!skyDomeModelDxLibHandle_.IsValid())
         return;
 
-    const int materialNum = MV1GetMaterialNum(skyDomeModelDxLibHandle_);
+    const int materialNum = MV1GetMaterialNum(skyDomeModelDxLibHandle_.AsPrimitive());
     for (int i = 0; i < materialNum; ++i)
     {
-        const COLOR_F dif = MV1GetMaterialDifColor(skyDomeModelDxLibHandle_, i);
-        const COLOR_F amb = MV1GetMaterialAmbColor(skyDomeModelDxLibHandle_, i);
-        const COLOR_F emi = MV1GetMaterialEmiColor(skyDomeModelDxLibHandle_, i);
+        const COLOR_F dif = MV1GetMaterialDifColor(skyDomeModelDxLibHandle_.AsPrimitive(), i);
+        const COLOR_F amb = MV1GetMaterialAmbColor(skyDomeModelDxLibHandle_.AsPrimitive(), i);
+        const COLOR_F emi = MV1GetMaterialEmiColor(skyDomeModelDxLibHandle_.AsPrimitive(), i);
         baseDifColors_.emplace_back(dif.r, dif.g, dif.b);
         baseAmbColors_.emplace_back(amb.r, amb.g, amb.b);
         baseEmiColors_.emplace_back(emi.r, emi.g, emi.b);
     }
 }
 
-void Component::SkyDome3D::ApplyTint()
+void NanamiEngine::Module::Component::SkyDome3D::ApplyTint()
 {
-    if (skyDomeModelDxLibHandle_ == -1)
+    if (!skyDomeModelDxLibHandle_.IsValid())
         return;
 
     // NOTE: 読み込み時の色に乗算する。素の色を上書きしないので、モデル側の陰影がそのまま残る
@@ -73,46 +73,46 @@ void Component::SkyDome3D::ApplyTint()
         const glm::vec3 dif = baseDifColors_[i] * tint_;
         const glm::vec3 amb = baseAmbColors_[i] * tint_;
         const glm::vec3 emi = baseEmiColors_[i] * tint_;
-        MV1SetMaterialDifColor(skyDomeModelDxLibHandle_, i, GetColorF(dif.r, dif.g, dif.b, 1.0f));
-        MV1SetMaterialAmbColor(skyDomeModelDxLibHandle_, i, GetColorF(amb.r, amb.g, amb.b, 1.0f));
-        MV1SetMaterialEmiColor(skyDomeModelDxLibHandle_, i, GetColorF(emi.r, emi.g, emi.b, 1.0f));
+        MV1SetMaterialDifColor(skyDomeModelDxLibHandle_.AsPrimitive(), i, GetColorF(dif.r, dif.g, dif.b, 1.0f));
+        MV1SetMaterialAmbColor(skyDomeModelDxLibHandle_.AsPrimitive(), i, GetColorF(amb.r, amb.g, amb.b, 1.0f));
+        MV1SetMaterialEmiColor(skyDomeModelDxLibHandle_.AsPrimitive(), i, GetColorF(emi.r, emi.g, emi.b, 1.0f));
     }
 }
 
-void Component::SkyDome3D::OnUpdate()
+void NanamiEngine::Module::Component::SkyDome3D::OnUpdate()
 {
 }
 
-void Component::SkyDome3D::OnRender()
+void NanamiEngine::Module::Component::SkyDome3D::OnRender()
 {
     // NOTE: カメラ位置が確定した描画時に置く。Update で置くと 1 フレーム遅れる
-    MV1SetMatrix(skyDomeModelDxLibHandle_, BuildSkyDomeMatrix(
+    MV1SetMatrix(skyDomeModelDxLibHandle_.AsPrimitive(), BuildSkyDomeMatrix(
         GetCameraPosition(), Transform().GetWorldRot(), Transform().GetWorldScale()));
 
     // NOTE: フォグを掛けたまま描くとドームが遠景色一色に潰れるので、空だけ外して描く
     const int useFog = GetFogEnable();
     SetFogEnable(FALSE);
-    MV1DrawModel(skyDomeModelDxLibHandle_);
+    MV1DrawModel(skyDomeModelDxLibHandle_.AsPrimitive());
     SetFogEnable(useFog);
 }
 
-void Component::SkyDome3D::OnDebugRender()
+void NanamiEngine::Module::Component::SkyDome3D::OnDebugRender()
 {
 }
 
-void Component::SkyDome3D::OnDestroy()
+void NanamiEngine::Module::Component::SkyDome3D::OnDestroy()
 {
-    if (skyDomeModelDxLibHandle_ != -1)
+    if (skyDomeModelDxLibHandle_.IsValid())
     {
-        MV1DeleteModel(skyDomeModelDxLibHandle_);
-        skyDomeModelDxLibHandle_ = -1;
+        MV1DeleteModel(skyDomeModelDxLibHandle_.AsPrimitive());
+        skyDomeModelDxLibHandle_ = Platform::ModelHandle::Invalid();
     }
 }
 
-void Component::SkyDome3D::OnDrawGui()
+void NanamiEngine::Module::Component::SkyDome3D::OnDrawGui()
 {
-    ImGuiHelper::OnDrawInputField("skyDomeModel_", skyDomeModel_);
-    ImGuiHelper::OnDrawInputField("skyDomeModelDxLibHandle_", skyDomeModelDxLibHandle_);
+    LibCore::ImGuiHelper::OnDrawInputField("skyDomeModel_", skyDomeModel_);
+    ImGui::Text("skyDomeModelDxLibHandle_: %d", skyDomeModelDxLibHandle_.AsPrimitive());
 }
 
 #pragma region SerializationMacro

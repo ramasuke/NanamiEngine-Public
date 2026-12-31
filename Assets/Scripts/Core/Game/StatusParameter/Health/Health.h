@@ -1,23 +1,22 @@
 ﻿#pragma once
-#include "cereal/cereal.hpp"
+#include <cstdint>
+
+#include <auto_unit/marker.h>
+#include <cereal/cereal.hpp>
 
 namespace GameCore::StatusParameter
 {
     // NOTE: 値オブジェクト
     struct Health final
     {
-        explicit Health(int value = 0);
+        AUTO_UNIT_OF(Health, int, Comparable)
+
         void OnDrawGui();
-        [[nodiscard]] int Value() const { return value_; }
-        
+
+        // NOTE: 整数の割り算ではなく、割合を返す
         float operator/(const Health& rhs) const;
-        auto operator<=>(const Health&) const = default;
-        
-    private:
-        int value_;
-        
+
 #pragma region Serialization Function
-    public:
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const {
             archive(CEREAL_NVP(value_));

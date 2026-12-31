@@ -3,17 +3,17 @@
 #include <algorithm>
 #include <cassert>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../../../Damage/Game_Damage_IDamage.h"
-#include "../../../Magic/IMagicSpell.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include "Scripts/Core/Game/Damage/Game_Damage_IDamage.h"
+#include "Scripts/Core/Game/Magic/IMagicSpell.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {
     MagicCasterAvatarStatus::MagicCasterAvatarStatus()
         : maxHealth_(80)
-        , currentHealth_(SyncParamFactory::Create<StatusParameter::Health>(this, maxHealth_))
+        , currentHealth_(NanamiEngine::Core::Network::SyncParamFactory::Create<StatusParameter::Health>(this, maxHealth_))
         , maxStamina_(StatusParameter::Stamina(100.0f))
         , stamina_(StatusParameter::Stamina(100.0f))
         , staminaDrainPerSecond_(10.0f)
@@ -47,24 +47,24 @@ namespace GameCore::PlayerAvatar::MagicCaster
     {
         if (jumpCooldownRemaining_secs_ > 0.0f)
         {
-            jumpCooldownRemaining_secs_ -= Time::DeltaTime();
+            jumpCooldownRemaining_secs_ -= NanamiEngine::Time::DeltaTime();
             jumpCooldownRemaining_secs_ = (std::max)(jumpCooldownRemaining_secs_, 0.0f);
         }
         for (auto& remaining : cooldownRemaining_secs_)
-            remaining = (std::max)(remaining - Time::DeltaTime(), 0.0f);
+            remaining = (std::max)(remaining - NanamiEngine::Time::DeltaTime(), 0.0f);
 
         if (attackBuffRemaining_secs_ > 0.0f)
-            attackBuffRemaining_secs_ = (std::max)(attackBuffRemaining_secs_ - Time::DeltaTime(), 0.0f);
+            attackBuffRemaining_secs_ = (std::max)(attackBuffRemaining_secs_ - NanamiEngine::Time::DeltaTime(), 0.0f);
 
         if (invincibleRemaining_secs_ > 0.0f)
-            invincibleRemaining_secs_ = (std::max)(invincibleRemaining_secs_ - Time::DeltaTime(), 0.0f);
+            invincibleRemaining_secs_ = (std::max)(invincibleRemaining_secs_ - NanamiEngine::Time::DeltaTime(), 0.0f);
 
         if (counterWindowRemaining_secs_ > 0.0f)
-            counterWindowRemaining_secs_ = (std::max)(counterWindowRemaining_secs_ - Time::DeltaTime(), 0.0f);
+            counterWindowRemaining_secs_ = (std::max)(counterWindowRemaining_secs_ - NanamiEngine::Time::DeltaTime(), 0.0f);
 
         if (!IsDeath() && mana_.Value() < maxMana_)
         {
-            const auto regened = mana_.Value() + StatusParameter::Mana(manaRegenPerSecond_ * Time::DeltaTime());
+            const auto regened = mana_.Value() + StatusParameter::Mana(manaRegenPerSecond_ * NanamiEngine::Time::DeltaTime());
             mana_.Value(maxMana_ <= regened ? maxMana_ : regened);
         }
 
@@ -73,7 +73,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
         {
         case MagicCasterAvatarStateType::Run:
         {
-            const auto drained = stamina_.Value() - StatusParameter::Stamina(staminaDrainPerSecond_ * Time::DeltaTime());
+            const auto drained = stamina_.Value() - StatusParameter::Stamina(staminaDrainPerSecond_ * NanamiEngine::Time::DeltaTime());
             if (drained <= StatusParameter::Stamina(0.0f))
             {
                 stamina_.Value(StatusParameter::Stamina(0.0f));
@@ -91,7 +91,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
             break;
         default:
         {
-            const auto regened = stamina_.Value() + StatusParameter::Stamina(staminaRegenPerSecond_ * Time::DeltaTime());
+            const auto regened = stamina_.Value() + StatusParameter::Stamina(staminaRegenPerSecond_ * NanamiEngine::Time::DeltaTime());
             if (maxStamina_ <= regened)
             {
                 stamina_.Value(maxStamina_);
@@ -100,7 +100,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
             {
                 stamina_.Value(regened);
             }
-            if (isStaminaExhausted_ && stamina_.Value() >= StatusParameter::Stamina(maxStamina_.Value() * minStaminaRatioToResumeRun_))
+            if (isStaminaExhausted_ && stamina_.Value() >= StatusParameter::Stamina(maxStamina_.AsPrimitive() * minStaminaRatioToResumeRun_))
             {
                 isStaminaExhausted_ = false;
             }
@@ -118,9 +118,9 @@ namespace GameCore::PlayerAvatar::MagicCaster
 
     bool MagicCasterAvatarStatus::IsInjured() const
     {
-        const auto maxVal = static_cast<float>(maxHealth_.Value());
+        const auto maxVal = static_cast<float>(maxHealth_.AsPrimitive());
         if (maxVal <= 0.0f) return false;
-        return static_cast<float>(currentHealth_->Get().Value()) / maxVal <= injuredHealthRatio_;
+        return static_cast<float>(currentHealth_->Get().AsPrimitive()) / maxVal <= injuredHealthRatio_;
     }
 
     bool MagicCasterAvatarStatus::IsDamaged() const
@@ -145,7 +145,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
         {
             const auto damageContext = std::move(onDamagedStack_.front());
             onDamagedStack_.pop();
-            const int damaged = (std::max)(currentHealth_->Get().Value() - damageContext->DamageValue(), minHealth_.Value());
+            const int damaged = (std::max)(currentHealth_->Get().AsPrimitive() - damageContext->DamageValue().AsPrimitive(), minHealth_.AsPrimitive());
             currentHealth_->Set(StatusParameter::Health(damaged));
             onChangeHealth_.OnNext(currentHealth_->Get());
             event_->onDamage_.OnNext(currentHealth_->Get());
@@ -167,7 +167,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
             return false;
         if (cooldownRemaining_secs_[static_cast<size_t>(slot)] > 0.0f)
             return false;
-        return mana_.Value() >= StatusParameter::Mana(spell.ManaCost());
+        return mana_.Value() >= spell.ManaCost();
     }
 
     void MagicCasterAvatarStatus::BeginCast(const int slot, const GameCore::Magic::IMagicSpell& spell)
@@ -175,7 +175,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
         if (!IsValidSpellSlot(slot))
             return;
 
-        const auto remained = mana_.Value() - StatusParameter::Mana(spell.ManaCost());
+        const auto remained = mana_.Value() - spell.ManaCost();
         mana_.Value(remained <= StatusParameter::Mana(0.0f) ? StatusParameter::Mana(0.0f) : remained);
 
         cooldownRemaining_secs_[static_cast<size_t>(slot)] = spell.Cooldown_secs();
@@ -204,22 +204,22 @@ namespace GameCore::PlayerAvatar::MagicCaster
 
     void MagicCasterAvatarStatus::Heal(const StatusParameter::Health amount)
     {
-        if (amount.Value() <= 0 || IsDeath())
+        if (amount.AsPrimitive() <= 0 || IsDeath())
             return;
 
-        const int healed = (std::min)(currentHealth_->Get().Value() + amount.Value(), maxHealth_.Value());
+        const int healed = (std::min)(currentHealth_->Get().AsPrimitive() + amount.AsPrimitive(), maxHealth_.AsPrimitive());
         currentHealth_->Set(StatusParameter::Health(healed));
         onChangeHealth_.OnNext(currentHealth_->Get());
     }
 
-    void MagicCasterAvatarStatus::RestoreStamina(const float amount)
+    void MagicCasterAvatarStatus::RestoreStamina(const StatusParameter::Stamina amount)
     {
-        if (amount <= 0.0f)
+        if (amount <= StatusParameter::Stamina(0.0f))
             return;
 
-        const auto restored = stamina_.Value() + StatusParameter::Stamina(amount);
+        const auto restored = stamina_.Value() + amount;
         stamina_.Value(maxStamina_ <= restored ? maxStamina_ : restored);
-        if (isStaminaExhausted_ && stamina_.Value() >= StatusParameter::Stamina(maxStamina_.Value() * minStaminaRatioToResumeRun_))
+        if (isStaminaExhausted_ && stamina_.Value() >= StatusParameter::Stamina(maxStamina_.AsPrimitive() * minStaminaRatioToResumeRun_))
             isStaminaExhausted_ = false;
     }
 
@@ -238,9 +238,9 @@ namespace GameCore::PlayerAvatar::MagicCaster
         attackBuffRemaining_secs_ = duration_secs;
     }
 
-    void MagicCasterAvatarStatus::ConsumeStamina(const float cost)
+    void MagicCasterAvatarStatus::ConsumeStamina(const StatusParameter::Stamina cost)
     {
-        const auto consumed = stamina_.Value() - StatusParameter::Stamina(cost);
+        const auto consumed = stamina_.Value() - cost;
         if (consumed <= StatusParameter::Stamina(0.0f))
         {
             stamina_.Value(StatusParameter::Stamina(0.0f));

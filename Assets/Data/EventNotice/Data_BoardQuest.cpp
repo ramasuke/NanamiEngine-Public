@@ -1,9 +1,9 @@
 ﻿#include "Data_BoardQuest.h"
-#include "../../Scripts/Core/Game/Condition/Condition_ConditionList.h"
+#include "Scripts/Core/Game/Condition/Condition_ConditionList.h"
 
-#include "../../Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
-#include "../../Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_TakeableQuestFactory.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_TakeableQuestFactory.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {

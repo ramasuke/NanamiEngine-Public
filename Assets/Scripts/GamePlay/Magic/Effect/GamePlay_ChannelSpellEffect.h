@@ -1,12 +1,12 @@
 ﻿#pragma once
-#include "cereal/archives/json.hpp"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
-#include "../../../Core/Game/Magic/IMagicSpellEffect.h"
-#include "../../../Core/Game/Magic/MagicSpellEffectFactory.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
+#include "Scripts/Core/Game/Magic/IMagicSpellEffect.h"
+#include "Scripts/Core/Game/Magic/MagicSpellEffectFactory.h"
 
 namespace GamePlay::Magic
 {
@@ -19,9 +19,9 @@ namespace GamePlay::Magic
 
     private:
         // NOTE: MagicChannel と、-Z 方向へ伸びたセンサーを持つプレハブ
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) channelPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) channelPrefab_;
         // NOTE: 1回当てるごとの威力
-        [[serialize(0)]] GameCore::Damage::PhysicsPower power_ = GameCore::Damage::PhysicsPower(6);
+        [[serialize(0)]] GameCore::Damage::PhysicsPower power_ = GameCore::Damage::PhysicsPower(GameCore::Damage::DamageAmount(6));
         [[serialize(0)]] float duration_secs_     = 1.5f;
         [[serialize(0)]] float tickInterval_secs_ = 0.25f;
         // NOTE: ロックオンしていない時に狙う距離

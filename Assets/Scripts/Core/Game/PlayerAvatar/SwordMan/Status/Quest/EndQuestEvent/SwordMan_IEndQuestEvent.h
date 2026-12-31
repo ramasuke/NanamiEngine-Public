@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <cstdint>
 
-#include "cereal/cereal.hpp"
+#include <cereal/cereal.hpp>
 
 namespace GameCore::PlayerAvatar::SwordMan::Quest
 {

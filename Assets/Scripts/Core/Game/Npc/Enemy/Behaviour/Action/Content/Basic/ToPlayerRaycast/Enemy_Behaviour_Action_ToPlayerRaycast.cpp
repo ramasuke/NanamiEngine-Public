@@ -2,10 +2,10 @@
 
 #include <string>
 
-#include "Engine/Module/Component/ComponentBase.h"
-#include "../../../../../../../PlayerAvatar/IPlayerAvatar.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -13,16 +13,16 @@ namespace GameCore::Npc::Enemy::Behaviour
     {
         const glm::vec3 selfPos = context.EnemyTransform().GetWorldPos() + glm::vec3(0.0f, offsetY_, 0.0f);
 
-        Physics::LayerMask mask = Physics::CreateLayerMask();
+        NanamiEngine::Module::Physics::LayerMask mask = NanamiEngine::Module::Physics::CreateLayerMask();
         for (const auto layer : layers_)
-            Physics::AddLayer(mask, layer);
+            NanamiEngine::Module::Physics::AddLayer(mask, layer);
 
         for (const auto& player : context.AllPlayer())
         {
             const glm::vec3 playerPos = player.lock()->PlayerTransform().GetWorldPos() + glm::vec3(0.0f, offsetY_, 0.0f);
             const glm::vec3 direction = playerPos - selfPos;
 
-            const auto hit = Physics::Raycast(selfPos, direction, maxDistance_, mask);
+            const auto hit = NanamiEngine::Module::Physics::Raycast(selfPos, direction, maxDistance_, mask);
             if (!hit.Hit())
                 continue;
 
@@ -35,13 +35,13 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::ToPlayerRaycast::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("maxDistance_", maxDistance_);
-        ImGuiHelper::OnDrawInputField("offsetY_", offsetY_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxDistance_", maxDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("offsetY_", offsetY_);
         for (int i = 0; i < static_cast<int>(layers_.size()); ++i)
         {
             const std::string label    = "layers_[" + std::to_string(i) + "]";
             const std::string removeId = "-##layers_" + std::to_string(i);
-            Physics::PhysicsLayers::DrawChoiceGui(label.c_str(), layers_[i]);
+            NanamiEngine::Module::Physics::PhysicsLayers::DrawChoiceGui(label.c_str(), layers_[i]);
             ImGui::SameLine();
             if (ImGui::Button(removeId.c_str()))
             {
@@ -50,7 +50,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             }
         }
         if (ImGui::Button("+##layers_add"))
-            layers_.push_back(Physics::Layer::Default);
+            layers_.push_back(NanamiEngine::Module::Physics::Layer::Default);
     }
 }
 

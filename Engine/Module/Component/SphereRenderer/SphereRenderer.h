@@ -1,8 +1,8 @@
 #pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../ComponentBase.h"
+#include "Engine/Module/Component/ComponentBase.h"
 
-#include "../../Color/Color32.h"
+#include "Engine/Module/Color/Color32.h"
 
 namespace NanamiEngine::Module::Component
 {

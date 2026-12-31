@@ -1,6 +1,6 @@
 ﻿#include "Packet_PacketDispatcherGroup.h"
 
-#include "../../Engine_Network_INetworkSystem.h"
+#include "Engine/Core/Network/Engine_Network_INetworkSystem.h"
 
 namespace NanamiEngine::Core::Network
 {

@@ -1,10 +1,10 @@
 ﻿#include "ShakeCameraBehaviour.h"
 
-#include "gtc/noise.hpp"
-#include "../../../../../Engine/Core/Application/Time/Time.h"
-#include "../../../../../Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../Brain/CinemachineCameraBrain.h"
-#include "../../../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <glm/gtc/noise.hpp>
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::CineMachine::Behaviour
 {
@@ -125,14 +125,14 @@ namespace NanamiEngine::CineMachine::Behaviour
 
     void ShakeCameraBehaviour::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("posAmplitude_",     posAmplitude_);
-        ImGuiHelper::OnDrawInputField("angleAmplitude_",   angleAmplitude_);
-        ImGuiHelper::OnDrawInputField("frequency_",        frequency_);
-        ImGuiHelper::OnDrawInputField("defaultIntensity_", defaultIntensity_);
-        ImGuiHelper::OnDrawInputField("defaultDuration_",  defaultDuration_);
-        ImGuiHelper::OnDrawInputField("seed_",             seed_);
-        ImGuiHelper::OnDrawInputField("sustainFrequency_",       sustainFrequency_);
-        ImGuiHelper::OnDrawInputField("sustainSmoothTime_secs_", sustainSmoothTime_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("posAmplitude_",     posAmplitude_);
+        LibCore::ImGuiHelper::OnDrawInputField("angleAmplitude_",   angleAmplitude_);
+        LibCore::ImGuiHelper::OnDrawInputField("frequency_",        frequency_);
+        LibCore::ImGuiHelper::OnDrawInputField("defaultIntensity_", defaultIntensity_);
+        LibCore::ImGuiHelper::OnDrawInputField("defaultDuration_",  defaultDuration_);
+        LibCore::ImGuiHelper::OnDrawInputField("seed_",             seed_);
+        LibCore::ImGuiHelper::OnDrawInputField("sustainFrequency_",       sustainFrequency_);
+        LibCore::ImGuiHelper::OnDrawInputField("sustainSmoothTime_secs_", sustainSmoothTime_secs_);
 
         if (ImGui::Button("Test Shake"))
             Shake();
@@ -144,6 +144,8 @@ namespace NanamiEngine::CineMachine::Behaviour
 }
 
 #pragma region SerializationMacro
+// NOTE: 登録名は保存済みファイルに型名として残るので綴りを変えず、ここで名前を見えるようにする
+namespace CineMachine = NanamiEngine::CineMachine;
 ENGINE_REGISTER_COMPONENT(CineMachine::Behaviour::ShakeCameraBehaviour);
-NANAMI_REGISTER_POLYMORPHIC_RELATION(CineMachine::IVirtualCameraBehaviour, CineMachine::Behaviour::ShakeCameraBehaviour);
+NANAMI_REGISTER_POLYMORPHIC_RELATION(CineMachine::IVirtualCameraBehaviour, NanamiEngine::CineMachine::Behaviour::ShakeCameraBehaviour);
 #pragma endregion

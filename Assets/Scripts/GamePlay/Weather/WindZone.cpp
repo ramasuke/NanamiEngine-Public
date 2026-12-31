@@ -1,7 +1,7 @@
 ﻿#include "WindZone.h"
 #include <cmath>
-#include "gtc/constants.hpp"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <glm/gtc/constants.hpp>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Weather
 {
@@ -55,10 +55,10 @@ namespace GamePlay::Weather
 
     void WindZone::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("windDirectionDeg_", windDirectionDeg_);
-        ImGuiHelper::OnDrawInputField("strength01_",       strength01_);
-        ImGuiHelper::OnDrawInputField("speed_",            speed_);
-        ImGuiHelper::OnDrawInputField("frequency_",        frequency_);
+        LibCore::ImGuiHelper::OnDrawInputField("windDirectionDeg_", windDirectionDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("strength01_",       strength01_);
+        LibCore::ImGuiHelper::OnDrawInputField("speed_",            speed_);
+        LibCore::ImGuiHelper::OnDrawInputField("frequency_",        frequency_);
     }
 }
 

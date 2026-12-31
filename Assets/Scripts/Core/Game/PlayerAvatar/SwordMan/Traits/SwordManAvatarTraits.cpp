@@ -1,7 +1,7 @@
 ﻿#include "SwordManAvatarTraits.h"
 
-#include "Engine/Module/LocalPrefs/Editor/Engine_Module_LocalPrefs_Editor_ToolBar.h"
-#include "../../Status/PlayerAvatarStatus.h"
+#include <Engine/Module/LocalPrefs/Editor/Engine_Module_LocalPrefs_Editor_ToolBar.h>
+#include "Scripts/Core/Game/PlayerAvatar/Status/PlayerAvatarStatus.h"
 
 namespace GameCore::PlayerAvatar::SwordMan
 {

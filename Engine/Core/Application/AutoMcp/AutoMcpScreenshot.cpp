@@ -4,7 +4,7 @@
 #include <filesystem>
 #include <system_error>
 
-#include "DxLib.h"
+#include <DxLib.h>
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {
@@ -43,12 +43,12 @@ namespace NanamiEngine::Core::Application::AutoMcp
                 throw AutoMcpError("failed to create " + std::string(SCREENSHOT_DIRECTORY) + ": " + error.message());
         }
 
-        int MakeScreenWithoutAsyncLoad(const int width, const int height)
+        Platform::GraphHandle MakeScreenWithoutAsyncLoad(const int width, const int height)
         {
             // WARNING: 非同期読み込みのままだと読み込み中ハンドルが返り、GetDrawScreenGraph が失敗する
             const int useASyncLoad = GetUseASyncLoadFlag();
             SetUseASyncLoadFlag(FALSE);
-            const int handle = MakeScreen(width, height, FALSE);
+            const Platform::GraphHandle handle = Platform::GraphHandle(MakeScreen(width, height, FALSE));
             SetUseASyncLoadFlag(useASyncLoad);
             return handle;
         }
@@ -62,10 +62,10 @@ namespace NanamiEngine::Core::Application::AutoMcp
             return capture;
 
         capture.sourceHandle = MakeScreenWithoutAsyncLoad(capture.width, capture.height);
-        if (capture.sourceHandle == -1)
+        if (!capture.sourceHandle.IsValid())
             return capture;
 
-        if (GetDrawScreenGraph(0, 0, capture.width, capture.height, capture.sourceHandle, TRUE) == -1)
+        if (GetDrawScreenGraph(0, 0, capture.width, capture.height, capture.sourceHandle.AsPrimitive(), TRUE) == -1)
             Release(capture);
 
         return capture;
@@ -73,7 +73,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
 
     void AutoMcpScreenshot::Save(const AutoMcpCapture& capture, const std::string& format, const int maxWidth, const int quality, JsonValue& result, JsonAllocator& allocator)
     {
-        if (capture.sourceHandle == -1)
+        if (!capture.sourceHandle.IsValid())
             throw AutoMcpError("failed to capture the draw screen");
 
         const bool isPng = format == "png";
@@ -85,8 +85,8 @@ namespace NanamiEngine::Core::Application::AutoMcp
         const int outputWidth  = std::clamp(maxWidth, 1, capture.width);
         const int outputHeight = (std::max)(1, capture.height * outputWidth / capture.width);
 
-        const int targetHandle = MakeScreenWithoutAsyncLoad(outputWidth, outputHeight);
-        if (targetHandle == -1)
+        const Platform::GraphHandle targetHandle = MakeScreenWithoutAsyncLoad(outputWidth, outputHeight);
+        if (!targetHandle.IsValid())
             throw AutoMcpError("failed to create a screenshot render target");
 
         const int sequence = ++ScreenshotSequence();
@@ -98,11 +98,11 @@ namespace NanamiEngine::Core::Application::AutoMcp
         GetDrawBlendMode(&blendMode, &blendParameter);
         const int drawMode = GetDrawMode();
 
-        SetDrawScreen(targetHandle);
+        SetDrawScreen(targetHandle.AsPrimitive());
         ClearDrawScreen();
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
         SetDrawMode(DX_DRAWMODE_BILINEAR);
-        DrawExtendGraph(0, 0, outputWidth, outputHeight, capture.sourceHandle, FALSE);
+        DrawExtendGraph(0, 0, outputWidth, outputHeight, capture.sourceHandle.AsPrimitive(), FALSE);
 
         const int saveResult = isPng
             ? SaveDrawScreenToPNG (0, 0, outputWidth, outputHeight, nativePath.c_str(), -1)
@@ -111,7 +111,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
         SetDrawMode(drawMode);
         SetDrawBlendMode(blendMode, blendParameter);
         SetDrawScreen(DX_SCREEN_BACK);
-        DeleteGraph(targetHandle);
+        DeleteGraph(targetHandle.AsPrimitive());
 
         if (saveResult == -1)
             throw AutoMcpError("failed to save " + nativePath);
@@ -132,9 +132,9 @@ namespace NanamiEngine::Core::Application::AutoMcp
 
     void AutoMcpScreenshot::Release(AutoMcpCapture& capture)
     {
-        if (capture.sourceHandle != -1)
-            DeleteGraph(capture.sourceHandle);
+        if (capture.sourceHandle.IsValid())
+            DeleteGraph(capture.sourceHandle.AsPrimitive());
 
-        capture.sourceHandle = -1;
+        capture.sourceHandle = Platform::GraphHandle::Invalid();
     }
 }

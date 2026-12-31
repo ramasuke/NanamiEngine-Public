@@ -1,8 +1,8 @@
 ﻿#pragma once
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Module/NanamiUI/Slider/NanamiUi_Slider.h"
-#include "../../../../Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
-#include "../../../Ui/BossHealthGauge/Ui_BossHealthGauge.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Module/NanamiUI/Slider/NanamiUi_Slider.h>
+#include "Scripts/Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
+#include "Scripts/GamePlay/Ui/BossHealthGauge/Ui_BossHealthGauge.h"
 
 namespace GamePlay::Npc::Enemy
 {
@@ -34,7 +34,7 @@ namespace GamePlay::Npc::Enemy
             if (version <= 3)
             {
                 archive(cereal::base_class<EnemyBase>(this));
-                [[serialize(1)]] FIELD(NanamiUi::Slider) healthBar_;
+                [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::Slider) healthBar_;
                 if (version == 1) archive(CEREAL_NVP(healthBar_));
                 [[serialize(2)]] FIELD(Ui::BossHealthGauge) bossHealthGauge_;
                 if (version == 2) archive(CEREAL_NVP(bossHealthGauge_));

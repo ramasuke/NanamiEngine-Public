@@ -1,8 +1,8 @@
 ﻿#include "SwordManAvatar_DeathState.h"
 
-#include "../../../../Game.h"
-#include "../../../../Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../../Scene/Main/Content/Title/TitleScene.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Main/Content/Title/TitleScene.h"
 
 void GameCore::PlayerAvatar::SwordMan::State::DeathState::DoEnter()
 {

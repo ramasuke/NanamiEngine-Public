@@ -2,23 +2,23 @@
 #include <cstdint>
 #include <memory>
 
-#include "vec3.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/LifeCycleCallback/Start/IStartable.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/NanamiUI/Button/NanamiUi_Button.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <glm/vec3.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/LifeCycleCallback/Start/IStartable.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/NanamiUI/Button/NanamiUi_Button.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 
 namespace GamePlay::Ui
 {
-    class StageReturnNoticeUi final : public Component::ComponentBase,
-                                      public LifeCycleCallback::IStartable,
-                                      public LifeCycleCallback::IUpdatable
+    class StageReturnNoticeUi final : public NanamiEngine::Module::Component::ComponentBase,
+                                      public NanamiEngine::Module::LifeCycleCallback::IStartable,
+                                      public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         static constexpr int RETURN_INDEX   = 0;
@@ -31,8 +31,8 @@ namespace GamePlay::Ui
         void SetSelection(int index);
 
         [[nodiscard]] bool IsShown() const { return phase_ != Phase::Hidden; }
-        [[nodiscard]] std::shared_ptr<NanamiUi::Button> ConfirmButton() const { return confirmButton_.get(); }
-        [[nodiscard]] std::shared_ptr<NanamiUi::Button> CancelButton() const { return cancelButton_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::NanamiUi::Button> ConfirmButton() const { return confirmButton_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::NanamiUi::Button> CancelButton() const { return cancelButton_.get(); }
 
     private:
         enum class Phase : std::uint8_t
@@ -49,32 +49,32 @@ namespace GamePlay::Ui
         void EnsureStarted();
         void UpdateEnter(float deltaSecs);
         void UpdateStamp(float deltaSecs);
-        void PressStamp(const std::shared_ptr<NanamiUi::BlendImageRenderer>& stamp);
+        void PressStamp(const std::shared_ptr<NanamiEngine::Module::NanamiUi::BlendImageRenderer>& stamp);
         void ApplyVeil(float rate) const;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) visualRoot_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) noticeRoot_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) veilBlack_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) veil_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) soloNotice_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) hostNotice_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) hostNoteText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) visualRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) noticeRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) veilBlack_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) veil_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) soloNotice_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) hostNotice_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) hostNoteText_;
 
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) returnLabel_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) returnUnderline_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) returnStamp_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) stayLabel_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) stayUnderline_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) stayStamp_;
-        [[serialize(1)]] FIELD(NanamiUi::TextRenderer) settingsLabel_;
-        [[serialize(1)]] FIELD(NanamiUi::BlendImageRenderer) settingsUnderline_;
-        [[serialize(1)]] FIELD(NanamiUi::BlendImageRenderer) settingsStamp_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) returnLabel_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) returnUnderline_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) returnStamp_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) stayLabel_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) stayUnderline_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) stayStamp_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) settingsLabel_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) settingsUnderline_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) settingsStamp_;
 
-        [[serialize(0)]] FIELD(NanamiUi::Button) confirmButton_;
-        [[serialize(0)]] FIELD(NanamiUi::Button) cancelButton_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::Button) confirmButton_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::Button) cancelButton_;
 
-        [[serialize(0)]] Color32 selectedColor_   = Color32(48, 30, 20);
-        [[serialize(0)]] Color32 unselectedColor_ = Color32(104, 78, 54);
+        [[serialize(0)]] NanamiEngine::Color32 selectedColor_   = NanamiEngine::Color32(48, 30, 20);
+        [[serialize(0)]] NanamiEngine::Color32 unselectedColor_ = NanamiEngine::Color32(104, 78, 54);
         [[serialize(0)]] int   veilBlendRate_       = 200;
         [[serialize(0)]] int   veilBlackBlendRate_  = 90;
         [[serialize(0)]] float dropDistance_px_     = 40.0f;
@@ -87,7 +87,7 @@ namespace GamePlay::Ui
         glm::vec3 noticeBasePos_ = glm::vec3(0.0f);
         LibCore::Tween::TweenPlayer<float> enterTween_;
 
-        std::weak_ptr<NanamiUi::BlendImageRenderer> pressingStamp_;
+        std::weak_ptr<NanamiEngine::Module::NanamiUi::BlendImageRenderer> pressingStamp_;
         glm::vec3 stampBaseScale_ = glm::vec3(1.0f);
         LibCore::Tween::TweenPlayer<float> stampScaleTween_;
         LibCore::Tween::TweenPlayer<float> stampAlphaTween_;
@@ -99,7 +99,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(visualRoot_));
             archive(CEREAL_NVP(noticeRoot_));
             archive(CEREAL_NVP(veilBlack_));
@@ -131,7 +131,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(visualRoot_));
             if (version >= 0) archive(CEREAL_NVP(noticeRoot_));
             if (version >= 0) archive(CEREAL_NVP(veilBlack_));

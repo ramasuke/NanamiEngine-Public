@@ -1,15 +1,15 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Physics/Component/Listener/Collision/Engine_Physics_CollisionListener.h"
-#include "Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Physics/Component/Listener/Collision/Engine_Physics_CollisionListener.h>
+#include <Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h>
 
 namespace GamePlay::Prop
 {
-    class IslandPedestial final : public Component::ComponentBase,
-                                  public LifeCycleCallback::IAwakable,
-                                  public LifeCycleCallback::IStartable
+    class IslandPedestial final : public NanamiEngine::Module::Component::ComponentBase,
+                                  public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                                  public NanamiEngine::Module::LifeCycleCallback::IStartable
     {
     public:
         
@@ -19,8 +19,8 @@ namespace GamePlay::Prop
         void OnStart() override;
         
         
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) stageSelectUiPrefab_;
-        [[serialize(1)]] FIELD(Component::CollisionListener) collisionListener_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) stageSelectUiPrefab_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Component::CollisionListener) collisionListener_;
         
 #pragma region Serialization Function
     public:

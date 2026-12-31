@@ -2,8 +2,8 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Platform/Draw2D/Draw2D.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Platform/Draw2D/Draw2D.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -23,9 +23,9 @@ namespace GamePlay::Ui
         ShowDetail(model.Selected());
     }
 
-    void EventBoardQuestPage::FitPhotoToFrame(const int photoHandle) const
+    void EventBoardQuestPage::FitPhotoToFrame(const NanamiEngine::Platform::GraphHandle photoHandle) const
     {
-        const auto size = Platform::Draw2D::GraphSize(photoHandle);
+        const auto size = NanamiEngine::Platform::Draw2D::GraphSize(photoHandle);
         if (!size || size->x <= 0 || size->y <= 0)
             return;
         const int width = size->x, height = size->y;
@@ -91,41 +91,41 @@ namespace GamePlay::Ui
 
     void EventBoardQuestPage::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
-        ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
-        ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
-        ImGuiHelper::OnDrawInputField("maxVisibleRows_", maxVisibleRows_);
-        ImGuiHelper::OnDrawInputField("moreAboveMark_", moreAboveMark_);
-        ImGuiHelper::OnDrawInputField("moreBelowMark_", moreBelowMark_);
-        ImGuiHelper::OnDrawInputField("detailRoot_", detailRoot_);
-        ImGuiHelper::OnDrawInputField("detailPhotoRoot_", detailPhotoRoot_);
-        ImGuiHelper::OnDrawInputField("detailPhoto_", detailPhoto_);
-        ImGuiHelper::OnDrawInputField("detailEventChip_", detailEventChip_);
-        ImGuiHelper::OnDrawInputField("detailEventText_", detailEventText_);
-        ImGuiHelper::OnDrawInputField("detailTitleText_", detailTitleText_);
-        ImGuiHelper::OnDrawInputField("detailClientText_", detailClientText_);
-        ImGuiHelper::OnDrawInputField("detailPlaceText_", detailPlaceText_);
-        ImGuiHelper::OnDrawInputField("detailStateText_", detailStateText_);
-        ImGuiHelper::OnDrawInputField("detailGoalText_", detailGoalText_);
-        ImGuiHelper::OnDrawInputField("detailRewardText_", detailRewardText_);
-        ImGuiHelper::OnDrawInputField("detailLimitText_", detailLimitText_);
-        ImGuiHelper::OnDrawInputField("detailDescriptionLines_", detailDescriptionLines_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxVisibleRows_", maxVisibleRows_);
+        LibCore::ImGuiHelper::OnDrawInputField("moreAboveMark_", moreAboveMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("moreBelowMark_", moreBelowMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailRoot_", detailRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailPhotoRoot_", detailPhotoRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailPhoto_", detailPhoto_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailEventChip_", detailEventChip_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailEventText_", detailEventText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailTitleText_", detailTitleText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailClientText_", detailClientText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailPlaceText_", detailPlaceText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailStateText_", detailStateText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailGoalText_", detailGoalText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailRewardText_", detailRewardText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailLimitText_", detailLimitText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailDescriptionLines_", detailDescriptionLines_, [this]
         {
             if (ImGui::Button("Add Line"))
             {
                 detailDescriptionLines_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("detailSeal_", detailSeal_);
-        ImGuiHelper::OnDrawInputField("emptyText_", emptyText_);
-        ImGuiHelper::OnDrawInputField("openSealSprite_", openSealSprite_);
-        ImGuiHelper::OnDrawInputField("takingSealSprite_", takingSealSprite_);
-        ImGuiHelper::OnDrawInputField("clearedSealSprite_", clearedSealSprite_);
-        ImGuiHelper::OnDrawInputField("preparingSealSprite_", preparingSealSprite_);
-        ImGuiHelper::OnDrawInputField("lockedSealSprite_", lockedSealSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailSeal_", detailSeal_);
+        LibCore::ImGuiHelper::OnDrawInputField("emptyText_", emptyText_);
+        LibCore::ImGuiHelper::OnDrawInputField("openSealSprite_", openSealSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("takingSealSprite_", takingSealSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("clearedSealSprite_", clearedSealSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("preparingSealSprite_", preparingSealSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockedSealSprite_", lockedSealSprite_);
         ImGui::InputFloat2("detailPhotoSize_px_", &detailPhotoSize_px_.x);
-        ImGuiHelper::OnDrawInputField("takingStateColor_", takingStateColor_);
-        ImGuiHelper::OnDrawInputField("defaultStateColor_", defaultStateColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("takingStateColor_", takingStateColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("defaultStateColor_", defaultStateColor_);
     }
 }
 

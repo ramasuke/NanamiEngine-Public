@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../../Core/Game/Npc/Enemy/ITakableEnemyAttack/ITakableEnemyAttack.h"
-#include "../../Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
+#include "Scripts/Core/Game/Npc/Enemy/ITakableEnemyAttack/ITakableEnemyAttack.h"
+#include "Scripts/Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
 
 namespace GamePlay::Prop
 {

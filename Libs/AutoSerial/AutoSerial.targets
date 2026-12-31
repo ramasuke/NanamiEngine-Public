@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!--
+  AutoSerial v0.7.0 の packaging/nuget/AutoSerial.targets を、Libs/AutoSerial に置いた形に合わせたもの。
+  コンパイルの前に auto_serial_gen を呼び、ClInclude のヘッダーから x.auto_serial.h を作る。
+  include のパスは NanamiEngine.props の NanamiEngineIncludeDirs にある。
+
+  変えられるプロパティ:
+    AutoSerialEnabled        false で生成を止める
+    AutoSerialIgnoreMacros   メンバーを作らないマクロの名前。; で区切る
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <AutoSerialEnabled Condition="'$(AutoSerialEnabled)' == ''">true</AutoSerialEnabled>
+    <_AutoSerialGenerator>$(MSBuildThisFileDirectory)tools\auto_serial_gen.exe</_AutoSerialGenerator>
+  </PropertyGroup>
+
+  <!-- 引数はファイルに書いて渡す。ヘッダーが多くてもコマンドの長さの上限に当たらない。 -->
+  <Target Name="_AutoSerialWriteArguments"
+          Condition="'$(AutoSerialEnabled)' == 'true' and '@(ClInclude)' != ''">
+    <PropertyGroup>
+      <_AutoSerialArgumentFile>$([MSBuild]::NormalizeDirectory($(ProjectDir), $(IntDir)))auto_serial.rsp</_AutoSerialArgumentFile>
+      <_AutoSerialStampFile>$([MSBuild]::NormalizeDirectory($(ProjectDir), $(IntDir)))auto_serial.stamp</_AutoSerialStampFile>
+    </PropertyGroup>
+    <ItemGroup>
+      <_AutoSerialIgnoreMacro Include="$(AutoSerialIgnoreMacros)" />
+      <_AutoSerialArgument Include="@(_AutoSerialIgnoreMacro->'--ignore-macro;%(Identity)')" />
+      <_AutoSerialArgument Include="@(ClInclude->'%(FullPath)')" />
+      <_AutoSerialInput Include="@(ClInclude);$(_AutoSerialArgumentFile)" />
+    </ItemGroup>
+    <MakeDir Directories="$([MSBuild]::NormalizeDirectory($(ProjectDir), $(IntDir)))" />
+    <WriteLinesToFile File="$(_AutoSerialArgumentFile)"
+                      Lines="@(_AutoSerialArgument)"
+                      Overwrite="true"
+                      WriteOnlyWhenDifferent="true"
+                      Encoding="utf-8" />
+  </Target>
+
+  <!-- ヘッダーも引数も変わっていなければ呼ばない。 -->
+  <Target Name="AutoSerialGenerate"
+          BeforeTargets="ClCompile"
+          DependsOnTargets="_AutoSerialWriteArguments"
+          Condition="'$(AutoSerialEnabled)' == 'true' and '@(ClInclude)' != ''"
+          Inputs="@(_AutoSerialInput)"
+          Outputs="$(_AutoSerialStampFile)">
+    <Error Condition="!Exists('$(_AutoSerialGenerator)')"
+           Text="AutoSerial: $(_AutoSerialGenerator) が見つかりません。" />
+    <Exec Command="&quot;$(_AutoSerialGenerator)&quot; &quot;@$(_AutoSerialArgumentFile)&quot;"
+          WorkingDirectory="$(ProjectDir)"
+          StdOutEncoding="utf-8"
+          StdErrEncoding="utf-8"
+          IgnoreExitCode="true">
+      <Output TaskParameter="ExitCode" PropertyName="_AutoSerialExitCode" />
+    </Exec>
+    <Error Condition="'$(_AutoSerialExitCode)' != '0'"
+           Text="auto_serial_gen stopped the build (exit code $(_AutoSerialExitCode)). See the errors above." />
+    <Touch Files="$(_AutoSerialStampFile)" AlwaysCreate="true" />
+    <ItemGroup>
+      <FileWrites Include="$(_AutoSerialStampFile);$(_AutoSerialArgumentFile)" />
+    </ItemGroup>
+  </Target>
+</Project>

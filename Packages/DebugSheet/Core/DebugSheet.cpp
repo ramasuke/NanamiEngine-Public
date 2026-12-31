@@ -6,10 +6,10 @@
 
 #include "DebugSheetStyle.h"
 #include "DebugSheetWidgets.h"
-#include "../../../Engine/Core/Application/ApplicationBase.h"
-#include "../../../Engine/Core/Application/Configuration/ApplicationConfiguration.h"
-#include "../../../Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../../Libs/LibCore/ImGui/Wrapper/ImGuiWrapper.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/LibCore/ImGui/Wrapper/ImGuiWrapper.h"
 
 namespace NanamiEngine::DebugSheet
 {

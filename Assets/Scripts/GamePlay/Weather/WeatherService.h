@@ -1,21 +1,21 @@
 ﻿#pragma once
 #include <random>
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/Skydome3D/SkyDome3D.h"
-#include "Engine/Module/Component/Rotator/Rotator.h"
-#include "Engine/Module/Component/ParticleRenderer/ParticleSystem.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/Skydome3D/SkyDome3D.h>
+#include <Engine/Module/Component/Rotator/Rotator.h>
+#include <Engine/Module/Component/ParticleRenderer/ParticleSystem.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 #include "SceneFog.h"
 
 namespace GamePlay::Weather
 {
-    class WeatherService final : public Component::ComponentBase,
-                                 public LifeCycleCallback::IAwakable,
-                                 public LifeCycleCallback::IUpdatable
+    class WeatherService final : public NanamiEngine::Module::Component::ComponentBase,
+                                 public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                                 public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         static WeatherService* Instance() { return instance_; }
@@ -51,17 +51,17 @@ namespace GamePlay::Weather
 
         static WeatherService* instance_;
 
-        [[serialize(0)]] FIELD(Component::SkyDome3D)         skyDomeUpper_;
-        [[serialize(0)]] FIELD(Component::SkyDome3D)         skyDomeLower_;
-        [[serialize(0)]] FIELD(Component::Rotator)           upperRotator_;
-        [[serialize(0)]] FIELD(Component::Rotator)           lowerRotator_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) flashRenderer_;
-        [[serialize(0)]] FIELD(Component::ParticleSystem)    gustParticle_;
-        [[serialize(0)]] FIELD(Asset::SoundFile)             thunderNearSound_;
-        [[serialize(0)]] FIELD(Asset::SoundFile)             thunderFarSound1_;
-        [[serialize(0)]] FIELD(Asset::SoundFile)             thunderFarSound2_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::SkyDome3D)         skyDomeUpper_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::SkyDome3D)         skyDomeLower_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::Rotator)           upperRotator_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::Rotator)           lowerRotator_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) flashRenderer_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ParticleSystem)    gustParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile)             thunderNearSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile)             thunderFarSound1_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile)             thunderFarSound2_;
         // NOTE: 巣の嵐の壁など、シーン固有の雲。空のドームと同じく嵐の強さで回転を速める
-        [[serialize(0)]] FIELD(Component::Rotator)           wallRotator_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::Rotator)           wallRotator_;
         // NOTE: 晴れのフォグ。あれば晴れの間もフォグを掛け、嵐へはこの値から補間する
         [[serialize(0)]] FIELD(SceneFog)                     clearFog_;
 
@@ -170,7 +170,7 @@ namespace GamePlay::Weather
             if (version >= 0) archive(CEREAL_NVP(upperRotator_));
             if (version >= 0) archive(CEREAL_NVP(lowerRotator_));
             if (version >= 0) archive(CEREAL_NVP(flashRenderer_));
-            [[serialize(0)]] FIELD(Component::ParticleSystem) wispParticle_;
+            [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ParticleSystem) wispParticle_;
             if (version <= 0) archive(CEREAL_NVP(wispParticle_));
             if (version >= 0) archive(CEREAL_NVP(gustParticle_));
             if (version >= 0) archive(CEREAL_NVP(thunderNearSound_));

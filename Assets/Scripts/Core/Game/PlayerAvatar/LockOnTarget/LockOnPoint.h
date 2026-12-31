@@ -1,10 +1,10 @@
 ﻿#pragma once
-#include "Engine/Module/Component/ComponentBase.h"
+#include <Engine/Module/Component/ComponentBase.h>
 
 namespace GameCore::PlayerAvatar
 {
     // NOTE: ロックオン対象の子孫に付けて対象から指すと、その位置がロックオン位置になる
-    class LockOnPoint final : public Component::ComponentBase
+    class LockOnPoint final : public NanamiEngine::Module::Component::ComponentBase
     {
 #pragma region Serialization Function
     public:

@@ -1,17 +1,17 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../IVirtualCameraBehaviour.h"
-#include "../../../../../Engine/Core/Object/Field/Field.h"
-#include "../../../../../Engine/Module/Component/ComponentBase.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/IVirtualCameraBehaviour.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Component/ComponentBase.h"
 
 namespace NanamiEngine::CineMachine::Behaviour
 {
-    class NANAMI_API VirtualCameraFollowBehaviour final : public Component::ComponentBase,
-                                               public LifeCycleCallback::IDebugRenderable,
+    class NANAMI_API VirtualCameraFollowBehaviour final : public Module::Component::ComponentBase,
+                                               public Module::LifeCycleCallback::IDebugRenderable,
                                                public IVirtualCameraBehaviour
     {
     public:
-        void SetTarget(const std::shared_ptr<GameObject::IGameObject>& followTarget);
+        void SetTarget(const std::shared_ptr<Module::GameObject::IGameObject>& followTarget);
         [[nodiscard]] glm::vec3 MoveTargetPosition() const noexcept; 
 
     private:

@@ -2,9 +2,9 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -42,7 +42,7 @@ namespace GamePlay::Ui
 
     void StageArrivalCaption::OnUpdate()
     {
-        const float deltaSecs = Time::DeltaTime();
+        const float deltaSecs = NanamiEngine::Time::DeltaTime();
         StepCard(island_,   deltaSecs, fadeIn_secs_, fadeOut_secs_);
         StepCard(landmark_, deltaSecs, fadeIn_secs_, fadeOut_secs_);
         ApplyIsland();
@@ -93,19 +93,19 @@ namespace GamePlay::Ui
 
     void StageArrivalCaption::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("islandVignette_", islandVignette_);
-        ImGuiHelper::OnDrawInputField("islandRuleTop_", islandRuleTop_);
-        ImGuiHelper::OnDrawInputField("islandRuleBottom_", islandRuleBottom_);
-        ImGuiHelper::OnDrawInputField("islandTitle_", islandTitle_);
-        ImGuiHelper::OnDrawInputField("islandSubtitle_", islandSubtitle_);
-        ImGuiHelper::OnDrawInputField("landmarkBand_", landmarkBand_);
-        ImGuiHelper::OnDrawInputField("landmarkRule_", landmarkRule_);
-        ImGuiHelper::OnDrawInputField("landmarkTitle_", landmarkTitle_);
-        ImGuiHelper::OnDrawInputField("landmarkSubtitle_", landmarkSubtitle_);
-        ImGuiHelper::OnDrawInputField("fadeIn_secs_", fadeIn_secs_);
-        ImGuiHelper::OnDrawInputField("fadeOut_secs_", fadeOut_secs_);
-        ImGuiHelper::OnDrawInputField("vignetteBlendRate_", vignetteBlendRate_);
-        ImGuiHelper::OnDrawInputField("bandBlendRate_", bandBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("islandVignette_", islandVignette_);
+        LibCore::ImGuiHelper::OnDrawInputField("islandRuleTop_", islandRuleTop_);
+        LibCore::ImGuiHelper::OnDrawInputField("islandRuleBottom_", islandRuleBottom_);
+        LibCore::ImGuiHelper::OnDrawInputField("islandTitle_", islandTitle_);
+        LibCore::ImGuiHelper::OnDrawInputField("islandSubtitle_", islandSubtitle_);
+        LibCore::ImGuiHelper::OnDrawInputField("landmarkBand_", landmarkBand_);
+        LibCore::ImGuiHelper::OnDrawInputField("landmarkRule_", landmarkRule_);
+        LibCore::ImGuiHelper::OnDrawInputField("landmarkTitle_", landmarkTitle_);
+        LibCore::ImGuiHelper::OnDrawInputField("landmarkSubtitle_", landmarkSubtitle_);
+        LibCore::ImGuiHelper::OnDrawInputField("fadeIn_secs_", fadeIn_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("fadeOut_secs_", fadeOut_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("vignetteBlendRate_", vignetteBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("bandBlendRate_", bandBlendRate_);
     }
 }
 

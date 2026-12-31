@@ -1,8 +1,8 @@
 ﻿#include "Enemy_Behaviour_Action_TremblePillars.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../../../../../../../../GamePlay/Prop/ChargeBreakPillar/GamePlay_ChargeBreakPillar.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include "Scripts/GamePlay/Prop/ChargeBreakPillar/GamePlay_ChargeBreakPillar.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -13,14 +13,14 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::ChargePillarTrembleRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, center, radius_);
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, center, radius_);
         }
         return TickStatus::Success;
     }
 
     void Action::TremblePillars::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("radius_", radius_);
+        LibCore::ImGuiHelper::OnDrawInputField("radius_", radius_);
     }
 }
 

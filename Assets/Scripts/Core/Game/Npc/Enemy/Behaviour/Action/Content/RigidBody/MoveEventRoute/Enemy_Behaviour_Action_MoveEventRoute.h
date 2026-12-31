@@ -1,9 +1,9 @@
 ﻿#pragma once
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "../../../../../../../../../../Data/EventNpcWalkingRoute/Data_EventNpcWalkingRoute.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include "Data/EventNpcWalkingRoute/Data_EventNpcWalkingRoute.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
 
 namespace Data::EventNpcWalkingRoute
 {
@@ -24,7 +24,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
 
         void DoDrawGui() override;
 
-        FIELD(Asset::EventNpcWalkingRoute) moveRoute_;
+        FIELD(NanamiEngine::Module::Asset::EventNpcWalkingRoute) moveRoute_;
 
         bool  isOnceExecute_     = false;
         bool  isExecuted_        = false;

@@ -1,5 +1,5 @@
 ﻿#include "Enemy_Behaviour_Action_ChangeIsGravity.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -11,7 +11,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::ChangeIsGravity::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("isGravity_", isGravity_);
+        LibCore::ImGuiHelper::OnDrawInputField("isGravity_", isGravity_);
     }
 }
 

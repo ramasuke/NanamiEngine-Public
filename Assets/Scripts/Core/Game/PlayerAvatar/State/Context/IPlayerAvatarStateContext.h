@@ -1,6 +1,5 @@
 ﻿#pragma once
-#include "../../IPlayerAvatar.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
 
 namespace NanamiEngine::Module::GameObject
 {
@@ -30,9 +29,9 @@ namespace GameCore::PlayerAvatar
     public:
         virtual ~IPlayerAvatarStateContext() = default;
 
-        [[nodiscard]] virtual std::shared_ptr<GameObject::IGameObject> PlayerAvatarObject       () const = 0;
-        [[nodiscard]] virtual Component::RigidBody                 &   PlayerAvatarRigidBody    () const = 0;
-        [[nodiscard]] virtual GameObject::Transform                &   PlayerAvatarTransform    () const = 0;
+        [[nodiscard]] virtual std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> PlayerAvatarObject       () const = 0;
+        [[nodiscard]] virtual NanamiEngine::Module::Component::RigidBody                 &   PlayerAvatarRigidBody    () const = 0;
+        [[nodiscard]] virtual NanamiEngine::Module::GameObject::Transform                &   PlayerAvatarTransform    () const = 0;
         [[nodiscard]] virtual GamePlay::Ui::NpcChatting            &   NpcChattingUi            () const = 0;
         [[nodiscard]] virtual PlayerAvatarCameraGroupBase          &   CameraGroup              () const = 0;
         [[nodiscard]] virtual GamePlay::PlayerAvatar::InteractableArea&   InteractableArea            () const = 0;
@@ -47,6 +46,6 @@ namespace GameCore::PlayerAvatar
         [[nodiscard]] virtual float                                    SlopeCheckDistance       () const = 0;
 
         // NOTE: PlayerAvatarObject に付いている Animator
-        [[nodiscard]] Component::Animator& PlayerAvatarAnimator() const;
+        [[nodiscard]] NanamiEngine::Module::Component::Animator& PlayerAvatarAnimator() const;
     };
 }

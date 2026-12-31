@@ -1,8 +1,8 @@
 ﻿#pragma once
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h>
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -11,7 +11,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         TickStatus DoTick(const TickContext& context) override;
         void       DoDrawGui() override;
 
-        [[serialize(0)]] FIELD(CineMachine::CineMachineVirtualCamera) purposeCamera_;
+        [[serialize(0)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) purposeCamera_;
         [[serialize(0)]] int priority_ = 100;
         
 #pragma region Serialization Function

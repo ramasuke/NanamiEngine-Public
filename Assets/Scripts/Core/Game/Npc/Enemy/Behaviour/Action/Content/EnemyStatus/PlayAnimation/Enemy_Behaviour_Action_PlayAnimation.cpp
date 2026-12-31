@@ -1,9 +1,9 @@
 ﻿#include "Enemy_Behaviour_Action_PlayAnimation.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "../../../../../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -33,7 +33,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         lastTickIndex_ = context.TickIndex();
 
         const bool done = holdSeconds_ <= hold_secs_;
-        hold_secs_ += Time::DeltaTime();
+        hold_secs_ += NanamiEngine::Time::DeltaTime();
         return done ? TickStatus::Success : TickStatus::Running;
     }
 
@@ -46,10 +46,10 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::PlayAnimation::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("animatorSetParamNumber", animatorSetParamNumber_);
-        ImGuiHelper::OnDrawInputField("holdSeconds_", holdSeconds_);
-        ImGuiHelper::OnDrawInputField("waitAnimationSound_secs_", waitAnimationSound_secs_);
-        ImGuiHelper::OnDrawInputField("animationSound_", animationSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("animatorSetParamNumber", animatorSetParamNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("holdSeconds_", holdSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("waitAnimationSound_secs_", waitAnimationSound_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("animationSound_", animationSound_);
     }
 }
 

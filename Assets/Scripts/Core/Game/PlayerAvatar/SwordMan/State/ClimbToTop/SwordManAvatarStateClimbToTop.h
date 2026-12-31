@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../SwordManAvatarStateBase.h"
-#include "Engine/Core/Coroutine/Task/Task.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/SwordManAvatarStateBase.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {

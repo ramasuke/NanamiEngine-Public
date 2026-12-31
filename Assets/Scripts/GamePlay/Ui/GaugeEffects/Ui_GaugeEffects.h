@@ -1,26 +1,26 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/NanamiUI/Slider/NanamiUi_Slider.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/NanamiUI/Slider/NanamiUi_Slider.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 
 namespace GamePlay::Ui
 {
     // NOTE: 同じ GameObject の Slider に HP ゲージの演出を重ねて描く
     // NOTE: renderOrder_ は Slider より大きく、上に来る枠より小さくする
-    class GaugeEffects final : public Component::ComponentBase,
-                               public LifeCycleCallback::IUserInterfaceRenderable,
-                               public LifeCycleCallback::IUpdatable
+    class GaugeEffects final : public NanamiEngine::Module::Component::ComponentBase,
+                               public NanamiEngine::Module::LifeCycleCallback::IUserInterfaceRenderable,
+                               public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         [[nodiscard]] int GetRenderOrder() const override { return renderOrder_; }
         // NOTE: トレイルを残さず、今の値にそろえる
         void SnapTrail();
         // NOTE: ゲージ画像を切り替える。クロスフェードは isStretchToDrawSize_ の Slider のみ
-        void ChangeGaugeSprite(const std::shared_ptr<Asset::SpriteFile>& sprite);
+        void ChangeGaugeSprite(const std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile>& sprite);
         void SetPulse(bool isPulsing);
 
     private:
@@ -28,21 +28,21 @@ namespace GamePlay::Ui
         void OnUserInterfaceRender() override;
         void OnDrawGui() override;
 
-        [[nodiscard]] std::shared_ptr<NanamiUi::Slider> FindSlider();
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::NanamiUi::Slider> FindSlider();
         void UpdateTrail(float value, float deltaTime);
         void StartHealTrail(float fromValue);
         void StartFullEffect();
-        void DrawHealTrail(const NanamiUi::Slider& slider, float value) const;
-        void DrawFullEffect(const NanamiUi::Slider& slider, float value) const;
-        void DrawBand(const NanamiUi::Slider& slider, float alongMin, float alongMax, float acrossMin, float acrossMax, const Color32& color) const;
-        void DrawTicks(const NanamiUi::Slider& slider) const;
-        void DrawTip(const NanamiUi::Slider& slider, float value) const;
+        void DrawHealTrail(const NanamiEngine::Module::NanamiUi::Slider& slider, float value) const;
+        void DrawFullEffect(const NanamiEngine::Module::NanamiUi::Slider& slider, float value) const;
+        void DrawBand(const NanamiEngine::Module::NanamiUi::Slider& slider, float alongMin, float alongMax, float acrossMin, float acrossMax, const NanamiEngine::Color32& color) const;
+        void DrawTicks(const NanamiEngine::Module::NanamiUi::Slider& slider) const;
+        void DrawTip(const NanamiEngine::Module::NanamiUi::Slider& slider, float value) const;
 
         [[serialize(0)]] int renderOrder_ = 0;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) trailSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) trailSprite_;
         [[serialize(0)]] float trailDelay_secs_ = 0.5f;
         [[serialize(0)]] float trailDuration_secs_ = 0.8f;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) tipSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) tipSprite_;
         [[serialize(0)]] float tipWidth_ = 18.0f;
         [[serialize(0)]] int tickCount_ = 0;
         // NOTE: 目盛りの線は bandInsetY_ の帯からさらにこの分だけ内側に描く
@@ -55,20 +55,20 @@ namespace GamePlay::Ui
         [[serialize(0)]] float pulseFrequency_hz_ = 1.4f;
         [[serialize(0)]] int pulseMaxAlpha_ = 56;
         // NOTE: 回復した範囲をゲージ画像の加算で光らせ、下端を今の値へ寄せながら消す
-        [[serialize(1)]] Color32 healTrailColor_ = Color32(120, 255, 190);
+        [[serialize(1)]] NanamiEngine::Color32 healTrailColor_ = NanamiEngine::Color32(120, 255, 190);
         [[serialize(1)]] int healTrailAlpha_ = 200;
         [[serialize(1)]] float healTrailHold_secs_ = 0.25f;
         [[serialize(1)]] float healTrailDuration_secs_ = 0.6f;
         [[serialize(1)]] float healEdgeWidth_ = 3.0f;
         // NOTE: 満タンになった瞬間にゲージ全体を光らせ、光の筋を始端から終端へ流す
-        [[serialize(1)]] Color32 fullFlashColor_ = Color32(255, 250, 225);
+        [[serialize(1)]] NanamiEngine::Color32 fullFlashColor_ = NanamiEngine::Color32(255, 250, 225);
         [[serialize(1)]] int fullFlashAlpha_ = 150;
         [[serialize(1)]] float fullFlashDuration_secs_ = 0.5f;
         [[serialize(1)]] float fullShineWidth_ = 48.0f;
         [[serialize(1)]] int fullShineAlpha_ = 220;
         [[serialize(1)]] float fullShineDuration_secs_ = 0.55f;
 
-        std::weak_ptr<NanamiUi::Slider> slider_;
+        std::weak_ptr<NanamiEngine::Module::NanamiUi::Slider> slider_;
         bool hasObservedValue_ = false;
         float lastValue_ = 1.0f;
         float trailValue_ = 1.0f;
@@ -80,7 +80,7 @@ namespace GamePlay::Ui
         LibCore::Tween::TweenPlayer<float> healTween_;
         // NOTE: 0..1。満タン演出の経過割合
         LibCore::Tween::TweenPlayer<float> fullTween_;
-        std::shared_ptr<Asset::SpriteFile> fadingOutGaugeSprite_;
+        std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile> fadingOutGaugeSprite_;
         LibCore::Tween::TweenPlayer<float> gaugeFadeTween_;
         bool isPulsing_ = false;
         float pulseTime_secs_ = 0.0f;
@@ -91,7 +91,7 @@ namespace GamePlay::Ui
         void save(Archive& archive, const std::uint32_t version) const
         {
             archive(cereal::base_class<ComponentBase>(this));
-            archive(cereal::base_class<LifeCycleCallback::IUserInterfaceRenderable>(this));
+            archive(cereal::base_class<NanamiEngine::Module::LifeCycleCallback::IUserInterfaceRenderable>(this));
             archive(CEREAL_NVP(renderOrder_));
             archive(CEREAL_NVP(trailSprite_));
             archive(CEREAL_NVP(trailDelay_secs_));
@@ -123,7 +123,7 @@ namespace GamePlay::Ui
         void load(Archive& archive, const std::uint32_t version)
         {
             archive(cereal::base_class<ComponentBase>(this));
-            archive(cereal::base_class<LifeCycleCallback::IUserInterfaceRenderable>(this));
+            archive(cereal::base_class<NanamiEngine::Module::LifeCycleCallback::IUserInterfaceRenderable>(this));
             if (version >= 0) archive(CEREAL_NVP(renderOrder_));
             if (version >= 0) archive(CEREAL_NVP(trailSprite_));
             if (version >= 0) archive(CEREAL_NVP(trailDelay_secs_));

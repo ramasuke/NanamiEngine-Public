@@ -20,7 +20,7 @@ namespace NanamiEngine::Core::MainWindow
     
     void AnimatorWindow::OnDrawGui(MainWindowDrawGuiContext context)
     {
-        std::vector<std::shared_ptr<AnimationTree::AnimationTree>> closedContents;
+        std::vector<std::shared_ptr<Module::AnimationTree::AnimationTree>> closedContents;
 
         ImGui::Begin("Opened AnimationTree Files");
         for (const auto& content : contents_ | std::views::values)

@@ -4,9 +4,9 @@
 #include <memory>
 #include <cstdint>
 
-#include "../../../../../Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "../AdditionCondition/Interface/IAnimationNodePathAdditionCondition.h"
-#include "../AdditionCondition/AnimationNodePathAdditionCondition.h"
+#include "Engine/LibCore/BlackBoard/Group/ParameterGroup.h"
+#include "Engine/Module/AnimationTree/NodePath/AdditionCondition/Interface/IAnimationNodePathAdditionCondition.h"
+#include "Engine/Module/AnimationTree/NodePath/AdditionCondition/AnimationNodePathAdditionCondition.h"
 
 namespace NanamiEngine::Module::AnimationTree
 {

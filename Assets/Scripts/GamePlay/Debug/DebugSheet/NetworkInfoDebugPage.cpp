@@ -4,13 +4,13 @@
 #include <format>
 #include <string>
 
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
-#include "../../Network/Game_CustomNetworkRunner.h"
-#include "../../Network/Relay/RelayServerSettings.h"
-#include "Engine/Core/Network/Mode/NetworkSystem_ConnectionState.h"
-#include "Engine/Core/Network/PlayerId/PlayerId.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
+#include "Scripts/GamePlay/Network/Game_CustomNetworkRunner.h"
+#include "Scripts/GamePlay/Network/Relay/RelayServerSettings.h"
+#include <Engine/Core/Network/Mode/NetworkSystem_ConnectionState.h>
+#include <Engine/Core/Network/PlayerId/PlayerId.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
 
 namespace GamePlay::Debug
 {

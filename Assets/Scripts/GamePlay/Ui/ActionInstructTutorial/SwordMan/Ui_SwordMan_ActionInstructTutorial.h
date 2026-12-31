@@ -3,14 +3,14 @@
 #include <vector>
 
 #include "Ui_SwordMan_ActionInstructTutorialStep.h"
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
-#include "../../../Sound/UiSoundBank.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GameCore::PlayerAvatar::SwordMan
 {
@@ -20,8 +20,8 @@ namespace GameCore::PlayerAvatar::SwordMan
 namespace GamePlay::Ui
 {
     // NOTE: 戦闘訓練クエストの課題カード
-    class SwordManActionInstructTutorial final : public Component::ComponentBase,
-                                                 public LifeCycleCallback::IUpdatable
+    class SwordManActionInstructTutorial final : public NanamiEngine::Module::Component::ComponentBase,
+                                                 public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void Initialize(GameCore::PlayerAvatar::SwordMan::IControlGuideFocusRequest& guideFocus);
@@ -37,16 +37,16 @@ namespace GamePlay::Ui
         void PresentFade() const;
         [[nodiscard]] std::string StepLabel(std::size_t stepIndex) const;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) card_;
-        [[serialize(5)]] FIELD(NanamiUi::BlendImageRenderer) panel_;
-        [[serialize(5)]] FIELD(NanamiUi::BlendImageRenderer) tail_;
-        [[serialize(5)]] FIELD(NanamiUi::BlendImageRenderer) accent_;
-        [[serialize(5)]] FIELD(NanamiUi::BlendImageRenderer) accentCleared_;
-        [[serialize(5)]] FIELD(NanamiUi::BlendImageRenderer) clearMark_;
-        [[serialize(5)]] FIELD(NanamiUi::TextRenderer) stepText_;
-        [[serialize(5)]] FIELD(NanamiUi::TextRenderer) titleText_;
-        [[serialize(5)]] FIELD(NanamiUi::TextRenderer) bodyText_;
-        [[serialize(5)]] FIELD(NanamiUi::TextRenderer) clearText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) card_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) panel_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) tail_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) accent_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) accentCleared_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) clearMark_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) stepText_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) titleText_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) bodyText_;
+        [[serialize(5)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) clearText_;
 
         [[serialize(5)]] std::vector<ActionInstructTutorialStep> steps_;
         [[serialize(5)]] std::string stepLabelPrefix_ = "訓練";
@@ -63,7 +63,7 @@ namespace GamePlay::Ui
         [[serialize(5)]] float clearHoldDuration_secs_ = 0.9f;
         [[serialize(5)]] float clearMarkPopScale_ = 1.0f;
         [[serialize(5)]] float bodyAlphaRate_ = 0.86f;
-        [[serialize(6)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
 
         GameCore::PlayerAvatar::SwordMan::IControlGuideFocusRequest* guideFocus_ = nullptr;
         bool isPartsCaught_ = false;

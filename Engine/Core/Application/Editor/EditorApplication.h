@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../ApplicationBase.h"
+#include "Engine/Core/Application/ApplicationBase.h"
 
 namespace NanamiEngine::Core::Application
 {

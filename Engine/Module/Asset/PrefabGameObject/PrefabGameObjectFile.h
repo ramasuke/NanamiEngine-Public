@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../GameObject/PrefabGameObject/PrefabGameObject.h"
-#include "../AssetBase.h"
-#include "../Factory/AssetFactory.h"
+#include "Engine/Module/GameObject/PrefabGameObject/PrefabGameObject.h"
+#include "Engine/Module/Asset/AssetBase.h"
+#include "Engine/Module/Asset/Factory/AssetFactory.h"
 
 namespace NanamiEngine::Module::Asset
 {

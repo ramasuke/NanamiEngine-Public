@@ -2,15 +2,10 @@
 
 #include <cassert>
 
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
 
 namespace GameCore::StatusParameter
 {
-    Mana::Mana(const float value)
-        : value_(value)
-    {
-    }
-
     void Mana::OnDrawGui()
     {
         LibCore::ImGuiHelper::OnDrawInputField("value_", value_);

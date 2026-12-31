@@ -1,18 +1,18 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../IVirtualCameraBehaviour.h"
-#include "../../../../../Engine/Core/Object/Field/Field.h"
-#include "../../../../../Engine/Module/Component/ComponentBase.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/IVirtualCameraBehaviour.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Component/ComponentBase.h"
 
 namespace NanamiEngine::CineMachine::Behaviour
 {
-    class NANAMI_API VirtualCameraLookAtBehaviour final : public Component::ComponentBase,
-                                               public LifeCycleCallback::IAwakable,
-                                               public LifeCycleCallback::IDebugRenderable,
+    class NANAMI_API VirtualCameraLookAtBehaviour final : public Module::Component::ComponentBase,
+                                               public Module::LifeCycleCallback::IAwakable,
+                                               public Module::LifeCycleCallback::IDebugRenderable,
                                                public IVirtualCameraBehaviour
     {
     public:
-        void SetTarget(const std::shared_ptr<GameObject::IGameObject>& target);
+        void SetTarget(const std::shared_ptr<Module::GameObject::IGameObject>& target);
         [[nodiscard]] bool HasTarget() const { return static_cast<bool>(target_); }
         void SetOffsetPos(glm::vec3 lookAtTargetOffset);
         // NOTE: 次のOnUpdateを待たずに、今の位置からtargetへ向ける

@@ -5,12 +5,12 @@
 
 namespace GamePlay::Ui
 {
-    CharacterSelectModel::CharacterSelectModel(std::vector<std::shared_ptr<Asset::CharacterData>> characters)
+    CharacterSelectModel::CharacterSelectModel(std::vector<std::shared_ptr<NanamiEngine::Module::Asset::CharacterData>> characters)
         : characters_(std::move(characters))
     {
     }
 
-    std::shared_ptr<Asset::CharacterData> CharacterSelectModel::Selected() const
+    std::shared_ptr<NanamiEngine::Module::Asset::CharacterData> CharacterSelectModel::Selected() const
     {
         if (selectedIndex_ >= characters_.size())
             return nullptr;

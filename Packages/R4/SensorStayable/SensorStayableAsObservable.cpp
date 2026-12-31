@@ -1,5 +1,5 @@
 ﻿#include "SensorStayableAsObservable.h"
-#include "../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::R4
 {
@@ -9,8 +9,8 @@ namespace NanamiEngine::R4
     }
 
     void SensorStayableAsObservable::OnTriggerStay(
-        const Physics::Manifold& contactManifold,
-        const std::shared_ptr<GameObject::IGameObject>& gameObject)
+        const Module::Physics::Manifold& contactManifold,
+        const std::shared_ptr<Module::GameObject::IGameObject>& gameObject)
     {
         onAction_.OnNext(SensorStayContext{
             contactManifold,

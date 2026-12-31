@@ -1,15 +1,15 @@
 ﻿#include "ThirdPersonCameraBehaviour.h"
-#include "../../../Brain/CinemachineCameraBrain.h"
-#include "DxLib.h"
-#include "../../../../../Engine/Core/Application/Configuration/ApplicationConfiguration.h"
-#include "../../../../../Engine/Core/Application/Time/Time.h"
-#include "../../../../../Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../../../Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "../../../../../Engine/Module/Physics/RaycastHit/Engine_Physics_RaycastHit.h"
-#include "../../../../../Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
-#include "../IVirtualCameraTarget.h"
-#include "gtx/rotate_vector.hpp"
-#include "../../../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
+#include <DxLib.h>
+#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Physics/Engine_Physics_Physics.h"
+#include "Engine/Module/Physics/RaycastHit/Engine_Physics_RaycastHit.h"
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/IVirtualCameraTarget.h"
+#include <glm/gtx/rotate_vector.hpp>
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace
 {
@@ -25,7 +25,7 @@ namespace NanamiEngine::CineMachine::Behaviour
     double ThirdPersonCameraBehaviour::lastMousePinnedSecs_ = -MOUSE_PIN_HOLD_SECS * 100.0;
     bool ThirdPersonCameraBehaviour::isCursorReleased_ = false;
 
-    void ThirdPersonCameraBehaviour::SetTarget(const std::shared_ptr<GameObject::IGameObject>& target)
+    void ThirdPersonCameraBehaviour::SetTarget(const std::shared_ptr<Module::GameObject::IGameObject>& target)
     {
         target_ = target;
         RequireComponent<VirtualCameraFollowBehaviour>()->SetTarget(target);
@@ -210,24 +210,27 @@ namespace NanamiEngine::CineMachine::Behaviour
 
     void ThirdPersonCameraBehaviour::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("minPitch_", minPitch_);
-        ImGuiHelper::OnDrawInputField("maxPitch_", maxPitch_);
-        ImGuiHelper::OnDrawInputField("mouseSensitivity_", mouseSensitivity_);
-        ImGuiHelper::OnDrawInputField("distance_", distance_);
-        ImGuiHelper::OnDrawInputField("collisionBuffer_", collisionBuffer_);
-        ImGuiHelper::OnDrawInputField("collisionRadius_", collisionRadius_);
-        ImGuiHelper::OnDrawInputField("target_", target_);
-        ImGuiHelper::OnDrawInputField("follow_", follow_);
-        ImGuiHelper::OnDrawInputField("lookAt_", lookAt_);
-        ImGuiHelper::OnDrawInputField("followOffsetPos_", followOffsetPos_);
-        ImGuiHelper::OnDrawInputField("lookAtOffsetPos_", lookAtOffsetPos_);
-        ImGuiHelper::OnDrawInputField("cameraBrain_", cameraBrain_);
-        ImGuiHelper::OnDrawInputField("isImmediateApply_", isImmediateApply_);
+        LibCore::ImGuiHelper::OnDrawInputField("minPitch_", minPitch_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxPitch_", maxPitch_);
+        LibCore::ImGuiHelper::OnDrawInputField("mouseSensitivity_", mouseSensitivity_);
+        LibCore::ImGuiHelper::OnDrawInputField("distance_", distance_);
+        LibCore::ImGuiHelper::OnDrawInputField("collisionBuffer_", collisionBuffer_);
+        LibCore::ImGuiHelper::OnDrawInputField("collisionRadius_", collisionRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("target_", target_);
+        LibCore::ImGuiHelper::OnDrawInputField("follow_", follow_);
+        LibCore::ImGuiHelper::OnDrawInputField("lookAt_", lookAt_);
+        LibCore::ImGuiHelper::OnDrawInputField("followOffsetPos_", followOffsetPos_);
+        LibCore::ImGuiHelper::OnDrawInputField("lookAtOffsetPos_", lookAtOffsetPos_);
+        LibCore::ImGuiHelper::OnDrawInputField("cameraBrain_", cameraBrain_);
+        LibCore::ImGuiHelper::OnDrawInputField("isImmediateApply_", isImmediateApply_);
     }
 }
 
 #pragma region SerializationMacro
+// NOTE: 登録名は保存済みファイルに型名として残るので綴りを変えず、ここで名前を見えるようにする
+namespace CineMachine = NanamiEngine::CineMachine;
+namespace LifeCycleCallback = NanamiEngine::Module::LifeCycleCallback;
 ENGINE_REGISTER_COMPONENT(CineMachine::Behaviour::ThirdPersonCameraBehaviour);
-NANAMI_REGISTER_POLYMORPHIC_RELATION(LifeCycleCallback::IAwakable, CineMachine::Behaviour::ThirdPersonCameraBehaviour);
-NANAMI_REGISTER_POLYMORPHIC_RELATION(CineMachine::IVirtualCameraBehaviour, CineMachine::Behaviour::ThirdPersonCameraBehaviour);
+NANAMI_REGISTER_POLYMORPHIC_RELATION(LifeCycleCallback::IAwakable, NanamiEngine::CineMachine::Behaviour::ThirdPersonCameraBehaviour);
+NANAMI_REGISTER_POLYMORPHIC_RELATION(CineMachine::IVirtualCameraBehaviour, NanamiEngine::CineMachine::Behaviour::ThirdPersonCameraBehaviour);
 #pragma endregion

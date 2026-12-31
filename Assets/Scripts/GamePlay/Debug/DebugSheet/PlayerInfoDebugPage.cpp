@@ -4,13 +4,13 @@
 #include <format>
 #include <string>
 
-#include "../../../Core/Game/Game.h"
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
-#include "../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../Core/Game/Scene/Main/Type/MainSceneType.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
 
 namespace GamePlay::Debug
 {

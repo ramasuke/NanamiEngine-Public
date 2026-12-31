@@ -25,7 +25,7 @@
 //
 #pragma once
 #include <stdint.h>
-#include "ImGuiHelper.h"
+#include "imgui.h"
 
 struct ImRect;
 

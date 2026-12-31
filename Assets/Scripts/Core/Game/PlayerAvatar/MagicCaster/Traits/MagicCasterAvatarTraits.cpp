@@ -1,8 +1,8 @@
 #include "MagicCasterAvatarTraits.h"
 
-#include "Engine/Module/LocalPrefs/Editor/Engine_Module_LocalPrefs_Editor_ToolBar.h"
-#include "../../../Damage/Game_Damage_IDamage.h"
-#include "../../Status/PlayerAvatarStatus.h"
+#include <Engine/Module/LocalPrefs/Editor/Engine_Module_LocalPrefs_Editor_ToolBar.h>
+#include "Scripts/Core/Game/Damage/Game_Damage_IDamage.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/PlayerAvatarStatus.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {

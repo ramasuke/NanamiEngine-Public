@@ -1,10 +1,10 @@
 ﻿#include "Engine_Physics_RigidBody.h"
 
-#include "../../../../Core/Application/ApplicationBase.h"
-#include "../../../../Core/Physics/Physics.h"
-#include "../../BodyAssembler/Engine_Physics_BodyAssembler.h"
-#include "../../JoltUtility/Engine_Physics_JoltUtility.h"
-#include "../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Physics/Physics.h"
+#include "Engine/Module/Physics/BodyAssembler/Engine_Physics_BodyAssembler.h"
+#include "Engine/Module/Physics/JoltUtility/Engine_Physics_JoltUtility.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Component
 {

@@ -1,9 +1,9 @@
 ﻿#include "Engine_Physics_CollisionEnterGroup.h"
 
-#include "../../../Component/ComponentBase.h"
-#include "../../../GameObject/ComponentGroup/ComponentGroup.h"
-#include "../../ContactCallback/ICollisionEnterable/Engine_Physics_ICollisionEnterable.h"
-#include "../../UserData/Engine_Physics_UserData.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Module/Physics/ContactCallback/ICollisionEnterable/Engine_Physics_ICollisionEnterable.h"
+#include "Engine/Module/Physics/UserData/Engine_Physics_UserData.h"
 
 namespace NanamiEngine::Module::Physics
 {

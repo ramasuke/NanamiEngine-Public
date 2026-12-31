@@ -2,30 +2,30 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForObservable/Coroutine_WaitForObservable.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForSubscription/Coroutine_WaitForSubscription.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForTween/Coroutine_WaitForTween.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForTweenBody/Coroutine_WaitForTweenBody.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "Engine/Core/Physics/Physics.h"
-#include "Engine/Module/NanamiUI/BlendAnimationRenderer/BlendAnmiationRenderer.h"
-#include "Engine/Module/Physics/BodyAssembler/Engine_Physics_BodyAssembler.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Libs/glm/gtc/quaternion.hpp"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Follow/VirtualCameraFollowBehaviour.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForSeconds/Coroutine_WaitForSeconds.h"
-#include "../../../../../PlayerAvatar/PlayerAvatar.h"
-#include "../../../../../PlayerAvatar/SwordMan/CameraGroup/SwordManAvatarCameraGroup.h"
-#include "../../../../../PlayerAvatar/SwordMan/State/SwordManAvatarStateMachine.h"
-#include "../../../../../PlayerAvatar/SwordMan/State/ArmStretch/SwordManAvatarArmStretchState.h"
-#include "../../../../../PlayerAvatar/SwordMan/State/Walk/SwordManAvatarWalkState.h"
-#include "../Context/FirstTouchDownMainIsLandSceneContext.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitForObservable/Coroutine_WaitForObservable.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitForSubscription/Coroutine_WaitForSubscription.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitForTween/Coroutine_WaitForTween.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitForTweenBody/Coroutine_WaitForTweenBody.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include <Engine/Core/Physics/Physics.h>
+#include <Engine/Module/NanamiUI/BlendAnimationRenderer/BlendAnmiationRenderer.h>
+#include <Engine/Module/Physics/BodyAssembler/Engine_Physics_BodyAssembler.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <glm/gtc/quaternion.hpp>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Follow/VirtualCameraFollowBehaviour.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitForSeconds/Coroutine_WaitForSeconds.h>
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/CameraGroup/SwordManAvatarCameraGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/SwordManAvatarStateMachine.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/ArmStretch/SwordManAvatarArmStretchState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Walk/SwordManAvatarWalkState.h"
+#include "Scripts/Core/Game/Scene/Main/Content/FirstTouchDownMainIsLand/Context/FirstTouchDownMainIsLandSceneContext.h"
 
 namespace GameCore::Scene::FirstTouchDownMainIsLand
 {
@@ -91,7 +91,7 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
         const auto firstMoveTween = tweeny::from(Context()->AirShip()->Transform().GetWorldPos())
                                     .to(Context()->AirShipFirstMoveFromTarget().GetWorldPos())
                                     .during(Context()->AirShipFirstMoveDuring_msecs())
-                                    .via(Tween::Ease(EaseType::Linear));
+                                    .via(LibCore::Tween::Ease(LibCore::EaseType::Linear));
         
         const auto airShipBody = Context()->AirShip()->Components().Catch<NanamiEngine::Module::Component::RigidBody>().lock();
         if (airShipBody)
@@ -113,7 +113,7 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
                  Context()->AirShipSecondMoveFromTarget().GetWorldRot()
              )
              .during(Context()->AirShipSecondMoveDuring_msecs())
-             .via(Tween::Ease(EaseType::OutQuad), Tween::Ease(EaseType::OutQuad));
+             .via(LibCore::Tween::Ease(LibCore::EaseType::OutQuad), LibCore::Tween::Ease(LibCore::EaseType::OutQuad));
         
         if (airShipBody)
         {
@@ -126,7 +126,7 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
         if (ShouldStop())
             co_return;
         
-        playerAvatar_.lock()->PlayerTransform().SetParent(std::weak_ptr<GameObject::IGameObject>(), true);
+        playerAvatar_.lock()->PlayerTransform().SetParent(std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>(), true);
         context_.lock()->BoundryAirShipCollider().OnDestroy();
         LoosenDeckProps(*Context());
     }
@@ -137,7 +137,7 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
         if (!deckProps)
             return;
 
-        const auto loosen = [](const auto& self, GameObject::IGameObject& gameObject) -> void
+        const auto loosen = [](const auto& self, NanamiEngine::Module::GameObject::IGameObject& gameObject) -> void
         {
             for (const auto& weak : gameObject.Components().Catches<NanamiEngine::Module::Component::RigidBody>())
             {
@@ -176,7 +176,7 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
         context_.lock()->TitleLogo().lock()->Entity().lock()->SetEnable(true);
 
         const auto shotsRoot = Context()->OpeningShots();
-        const auto shots = shotsRoot ? shotsRoot->Transform().GetChildren() : std::vector<std::shared_ptr<GameObject::IGameObject>>();
+        const auto shots = shotsRoot ? shotsRoot->Transform().GetChildren() : std::vector<std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>>();
         const std::vector<float> durations_secs = Context()->OpeningShotDurations_secs();
         for (std::size_t i = 0; i < shots.size(); ++i)
         {
@@ -201,15 +201,15 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
     }
 
     Coroutine::Task<void> AboardAirShipMovie::AirShipMovieOpeningShotAsync(
-        const std::shared_ptr<GameObject::IGameObject> shot, const float duration_secs)
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> shot, const float duration_secs)
     {
-        const auto camera = shot->Components().Catch<CineMachine::CineMachineVirtualCamera>().lock();
+        const auto camera = shot->Components().Catch<NanamiEngine::CineMachine::CineMachineVirtualCamera>().lock();
         if (!camera)
             co_return;
 
         // NOTE: 子の End のカメラへ、カットの長さをかけて Brain の補間で動かす
         const auto children = shot->Transform().GetChildren();
-        auto endCamera = children.empty() ? nullptr : children.front()->Components().Catch<CineMachine::CineMachineVirtualCamera>().lock();
+        auto endCamera = children.empty() ? nullptr : children.front()->Components().Catch<NanamiEngine::CineMachine::CineMachineVirtualCamera>().lock();
         if (!endCamera)
             endCamera = camera;
 
@@ -219,7 +219,7 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
         if (const auto brain = Context()->CameraBrain())
             brain->SnapToVirtualCamera(*camera);
 
-        co_await Coroutine::WaitUntil([] { return Time::DeltaTime() > 0.0f; });
+        co_await Coroutine::WaitUntil([] { return NanamiEngine::Time::DeltaTime() > 0.0f; });
         if (ShouldStop())
             co_return;
 
@@ -236,19 +236,19 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
             if (ShouldStop())
                 co_return;
 
-            elapsed_secs += Time::DeltaTime();
+            elapsed_secs += NanamiEngine::Time::DeltaTime();
         }
         endCamera->OnDisable();
         camera->OnDisable();
     }
 
     Coroutine::Task<void> AboardAirShipMovie::AirShipMovieJoinPlayerCameraShotAsync(
-        const std::shared_ptr<GameObject::IGameObject> shot, const float duration_secs)
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> shot, const float duration_secs)
     {
         const auto swordMan = PlayerAvatar::TryWhetherPlayerT<GamePlay::PlayerAvatar::SwordMan::SwordManAvatar>(playerAvatar_.lock());
         const auto cameraGroup = swordMan ? swordMan->AvatarCameraGroup().lock() : nullptr;
         const auto followCamera = cameraGroup ? cameraGroup->FollowFromBehind().lock() : nullptr;
-        const auto camera = shot->Components().Catch<CineMachine::CineMachineVirtualCamera>().lock();
+        const auto camera = shot->Components().Catch<NanamiEngine::CineMachine::CineMachineVirtualCamera>().lock();
         if (!followCamera || !camera)
         {
             co_await AirShipMovieOpeningShotAsync(shot, duration_secs);
@@ -268,7 +268,7 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
         if (const auto brain = Context()->CameraBrain())
             brain->SnapToVirtualCamera(*camera);
 
-        co_await Coroutine::WaitUntil([] { return Time::DeltaTime() > 0.0f; });
+        co_await Coroutine::WaitUntil([] { return NanamiEngine::Time::DeltaTime() > 0.0f; });
 
         float elapsed_secs = 0.0f;
         while (elapsed_secs < duration_secs)
@@ -277,7 +277,7 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
             if (ShouldStop())
                 co_return;
 
-            elapsed_secs += Time::DeltaTime();
+            elapsed_secs += NanamiEngine::Time::DeltaTime();
             const float t = std::clamp(elapsed_secs / duration_secs, 0.0f, 1.0f);
             
             const float move = glm::smoothstep(holdRate, 1.0f, t);
@@ -299,7 +299,7 @@ namespace GameCore::Scene::FirstTouchDownMainIsLand
 
     void AboardAirShipMovie::FadeOutTitleLogo() const
     {
-        const auto titleLogoBlendRenderer = context_.lock()->TitleLogo().lock()->Components().Catch<NanamiUi::BlendAnimationRenderer>();
+        const auto titleLogoBlendRenderer = context_.lock()->TitleLogo().lock()->Components().Catch<NanamiEngine::Module::NanamiUi::BlendAnimationRenderer>();
         titleLogoBlendRenderer.lock()->SetAddBlendRate_secs(-titleLogoBlendRenderer.lock()->GetAddBlendRate_secs());
     }
 }

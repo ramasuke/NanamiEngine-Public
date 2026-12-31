@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "../../../../Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include "Scripts/Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
 
 namespace GamePlay::Npc::Enemy
 {

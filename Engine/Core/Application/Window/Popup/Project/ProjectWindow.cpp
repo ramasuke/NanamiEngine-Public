@@ -10,15 +10,15 @@
 #include <shellapi.h>
 #pragma comment(lib, "Shell32.lib")
 
-#include "../../../../../Module/Asset/AnimationTree/AnimationTreeFile.h"
-#include "../../../../FileSystem/Directory/Directory.h"
-#include "../../../../FileSystem/DraggingHand/EditorDraggingHand.h"
-#include "../../../ApplicationBase.h"
-#include "../../../Configuration/CodeEditor/ApplicationConfiguration_CodeEditor.h"
-#include "../../../../../Module/Exception/Engine_Module_Exception.h"
-#include "../../../../../Module/Gui/StaticReflection/Engine_Module_StaticReflection.h"
-#include "../../../../../Module/Log/NanamiEngine_Module_Log.h"
-#include "../Inspector/InspectorWindow.h"
+#include "Engine/Module/Asset/AnimationTree/AnimationTreeFile.h"
+#include "Engine/Core/FileSystem/Directory/Directory.h"
+#include "Engine/Core/FileSystem/DraggingHand/EditorDraggingHand.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Configuration/CodeEditor/ApplicationConfiguration_CodeEditor.h"
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
+#include "Engine/Module/Gui/StaticReflection/Engine_Module_StaticReflection.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Core/Application/Window/Popup/Inspector/InspectorWindow.h"
 
 namespace
 {
@@ -304,15 +304,15 @@ namespace
     }
 }
 
-int Core::PopupWindow::ProjectWindow::counter_ = 0;
+int NanamiEngine::Core::PopupWindow::ProjectWindow::counter_ = 0;
 
-Core::PopupWindow::ProjectWindow::ProjectWindow()
+NanamiEngine::Core::PopupWindow::ProjectWindow::ProjectWindow()
     : currentDirectoryPath_(Application::ApplicationBase::AssetsDirectory().GetPath())
 {
     id_ = counter_++;
 }
 
-Core::FileSystem::Directory& Core::PopupWindow::ProjectWindow::CurrentDirectory()
+NanamiEngine::Core::FileSystem::Directory& NanamiEngine::Core::PopupWindow::ProjectWindow::CurrentDirectory()
 {
     auto& assetsDirectory = Application::ApplicationBase::AssetsDirectory();
     if (auto* directory = FindDirectoryByPath(assetsDirectory, currentDirectoryPath_))
@@ -322,7 +322,7 @@ Core::FileSystem::Directory& Core::PopupWindow::ProjectWindow::CurrentDirectory(
     return assetsDirectory;
 }
 
-Core::PopupWindow::PopupWindowState Core::PopupWindow::ProjectWindow::OnDraw(const PopupWindowDrawGuiContext context)
+NanamiEngine::Core::PopupWindow::PopupWindowState NanamiEngine::Core::PopupWindow::ProjectWindow::OnDraw(const PopupWindowDrawGuiContext context)
 {
     bool isOpen = true;
     ImGui::Begin(("Project##" + std::to_string(id_)).c_str(), &isOpen);
@@ -371,7 +371,7 @@ Core::PopupWindow::PopupWindowState Core::PopupWindow::ProjectWindow::OnDraw(con
     return isOpen ? PopupWindowState::Open : PopupWindowState::Closed;
 }
 
-void Core::PopupWindow::ProjectWindow::OnDrawDirectoryTree(FileSystem::Directory& directory)
+void NanamiEngine::Core::PopupWindow::ProjectWindow::OnDrawDirectoryTree(FileSystem::Directory& directory)
 {
     ImGui::PushID(&directory);
 
@@ -435,7 +435,7 @@ void Core::PopupWindow::ProjectWindow::OnDrawDirectoryTree(FileSystem::Directory
 }
 
 
-void Core::PopupWindow::ProjectWindow::DrawDirectoryContents(
+void NanamiEngine::Core::PopupWindow::ProjectWindow::DrawDirectoryContents(
     FileSystem::Directory& directory,
     FileSystem::EditorDraggingHand& draggingHand,
     const std::optional<::Guid>& highlightedAssetGuid,
@@ -447,7 +447,7 @@ void Core::PopupWindow::ProjectWindow::DrawDirectoryContents(
     }
 }
 
-void Core::PopupWindow::ProjectWindow::OnDrawSearchedDirectoryTree(
+void NanamiEngine::Core::PopupWindow::ProjectWindow::OnDrawSearchedDirectoryTree(
     FileSystem::Directory& directory,
     const std::string& filter)
 {
@@ -471,7 +471,7 @@ void Core::PopupWindow::ProjectWindow::OnDrawSearchedDirectoryTree(
     }
 }
 
-void Core::PopupWindow::ProjectWindow::DrawSearchedFiles(
+void NanamiEngine::Core::PopupWindow::ProjectWindow::DrawSearchedFiles(
     FileSystem::Directory& directory,
     FileSystem::EditorDraggingHand& draggingHand,
     const std::string& filter,
@@ -492,7 +492,7 @@ void Core::PopupWindow::ProjectWindow::DrawSearchedFiles(
     }
 }
 
-void Core::PopupWindow::ProjectWindow::OnDrawToolbar()
+void NanamiEngine::Core::PopupWindow::ProjectWindow::OnDrawToolbar()
 {
     ImGui::BeginChild("Toolbar", ImVec2(0, 30), false, ImGuiWindowFlags_NoScrollbar);
     if (ImGui::Button("+")) {
@@ -512,7 +512,7 @@ void Core::PopupWindow::ProjectWindow::OnDrawToolbar()
         ImGui::Separator();
 
         std::vector<NanamiEngine::Module::StaticReflection::CategoryMenuItem> menuItems;
-        for (const auto& creatable : Asset::AssetFactory::Instance().CreatableAssets())
+        for (const auto& creatable : NanamiEngine::Module::Asset::AssetFactory::Instance().CreatableAssets())
         {
             menuItems.push_back({ creatable.category, creatable.name, hasFileName, [this, extension = creatable.extension]
             {
@@ -542,7 +542,7 @@ void Core::PopupWindow::ProjectWindow::OnDrawToolbar()
     ImGui::EndChild();
 }
 
-void Core::PopupWindow::ProjectWindow::RevealAsset(const ::Guid& assetGuid)
+void NanamiEngine::Core::PopupWindow::ProjectWindow::RevealAsset(const ::Guid& assetGuid)
 {
     FileSystem::Directory* owningDirectory =
         FindDirectoryContainingAsset(Application::ApplicationBase::AssetsDirectory(), assetGuid);

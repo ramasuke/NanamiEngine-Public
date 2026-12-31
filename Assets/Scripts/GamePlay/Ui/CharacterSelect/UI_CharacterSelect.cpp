@@ -2,13 +2,13 @@
 
 #include <iterator>
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
-    void CharacterSelectUi::BuildRoster(const std::vector<std::shared_ptr<Asset::CharacterData>>& characters)
+    void CharacterSelectUi::BuildRoster(const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::CharacterData>>& characters)
     {
         if (!rows_.empty() || !rowPrefab_ || !rowsRoot_)
             return;
@@ -16,7 +16,7 @@ namespace GamePlay::Ui
         const auto rowsObject = rowsRoot_.get();
         for (size_t i = 0; i < characters.size(); ++i)
         {
-            const auto rowObject = Scene::GameObject::Instantiate(*rowPrefab_.get(), rowsObject).lock();
+            const auto rowObject = NanamiEngine::Scene::GameObject::Instantiate(*rowPrefab_.get(), rowsObject).lock();
             if (!rowObject)
                 continue;
 
@@ -38,7 +38,7 @@ namespace GamePlay::Ui
         }
     }
 
-    void CharacterSelectUi::ShowDetail(const Asset::CharacterData& character) const
+    void CharacterSelectUi::ShowDetail(const NanamiEngine::Module::Asset::CharacterData& character) const
     {
         detailNameText_   ->SetText(character.DisplayName());
         detailReadingText_->SetText(character.Reading());
@@ -66,19 +66,19 @@ namespace GamePlay::Ui
 
     void CharacterSelectUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
-        ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
-        ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
-        ImGuiHelper::OnDrawInputField("detailNameText_", detailNameText_);
-        ImGuiHelper::OnDrawInputField("detailReadingText_", detailReadingText_);
-        ImGuiHelper::OnDrawInputField("detailStatPips_", detailStatPips_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailNameText_", detailNameText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailReadingText_", detailReadingText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailStatPips_", detailStatPips_, [this]
         {
             if (ImGui::Button("Add Stat"))
             {
                 detailStatPips_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("detailDescriptionLines_", detailDescriptionLines_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("detailDescriptionLines_", detailDescriptionLines_, [this]
         {
             if (ImGui::Button("Add Line"))
             {

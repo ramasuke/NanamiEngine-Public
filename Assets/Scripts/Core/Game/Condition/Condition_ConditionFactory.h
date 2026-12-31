@@ -5,7 +5,7 @@
 #include <string>
 #include <type_traits>
 
-#include "Libs/Singleton/LibCore_SingletonBase.h"
+#include <Engine/LibCore/Singleton/LibCore_SingletonBase.h>
 
 namespace GameCore::Condition
 {

@@ -4,10 +4,10 @@
 #include <cstdio>
 #include <memory>
 
-#include "../../Weather/Sandstorm.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
+#include "Scripts/GamePlay/Weather/Sandstorm.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
 
 namespace GamePlay::Debug
 {
@@ -18,7 +18,7 @@ namespace GamePlay::Debug
         {
             std::shared_ptr<Weather::Sandstorm> found;
             NanamiEngine::Core::Application::ApplicationBase::GameWindow()->MainScene().ForEachGameObject(
-                [&found](const std::shared_ptr<GameObject::IGameObject>& gameObject)
+                [&found](const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
                 {
                     if (!found)
                         found = gameObject->Components().Catch<Weather::Sandstorm>().lock();

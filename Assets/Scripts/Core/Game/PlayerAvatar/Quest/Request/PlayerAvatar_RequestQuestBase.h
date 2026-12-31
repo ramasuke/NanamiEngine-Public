@@ -2,12 +2,12 @@
 #include <cstdint>
 #include <optional>
 
-#include "../PlayerAvatar_ITakeableQuest.h"
-#include "../PlayerAvatar_QuestContext.h"
-#include "../PlayerAvatar_QuestType.h"
-#include "../../Record/PlayerAvatar_IRecordBook.h"
-#include "cereal/types/optional.hpp"
-#include "cereal/types/polymorphic.hpp"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestContext.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
+#include "Scripts/Core/Game/PlayerAvatar/Record/PlayerAvatar_IRecordBook.h"
+#include <cereal/types/optional.hpp>
+#include <cereal/types/polymorphic.hpp>
 
 namespace GameCore::PlayerAvatar::Quest::Request
 {

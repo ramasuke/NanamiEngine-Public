@@ -1,14 +1,14 @@
 ﻿#pragma once
 #define WIN32_LEAN_AND_MEAN
-#include "../../../Data/Enemy/Factory/EnemyFactory.h"
-#include "../../../Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
-#include "Engine/Module/Network/Engine_Network_NetworkRunner.h"
-#include "../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../Core/Game/PlayerAvatar/SwordMan/CameraGroup/SwordManAvatarCameraGroup.h"
-#include "../../Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
-#include "../../Core/Network/Packet/Dispatcher/CustomPacketDispatcherGroup.h"
-#include "Relay/RelayRoom.h"
-#include "Relay/RelayServerSettings.h"
+#include "Data/Enemy/Factory/EnemyFactory.h"
+#include "Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
+#include <Engine/Module/Network/Engine_Network_NetworkRunner.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/CameraGroup/SwordManAvatarCameraGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
+#include "Scripts/Core/Network/Packet/Dispatcher/CustomPacketDispatcherGroup.h"
+#include "Scripts/GamePlay/Network/Relay/RelayRoom.h"
+#include "Scripts/GamePlay/Network/Relay/RelayServerSettings.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -22,7 +22,7 @@ namespace NanamiEngine::Module::GameObject
 
 namespace GamePlay::Network
 {
-    class CustomNetworkRunner final : public Module::Network::NetworkRunnerBase
+    class CustomNetworkRunner final : public NanamiEngine::Module::Network::NetworkRunnerBase
     {
     public:
         [[nodiscard]] static CustomNetworkRunner& Instance()
@@ -46,18 +46,18 @@ namespace GamePlay::Network
             glm::quat rotation);
 
         // NOTE: prefab が nullptr なら kind の既定の prefab
-        std::shared_ptr<Module::GameObject::IGameObject> SpawnEnemy(
+        std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> SpawnEnemy(
             GameCore::Npc::Enemy::EnemyKind kind,
-            const std::shared_ptr<Asset::PrefabGameObjectFile>& prefab,
+            const std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile>& prefab,
             glm::vec3 position,
             glm::quat rotation);
 
     private:
         void DoInitialize() override;
         void DoShutdown() override;
-        void DoDispatchReceivedPacket(const Core::Network::Packet& packet) override;
-        [[nodiscard]] std::unique_ptr<Core::Network::INetworkSystem> DoCreateUseNetworkSystem(
-            const Core::Network::NetworkStartSettings& settings) const override;
+        void DoDispatchReceivedPacket(const NanamiEngine::Core::Network::Packet& packet) override;
+        [[nodiscard]] std::unique_ptr<NanamiEngine::Core::Network::INetworkSystem> DoCreateUseNetworkSystem(
+            const NanamiEngine::Core::Network::NetworkStartSettings& settings) const override;
         
         struct RelayStart
         {
@@ -72,8 +72,8 @@ namespace GamePlay::Network
         std::optional<RelayStart> pendingRelayStart_;
         // NOTE: インスペクタ表示用: 最後に中継サーバー経由で始めたときの接続先
         std::optional<RelayStart> activeRelay_;
-        [[serialize(1)]] FIELD(Asset::PlayerAvatarFactory) playerAvatarFactory_;
-        [[serialize(4)]] FIELD(Asset::EnemyFactory) enemyFactory_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::PlayerAvatarFactory) playerAvatarFactory_;
+        [[serialize(4)]] FIELD(NanamiEngine::Module::Asset::EnemyFactory) enemyFactory_;
         
 #pragma region Serialization Function
     public:

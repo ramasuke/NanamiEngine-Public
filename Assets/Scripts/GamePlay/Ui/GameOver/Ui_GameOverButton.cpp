@@ -2,7 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -13,7 +13,7 @@ namespace GamePlay::Ui
 
     void GameOverButton::OnAwake()
     {
-        button_ = RequireComponent<NanamiUi::Button>();
+        button_ = RequireComponent<NanamiEngine::Module::NanamiUi::Button>();
         highlightTween_.Set(tweeny::from(0.0f).to(1.0f).during(LibCore::Tween::Ms(highlightFadeSecs_)));
         Apply();
     }
@@ -49,12 +49,12 @@ namespace GamePlay::Ui
         Apply();
     }
 
-    R4::Observable<NanamiUi::MouseState> GameOverButton::OnClick() const
+    NanamiEngine::R4::Observable<NanamiEngine::Module::NanamiUi::MouseState> GameOverButton::OnClick() const
     {
         return button_.lock()->OnClick();
     }
 
-    R4::Observable<R4::Unit> GameOverButton::OnHover() const
+    NanamiEngine::R4::Observable<NanamiEngine::R4::Unit> GameOverButton::OnHover() const
     {
         return button_.lock()->OnHover();
     }
@@ -87,17 +87,17 @@ namespace GamePlay::Ui
 
     void GameOverButton::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("plate_", plate_);
-        ImGuiHelper::OnDrawInputField("plateLit_", plateLit_);
-        ImGuiHelper::OnDrawInputField("ember_", ember_);
-        ImGuiHelper::OnDrawInputField("label_", label_);
-        ImGuiHelper::OnDrawInputField("labelShadow_", labelShadow_);
-        ImGuiHelper::OnDrawInputField("labelColor_", labelColor_);
-        ImGuiHelper::OnDrawInputField("labelLitColor_", labelLitColor_);
-        ImGuiHelper::OnDrawInputField("highlightFadeSecs_", highlightFadeSecs_);
-        ImGuiHelper::OnDrawInputField("emberPulseHz_", emberPulseHz_);
-        ImGuiHelper::OnDrawInputField("emberMinBlendRate_", emberMinBlendRate_);
-        ImGuiHelper::OnDrawInputField("emberMaxBlendRate_", emberMaxBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("plate_", plate_);
+        LibCore::ImGuiHelper::OnDrawInputField("plateLit_", plateLit_);
+        LibCore::ImGuiHelper::OnDrawInputField("ember_", ember_);
+        LibCore::ImGuiHelper::OnDrawInputField("label_", label_);
+        LibCore::ImGuiHelper::OnDrawInputField("labelShadow_", labelShadow_);
+        LibCore::ImGuiHelper::OnDrawInputField("labelColor_", labelColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("labelLitColor_", labelLitColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("highlightFadeSecs_", highlightFadeSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("emberPulseHz_", emberPulseHz_);
+        LibCore::ImGuiHelper::OnDrawInputField("emberMinBlendRate_", emberMinBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("emberMaxBlendRate_", emberMaxBlendRate_);
         ImGui::Text("highlight: %.2f  appear: %.2f", highlightTween_.Value(), appearRate_);
     }
 }

@@ -1,19 +1,19 @@
 ﻿#include "Prop_FloatingStone.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 #include "Prop_StoryMovieParts.h"
-#include "../../../Core/Game/Story/Story_IslandHeartDeparture.h"
+#include "Scripts/Core/Game/Story/Story_IslandHeartDeparture.h"
 
 namespace GamePlay::Prop
 {
     namespace
     {
-        glm::vec3 StoneCenter(GameObject::IGameObject& stone, const float centerHeight)
+        glm::vec3 StoneCenter(NanamiEngine::Module::GameObject::IGameObject& stone, const float centerHeight)
         {
             const auto& transform = stone.Transform();
             return transform.GetWorldPos() + transform.GetWorldRot() * glm::vec3(0.0f, centerHeight * transform.GetWorldScale().y, 0.0f);
@@ -23,7 +23,7 @@ namespace GamePlay::Prop
         class FlightTrail final
         {
         public:
-            FlightTrail(std::shared_ptr<Asset::PrefabGameObjectFile> prefab, GameObject::IGameObject& stone, const float centerHeight)
+            FlightTrail(std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile> prefab, NanamiEngine::Module::GameObject::IGameObject& stone, const float centerHeight)
                 : prefab_(std::move(prefab)), stone_(stone), centerHeight_(centerHeight)
             {
             }
@@ -32,7 +32,7 @@ namespace GamePlay::Prop
             void Spawn()
             {
                 if (prefab_)
-                    trail_ = Scene::GameObject::Instantiate(prefab_, StoneCenter(stone_, centerHeight_));
+                    trail_ = NanamiEngine::Scene::GameObject::Instantiate(prefab_, StoneCenter(stone_, centerHeight_));
             }
 
             void Move() const
@@ -49,10 +49,10 @@ namespace GamePlay::Prop
             }
 
         private:
-            std::shared_ptr<Asset::PrefabGameObjectFile> prefab_;
-            GameObject::IGameObject& stone_;
+            std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile> prefab_;
+            NanamiEngine::Module::GameObject::IGameObject& stone_;
             float centerHeight_;
-            std::weak_ptr<GameObject::IGameObject> trail_;
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> trail_;
         };
     }
 
@@ -83,7 +83,7 @@ namespace GamePlay::Prop
             co_await Coroutine::WaitYield();
             if (IsCanceled())
                 co_return;
-            wait_secs += Time::DeltaTime();
+            wait_secs += NanamiEngine::Time::DeltaTime();
         }
 
         auto& transform = stone->Transform();
@@ -108,7 +108,7 @@ namespace GamePlay::Prop
             co_await Coroutine::WaitYield();
             if (IsCanceled())
                 co_return;
-            elapsed_secs += Time::DeltaTime();
+            elapsed_secs += NanamiEngine::Time::DeltaTime();
             if (skip.IsSkipped() && elapsed_secs >= shot.skipGrace_secs)
                 break;
 
@@ -126,7 +126,7 @@ namespace GamePlay::Prop
                 isLifted = true;
                 StoryMovie::SetChildParticlesPlaying(*stone, false);
                 if (burstParticle_)
-                    Scene::GameObject::Instantiate(burstParticle_.get(), basePos);
+                    NanamiEngine::Scene::GameObject::Instantiate(burstParticle_.get(), basePos);
                 trail.Spawn();
                 // NOTE: 心臓に引かれて集まっていた獣が散りはじめる
                 GameCore::Story::IslandHeartDeparture::Notify(stone, basePos);
@@ -163,7 +163,7 @@ namespace GamePlay::Prop
         const ReturnShot shot = returnShot_;
 
         // WARNING: シーン切り替え直後は DeltaTime が 0 で、コルーチンごと凍る
-        co_await Coroutine::WaitUntil([] { return Time::DeltaTime() > 0.0f; });
+        co_await Coroutine::WaitUntil([] { return NanamiEngine::Time::DeltaTime() > 0.0f; });
         if (IsCanceled())
             co_return;
         while (canStart && !canStart())
@@ -178,7 +178,7 @@ namespace GamePlay::Prop
             co_await Coroutine::WaitYield();
             if (IsCanceled())
                 co_return;
-            wait_secs += Time::DeltaTime();
+            wait_secs += NanamiEngine::Time::DeltaTime();
         }
 
         auto& transform = stone->Transform();
@@ -223,7 +223,7 @@ namespace GamePlay::Prop
                 dock();
                 co_return;
             }
-            elapsed_secs += Time::DeltaTime();
+            elapsed_secs += NanamiEngine::Time::DeltaTime();
             if (skip.IsSkipped() && elapsed_secs >= shot.skipGrace_secs)
                 break;
 
@@ -246,7 +246,7 @@ namespace GamePlay::Prop
             {
                 trail.Destroy();
                 if (burstParticle_)
-                    Scene::GameObject::Instantiate(burstParticle_.get(), StoneCenter(*stone, shot.stoneCenterHeight));
+                    NanamiEngine::Scene::GameObject::Instantiate(burstParticle_.get(), StoneCenter(*stone, shot.stoneCenterHeight));
                 dock();
             }
         }
@@ -258,9 +258,9 @@ namespace GamePlay::Prop
 
     void FloatingStone::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("camera_",         camera_);
-        ImGuiHelper::OnDrawInputField("flightParticle_", flightParticle_);
-        ImGuiHelper::OnDrawInputField("burstParticle_",  burstParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("camera_",         camera_);
+        LibCore::ImGuiHelper::OnDrawInputField("flightParticle_", flightParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("burstParticle_",  burstParticle_);
         if (ImGui::TreeNode("departShot_"))
         {
             departShot_.OnDrawGui();
@@ -275,31 +275,31 @@ namespace GamePlay::Prop
 
     void DepartShot::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("skipGrace_secs",    skipGrace_secs);
-        ImGuiHelper::OnDrawInputField("stoneCenterHeight", stoneCenterHeight);
-        ImGuiHelper::OnDrawInputField("delay_secs",        delay_secs);
-        ImGuiHelper::OnDrawInputField("shake_secs",        shake_secs);
-        ImGuiHelper::OnDrawInputField("rise_secs",         rise_secs);
-        ImGuiHelper::OnDrawInputField("fly_secs",          fly_secs);
-        ImGuiHelper::OnDrawInputField("hold_secs",         hold_secs);
-        ImGuiHelper::OnDrawInputField("shakeWidth",        shakeWidth);
-        ImGuiHelper::OnDrawInputField("riseHeight",        riseHeight);
-        ImGuiHelper::OnDrawInputField("riseTurnDegrees",   riseTurnDegrees);
-        ImGuiHelper::OnDrawInputField("flyTurnDegrees",    flyTurnDegrees);
-        ImGuiHelper::OnDrawInputField("flyOffset",         flyOffset);
+        LibCore::ImGuiHelper::OnDrawInputField("skipGrace_secs",    skipGrace_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("stoneCenterHeight", stoneCenterHeight);
+        LibCore::ImGuiHelper::OnDrawInputField("delay_secs",        delay_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("shake_secs",        shake_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("rise_secs",         rise_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("fly_secs",          fly_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("hold_secs",         hold_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("shakeWidth",        shakeWidth);
+        LibCore::ImGuiHelper::OnDrawInputField("riseHeight",        riseHeight);
+        LibCore::ImGuiHelper::OnDrawInputField("riseTurnDegrees",   riseTurnDegrees);
+        LibCore::ImGuiHelper::OnDrawInputField("flyTurnDegrees",    flyTurnDegrees);
+        LibCore::ImGuiHelper::OnDrawInputField("flyOffset",         flyOffset);
     }
 
     void ReturnShot::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("skipGrace_secs",    skipGrace_secs);
-        ImGuiHelper::OnDrawInputField("stoneCenterHeight", stoneCenterHeight);
-        ImGuiHelper::OnDrawInputField("delay_secs",        delay_secs);
-        ImGuiHelper::OnDrawInputField("fly_secs",          fly_secs);
-        ImGuiHelper::OnDrawInputField("settle_secs",       settle_secs);
-        ImGuiHelper::OnDrawInputField("hold_secs",         hold_secs);
-        ImGuiHelper::OnDrawInputField("flyTurnDegrees",    flyTurnDegrees);
-        ImGuiHelper::OnDrawInputField("startOffset",       startOffset);
-        ImGuiHelper::OnDrawInputField("approachOffset",    approachOffset);
+        LibCore::ImGuiHelper::OnDrawInputField("skipGrace_secs",    skipGrace_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("stoneCenterHeight", stoneCenterHeight);
+        LibCore::ImGuiHelper::OnDrawInputField("delay_secs",        delay_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("fly_secs",          fly_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("settle_secs",       settle_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("hold_secs",         hold_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("flyTurnDegrees",    flyTurnDegrees);
+        LibCore::ImGuiHelper::OnDrawInputField("startOffset",       startOffset);
+        LibCore::ImGuiHelper::OnDrawInputField("approachOffset",    approachOffset);
     }
 }
 

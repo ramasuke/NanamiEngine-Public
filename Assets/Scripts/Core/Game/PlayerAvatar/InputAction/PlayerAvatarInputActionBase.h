@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <memory>
-#include "Engine/Core/Platform/Input/Input.h"
-#include "../Input/PlayerAvatarInput.h"
+#include <Engine/Core/Platform/Input/Input.h>
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput.h"
 #include "PlayerAvatarInputDevice.h"
 
 namespace GameCore::PlayerAvatar

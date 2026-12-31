@@ -1,5 +1,5 @@
 ﻿#include "Enemy_Behaviour_Action_AddRotation.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -20,7 +20,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::AddRotation::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField(
+        LibCore::ImGuiHelper::OnDrawInputField(
             "Yaw Step (deg / tick)",
             yawStep_degree_
         );

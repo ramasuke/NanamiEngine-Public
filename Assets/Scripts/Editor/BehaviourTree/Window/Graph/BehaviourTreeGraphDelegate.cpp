@@ -6,11 +6,11 @@
 #include <string>
 #include <unordered_set>
 
-#include "imgui_internal.h"
-#include "Engine/Module/Gui/Graph/Editor/GraphEditorHost.h"
-#include "../DrawNodeHelper.h"
-#include "../Node/Npc_Behaviour_NodeFactory.h"
-#include "../Node/Sequence/Npc_Behaviour_SequenceNode.h"
+#include <imgui_internal.h>
+#include <Engine/Module/Gui/Graph/Editor/GraphEditorHost.h>
+#include "Scripts/Editor/BehaviourTree/Window/DrawNodeHelper.h"
+#include "Scripts/Editor/BehaviourTree/Window/Node/Npc_Behaviour_NodeFactory.h"
+#include "Scripts/Editor/BehaviourTree/Window/Node/Sequence/Npc_Behaviour_SequenceNode.h"
 
 namespace Editor::Npc::Behaviour
 {

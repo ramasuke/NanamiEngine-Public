@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "enet/types.h"
+#include <enet/types.h>
 
 struct _ENetHost;
 struct _ENetPeer;

@@ -3,13 +3,13 @@
 #include <algorithm>
 
 #include "EventBoardFormat.h"
-#include "../../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
-#include "../../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_MainStoryQuestBase.h"
-#include "../../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
-#include "../../../../Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "../../../../Core/Game/Condition/Condition_ConditionContext.h"
-#include "../../../../Core/Game/Decoration/Decoration_DecorationCollection.h"
-#include "../../../../Core/Game/Reward/Reward_IReward.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_MainStoryQuestBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include "Scripts/Core/Game/Condition/Condition_ConditionContext.h"
+#include "Scripts/Core/Game/Decoration/Decoration_DecorationCollection.h"
+#include "Scripts/Core/Game/Reward/Reward_IReward.h"
 
 namespace GamePlay::Ui
 {
@@ -22,7 +22,7 @@ namespace GamePlay::Ui
         }
 
         QuestBoardState ResolveQuestBoardState(
-            const Asset::BoardQuest& quest,
+            const NanamiEngine::Module::Asset::BoardQuest& quest,
             const GameCore::PlayerAvatar::IQuestGroup* takingQuests,
             const GameCore::PlayerAvatar::Quest::ICompleteQuestGroup* completedQuests,
             const GameCore::Condition::ConditionContext& unlockContext)
@@ -44,7 +44,7 @@ namespace GamePlay::Ui
         }
 
         std::vector<QuestBoardEntry> BuildQuestBoardEntries(
-            const std::vector<std::shared_ptr<Asset::BoardQuest>>& quests,
+            const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::BoardQuest>>& quests,
             const std::chrono::sys_seconds now,
             const GameCore::PlayerAvatar::IQuestGroup* takingQuests,
             const GameCore::PlayerAvatar::Quest::ICompleteQuestGroup* completedQuests,
@@ -110,7 +110,7 @@ namespace GamePlay::Ui
     }
 
     QuestBoardModel::QuestBoardModel(
-        const std::vector<std::shared_ptr<Asset::BoardQuest>>& quests,
+        const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::BoardQuest>>& quests,
         const std::chrono::sys_seconds now,
         const GameCore::PlayerAvatar::IQuestGroup* takingQuests,
         const GameCore::PlayerAvatar::Quest::ICompleteQuestGroup* completedQuests,

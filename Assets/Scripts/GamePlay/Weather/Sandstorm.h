@@ -2,13 +2,13 @@
 #include <memory>
 #include <random>
 #include <vector>
-#include "vec3.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ParticleRenderer/ParticleSystem.h"
-#include "Engine/Module/LifeCycleCallback/BeginPhysics/IBeginPhysics.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <glm/vec3.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ParticleRenderer/ParticleSystem.h>
+#include <Engine/Module/LifeCycleCallback/BeginPhysics/IBeginPhysics.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 
 namespace NanamiEngine::Module::Component
 {
@@ -18,10 +18,10 @@ namespace NanamiEngine::Module::Component
 namespace GamePlay::Weather
 {
     // NOTE: 砂漠の砂嵐
-    class Sandstorm final : public Component::ComponentBase,
-                            public LifeCycleCallback::IAwakable,
-                            public LifeCycleCallback::IUpdatable,
-                            public LifeCycleCallback::IBeginPhysics
+    class Sandstorm final : public NanamiEngine::Module::Component::ComponentBase,
+                            public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                            public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
+                            public NanamiEngine::Module::LifeCycleCallback::IBeginPhysics
     {
     public:
         [[nodiscard]] static float     GetIntensity01();
@@ -60,7 +60,7 @@ namespace GamePlay::Weather
 
         static Sandstorm* instance_;
 
-        [[serialize(0)]] FIELD(Component::ParticleSystem) sandParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ParticleSystem) sandParticle_;
 
         [[serialize(0)]] float calmMin_secs_   = 50.0f;
         [[serialize(0)]] float calmMax_secs_   = 90.0f;

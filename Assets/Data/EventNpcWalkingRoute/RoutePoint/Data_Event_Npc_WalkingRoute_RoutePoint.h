@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "cereal/cereal.hpp"
-#include "../LibCore/cereal/glm/GlmHelper.h"
+#include <cereal/cereal.hpp>
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
 
 namespace Data::EventNpcWalkingRoute
 {

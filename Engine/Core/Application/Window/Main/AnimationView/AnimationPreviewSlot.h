@@ -2,9 +2,10 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <optional>
 
-#include "../../../../../../Libs/ImGui/ImGuiHelper.h"
-#include "../../../../Object/Field/Field.h"
-#include "../../../../../Module/Asset/MV1/MV1File.h"
+#include <imgui.h>
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/MV1/MV1File.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {
@@ -26,34 +27,34 @@ namespace NanamiEngine::Core::MainWindow
         AnimationPreviewSlot& operator=(const AnimationPreviewSlot&) = delete;
 
         // NOTE: アニメ .mv1 を読み、変更に応じてアタッチし直す。modelHandle が -1 なら何もしない
-        void Sync(int modelHandle, bool nameCheck);
+        void Sync(Platform::ModelHandle modelHandle, bool nameCheck);
         void Advance(float deltaSecs);
-        void Apply(int modelHandle, float blendRate) const;
-        void Detach(int modelHandle);
+        void Apply(Platform::ModelHandle modelHandle, float blendRate) const;
+        void Detach(Platform::ModelHandle modelHandle);
         void Seek(float time);
         void Rewind() { time_ = startTime_; }
 
         [[nodiscard]] float GetTime() const { return time_; }
 
-        void DrawGui(const char* label, int modelHandle);
+        void DrawGui(const char* label, Platform::ModelHandle modelHandle);
 
     private:
         void  ReleaseSource();
         // NOTE: クリップを切り替え、前のクリップ用の再生区間と時間をリセットする
         void  SelectClip(int clipIndex);
         // NOTE: クリップ一覧を引くハンドル。animationFile_ が空ならモデル自身
-        [[nodiscard]] int   ClipSourceHandle(int modelHandle) const;
+        [[nodiscard]] Platform::ModelHandle ClipSourceHandle(Platform::ModelHandle modelHandle) const;
         [[nodiscard]] float ClipEndTime() const;
 
         FIELD(Module::Asset::Mv1File) animationFile_;
         std::optional<Guid> sourceGuid_;
         // NOTE: LoadDxLibHandle で複製した自前のハンドル。解放もここで行う
-        int sourceHandle_ = -1;
+        Platform::ModelHandle sourceHandle_ = Platform::ModelHandle::Invalid();
 
         int  attachIndex_          = -1;
-        int  attachedModelHandle_  = -1;
+        Platform::ModelHandle  attachedModelHandle_  = Platform::ModelHandle::Invalid();
         int  attachedClipIndex_    = -1;
-        int  attachedSourceHandle_ = -1;
+        Platform::ModelHandle  attachedSourceHandle_ = Platform::ModelHandle::Invalid();
         bool attachedNameCheck_    = false;
 
         int   clipIndex_ = 0;

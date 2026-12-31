@@ -1,7 +1,8 @@
 ﻿#pragma once
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include "Scripts/Core/Game/Damage/Amount/Game_Damage_DamageAmount.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -15,12 +16,12 @@ namespace NanamiEngine::Module::GameObject
 
 namespace GamePlay::Ui
 {
-    class DealDamageTextBillBoard final : public Component::ComponentBase,
-                                          public LifeCycleCallback::IAwakable,
-                                          public LifeCycleCallback::IUpdatable
+    class DealDamageTextBillBoard final : public NanamiEngine::Module::Component::ComponentBase,
+                                          public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                                          public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
-        void Play(int value);
+        void Play(GameCore::Damage::DamageAmount damage);
 
     private:
         void OnAwake () override;
@@ -32,22 +33,22 @@ namespace GamePlay::Ui
         float fallAmount_ = 0.8f;
 
         // NOTE: ダメージ量で文字の大きさを変える。間は log で補間する
-        int   minScaleDamage_ = 10;
-        int   maxScaleDamage_ = 300;
+        GameCore::Damage::DamageAmount minScaleDamage_ = GameCore::Damage::DamageAmount(10);
+        GameCore::Damage::DamageAmount maxScaleDamage_ = GameCore::Damage::DamageAmount(300);
         float minScale_       = 0.8f;
         float maxScale_       = 2.0f;
 
         // NOTE: 色はダメージで lowColor_ -> heavyColor_ -> maxColor_ へ log 補間。heavyDamage_ 以上はポップさせる
-        int     heavyDamage_   = 150;
-        Color32 lowColor_      = Color32(255, 255, 255);
-        Color32 heavyColor_    = Color32(255, 140, 0);
-        Color32 maxColor_      = Color32(255, 40, 20);
+        GameCore::Damage::DamageAmount heavyDamage_ = GameCore::Damage::DamageAmount(150);
+        NanamiEngine::Color32 lowColor_      = NanamiEngine::Color32(255, 255, 255);
+        NanamiEngine::Color32 heavyColor_    = NanamiEngine::Color32(255, 140, 0);
+        NanamiEngine::Color32 maxColor_      = NanamiEngine::Color32(255, 40, 20);
         float   popScaleRate_  = 1.6f;
         float   popTime_secs_  = 0.15f;
 
-        [[nodiscard]] static float LogRate(int value, int from, int to);
-        [[nodiscard]] float   ScaleForDamage(int value) const;
-        [[nodiscard]] Color32 ColorForDamage(int value) const;
+        [[nodiscard]] static float LogRate(GameCore::Damage::DamageAmount damage, GameCore::Damage::DamageAmount from, GameCore::Damage::DamageAmount to);
+        [[nodiscard]] float   ScaleForDamage(GameCore::Damage::DamageAmount damage) const;
+        [[nodiscard]] NanamiEngine::Color32 ColorForDamage(GameCore::Damage::DamageAmount damage) const;
 
         // NOTE: startPos_ からの高さ。上がってから少し落ちる
         LibCore::Tween::TweenPlayer<float> heightTween_;
@@ -90,8 +91,8 @@ namespace GamePlay::Ui
             // NOTE: 旧版の部位強調の値。今は使わないので読み捨てる
             if (version == 1 || version == 2)
             {
-                Color32 breakablePartColor;
-                Color32 weakPointStunColor;
+                NanamiEngine::Color32 breakablePartColor;
+                NanamiEngine::Color32 weakPointStunColor;
                 float   emphasisScaleRate = 0.0f;
                 archive(cereal::make_nvp("breakablePartColor_", breakablePartColor));
                 archive(cereal::make_nvp("weakPointStunColor_", weakPointStunColor));
@@ -112,15 +113,15 @@ namespace GamePlay::Ui
     };
 
     // NOTE: position にダメージ表記を出す
-    void SpawnDealDamageText(Asset::PrefabGameObjectFile& prefab,
+    void SpawnDealDamageText(NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab,
                              const glm::vec3& position,
-                             int value);
+                             GameCore::Damage::DamageAmount damage);
 
     // NOTE: SpawnDealDamageText し、オンラインなら attacker の NetworkGameObject 宛てに他のピアへも出させる
-    void SpawnDealDamageTextSynced(Asset::PrefabGameObjectFile& prefab,
+    void SpawnDealDamageTextSynced(NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab,
                                    const glm::vec3& position,
-                                   int value,
-                                   GameObject::IGameObject& attacker);
+                                   GameCore::Damage::DamageAmount damage,
+                                   NanamiEngine::Module::GameObject::IGameObject& attacker);
 }
 
 CEREAL_CLASS_VERSION(GamePlay::Ui::DealDamageTextBillBoard, 4);

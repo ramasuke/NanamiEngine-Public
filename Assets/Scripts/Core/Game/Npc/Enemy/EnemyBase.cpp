@@ -2,18 +2,18 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../../Editor/Npc/Enemy/Behaviour/Window/RunningEnemyBehaviourTreeWindow.h"
-#include "../../../../GamePlay/PlayerAvatar/HitShakeReceiver/PlayerHitShakeReceiver.h"
-#include "../../../../GamePlay/Npc/Enemy/NetworkBehaviourTree/GamePlay_NetworkBehaviourTree.h"
-#include "../../../../GamePlay/Pickup/GamePlay_LootDrop.h"
-#include "Behaviour/Enemy_BehaviourTree.h"
-#include "../../PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
-#include "../../../Network/Rpc/Custom_RpcType.h"
-#include "ShowHealthGaugeProvider/IShowHealthGaugeProvider.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Window/RunningEnemyBehaviourTreeWindow.h"
+#include "Scripts/GamePlay/PlayerAvatar/HitShakeReceiver/PlayerHitShakeReceiver.h"
+#include "Scripts/GamePlay/Npc/Enemy/NetworkBehaviourTree/GamePlay_NetworkBehaviourTree.h"
+#include "Scripts/GamePlay/Pickup/GamePlay_LootDrop.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Enemy_BehaviourTree.h"
+#include "Scripts/Core/Game/PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include "Scripts/Core/Game/Npc/Enemy/ShowHealthGaugeProvider/IShowHealthGaugeProvider.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc
 {
@@ -27,7 +27,7 @@ namespace GameCore::Npc
 
     void EnemyBase::OnAwake()
     {
-        RequireComponent<Component::Animator>();
+        RequireComponent<NanamiEngine::Module::Component::Animator>();
         RequireComponent<GamePlay::PlayerAvatar::PlayerHitShakeReceiver>();
 
         if (behaviourData_)
@@ -96,17 +96,17 @@ namespace GameCore::Npc
         if (GetNetworkObjectId() == NanamiEngine::Core::Network::NetworkObjectId::Invalid() || !HasStateAuthority())
             return;
 
-        const int health = currentStatus_->Get().Health().Value();
+        const int health = currentStatus_->Get().Health().AsPrimitive();
         if (lastSentHealth_ == health)
             return;
 
         lastSentHealth_ = health;
-        GameCore::Network::EnemyHealthRpc::Send(GetNetworkObjectId(), Core::Network::DeliveryMode::Reliable, health);
+        GameCore::Network::EnemyHealthRpc::Send(GetNetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, health);
     }
 
-    void EnemyBase::ApplyNetworkHealth(const int value)
+    void EnemyBase::ApplyNetworkHealth(const StatusParameter::Health health)
     {
-        currentStatus_->Get().ApplyNetworkHealth(value);
+        currentStatus_->Get().ApplyNetworkHealth(health);
     }
 
     void EnemyBase::OnTakeDamage(std::unique_ptr<IDamage> context)
@@ -118,19 +118,19 @@ namespace GameCore::Npc
 
     void EnemyBase::BasedOnDrawgui()
     {
-        ImGuiHelper::OnDrawInputField("behaviourData_", behaviourData_);
-        ImGuiHelper::OnDrawInputField("currentStatus_", currentStatus_);
+        LibCore::ImGuiHelper::OnDrawInputField("behaviourData_", behaviourData_);
+        LibCore::ImGuiHelper::OnDrawInputField("currentStatus_", currentStatus_);
         if (ImGui::Button("CreateCurrentStatus"))
         {
             currentStatus_ = CreateSyncParameter(Enemy::EnemyStatus());
         }
-        ImGuiHelper::OnDrawInputField("isNetworkSyncStatus_", isNetworkSyncStatus_);
-        ImGuiHelper::OnDrawInputField("lockOnPoint_", lockOnPoint_);
-        ImGuiHelper::OnDrawInputField("dropTable_", dropTable_);
+        LibCore::ImGuiHelper::OnDrawInputField("isNetworkSyncStatus_", isNetworkSyncStatus_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockOnPoint_", lockOnPoint_);
+        LibCore::ImGuiHelper::OnDrawInputField("dropTable_", dropTable_);
 
         if (behaviour_ && ImGui::Button("Show Running BehaviourTree"))
         {
-            for (auto* window : Core::Application::ApplicationBase::PopupWindows().Catch<Editor::Npc::Enemy::RunningEnemyBehaviourTreeWindow>())
+            for (auto* window : NanamiEngine::Core::Application::ApplicationBase::PopupWindows().Catch<Editor::Npc::Enemy::RunningEnemyBehaviourTreeWindow>())
                 window->TryAddTarget(behaviour_);
         }
     }

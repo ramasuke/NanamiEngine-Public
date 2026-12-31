@@ -1,8 +1,8 @@
 ﻿#include "Prop_AirShipWingFlap.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Prop
 {
@@ -16,7 +16,7 @@ namespace GamePlay::Prop
         if (!IsEnable())
             return;
 
-        const float dt = Time::DeltaTime();
+        const float dt = NanamiEngine::Time::DeltaTime();
         elapsed_secs_ += dt;
 
         // NOTE: 止める / 動かすときに角度が跳ねないよう、振幅を 1 秒ほどかけて寄せる
@@ -34,12 +34,12 @@ namespace GamePlay::Prop
 
     void AirShipWingFlap::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("rotateAxis_",   rotateAxis_);
-        ImGuiHelper::OnDrawInputField("baseAngleDeg_", baseAngleDeg_);
-        ImGuiHelper::OnDrawInputField("amplitudeDeg_", amplitudeDeg_);
-        ImGuiHelper::OnDrawInputField("period_secs_",  period_secs_);
-        ImGuiHelper::OnDrawInputField("phase01_",      phase01_);
-        ImGuiHelper::OnDrawInputField("isFlapping_",   isFlapping_);
+        LibCore::ImGuiHelper::OnDrawInputField("rotateAxis_",   rotateAxis_);
+        LibCore::ImGuiHelper::OnDrawInputField("baseAngleDeg_", baseAngleDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("amplitudeDeg_", amplitudeDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("period_secs_",  period_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("phase01_",      phase01_);
+        LibCore::ImGuiHelper::OnDrawInputField("isFlapping_",   isFlapping_);
     }
 }
 

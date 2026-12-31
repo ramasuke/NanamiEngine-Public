@@ -3,28 +3,28 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "../../../../../../../PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../../../../../../GamePlay/Prop/ChargeBreakPillar/GamePlay_ChargeBreakPillar.h"
-#include "../../../../../../../../../GamePlay/Prop/ChargeStuckObstacle/GamePlay_ChargeStuckObstacle.h"
-#include "../../../../../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "../../../../../../../Damage/Game_Damage_IDamage.h"
-#include "../../../../../AttackArea/Enemy_AttackArea.h"
-#include "../../EnemyStatus/Attack/Enemy_AttackWarning.h"
-#include "../glm/gtx/quaternion.hpp"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include <Engine/LibCore/BlackBoard/Group/ParameterGroup.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/GamePlay/Prop/ChargeBreakPillar/GamePlay_ChargeBreakPillar.h"
+#include "Scripts/GamePlay/Prop/ChargeStuckObstacle/GamePlay_ChargeStuckObstacle.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include "Scripts/Core/Game/Damage/Game_Damage_IDamage.h"
+#include "Scripts/Core/Game/Npc/Enemy/AttackArea/Enemy_AttackArea.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Content/EnemyStatus/Attack/Enemy_AttackWarning.h"
+#include <glm/gtx/quaternion.hpp>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
     namespace
     {
-        bool IsPartOf(GameObject::IGameObject& object, const GameObject::IGameObject& root)
+        bool IsPartOf(NanamiEngine::Module::GameObject::IGameObject& object, const NanamiEngine::Module::GameObject::IGameObject& root)
         {
             if (&object == &root)
                 return true;
@@ -41,20 +41,20 @@ namespace GameCore::Npc::Enemy::Behaviour
         class PillarCollapseDamage final : public GameCore::IDamage
         {
         public:
-            PillarCollapseDamage(const int value, const glm::vec3& direction)
+            PillarCollapseDamage(const Damage::DamageAmount value, const glm::vec3& direction)
                 : value_(value), direction_(direction)
             {
             }
 
-            int DamageValue() override { return value_; }
+            Damage::DamageAmount DamageValue() override { return value_; }
             [[nodiscard]] glm::vec3 DamageDirection() const override { return direction_; }
 
         private:
-            int       value_;
+            Damage::DamageAmount value_;
             glm::vec3 direction_;
         };
 
-        glm::vec3 FlatForward(const GameObject::Transform& transform)
+        glm::vec3 FlatForward(const NanamiEngine::Module::GameObject::Transform& transform)
         {
             glm::vec3 forward = transform.GetWorldRot() * glm::vec3(0, 0, -1);
             forward.y = 0.0f;
@@ -64,7 +64,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     TickStatus Action::ChargeRush::DoTick(const TickContext& context)
     {
-        during_secs_ += Time::DeltaTime();
+        during_secs_ += NanamiEngine::Time::DeltaTime();
         auto& rigidBody = context.EnemyRigidBody();
 
         switch (phase_)
@@ -115,7 +115,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             const CastResult result = CastForward(context);
             if (result == CastResult::None && during_secs_ < maxRush_secs_)
             {
-                glm::vec3 velocity = rushDirection_ * moveSpeed_;
+                glm::vec3 velocity = moveSpeed_ * rushDirection_;
                 velocity.y = rigidBody.LinearVelocity().y;
                 rigidBody.SetLinearVelocity(velocity);
                 return TickStatus::Running;
@@ -194,7 +194,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             ? glm::angleAxis(glm::pi<float>(), glm::vec3(0, 1, 0))
             : glm::rotation(forward, toTarget);
 
-        const float maxStep = glm::radians(rotateSpeed_) * Time::DeltaTime();
+        const float maxStep = glm::radians(rotateSpeed_) * NanamiEngine::Time::DeltaTime();
         const float t       = glm::min(1.0f, maxStep / angleRad);
         transform.SetWorldRot(glm::slerp(currentRot, deltaRot * currentRot, t));
     }
@@ -212,7 +212,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::AttackAreaFireRpc::Send(
-                attackArea.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, attackPower_);
+                attackArea.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, attackPower_);
         }
         isAttacked_ = true;
     }
@@ -222,7 +222,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         const auto&     transform = context.EnemyTransform();
         const glm::vec3 origin    = transform.GetWorldPos() + transform.GetWorldRot() * castOriginOffset_;
 
-        const auto hit = Physics::SphereCast(origin, castRadius_, rushDirection_, castDistance_, Physics::ToMask(Physics::Layer::Default));
+        const auto hit = NanamiEngine::Module::Physics::SphereCast(origin, castRadius_, rushDirection_, castDistance_, NanamiEngine::Module::Physics::ToMask(NanamiEngine::Module::Physics::Layer::Default));
         if (!hit.Hit())
             return CastResult::None;
 
@@ -246,7 +246,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::PlaySeRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, impactSound_->GetGuid(), position);
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, impactSound_->GetGuid(), position);
         }
     }
 
@@ -256,13 +256,13 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (!pillar || !pillar->Collapse(rushDirection_))
             return;
 
-        if (pillar->CollapseDamage() > 0)
+        if (pillar->CollapseDamage() > Damage::DamageAmount(0))
             context.OnDamaged()->push(std::make_unique<PillarCollapseDamage>(pillar->CollapseDamage(), -rushDirection_));
 
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::ChargePillarCollapseRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, pillar->Transform().GetWorldPos(), rushDirection_);
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, pillar->Transform().GetWorldPos(), rushDirection_);
         }
     }
 
@@ -291,27 +291,27 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::ChargeRush::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("windUp_secs_", windUp_secs_);
-        ImGuiHelper::OnDrawInputField("rotateSpeed_", rotateSpeed_);
-        ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);
-        ImGuiHelper::OnDrawInputField("maxRush_secs_", maxRush_secs_);
-        ImGuiHelper::OnDrawInputField("windUpAnimationNumber_", windUpAnimationNumber_);
-        ImGuiHelper::OnDrawInputField("rushAnimationNumber_", rushAnimationNumber_);
-        ImGuiHelper::OnDrawInputField("impactAnimationNumber_", impactAnimationNumber_);
-        ImGuiHelper::OnDrawInputField("impact_secs_", impact_secs_);
-        ImGuiHelper::OnDrawInputField("castOriginOffset_", castOriginOffset_);
-        ImGuiHelper::OnDrawInputField("castRadius_", castRadius_);
-        ImGuiHelper::OnDrawInputField("castDistance_", castDistance_);
-        ImGuiHelper::OnDrawInputField("wallMaxNormalY_", wallMaxNormalY_);
-        ImGuiHelper::OnDrawInputField("attackAreaName_", attackAreaName_);
-        ImGuiHelper::OnDrawInputField("attackPower_", attackPower_);
-        ImGuiHelper::OnDrawInputField("stuckStateKeyName_", stuckStateKeyName_);
-        ImGuiHelper::OnDrawInputField("impactSound_", impactSound_);
-        ImGuiHelper::OnDrawInputField("finishedWriteBlackBoard_", finishedWriteBlackBoard_);
-        ImGuiHelper::OnDrawInputField("aimAtIntroPillar_", aimAtIntroPillar_);
-        ImGuiHelper::OnDrawInputField("warning_", warning_);
-        ImGuiHelper::OnDrawInputField("warningBoneName_", warningBoneName_);
-        ImGuiHelper::OnDrawInputField("warningBoneOffset_", warningBoneOffset_);
+        LibCore::ImGuiHelper::OnDrawInputField("windUp_secs_", windUp_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("rotateSpeed_", rotateSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxRush_secs_", maxRush_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("windUpAnimationNumber_", windUpAnimationNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("rushAnimationNumber_", rushAnimationNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("impactAnimationNumber_", impactAnimationNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("impact_secs_", impact_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("castOriginOffset_", castOriginOffset_);
+        LibCore::ImGuiHelper::OnDrawInputField("castRadius_", castRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("castDistance_", castDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("wallMaxNormalY_", wallMaxNormalY_);
+        LibCore::ImGuiHelper::OnDrawInputField("attackAreaName_", attackAreaName_);
+        LibCore::ImGuiHelper::OnDrawInputField("attackPower_", attackPower_);
+        LibCore::ImGuiHelper::OnDrawInputField("stuckStateKeyName_", stuckStateKeyName_);
+        LibCore::ImGuiHelper::OnDrawInputField("impactSound_", impactSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("finishedWriteBlackBoard_", finishedWriteBlackBoard_);
+        LibCore::ImGuiHelper::OnDrawInputField("aimAtIntroPillar_", aimAtIntroPillar_);
+        LibCore::ImGuiHelper::OnDrawInputField("warning_", warning_);
+        LibCore::ImGuiHelper::OnDrawInputField("warningBoneName_", warningBoneName_);
+        LibCore::ImGuiHelper::OnDrawInputField("warningBoneOffset_", warningBoneOffset_);
     }
 }
 

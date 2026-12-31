@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "vec3.hpp"
+#include <glm/vec3.hpp>
 
 // NOTE: 描画中のカメラへの問い合わせ。DxLib の GetCameraPosition / ConvWorldPosToScreenPos などの、DxLib を出さない入口
 namespace NanamiEngine::Platform::Render::Camera

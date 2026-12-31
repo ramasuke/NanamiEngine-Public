@@ -1,9 +1,9 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
-#include "vec3.hpp"
-#include "Layer/Engine_Physics_PhysicsLayer.h"
-#include "RaycastHit/Engine_Physics_RaycastHit.h"
+#include <glm/vec3.hpp>
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include "Engine/Module/Physics/RaycastHit/Engine_Physics_RaycastHit.h"
 
 namespace NanamiEngine::Module::GameObject
 {

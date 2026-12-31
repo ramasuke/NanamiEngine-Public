@@ -1,9 +1,9 @@
 ﻿#include "Condition_QuestTakingCondition.h"
 
 #include "Condition_ConditionFactory.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Condition
 {

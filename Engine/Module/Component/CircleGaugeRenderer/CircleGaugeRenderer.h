@@ -1,9 +1,9 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../ComponentBase.h"
-#include "../../../../Libs/LibCore/DxLib/BlendMode.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/Sprite/SpriteFile.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/LibCore/DxLib/BlendMode.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/Sprite/SpriteFile.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -25,7 +25,7 @@ namespace NanamiEngine::Module::NanamiUi
         void OnUserInterfaceRender() override;
         [[nodiscard]] int GetRenderOrder() const override { return renderOrder_; }
 
-        [[serialize(0)]] Dxlib::BlendMode blendMode_ = Dxlib::BlendMode::Alpha;
+        [[serialize(0)]] LibCore::Dxlib::BlendMode blendMode_ = LibCore::Dxlib::BlendMode::Alpha;
         [[serialize(0)]] int blendRate_ = 255;
         [[serialize(0)]] FIELD(Asset::SpriteFile) spriteFile_;
         [[serialize(0)]] int renderOrder_ = 0;

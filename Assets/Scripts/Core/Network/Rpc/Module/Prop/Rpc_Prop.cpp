@@ -1,8 +1,8 @@
 ﻿#include "../../Custom_RpcType.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
-#include "../../../../../GamePlay/Prop/ChargeBreakPillar/GamePlay_ChargeBreakPillar.h"
-#include "../../../../../GamePlay/Prop/StormHeart/GamePlay_StormHeart.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h>
+#include "Scripts/GamePlay/Prop/ChargeBreakPillar/GamePlay_ChargeBreakPillar.h"
+#include "Scripts/GamePlay/Prop/StormHeart/GamePlay_StormHeart.h"
 
 namespace
 {

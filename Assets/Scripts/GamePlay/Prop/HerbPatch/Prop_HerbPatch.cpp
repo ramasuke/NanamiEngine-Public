@@ -1,10 +1,10 @@
 ﻿#include "Prop_HerbPatch.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../Pickup/GamePlay_LootDrop.h"
-#include "../../Sound/SoundPlayer.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include "Scripts/GamePlay/Pickup/GamePlay_LootDrop.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
 
 namespace GamePlay::Prop
 {
@@ -35,7 +35,7 @@ namespace GamePlay::Prop
         const glm::vec3 position = DropPosition();
         Pickup::DropItem(item_.get(), count_, position);
         if (harvestParticle_)
-            Scene::GameObject::Instantiate(harvestParticle_.get(), position);
+            NanamiEngine::Scene::GameObject::Instantiate(harvestParticle_.get(), position);
         if (harvestSound_)
             Sound::SoundPlayer::PlaySe(*harvestSound_.get(), position);
 
@@ -43,7 +43,7 @@ namespace GamePlay::Prop
             entity->OnDestroy();
     }
 
-    const GameObject::Transform& HerbPatch::InteractableTransform() const
+    const NanamiEngine::Module::GameObject::Transform& HerbPatch::InteractableTransform() const
     {
         return Transform();
     }
@@ -55,12 +55,12 @@ namespace GamePlay::Prop
 
     void HerbPatch::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("item_", item_);
-        ImGuiHelper::OnDrawInputField("count_", count_);
-        ImGuiHelper::OnDrawInputField("dropPoint_", dropPoint_);
-        ImGuiHelper::OnDrawInputField("harvestParticle_", harvestParticle_);
-        ImGuiHelper::OnDrawInputField("harvestSound_", harvestSound_);
-        ImGuiHelper::OnDrawInputField("chatIcon_", chatIcon_);
+        LibCore::ImGuiHelper::OnDrawInputField("item_", item_);
+        LibCore::ImGuiHelper::OnDrawInputField("count_", count_);
+        LibCore::ImGuiHelper::OnDrawInputField("dropPoint_", dropPoint_);
+        LibCore::ImGuiHelper::OnDrawInputField("harvestParticle_", harvestParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("harvestSound_", harvestSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("chatIcon_", chatIcon_);
     }
 }
 

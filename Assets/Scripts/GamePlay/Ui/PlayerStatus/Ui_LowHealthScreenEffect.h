@@ -1,17 +1,17 @@
 ﻿#pragma once
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/ScreenColorGrade/ScreenColorGradeRenderer.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
-#include "../../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/ScreenColorGrade/ScreenColorGradeRenderer.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: ローカルプレイヤーのHPに応じて、赤ビネットの鼓動・彩度低下・心音、ダウン中の暗転を出す
-    class LowHealthScreenEffect final : public Component::ComponentBase,
-                                        public LifeCycleCallback::IAwakable,
-                                        public LifeCycleCallback::IUpdatable
+    class LowHealthScreenEffect final : public NanamiEngine::Module::Component::ComponentBase,
+                                        public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                                        public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void Initialize(const GameCore::PlayerAvatar::IPlayerAvatarStatus& model);
@@ -27,7 +27,7 @@ namespace GamePlay::Ui
         [[nodiscard]] float CalcDanger(float healthRate) const;
         [[nodiscard]] float CalcPulse (float sinceBeat_secs) const;
 
-        [[serialize(1)]] FIELD(NanamiUi::BlendImageRenderer) vignette_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) vignette_;
         [[serialize(0)]] float startHealthRate_      = 0.35f;
         [[serialize(0)]] float criticalHealthRate_   = 0.10f;
         [[serialize(0)]] float dangerSmooth_secs_    = 0.4f;
@@ -40,13 +40,13 @@ namespace GamePlay::Ui
         [[serialize(0)]] int   downedDesaturation_   = 230;
         [[serialize(0)]] int   downedDarken_         = 90;
         [[serialize(0)]] float downedFade_secs_      = 1.0f;
-        [[serialize(0)]] FIELD(Asset::SoundFile) heartbeatSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) heartbeatSound_;
         [[serialize(0)]] int   heartbeatMinVolume_   = 90;
         [[serialize(0)]] int   heartbeatMaxVolume_   = 200;
         [[serialize(2)]] float pulseDecay_secs_     = 0.09f;
         [[serialize(2)]] float dubPulseStrength_     = 0.6f;
 
-        FIELD(NanamiUi::ScreenColorGradeRenderer) colorGrade_;
+        FIELD(NanamiEngine::Module::NanamiUi::ScreenColorGradeRenderer) colorGrade_;
         NanamiEngine::R4::SerialDisposable                      subscription_;
 
         GameCore::StatusParameter::Health maxHealth_;

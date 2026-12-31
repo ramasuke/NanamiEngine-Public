@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "PlayerAvatar_ITakeableQuest.h"
 #include "PlayerAvatar_QuestContext.h"
-#include "cereal/types/polymorphic.hpp"
+#include <cereal/types/polymorphic.hpp>
 
 namespace GameCore::PlayerAvatar
 {

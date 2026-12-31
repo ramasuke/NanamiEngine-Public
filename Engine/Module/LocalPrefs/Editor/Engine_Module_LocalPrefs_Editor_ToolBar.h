@@ -7,9 +7,9 @@
 #include <functional>
 #include <optional>
 #include <memory>
-#include "../Engine_Module_LocalPrefs.h"
+#include "Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h"
 
-#include "../LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
 
 namespace NanamiEngine::Module::LocalPrefs::Editor
 {

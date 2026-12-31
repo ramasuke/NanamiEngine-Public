@@ -3,7 +3,7 @@
 #include <filesystem>
 #include <string>
 
-#include "../AnimationView/AnimationViewWindow.h"
+#include "Engine/Core/Application/Window/Main/AnimationView/AnimationViewWindow.h"
 
 namespace NanamiEngine::Core::MainWindow
 {

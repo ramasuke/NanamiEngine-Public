@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../LifeCycle/WindowLifeCycle.h"
-#include "../DrawGuiContext/MainWindowDrawGuiContext.h"
+#include "Engine/Core/Application/Window/LifeCycle/WindowLifeCycle.h"
+#include "Engine/Core/Application/Window/Main/DrawGuiContext/MainWindowDrawGuiContext.h"
 
 namespace NanamiEngine::Core::MainWindow
 {

@@ -1,7 +1,7 @@
 ﻿#include "Friendly_Behaviour_Action_WriteBlackBoard.h"
 
-#include "Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/LibCore/BlackBoard/Group/ParameterGroup.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {
@@ -14,8 +14,8 @@ namespace GameCore::Npc::Friendly::Behaviour::Action
 
     void WriteBlackBoard::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("keyName_", keyName_);
-        ImGuiHelper::OnDrawInputField("value_", value_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyName_", keyName_);
+        LibCore::ImGuiHelper::OnDrawInputField("value_", value_);
     }
 }
 

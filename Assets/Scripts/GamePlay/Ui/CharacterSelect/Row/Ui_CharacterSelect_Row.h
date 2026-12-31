@@ -1,28 +1,28 @@
 ﻿#pragma once
 #include <functional>
 
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ImageRenderer/ImageRenderer.h"
-#include "Engine/Module/NanamiUI/Button/NanamiUi_Button.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "../../../../../Data/Character/Data_CharacterData.h"
-#include "../../../Sound/UiSoundBank.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ImageRenderer/ImageRenderer.h>
+#include <Engine/Module/NanamiUI/Button/NanamiUi_Button.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include "Data/Character/Data_CharacterData.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: キャラクター選択の名簿の1行にあたる手配書1枚。中身は Initialize で流し込む
-    class CharacterSelectRow final : public Component::ComponentBase,
-                                     public LifeCycleCallback::IAwakable
+    class CharacterSelectRow final : public NanamiEngine::Module::Component::ComponentBase,
+                                     public NanamiEngine::Module::LifeCycleCallback::IAwakable
     {
     public:
-        void Initialize(const std::shared_ptr<Asset::CharacterData>& character);
+        void Initialize(const std::shared_ptr<NanamiEngine::Module::Asset::CharacterData>& character);
         void SubscribeOnClickSelectButton(std::function<void()> onClick);
         void SetHighlighted(bool isHighlighted);
 
-        [[nodiscard]] std::shared_ptr<Asset::CharacterData> Data() const { return character_; }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::CharacterData> Data() const { return character_; }
 
     private:
         void OnAwake() override;
@@ -30,22 +30,22 @@ namespace GamePlay::Ui
         void EnsureComponents();
         void RefreshAppearance() const;
 
-        FIELD(NanamiUi::Button) selectButton_;
-        FIELD(Component::ImageRenderer) billRenderer_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) nameText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) readingText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) taglineText_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) waxSeal_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) lockedStamp_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) selectedBillSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) unselectedBillSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) lockedBillSprite_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) hoverSound_;
+        FIELD(NanamiEngine::Module::NanamiUi::Button) selectButton_;
+        FIELD(NanamiEngine::Module::Component::ImageRenderer) billRenderer_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) nameText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) readingText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) taglineText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) waxSeal_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) lockedStamp_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) selectedBillSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) unselectedBillSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) lockedBillSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) hoverSound_;
         // NOTE: 選択中の手配書は一回り大きく見せる
         [[serialize(0)]] float selectedScale_ = 1.08f;
-        [[serialize(1)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
 
-        std::shared_ptr<Asset::CharacterData> character_;
+        std::shared_ptr<NanamiEngine::Module::Asset::CharacterData> character_;
         glm::vec3 baseScale_ = glm::vec3(1.0f);
         bool isHighlighted_ = false;
         bool isHovering_ = false;
@@ -57,7 +57,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(nameText_));
             archive(CEREAL_NVP(readingText_));
             archive(CEREAL_NVP(taglineText_));
@@ -74,7 +74,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(nameText_));
             if (version >= 0) archive(CEREAL_NVP(readingText_));
             if (version >= 0) archive(CEREAL_NVP(taglineText_));

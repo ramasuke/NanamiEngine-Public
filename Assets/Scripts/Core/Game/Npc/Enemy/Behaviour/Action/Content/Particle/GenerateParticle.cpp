@@ -1,8 +1,8 @@
 ﻿#include "GenerateParticle.h"
 
-#include "../../../../../../../../GamePlay/Spawn/GamePlay_PrefabSpawner.h"
-#include "../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -29,7 +29,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::SpawnPrefabRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable,
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable,
                 particlePrefab_->GetGuid(), spawnPos, lifeTime_);
         }
 
@@ -38,10 +38,10 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::GenerateParticle::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("offset_", offset_);
-        ImGuiHelper::OnDrawInputField("lifeTime_", lifeTime_);
-        ImGuiHelper::OnDrawInputField("isUseAbsolutePosition_", isUseAbsolutePosition_);
-        ImGuiHelper::OnDrawInputField("particlePrefab_", particlePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("offset_", offset_);
+        LibCore::ImGuiHelper::OnDrawInputField("lifeTime_", lifeTime_);
+        LibCore::ImGuiHelper::OnDrawInputField("isUseAbsolutePosition_", isUseAbsolutePosition_);
+        LibCore::ImGuiHelper::OnDrawInputField("particlePrefab_", particlePrefab_);
     }
 }
 

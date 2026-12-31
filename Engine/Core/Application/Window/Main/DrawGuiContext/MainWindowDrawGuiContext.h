@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../../FileSystem/DraggingHand/EditorDraggingHand.h"
+#include "Engine/Core/FileSystem/DraggingHand/EditorDraggingHand.h"
 
 namespace NanamiEngine::Core::MainWindow
 {

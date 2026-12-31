@@ -3,12 +3,12 @@
 #include <memory>
 #include <string>
 #include "Ui_ControlGuide.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "../../../Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputDevice.h"
-#include "../../../Core/Game/PlayerAvatar/SwordMan/State/Transition/SwordManAvatarStateTransition.h"
-#include "../../../Core/Game/PlayerAvatar/SwordMan/State/Transition/SwordManControlGuideFocus.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include "Scripts/Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputDevice.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Transition/SwordManAvatarStateTransition.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Transition/SwordManControlGuideFocus.h"
 
 namespace GamePlay::PlayerAvatar::SwordMan
 {
@@ -17,8 +17,8 @@ namespace GamePlay::PlayerAvatar::SwordMan
 
 namespace GamePlay::Ui
 {
-    class SwordManControlGuide final : public Component::ComponentBase,
-                                       public LifeCycleCallback::IUpdatable
+    class SwordManControlGuide final : public NanamiEngine::Module::Component::ComponentBase,
+                                       public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void Initialize(const std::weak_ptr<GamePlay::PlayerAvatar::SwordMan::SwordManAvatar>& swordManAvatar);
@@ -93,7 +93,7 @@ namespace GamePlay::Ui
         void ApplyInteractLabel(const std::shared_ptr<GamePlay::PlayerAvatar::SwordMan::SwordManAvatar>& swordManAvatar);
         // NOTE: チュートリアルが指した行は、State が出していなくても薄く出す
         void ApplyFocusRequest(GameCore::PlayerAvatar::SwordMan::SwordManControlGuideFocus target);
-        [[nodiscard]] std::shared_ptr<Asset::SpriteFile> GlyphSprite(Glyph glyph) const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile> GlyphSprite(Glyph glyph) const;
         [[nodiscard]] const std::string& LabelText(Label label) const;
         [[nodiscard]] static Row FocusRow(GameCore::PlayerAvatar::SwordMan::SwordManControlGuideFocus target);
         // NOTE: 吹き出しを出す側が行の位置を知れるように、指している行の画面座標を返す
@@ -101,23 +101,23 @@ namespace GamePlay::Ui
 
         [[serialize(3)]] FIELD(Ui::ControlGuide) controlGuide_;
 
-        [[serialize(2)]] FIELD(Asset::SpriteFile) keyMoveSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) keyMoveHorizontalSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) keyAttackSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) keyRunSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) keyJumpSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) keyAvoidRollingSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) keyLockOnSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) keyInteractSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyMoveSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyMoveHorizontalSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyAttackSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyRunSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyJumpSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyAvoidRollingSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyLockOnSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyInteractSprite_;
 
-        [[serialize(2)]] FIELD(Asset::SpriteFile) padMoveSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) padMoveHorizontalSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) padAttackSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) padRunSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) padJumpSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) padAvoidRollingSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) padLockOnSprite_;
-        [[serialize(2)]] FIELD(Asset::SpriteFile) padInteractSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padMoveSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padMoveHorizontalSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padAttackSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padRunSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padJumpSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padAvoidRollingSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padLockOnSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padInteractSprite_;
 
         [[serialize(0)]] std::string moveLabel_;
         [[serialize(0)]] std::string attackLabel_;

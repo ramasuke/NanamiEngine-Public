@@ -5,9 +5,9 @@
 #include <typeindex>
 #include <vector>
 
-#include <../cereal/include/cereal/archives/json.hpp>
-#include <../cereal/include/cereal/archives/portable_binary.hpp>
-#include <../cereal/include/cereal/types/polymorphic.hpp>
+#include <cereal/archives/json.hpp>
+#include <cereal/archives/portable_binary.hpp>
+#include <cereal/types/polymorphic.hpp>
 
 #include "Engine_Module_SerializationTypeRegistry.h"
 #include "Engine_Module_SharedStaticObject.h"

@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../ControlLockConfig.h"
+#include "Packages/ControlLock/ControlLockConfig.h"
 
 #include <array>
 #include <cstdint>
@@ -11,7 +11,7 @@
 #include <source_location>
 #endif
 
-#include "../../R4/R4.h"
+#include "Packages/R4/R4.h"
 
 namespace NanamiEngine::UiFlow
 {

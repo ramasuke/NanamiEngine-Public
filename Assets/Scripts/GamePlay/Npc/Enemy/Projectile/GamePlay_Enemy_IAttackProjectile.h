@@ -1,8 +1,7 @@
 ﻿#pragma once
 #include <memory>
 
-#include "../../../../Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
 
 namespace NanamiEngine::Module::GameObject
 {
@@ -18,6 +17,6 @@ namespace GamePlay::Npc::Enemy
         virtual void SetDamage(GameCore::Damage::PhysicsPower power) = 0;
 
         // NOTE: 生成済みの投射物が IAttackProjectile を持っていればダメージを設定する
-        static void TrySetDamage(const std::weak_ptr<GameObject::IGameObject>& projectile, GameCore::Damage::PhysicsPower power);
+        static void TrySetDamage(const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& projectile, GameCore::Damage::PhysicsPower power);
     };
 }

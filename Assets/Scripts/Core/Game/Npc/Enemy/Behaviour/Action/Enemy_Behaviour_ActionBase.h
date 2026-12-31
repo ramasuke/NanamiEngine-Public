@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../TickStatus/TickStatus.h"
-#include "../cereal/include/cereal/cereal.hpp"
-#include "TickContext/Enemy_Behaviour_TickContext.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/TickStatus/TickStatus.h"
+#include <cereal/cereal.hpp>
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/TickContext/Enemy_Behaviour_TickContext.h"
 
 namespace GameCore::Npc::Enemy::Behaviour
 {

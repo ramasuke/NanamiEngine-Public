@@ -1,8 +1,8 @@
 ﻿#include "Friendly_Behaviour_Action_DepartForNest.h"
-#include "../../../../../../../Game.h"
-#include "../../../../../../../Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
-#include "../../../../../../../Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../../../../../../../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {

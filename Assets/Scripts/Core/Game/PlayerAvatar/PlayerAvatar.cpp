@@ -1,7 +1,7 @@
 ﻿#include "PlayerAvatar.h"
 
-#include "Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h"
-#include "Type/PlayerAvatarType.h"
+#include <Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h>
+#include "Scripts/Core/Game/PlayerAvatar/Type/PlayerAvatarType.h"
 
 namespace GameCore::PlayerAvatar
 {
@@ -22,11 +22,11 @@ namespace GameCore::PlayerAvatar
 
     void SelectedPlayerAvatarType::Save(const PlayerAvatarType type)
     {
-        LocalPrefs::SaveWithPath(FILE_PATH, FILE_KEY, type);
+        NanamiEngine::Module::LocalPrefs::SaveWithPath(FILE_PATH, FILE_KEY, type);
     }
 
     PlayerAvatarType SelectedPlayerAvatarType::Load()
     {
-        return LocalPrefs::LoadWithPath<PlayerAvatarType>(FILE_PATH, FILE_KEY);
+        return NanamiEngine::Module::LocalPrefs::LoadWithPath<PlayerAvatarType>(FILE_PATH, FILE_KEY);
     }
 }

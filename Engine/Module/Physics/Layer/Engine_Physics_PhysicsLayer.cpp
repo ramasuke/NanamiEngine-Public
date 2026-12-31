@@ -4,8 +4,8 @@
 #include <array>
 #include <atomic>
 
-#include "ImGuiHelper.h"
-#include "../../Log/NanamiEngine_Module_Log.h"
+#include <imgui.h>
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Module::Physics
 {

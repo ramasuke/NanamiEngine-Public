@@ -1,19 +1,19 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h>
 
 namespace GamePlay::Prop
 {
     // NOTE: 拠点の露店。店の画面を開いている間だけ、露店と店主を映すカメラへ寄せる
-    class MerchantStall final : public Component::ComponentBase
+    class MerchantStall final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         void FocusCamera  () const;
         void RestoreCamera() const;
 
     private:
-        [[serialize(0)]] FIELD(CineMachine::CineMachineVirtualCamera) shopCamera_;
+        [[serialize(0)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) shopCamera_;
         [[serialize(0)]] int focusPriority_ = 100;
 
 #pragma region Serialization Function

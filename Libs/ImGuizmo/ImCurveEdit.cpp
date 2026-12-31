@@ -24,7 +24,7 @@
 // SOFTWARE.
 //
 #include "ImCurveEdit.h"
-#include "ImGuiHelper.h"
+#include "imgui.h"
 #include "imgui_internal.h"
 #include <stdint.h>
 #include <set>

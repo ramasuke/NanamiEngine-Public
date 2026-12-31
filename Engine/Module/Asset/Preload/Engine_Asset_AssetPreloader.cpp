@@ -11,11 +11,11 @@
 #include <unordered_set>
 
 #include "Engine_Asset_IPreloadableAsset.h"
-#include "../AssetBase.h"
-#include "../../Guid/Guid.h"
-#include "../../../Core/Application/ApplicationBase.h"
-#include "../../../Core/FileSystem/Directory/Directory.h"
-#include "../../../Core/Object/Registry/ObjectRegistry.h"
+#include "Engine/Module/Asset/AssetBase.h"
+#include "Engine/Module/Guid/Guid.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/FileSystem/Directory/Directory.h"
+#include "Engine/Core/Object/Registry/ObjectRegistry.h"
 
 namespace
 {

@@ -1,18 +1,18 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
 
 namespace GamePlay::Sound
 {
-    class BgmPlayObject final : public Component::ComponentBase,
-                                public LifeCycleCallback::IAwakable,
-                                public LifeCycleCallback::IStartable
+    class BgmPlayObject final : public NanamiEngine::Module::Component::ComponentBase,
+                                public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                                public NanamiEngine::Module::LifeCycleCallback::IStartable
     {
         void OnAwake() override;
         void OnStart() override;
 
-        [[serialize(0)]] FIELD(Asset::SoundFile) bgm_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) bgm_;
         
 #pragma region Serialization Function
     public:

@@ -1,17 +1,17 @@
 ﻿#pragma once
 #include <string>
 
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
 
 namespace GamePlay::Ui
 {
     // NOTE: 狩り場初到着の空撮の字幕。島の名前は中央に大きく、見どころの名前は下に小さく出す
-    class StageArrivalCaption final : public Component::ComponentBase,
-                                      public LifeCycleCallback::IUpdatable
+    class StageArrivalCaption final : public NanamiEngine::Module::Component::ComponentBase,
+                                      public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void ShowIsland  (const std::string& title, const std::string& subtitle);
@@ -34,15 +34,15 @@ namespace GamePlay::Ui
         static void StepCard(Card& card, float deltaSecs, float fadeIn_secs, float fadeOut_secs);
         static int ToBlendRate(float rate, int maxBlendRate);
 
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) islandVignette_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) islandRuleTop_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) islandRuleBottom_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer)       islandTitle_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer)       islandSubtitle_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) landmarkBand_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) landmarkRule_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer)       landmarkTitle_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer)       landmarkSubtitle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) islandVignette_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) islandRuleTop_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) islandRuleBottom_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer)       islandTitle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer)       islandSubtitle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) landmarkBand_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) landmarkRule_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer)       landmarkTitle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer)       landmarkSubtitle_;
         [[serialize(0)]] float fadeIn_secs_       = 0.8f;
         [[serialize(0)]] float fadeOut_secs_      = 0.6f;
         // NOTE: 周りを暗くする幕と墨の帯は、出しきっても少し透かす
@@ -60,7 +60,7 @@ namespace GamePlay::Ui
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(islandVignette_));
             archive(CEREAL_NVP(islandRuleTop_));
             archive(CEREAL_NVP(islandRuleBottom_));
@@ -79,7 +79,7 @@ namespace GamePlay::Ui
         template<class Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(islandVignette_));
             if (version >= 0) archive(CEREAL_NVP(islandRuleTop_));
             if (version >= 0) archive(CEREAL_NVP(islandRuleBottom_));

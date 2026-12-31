@@ -3,7 +3,7 @@
 #include <string>
 #include <unordered_set>
 
-#include "../PlayerAvatar_QuestType.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
 
 // NOTE: Source - https://stackoverflow.com/a/35304501
 //       Posted by user3080602, modified by community. See post 'Timeline' for change history

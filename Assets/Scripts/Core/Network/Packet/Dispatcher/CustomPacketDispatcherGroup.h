@@ -1,7 +1,6 @@
 ﻿#pragma once
-#include "Engine/Module/Namespace/EngineNamespace.h"
-#include "Module/SpawnPlayer/Packet_Dispatch_SpawnPlayer.h"
-#include "Module/SpawnEnemy/Packet_Dispatch_SpawnEnemy.h"
+#include "Scripts/Core/Network/Packet/Dispatcher/Module/SpawnPlayer/Packet_Dispatch_SpawnPlayer.h"
+#include "Scripts/Core/Network/Packet/Dispatcher/Module/SpawnEnemy/Packet_Dispatch_SpawnEnemy.h"
 
 namespace NanamiEngine::Core::Network
 {
@@ -29,13 +28,13 @@ namespace GameCore::Network
     {
     public:
         explicit CustomDispatcherGroup(
-            Core::Network::DefaultPacketDispatcher& defaultDispatchers,
-            Core::Network::IPacketSender& packetSender,
-            const Core::Network::IPlayerIdProvider& playerIdProvider,
-            Asset::PlayerAvatarFactory& playerAvatarFactory,
-            Asset::EnemyFactory& enemyFactory);
+            NanamiEngine::Core::Network::DefaultPacketDispatcher& defaultDispatchers,
+            NanamiEngine::Core::Network::IPacketSender& packetSender,
+            const NanamiEngine::Core::Network::IPlayerIdProvider& playerIdProvider,
+            NanamiEngine::Module::Asset::PlayerAvatarFactory& playerAvatarFactory,
+            NanamiEngine::Module::Asset::EnemyFactory& enemyFactory);
 
-        void DispatchReceivedPacket(const Core::Network::Packet& packet);
+        void DispatchReceivedPacket(const NanamiEngine::Core::Network::Packet& packet);
 
         [[nodiscard]] SpawnPlayerDispatcher&       SpawnPlayer()       { return spawnPlayerDispatcher_; }
         [[nodiscard]] EnemySpawnDispatcher&        SpawnEnemy()        { return enemySpawnDispatcher_; }

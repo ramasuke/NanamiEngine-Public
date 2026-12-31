@@ -1,7 +1,7 @@
 ﻿#include "Friendly_Behaviour_Action_PlayAnimation.h"
 
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {
@@ -14,7 +14,7 @@ namespace GameCore::Npc::Friendly::Behaviour
 
     void Action::PlayAnimation::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("animatorSetParamNumber", animatorSetParamNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("animatorSetParamNumber", animatorSetParamNumber_);
     }
 }
 

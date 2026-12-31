@@ -2,13 +2,12 @@
 
 #include <cereal/types/string.hpp>
 #include <cereal/types/unordered_set.hpp>
-#include "Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
+#include <Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h>
 
 namespace GamePlay::Ui
 {
     QuestReadLog::QuestReadLog()
-        : readGuids_(LocalPrefs::LoadOrDefault<std::unordered_set<std::string>>(
+        : readGuids_(NanamiEngine::Module::LocalPrefs::LoadOrDefault<std::unordered_set<std::string>>(
             QUEST_READ_LOG_SAVE_KEY,
             std::unordered_set<std::string>()))
     {
@@ -24,7 +23,7 @@ namespace GamePlay::Ui
         if (!readGuids_.insert(guid).second)
             return false;
 
-        LocalPrefs::Save(QUEST_READ_LOG_SAVE_KEY, readGuids_);
+        NanamiEngine::Module::LocalPrefs::Save(QUEST_READ_LOG_SAVE_KEY, readGuids_);
         return true;
     }
 }

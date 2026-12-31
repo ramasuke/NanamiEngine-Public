@@ -2,24 +2,24 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "../../../../Core/Game/Condition/Condition_Clock.h"
-#include "../UI_StageSelect.h"
-#include "../Room/Ui_StageSelect_RoomUi.h"
-#include "../../../../Core/Game/Game.h"
-#include "../../../Sound/UiSoundBank.h"
-#include "../../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "../../../../Core/Game/Decoration/Decoration_DecorationCollection.h"
-#include "../../../../Core/Game/Story/Story_StoryProgress.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include "Scripts/Core/Game/Condition/Condition_Clock.h"
+#include "Scripts/GamePlay/Ui/StageSelect/UI_StageSelect.h"
+#include "Scripts/GamePlay/Ui/StageSelect/Room/Ui_StageSelect_RoomUi.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/Decoration/Decoration_DecorationCollection.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
     void StageSelectPresenter::OnStart()
     {
-        screen_ = RequireComponent<UiFlow::UiScreen>();
+        screen_ = RequireComponent<NanamiEngine::UiFlow::UiScreen>();
         if (!screen_->Open())
         {
             Entity().lock()->OnDestroy();
@@ -80,21 +80,21 @@ namespace GamePlay::Ui
         view_->SetWorldEnterButtonEnabled(false);
         view_->ShowNoSelectionDetail();
 
-        view_->OnWorldEnterButtonClicked().Subscribe([this](NanamiUi::MouseState)
+        view_->OnWorldEnterButtonClicked().Subscribe([this](NanamiEngine::Module::NanamiUi::MouseState)
         {
             TryEnterWorld();
         }).AddTo(this);
 
         if (const auto room = view_->Room())
         {
-            room->OnLeftArrowClicked().Subscribe([this](NanamiUi::MouseState) { CycleMode(-1); }).AddTo(this);
-            room->OnRightArrowClicked().Subscribe([this](NanamiUi::MouseState) { CycleMode(1); }).AddTo(this);
+            room->OnLeftArrowClicked().Subscribe([this](NanamiEngine::Module::NanamiUi::MouseState) { CycleMode(-1); }).AddTo(this);
+            room->OnRightArrowClicked().Subscribe([this](NanamiEngine::Module::NanamiUi::MouseState) { CycleMode(1); }).AddTo(this);
         }
         ApplyRoomToView();
 
         screen_->Input().Map()
             .SetStickThreshold(static_cast<std::int16_t>(stickThreshold_))
-            .AddKey(UiFlow::UiAction::Submit, Platform::Input::Key::Space);
+            .AddKey(NanamiEngine::UiFlow::UiAction::Submit, NanamiEngine::Platform::Input::Key::Space);
         ApplyInputMap();
     }
 
@@ -103,7 +103,7 @@ namespace GamePlay::Ui
         if (!model_)
             return;
 
-        using UiFlow::UiAction;
+        using NanamiEngine::UiFlow::UiAction;
         auto& input = screen_->Input();
         if (input.IsPressed(UiAction::Submit))
             TryEnterWorld();
@@ -119,10 +119,10 @@ namespace GamePlay::Ui
 
     void StageSelectPresenter::ApplyInputMap() const
     {
-        using UiFlow::UiAction;
-        using UiFlow::StickDirection;
-        using Platform::Input::GamepadButton;
-        using Platform::Input::Key;
+        using NanamiEngine::UiFlow::UiAction;
+        using NanamiEngine::UiFlow::StickDirection;
+        using NanamiEngine::Platform::Input::GamepadButton;
+        using NanamiEngine::Platform::Input::Key;
 
         const bool isDigitInput = roomMode_ == Network::RelayRoom::Mode::Join;
         auto& map = screen_->Input().Map();
@@ -144,7 +144,7 @@ namespace GamePlay::Ui
 
     void StageSelectPresenter::UpdateRoomInput()
     {
-        using UiFlow::UiAction;
+        using NanamiEngine::UiFlow::UiAction;
         auto& input = screen_->Input();
 
         if (input.IsPressed(UiAction::TabPrev))

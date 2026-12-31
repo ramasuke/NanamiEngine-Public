@@ -5,7 +5,7 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include "../cereal/include/cereal/external/rapidjson/document.h"
+#include <cereal/external/rapidjson/document.h>
 
 namespace NanamiEngine::AssetUpdater
 {

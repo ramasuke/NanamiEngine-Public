@@ -1,7 +1,7 @@
 ﻿#include "Ui_RoomCodeHud.h"
 
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../Network/Game_CustomNetworkRunner.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include "Scripts/GamePlay/Network/Game_CustomNetworkRunner.h"
 
 namespace GamePlay::Ui
 {
@@ -11,7 +11,7 @@ namespace GamePlay::Ui
         std::string CurrentRoomCode()
         {
             const auto* runner = dynamic_cast<Network::CustomNetworkRunner*>(
-                Module::Network::NetworkRunnerBase::TryGetInstance());
+                NanamiEngine::Module::Network::NetworkRunnerBase::TryGetInstance());
             return runner ? runner->RelayRoomCode() : std::string();
         }
     }
@@ -56,10 +56,10 @@ namespace GamePlay::Ui
 
     void RoomCodeHud::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
-        ImGuiHelper::OnDrawInputField("codeText_", codeText_);
-        ImGuiHelper::OnDrawInputField("codeGroupSize_", codeGroupSize_);
-        ImGuiHelper::OnDrawInputField("codeGroupSeparator_", codeGroupSeparator_);
+        LibCore::ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("codeText_", codeText_);
+        LibCore::ImGuiHelper::OnDrawInputField("codeGroupSize_", codeGroupSize_);
+        LibCore::ImGuiHelper::OnDrawInputField("codeGroupSeparator_", codeGroupSeparator_);
     }
 }
 

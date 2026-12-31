@@ -2,8 +2,8 @@
 
 #include <algorithm>
 #include <cmath>
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -30,7 +30,7 @@ namespace GamePlay::Ui
 
     void LowHealthScreenEffect::OnAwake()
     {
-        colorGrade_ = Components().Catch<NanamiUi::ScreenColorGradeRenderer>().lock();
+        colorGrade_ = Components().Catch<NanamiEngine::Module::NanamiUi::ScreenColorGradeRenderer>().lock();
         ResetDownedFade(false);
     }
 
@@ -41,7 +41,7 @@ namespace GamePlay::Ui
 
     void LowHealthScreenEffect::OnUpdate()
     {
-        const float deltaTime  = Time::DeltaTime();
+        const float deltaTime  = NanamiEngine::Time::DeltaTime();
         const float healthRate = debugOverrideHealthRate_ >= 0.0f ? debugOverrideHealthRate_ : healthRate_;
         const bool  isDowned   = debugForceDowned_ || isDowned_;
 
@@ -79,7 +79,7 @@ namespace GamePlay::Ui
 
     void LowHealthScreenEffect::OnChangeHealth(const GameCore::StatusParameter::Health& health, const bool isDeath)
     {
-        healthRate_ = maxHealth_.Value() > 0 ? health / maxHealth_ : 0.0f;
+        healthRate_ = maxHealth_.AsPrimitive() > 0 ? health / maxHealth_ : 0.0f;
         isDowned_   = isDeath;
 
         // NOTE: 被弾と同時に1拍打たせ、鼓動の位相を被弾に揃える
@@ -104,8 +104,8 @@ namespace GamePlay::Ui
         if (!heartbeatSound_)
             return;
 
-        const int handle = heartbeatSound_->GetDxLibHandle();
-        if (handle == -1)
+        const NanamiEngine::Platform::SoundHandle handle = heartbeatSound_->GetDxLibHandle();
+        if (!handle.IsValid())
             return;
 
         const float volume = std::lerp(static_cast<float>(heartbeatMinVolume_), static_cast<float>(heartbeatMaxVolume_), std::clamp(danger, 0.0f, 1.0f));
@@ -133,24 +133,24 @@ namespace GamePlay::Ui
 
     void LowHealthScreenEffect::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("vignette_", vignette_);
-        ImGuiHelper::OnDrawInputField("startHealthRate_",    startHealthRate_);
-        ImGuiHelper::OnDrawInputField("criticalHealthRate_", criticalHealthRate_);
-        ImGuiHelper::OnDrawInputField("dangerSmooth_secs_",  dangerSmooth_secs_);
-        ImGuiHelper::OnDrawInputField("vignetteBlendRate_",  vignetteBlendRate_);
-        ImGuiHelper::OnDrawInputField("pulseAddBlendRate_",  pulseAddBlendRate_);
-        ImGuiHelper::OnDrawInputField("minBpm_",             minBpm_);
-        ImGuiHelper::OnDrawInputField("maxBpm_",             maxBpm_);
-        ImGuiHelper::OnDrawInputField("dubDelay_secs_",      dubDelay_secs_);
-        ImGuiHelper::OnDrawInputField("maxDesaturation_",    maxDesaturation_);
-        ImGuiHelper::OnDrawInputField("downedDesaturation_", downedDesaturation_);
-        ImGuiHelper::OnDrawInputField("downedDarken_",       downedDarken_);
-        ImGuiHelper::OnDrawInputField("downedFade_secs_",    downedFade_secs_);
-        ImGuiHelper::OnDrawInputField("heartbeatSound_",     heartbeatSound_);
-        ImGuiHelper::OnDrawInputField("heartbeatMinVolume_", heartbeatMinVolume_);
-        ImGuiHelper::OnDrawInputField("heartbeatMaxVolume_", heartbeatMaxVolume_);
-        ImGuiHelper::OnDrawInputField("pulseDecay_secs_",    pulseDecay_secs_);
-        ImGuiHelper::OnDrawInputField("dubPulseStrength_",   dubPulseStrength_);
+        LibCore::ImGuiHelper::OnDrawInputField("vignette_", vignette_);
+        LibCore::ImGuiHelper::OnDrawInputField("startHealthRate_",    startHealthRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("criticalHealthRate_", criticalHealthRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("dangerSmooth_secs_",  dangerSmooth_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("vignetteBlendRate_",  vignetteBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("pulseAddBlendRate_",  pulseAddBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("minBpm_",             minBpm_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxBpm_",             maxBpm_);
+        LibCore::ImGuiHelper::OnDrawInputField("dubDelay_secs_",      dubDelay_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxDesaturation_",    maxDesaturation_);
+        LibCore::ImGuiHelper::OnDrawInputField("downedDesaturation_", downedDesaturation_);
+        LibCore::ImGuiHelper::OnDrawInputField("downedDarken_",       downedDarken_);
+        LibCore::ImGuiHelper::OnDrawInputField("downedFade_secs_",    downedFade_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("heartbeatSound_",     heartbeatSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("heartbeatMinVolume_", heartbeatMinVolume_);
+        LibCore::ImGuiHelper::OnDrawInputField("heartbeatMaxVolume_", heartbeatMaxVolume_);
+        LibCore::ImGuiHelper::OnDrawInputField("pulseDecay_secs_",    pulseDecay_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("dubPulseStrength_",   dubPulseStrength_);
 
         ImGui::Separator();
         ImGui::SliderFloat("debugOverrideHealthRate_ (-1 = off)", &debugOverrideHealthRate_, -1.0f, 1.0f);

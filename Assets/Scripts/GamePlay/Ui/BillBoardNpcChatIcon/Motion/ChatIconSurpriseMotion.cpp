@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -58,14 +58,14 @@ namespace GamePlay::Ui
 
     void ChatIconSurpriseMotion::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("rimGlow_", rimGlow_);
-        ImGuiHelper::OnDrawInputField("popDuration_secs_", popDuration_secs_);
-        ImGuiHelper::OnDrawInputField("floatAmplitude_", floatAmplitude_);
-        ImGuiHelper::OnDrawInputField("floatSpeed_", floatSpeed_);
-        ImGuiHelper::OnDrawInputField("cycle_secs_", cycle_secs_);
-        ImGuiHelper::OnDrawInputField("sweepDuration_secs_", sweepDuration_secs_);
-        ImGuiHelper::OnDrawInputField("tiltDuration_secs_", tiltDuration_secs_);
-        ImGuiHelper::OnDrawInputField("tiltAngle_", tiltAngle_);
+        LibCore::ImGuiHelper::OnDrawInputField("rimGlow_", rimGlow_);
+        LibCore::ImGuiHelper::OnDrawInputField("popDuration_secs_", popDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("floatAmplitude_", floatAmplitude_);
+        LibCore::ImGuiHelper::OnDrawInputField("floatSpeed_", floatSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("cycle_secs_", cycle_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("sweepDuration_secs_", sweepDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("tiltDuration_secs_", tiltDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("tiltAngle_", tiltAngle_);
     }
 }
 

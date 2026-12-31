@@ -1,12 +1,12 @@
 ﻿#include "Packet_Dispatch_Session.h"
 
-#include "cereal/types/vector.hpp"
-#include "../../../../Engine_Network_INetworkSystem.h"
-#include "../../../../Object/Registry/INetworkObjectInstanceRegistry.h"
-#include "../SyncTransform/Packet_Dispatch_SyncTransform.h"
-#include "../../../../../../Module/GameObject/Interface/IGameObject.h"
-#include "../../../../../../Module/GameObject/Transform/Transform.h"
-#include "../../../../../../Module/Log/NanamiEngine_Module_Log.h"
+#include <cereal/types/vector.hpp>
+#include "Engine/Core/Network/Engine_Network_INetworkSystem.h"
+#include "Engine/Core/Network/Object/Registry/INetworkObjectInstanceRegistry.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Module/SyncTransform/Packet_Dispatch_SyncTransform.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Core::Network
 {

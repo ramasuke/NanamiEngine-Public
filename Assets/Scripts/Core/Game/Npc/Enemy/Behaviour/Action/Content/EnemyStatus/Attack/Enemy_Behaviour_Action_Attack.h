@@ -1,12 +1,12 @@
 ﻿#pragma once
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "../../../../../../../../../../Data/Enemy/AttackWarning/Data_EnemyAttackWarning.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
-#include "../../../../../../../Damage/Physics/Game_Damage_PhysicsPower.h"
-#include "../../Other/WriteBlackBoard/Enemy_Behaviour_Action_WriteBlackBoardInt.h"
-#include "../LibCore/cereal/glm/GlmHelper.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include "Data/Enemy/AttackWarning/Data_EnemyAttackWarning.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Content/Other/WriteBlackBoard/Enemy_Behaviour_Action_WriteBlackBoardInt.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -16,14 +16,14 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         void       DoReset() override;
         void       DoDrawGui() override;
         void       UpdateMovement(const TickContext& context) const;
-        void       PlaySound(const TickContext& context, const Asset::SoundFile& sound) const;
+        void       PlaySound(const TickContext& context, const NanamiEngine::Module::Asset::SoundFile& sound) const;
 
         [[serialize(0)]] std::string attackAreaName_;
         [[serialize(0)]] Damage::PhysicsPower attackPower_;
         [[serialize(1)]] float normalAttackOccurrenceDuration_secs_ = 0.0f;
         [[serialize(1)]] float normalAttackDuration_secs_ = 0.0f;
         [[serialize(2)]] int animationNumber_ = -1;
-        [[serialize(4)]] FIELD(Asset::SoundFile) attackSound_;
+        [[serialize(4)]] FIELD(NanamiEngine::Module::Asset::SoundFile) attackSound_;
 
         [[serialize(5)]] float trackRotateSpeed_  = 0.0f;
         [[serialize(5)]] float trackEnd_secs_     = 0.0f;
@@ -33,9 +33,9 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         [[serialize(5)]] float lungeEnd_secs_     = 0.0f;
         [[serialize(5)]] float lungeStopDistance_ = 0.0f;
 
-        [[serialize(6)]] FIELD(Asset::SoundFile) animationSound_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::Asset::SoundFile) animationSound_;
         
-        [[serialize(7)]] FIELD(Asset::EnemyAttackWarning) warning_;
+        [[serialize(7)]] FIELD(NanamiEngine::Module::Asset::EnemyAttackWarning) warning_;
         [[serialize(7)]] std::string warningBoneName_;
         [[serialize(7)]] glm::vec3 warningBoneOffset_ = glm::vec3(0.0f);
         WriteBlackBoard finishedAttackWriteBlackBoard_ = WriteBlackBoard();

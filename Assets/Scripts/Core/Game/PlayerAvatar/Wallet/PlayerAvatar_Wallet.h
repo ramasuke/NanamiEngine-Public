@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include <cstdint>
 
-#include "../../StatusParameter/Money/Money.h"
-#include "Packages/R4/R4.h"
+#include "Scripts/Core/Game/StatusParameter/Money/Money.h"
+#include <Packages/R4/R4.h>
 
 namespace GameCore::PlayerAvatar
 {

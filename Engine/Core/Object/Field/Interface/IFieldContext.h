@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../../Module/Guid/Guid.h"
-#include "../GuidRemap/GuidRemap.h"
+#include "Engine/Module/Guid/Guid.h"
+#include "Engine/Core/Object/Field/GuidRemap/GuidRemap.h"
 
 namespace NanamiEngine::Core::Object
 {

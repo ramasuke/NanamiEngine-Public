@@ -1,21 +1,21 @@
 ﻿#pragma once
 #include <string>
 
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Font/Ttf/TtfFontFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/LifeCycleCallback/UserInterfaceRenderable/IUserInterfaceRenderable.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Font/Ttf/TtfFontFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/LifeCycleCallback/UserInterfaceRenderable/IUserInterfaceRenderable.h>
 
 namespace GamePlay::Ui
 {
     // NOTE: 目的地の目印。画面内なら光の玉、画面外なら画面端に蛍の列を出す
-    class NavigationMarker final : public Component::ComponentBase,
-                                   public LifeCycleCallback::IUpdatable,
-                                   public LifeCycleCallback::IUserInterfaceRenderable
+    class NavigationMarker final : public NanamiEngine::Module::Component::ComponentBase,
+                                   public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
+                                   public NanamiEngine::Module::LifeCycleCallback::IUserInterfaceRenderable
     {
     private:
         void OnUpdate() override;
@@ -28,9 +28,9 @@ namespace GamePlay::Ui
         [[nodiscard]] std::string DistanceText(float distance) const;
 
         [[serialize(0)]] int                        renderOrder_ = 0;
-        [[serialize(0)]] FIELD(Asset::SpriteFile)   orbSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile)   fireflySprite_;
-        [[serialize(0)]] FIELD(Asset::TtfFontFile)  font_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile)   orbSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile)   fireflySprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::TtfFontFile)  font_;
         // NOTE: 距離の表示に使う。人の背丈がおよそ 19 ユニット
         [[serialize(0)]] float                      metersPerUnit_ = 0.1f;
         // NOTE: ユニット単位のこの距離より近いと目印を出さない。NPC なら頭上の驚きアイコンで足りる
@@ -45,8 +45,8 @@ namespace GamePlay::Ui
         [[serialize(0)]] float                      nameScale_ = 0.33f;
         [[serialize(0)]] float                      distanceScale_ = 0.27f;
         [[serialize(0)]] float                      lineGap_px_ = 22.0f;
-        [[serialize(0)]] Color32                    nameColor_ = Color32(255, 255, 247);
-        [[serialize(0)]] Color32                    distanceColor_ = Color32(210, 228, 223);
+        [[serialize(0)]] NanamiEngine::Color32                    nameColor_ = NanamiEngine::Color32(255, 255, 247);
+        [[serialize(0)]] NanamiEngine::Color32                    distanceColor_ = NanamiEngine::Color32(210, 228, 223);
         // NOTE: 画面端の蛍を置く、画面の縁からの距離
         [[serialize(0)]] float                      edgeMargin_px_ = 56.0f;
         [[serialize(0)]] int                        edgeFireflyCount_ = 3;

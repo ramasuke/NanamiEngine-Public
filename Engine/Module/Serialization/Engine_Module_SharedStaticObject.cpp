@@ -1,7 +1,7 @@
 ﻿#include "Engine_Module_SharedStaticObject.h"
 
 // NOTE: nanami_shared_static_object の dllexport は cereal パッチ側の宣言に付いている
-#include "cereal/cereal.hpp"
+#include <cereal/cereal.hpp>
 
 #include <mutex>
 #include <string>

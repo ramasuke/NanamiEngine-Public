@@ -1,12 +1,12 @@
 ﻿#include "GamePlay_HealSpellEffect.h"
 
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../Core/Game/Magic/IMagicCaster.h"
-#include "../../../Core/Game/PlayerAvatar/Item/Effect/IItemEffectTarget.h"
-#include "../../Spawn/GamePlay_PrefabSpawner.h"
-#include "../GamePlay_MagicSupport.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/Core/Game/Magic/IMagicCaster.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/Effect/IItemEffectTarget.h"
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include "Scripts/GamePlay/Magic/GamePlay_MagicSupport.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Magic
 {
@@ -29,16 +29,16 @@ namespace GamePlay::Magic
 
         ForEachSupportTarget(target.targetPos, radius_, [this](GameCore::PlayerAvatar::Item::IItemEffectTarget& effectTarget)
         {
-            effectTarget.Heal(GameCore::StatusParameter::Health(amount_));
+            effectTarget.Heal(amount_);
         });
     }
 
     void HealSpellEffect::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("amount_", amount_);
-        ImGuiHelper::OnDrawInputField("radius_", radius_);
-        ImGuiHelper::OnDrawInputField("effectPrefab_", effectPrefab_);
-        ImGuiHelper::OnDrawInputField("effectLifeTime_secs_", effectLifeTime_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("amount_", amount_);
+        LibCore::ImGuiHelper::OnDrawInputField("radius_", radius_);
+        LibCore::ImGuiHelper::OnDrawInputField("effectPrefab_", effectPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("effectLifeTime_secs_", effectLifeTime_secs_);
     }
 }
 

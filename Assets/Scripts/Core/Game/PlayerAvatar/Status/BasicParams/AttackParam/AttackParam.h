@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../../EnahancePower/EnhancePower.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include "Scripts/Core/Game/PlayerAvatar/Status/EnahancePower/EnhancePower.h"
 
 namespace GameCore::PlayerAvatar
 {

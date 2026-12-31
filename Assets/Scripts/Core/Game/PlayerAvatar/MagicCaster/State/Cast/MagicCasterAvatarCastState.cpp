@@ -1,10 +1,10 @@
 ﻿#include "MagicCasterAvatarCastState.h"
 
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../../../../GamePlay/Magic/GamePlay_MagicCasting.h"
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/GamePlay/Magic/GamePlay_MagicCasting.h"
 
 namespace
 {
@@ -74,7 +74,7 @@ void GameCore::PlayerAvatar::MagicCaster::State::CastState::SpawnCastEffect()
     if (!prefab)
         return;
 
-    castEffect_ = Scene::GameObject::Instantiate(*prefab, Transform().GetWorldPos(), Transform().GetWorldRot());
+    castEffect_ = NanamiEngine::Scene::GameObject::Instantiate(*prefab, Transform().GetWorldPos(), Transform().GetWorldRot());
 }
 
 void GameCore::PlayerAvatar::MagicCaster::State::CastState::FollowCastEffect() const

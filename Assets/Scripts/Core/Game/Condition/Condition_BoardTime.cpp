@@ -1,7 +1,7 @@
 ﻿#include "Condition_BoardTime.h"
 
 #include <cstdio>
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
 
 namespace GameCore::Condition
 {

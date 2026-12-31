@@ -3,12 +3,12 @@
 #include <unordered_map>
 #include <memory>
 
-#include "../../../../Component/ComponentBase.h"
-#include "../../../ContactCallback/ICollisionEnterable/Engine_Physics_ICollisionEnterable.h"
-#include "../../../ContactCallback/ICollisionExitable/Engine_Physics_ICollisionExitable.h"
-#include "../../../ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h"
-#include "../../../ContactCallback/SensorExitable/Engine_Physics_ISensorExitable.h"
-#include "../../../../../../Packages/R4/R4.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/Physics/ContactCallback/ICollisionEnterable/Engine_Physics_ICollisionEnterable.h"
+#include "Engine/Module/Physics/ContactCallback/ICollisionExitable/Engine_Physics_ICollisionExitable.h"
+#include "Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h"
+#include "Engine/Module/Physics/ContactCallback/SensorExitable/Engine_Physics_ISensorExitable.h"
+#include "Packages/R4/R4.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -63,4 +63,4 @@ namespace NanamiEngine::Module::Component
     };
 }
 
-CEREAL_CLASS_VERSION(Component::CollisionListener, 0);
+CEREAL_CLASS_VERSION(NanamiEngine::Module::Component::CollisionListener, 0);

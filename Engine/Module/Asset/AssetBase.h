@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../Core/Object/IObject.h"
+#include "Engine/Core/Object/IObject.h"
 
 namespace NanamiEngine::Module::Asset
 {

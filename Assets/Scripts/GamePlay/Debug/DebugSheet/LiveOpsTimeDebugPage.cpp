@@ -11,11 +11,11 @@
 #include <string>
 #include <vector>
 
-#include "../../../../Data/EventNotice/Data_EventNotice.h"
-#include "../../../Core/Game/Condition/Condition_BoardTime.h"
-#include "../../../Core/Game/Condition/Condition_Clock.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Object/Registry/ObjectRegistry.h"
+#include "Data/EventNotice/Data_EventNotice.h"
+#include "Scripts/Core/Game/Condition/Condition_BoardTime.h"
+#include "Scripts/Core/Game/Condition/Condition_Clock.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Object/Registry/ObjectRegistry.h>
 
 namespace GamePlay::Debug
 {

@@ -1,7 +1,7 @@
 #include "Packet_Dispatch_Rpc.h"
 
-#include "../../../../RpcId/Engine_Network_RpcId.h"
-#include "../../../../../../Module/Network/Rpc/Engine_Network_RpcHandlerRegistry.h"
+#include "Engine/Core/Network/RpcId/Engine_Network_RpcId.h"
+#include "Engine/Module/Network/Rpc/Engine_Network_RpcHandlerRegistry.h"
 
 namespace NanamiEngine::Core::Network
 {

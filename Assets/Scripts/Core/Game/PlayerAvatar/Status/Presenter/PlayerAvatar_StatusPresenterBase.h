@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "Engine/Module/Component/ComponentBase.h"
+#include <Engine/Module/Component/ComponentBase.h>
 
 namespace GamePlay::Ui
 {
@@ -13,7 +13,7 @@ namespace GameCore::PlayerAvatar
 
 namespace GamePlay::PlayerAvatar
 {
-    class StatusPresenterBase : public Component::ComponentBase
+    class StatusPresenterBase : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         ~StatusPresenterBase() override = default;

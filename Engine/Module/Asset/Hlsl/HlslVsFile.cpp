@@ -1,7 +1,7 @@
 ﻿#include "HlslVsFile.h"
 #include <DxLib.h>
-#include "../../Log/NanamiEngine_Module_Log.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -12,28 +12,28 @@ namespace NanamiEngine::Module::Asset
 
     HlslVsFile::~HlslVsFile()
     {
-        if (vsHandle_ == -1)
+        if (!vsHandle_.IsValid())
             return;
 
-        DeleteShader(vsHandle_);
+        DeleteShader(vsHandle_.AsPrimitive());
     }
 
     void HlslVsFile::OnEnableAsset()
     {
-        vsHandle_ = LoadVertexShader(contentPath_.c_str());
-        if (vsHandle_ == -1)
+        vsHandle_ = Platform::VertexShaderHandle(LoadVertexShader(contentPath_.c_str()));
+        if (!vsHandle_.IsValid())
             LogError("HlslVsFile: 頂点シェーダーの読み込みに失敗しました: " + contentPath_);
     }
 
     const Guid& HlslVsFile::GetGuid       () const { return guid_; }
-    int         HlslVsFile::GetVsHandle    () const { return vsHandle_; }
+    Platform::VertexShaderHandle HlslVsFile::GetVsHandle    () const { return vsHandle_; }
     std::string HlslVsFile::GetContentPath () const { return contentPath_; }
 
     void HlslVsFile::OnDrawGui()
     {
         LibCore::ImGuiHelper::OnDrawInputField("contentPath_", contentPath_);
         LibCore::ImGuiHelper::OnDrawInputField("guid_",        guid_);
-        LibCore::ImGuiHelper::OnDrawInputField("vsHandle_",    vsHandle_);
+        ImGui::Text("vsHandle_: %d", vsHandle_.AsPrimitive());
     }
 }
 

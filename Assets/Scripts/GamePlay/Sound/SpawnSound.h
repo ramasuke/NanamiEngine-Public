@@ -1,18 +1,18 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
 
 namespace GamePlay::Sound
 {
     // NOTE: 生成から delay_secs_ 後にこの位置で SE を1回鳴らす。エフェクトのプレハブに音を持たせる用
-    class SpawnSound final : public Component::ComponentBase,
-                             public LifeCycleCallback::IUpdatable
+    class SpawnSound final : public NanamiEngine::Module::Component::ComponentBase,
+                             public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
         void OnUpdate() override;
 
-        [[serialize(0)]] FIELD(Asset::SoundFile) sound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) sound_;
         [[serialize(0)]] float delay_secs_ = 0.0f;
 
         float elapsed_secs_ = 0.0f;

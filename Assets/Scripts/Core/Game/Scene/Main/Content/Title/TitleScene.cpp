@@ -1,9 +1,9 @@
 ﻿#include "TitleScene.h"
 
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../../../../../GamePlay/Sound/SoundPlayer.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
 
 namespace GameCore::Scene::Main
 {

@@ -1,6 +1,6 @@
 ﻿#include "Friendly_Behaviour_Action_IsRestored.h"
-#include "../../../../../../../Story/Story_StoryProgress.h"
-#include "../../../../../../../../../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {
@@ -13,9 +13,9 @@ namespace GameCore::Npc::Friendly::Behaviour
     void Action::IsRestored::DoDrawGui()
     {
         auto facility = static_cast<Story::Facility>(facility_);
-        ImGuiHelper::OnDrawEnumField("facility_", facility, Story::FACILITIES, Story::ToString);
+        LibCore::ImGuiHelper::OnDrawEnumField("facility_", facility, Story::FACILITIES, Story::ToString);
         facility_ = static_cast<int>(facility);
-        ImGuiHelper::OnDrawInputField("expected_", expected_);
+        LibCore::ImGuiHelper::OnDrawInputField("expected_", expected_);
     }
 }
 

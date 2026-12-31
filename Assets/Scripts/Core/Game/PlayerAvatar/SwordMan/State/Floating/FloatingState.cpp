@@ -3,10 +3,10 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../../../../../Data/PlayerAvatar/Resource/Data_SwordManAvatarResource.h"
-#include "../../../Input/PlayerAvatarInput_void.h"
-#include "../Attack/Normal/SwordManAvatarNormalAttackState.h"
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Data/PlayerAvatar/Resource/Data_SwordManAvatarResource.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Attack/Normal/SwordManAvatarNormalAttackState.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {

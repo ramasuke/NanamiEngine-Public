@@ -8,13 +8,13 @@
 #include <string>
 #include <vector>
 
-#include "../ApplicationBase.h"
-#include "../Configuration/ApplicationConfiguration.h"
-#include "../Editor/EditorApplication.h"
-#include "../Game/GameApplication.h"
-#include "../HotReload/GameModule.h"
-#include "../../../Module/Exception/Engine_Module_Exception.h"
-#include "../../../Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
+#include "Engine/Core/Application/Editor/EditorApplication.h"
+#include "Engine/Core/Application/Game/GameApplication.h"
+#include "Engine/Core/Application/HotReload/GameModule.h"
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 #pragma comment(lib, "Shell32.lib")
 

@@ -1,5 +1,5 @@
 ﻿#include "NullPlayerAvatarStatus.h"
-#include "../../Damage/Game_Damage_IDamage.h"
+#include "Scripts/Core/Game/Damage/Game_Damage_IDamage.h"
 
 namespace GameCore::PlayerAvatar
 {
@@ -46,9 +46,9 @@ namespace GameCore::PlayerAvatar
         return maxHealth_;
     }
 
-    R4::Observable<StatusParameter::Health> NullPlayerAvatarStatus::OnChangeHealth() const
+    NanamiEngine::R4::Observable<StatusParameter::Health> NullPlayerAvatarStatus::OnChangeHealth() const
     {
-        return R4::Observable<StatusParameter::Health>::Never();
+        return NanamiEngine::R4::Observable<StatusParameter::Health>::Never();
     }
 
     StatusParameter::Health NullPlayerAvatarStatus::Health() const
@@ -61,7 +61,7 @@ namespace GameCore::PlayerAvatar
         return maxStamina_;
     }
 
-    R4::ReadOnlyReactiveProperty<StatusParameter::Stamina> NullPlayerAvatarStatus::Stamina() const
+    NanamiEngine::R4::ReadOnlyReactiveProperty<StatusParameter::Stamina> NullPlayerAvatarStatus::Stamina() const
     {
         return stamina_.AsReadOnly();
     }
@@ -123,8 +123,8 @@ namespace GameCore::PlayerAvatar
         return false;
     }
 
-    R4::Observable<StatusParameter::Health> NullPlayerAvatarStatus::NullStatusEvent::OnDamage() const
+    NanamiEngine::R4::Observable<StatusParameter::Health> NullPlayerAvatarStatus::NullStatusEvent::OnDamage() const
     {
-        return R4::Observable<StatusParameter::Health>::Never();
+        return NanamiEngine::R4::Observable<StatusParameter::Health>::Never();
     }
 }

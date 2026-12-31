@@ -2,38 +2,38 @@
 
 #include <algorithm>
 
-#include "../Ui_StageReturnNotice.h"
-#include "../../Settings/Presenter/SettingsScreenPresenter.h"
-#include "../../../Sound/UiSoundBank.h"
-#include "../../../../Core/Game/Game.h"
-#include "../../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "../../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "Engine/Module/Network/Engine_Network_NetworkRunner.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "Packages/ControlLock/ControlLock.h"
+#include "Scripts/GamePlay/Ui/StageReturn/Ui_StageReturnNotice.h"
+#include "Scripts/GamePlay/Ui/Settings/Presenter/SettingsScreenPresenter.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include <Engine/Module/Network/Engine_Network_NetworkRunner.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include <Packages/ControlLock/ControlLock.h>
 
 namespace GamePlay::Ui
 {
     void StageReturnPresenter::OnStart()
     {
-        screen_ = RequireComponent<UiFlow::UiScreen>();
+        screen_ = RequireComponent<NanamiEngine::UiFlow::UiScreen>();
         view_   = RequireComponent<StageReturnNoticeUi>();
 
-        screen_->OnCovered().Subscribe([this](R4::Unit)
+        screen_->OnCovered().Subscribe([this](NanamiEngine::R4::Unit)
         {
             view_->Hide();
         }).AddTo(this);
-        screen_->OnRevealed().Subscribe([this](R4::Unit)
+        screen_->OnRevealed().Subscribe([this](NanamiEngine::R4::Unit)
         {
             view_->Open(IsHostLeavingOthers(), selection_);
         }).AddTo(this);
 
         if (const auto button = view_->ConfirmButton())
         {
-            button->OnClick().Subscribe([this](NanamiUi::MouseState)
+            button->OnClick().Subscribe([this](NanamiEngine::Module::NanamiUi::MouseState)
             {
                 if (screen_->IsFocused() && !isLeaving_)
                     Decide();
@@ -41,7 +41,7 @@ namespace GamePlay::Ui
         }
         if (const auto button = view_->CancelButton())
         {
-            button->OnClick().Subscribe([this](NanamiUi::MouseState)
+            button->OnClick().Subscribe([this](NanamiEngine::Module::NanamiUi::MouseState)
             {
                 if (screen_->IsFocused() && !isLeaving_)
                     Close();
@@ -54,7 +54,7 @@ namespace GamePlay::Ui
         if (!view_)
             return;
 
-        using UiFlow::UiAction;
+        using NanamiEngine::UiFlow::UiAction;
         const auto avatar = GameCore::PlayerAvatar::Owner();
 
         if (!screen_->IsOpen())
@@ -136,7 +136,7 @@ namespace GamePlay::Ui
         const auto prefab = settingsPrefab_.get();
         if (!prefab)
         {
-            Module::LogWarning("[StageReturn] settingsPrefab_ が未設定なので、設定画面を開けません");
+            NanamiEngine::Module::LogWarning("[StageReturn] settingsPrefab_ が未設定なので、設定画面を開けません");
             return;
         }
 
@@ -145,8 +145,8 @@ namespace GamePlay::Ui
 
     bool StageReturnPresenter::CanOpen(const GameCore::IPlayerAvatar& avatar)
     {
-        return UiFlow::ScreenStack::Instance().IsEmpty()
-            && !ControlLock::Service::Instance().IsLocked()
+        return NanamiEngine::UiFlow::ScreenStack::Instance().IsEmpty()
+            && !NanamiEngine::ControlLock::Service::Instance().IsLocked()
             && avatar.IsAcceptingControl()
             && !avatar.PlayerStatus().IsDeath()
             && !GameCore::Game::Instance().Scenes().HasPendingChange();
@@ -168,8 +168,8 @@ namespace GamePlay::Ui
 
     void StageReturnPresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
-        ImGuiHelper::OnDrawInputField("settingsPrefab_", settingsPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("settingsPrefab_", settingsPrefab_);
         ImGui::Text("selection: %d  leaving: %d", selection_, isLeaving_ ? 1 : 0);
     }
 }

@@ -7,9 +7,9 @@
 #include <string>
 #include <vector>
 
-#include "../Asset/Factory/AssetFactory.h"
-#include "../GameObject/Interface/IGameObject.h"
-#include "../../Core/Object/Field/Interface/IFieldContext.h"
+#include "Engine/Module/Asset/Factory/AssetFactory.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Core/Object/Field/Interface/IFieldContext.h"
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {

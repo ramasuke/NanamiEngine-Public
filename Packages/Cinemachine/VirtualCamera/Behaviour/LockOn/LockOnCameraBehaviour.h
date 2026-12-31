@@ -1,23 +1,23 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../../../Engine/Core/Object/Field/Field.h"
-#include "../../../../../Engine/Module/Component/ComponentBase.h"
-#include "../../CineMachineVirtualCamera.h"
-#include "../Follow/VirtualCameraFollowBehaviour.h"
-#include "../LookAt/VirtualCameraLookAtBehaviour.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/Follow/VirtualCameraFollowBehaviour.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/LookAt/VirtualCameraLookAtBehaviour.h"
 
 namespace NanamiEngine::CineMachine::Behaviour
 {
     class NANAMI_API LockOnCameraBehaviour final
-        : public Component::ComponentBase
-        , public LifeCycleCallback::IAwakable
+        : public Module::Component::ComponentBase
+        , public Module::LifeCycleCallback::IAwakable
         , public IVirtualCameraBehaviour
     {
     public:
-        void SetFollowTarget(const std::shared_ptr<GameObject::IGameObject>& followTarget);
+        void SetFollowTarget(const std::shared_ptr<Module::GameObject::IGameObject>& followTarget);
         // NOTE: 向きと画角は lockOnTarget で決め、aim(部位など)はフレーミングに加えるだけ
-        void SetLockOnTarget(const std::shared_ptr<GameObject::IGameObject>& lockOnTarget,
-                             const std::shared_ptr<GameObject::IGameObject>& aim);
+        void SetLockOnTarget(const std::shared_ptr<Module::GameObject::IGameObject>& lockOnTarget,
+                             const std::shared_ptr<Module::GameObject::IGameObject>& aim);
         void ClearLockOnTarget();
 
     private:
@@ -28,7 +28,7 @@ namespace NanamiEngine::CineMachine::Behaviour
         // NOTE: Follow/LookAtが読むオフセットを先に書き込む
         [[nodiscard]] VirtualCameraStage Stage() const override { return VirtualCameraStage::Driver; }
         
-        void UpdateFraming(const std::shared_ptr<GameObject::IGameObject>& lockOnTarget);
+        void UpdateFraming(const std::shared_ptr<Module::GameObject::IGameObject>& lockOnTarget);
         [[nodiscard]] glm::vec3 ResolveCameraCollision(const glm::vec3& originPos, const glm::vec3& desiredOffset) const;
         
         bool isImmediateApply_ = false;
@@ -43,12 +43,12 @@ namespace NanamiEngine::CineMachine::Behaviour
         
         glm::vec3 lastFlatDir_ = glm::vec3(0.0f, 0.0f, 1.0f);
 
-        FIELD(GameObject::IGameObject                ) followTarget_;
+        FIELD(Module::GameObject::IGameObject                ) followTarget_;
         FIELD(Behaviour::VirtualCameraFollowBehaviour) follow_;
         FIELD(Behaviour::VirtualCameraLookAtBehaviour) lookAt_;
         
-        std::weak_ptr<GameObject::IGameObject> lockOnTarget_;
-        std::weak_ptr<GameObject::IGameObject> lockOnAim_;
+        std::weak_ptr<Module::GameObject::IGameObject> lockOnTarget_;
+        std::weak_ptr<Module::GameObject::IGameObject> lockOnAim_;
         std::weak_ptr<CineMachineVirtualCamera> virtualCamera_;
 
 #pragma region Serialization Function
@@ -57,8 +57,8 @@ void OnDrawGui() override;
 
 template<class Archive>
 void save(Archive& archive, const std::uint32_t version) const {
-    archive(cereal::base_class<Component::ComponentBase>(this));
-    archive(cereal::base_class<LifeCycleCallback::IAwakable>(this));
+    archive(cereal::base_class<Module::Component::ComponentBase>(this));
+    archive(cereal::base_class<Module::LifeCycleCallback::IAwakable>(this));
     archive(cereal::base_class<IVirtualCameraBehaviour>(this));
     archive(CEREAL_NVP(isImmediateApply_));
     archive(CEREAL_NVP(collisionBuffer_));
@@ -75,9 +75,9 @@ void save(Archive& archive, const std::uint32_t version) const {
 
 template<class Archive>
 void load(Archive& archive, const std::uint32_t version) {
-    archive(cereal::base_class<Component::ComponentBase>(this));
-    archive(cereal::base_class<LifeCycleCallback::IAwakable>(this));
-    if (version <= 2) LifeCycleCallback::DiscardUpdatableBase(archive);
+    archive(cereal::base_class<Module::Component::ComponentBase>(this));
+    archive(cereal::base_class<Module::LifeCycleCallback::IAwakable>(this));
+    if (version <= 2) Module::LifeCycleCallback::DiscardUpdatableBase(archive);
     archive(cereal::base_class<IVirtualCameraBehaviour>(this));
     if (version >= 0) archive(CEREAL_NVP(isImmediateApply_));
     if (version <= 1)

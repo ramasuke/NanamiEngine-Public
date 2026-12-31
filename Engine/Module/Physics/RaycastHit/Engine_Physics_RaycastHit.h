@@ -2,7 +2,7 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
 
-#include "vec3.hpp"
+#include <glm/vec3.hpp>
 
 namespace NanamiEngine::Module::GameObject
 {

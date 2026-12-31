@@ -5,14 +5,14 @@
 #include <string>
 #include <vector>
 
-#include "ImGuiHelper.h"
+#include <imgui.h>
 
 #include "Npc_Behaviour_NodeFactory.h"
-#include "vec2.hpp"
-#include "Engine/Core/Object/IObject.h"
-#include "../../../../Core/Game/Npc/Enemy/Behaviour/Action/TickContext/Enemy_Behaviour_TickContext.h"
-#include "../../../../Core/Game/Npc/Enemy/Behaviour/TickStatus/TickStatus.h"
-#include "../../../../Core/Game/Npc/Friendly/Behaviour/TickStatus/Friendly_Behaviour_TickStatus.h"
+#include <glm/vec2.hpp>
+#include <Engine/Core/Object/IObject.h>
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/TickContext/Enemy_Behaviour_TickContext.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/TickStatus/TickStatus.h"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/TickStatus/Friendly_Behaviour_TickStatus.h"
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {
@@ -32,7 +32,7 @@ namespace Editor::Npc::Behaviour
         int         weight = 100;
     };
 
-    class NodeBase : public virtual Object::IObject
+    class NodeBase : public virtual NanamiEngine::Module::Object::IObject
     {
     public:
         // NOTE: MaxChildren の「制限なし」

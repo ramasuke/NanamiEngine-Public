@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../JoltPhysics/Jolt/Jolt.h"
-#include "../JoltPhysics/Jolt/Math/Vec3.h"
+#include <Jolt/Jolt.h>
+#include <Jolt/Math/Vec3.h>
 
 namespace NanamiEngine::Module::Physics
 {

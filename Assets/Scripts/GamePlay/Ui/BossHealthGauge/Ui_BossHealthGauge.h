@@ -1,19 +1,19 @@
 ﻿#pragma once
 #include <vector>
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/NanamiUI/Slider/NanamiUi_Slider.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/NanamiUI/Slider/NanamiUi_Slider.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 
 namespace GamePlay::Ui
 {
     // NOTE: ボスのHP表示。shards_ の結晶1本が HP の 1/結晶数 で、最後の要素から欠けていく
-    class BossHealthGauge final : public Component::ComponentBase,
-                                  public LifeCycleCallback::IUpdatable
+    class BossHealthGauge final : public NanamiEngine::Module::Component::ComponentBase,
+                                  public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void Show(const std::string& bossName);
@@ -26,11 +26,11 @@ namespace GamePlay::Ui
         [[nodiscard]] bool IsIntroPlaying() const;
         [[nodiscard]] bool IsDanger() const;
 
-        [[serialize(2)]] FIELD(NanamiUi::TextRenderer) bossNameText_;
-        [[serialize(3)]] std::vector<FIELD(NanamiUi::Slider)> shards_;
-        [[serialize(2)]] FIELD(NanamiUi::BlendImageRenderer) crestGlow_;
-        [[serialize(3)]] FIELD(Asset::SpriteFile) fillSprite_;
-        [[serialize(3)]] FIELD(Asset::SpriteFile) fillDangerSprite_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) bossNameText_;
+        [[serialize(3)]] std::vector<FIELD(NanamiEngine::Module::NanamiUi::Slider)> shards_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) crestGlow_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) fillSprite_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) fillDangerSprite_;
         [[serialize(0)]] float dangerHealthRate_ = 0.3f;
         [[serialize(0)]] float pulseFrequency_hz_ = 1.4f;
         [[serialize(0)]] int pulseMaxAlpha_ = 90;
@@ -64,7 +64,7 @@ namespace GamePlay::Ui
         void load(Archive& archive, const std::uint32_t version) {
             archive(cereal::base_class<ComponentBase>(this));
             // NOTE: 旧版の結晶とトレイルの設定。今は使わないので読み捨てる
-            FIELD(GameObject::IGameObject) shardsObject_;
+            FIELD(NanamiEngine::Module::GameObject::IGameObject) shardsObject_;
             float trailDelay_secs_ = 0.0f;
             float trailSpeed_perSec_ = 0.0f;
             if (version >= 2) archive(CEREAL_NVP(bossNameText_));

@@ -1,22 +1,22 @@
 ﻿#pragma once
 #include <string>
 
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Font/Ttf/TtfFontFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/LifeCycleCallback/UserInterfaceRenderable/IUserInterfaceRenderable.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Font/Ttf/TtfFontFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/LifeCycleCallback/UserInterfaceRenderable/IUserInterfaceRenderable.h>
 
 namespace GamePlay::Ui
 {
     // NOTE: 目的が変わったときに上中央へ一度だけ出す字幕
     // NOTE: 会話中・操作ロック中は明けるのを待ってから出す
-    class NavigationBanner final : public Component::ComponentBase,
-                                   public LifeCycleCallback::IUpdatable,
-                                   public LifeCycleCallback::IUserInterfaceRenderable
+    class NavigationBanner final : public NanamiEngine::Module::Component::ComponentBase,
+                                   public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
+                                   public NanamiEngine::Module::LifeCycleCallback::IUserInterfaceRenderable
     {
     private:
         void OnUpdate() override;
@@ -25,19 +25,19 @@ namespace GamePlay::Ui
 
         // NOTE: 0..1。出ていなければ 0
         [[nodiscard]] float Alpha() const;
-        void DrawCenteredText(const std::string& text, const glm::vec2& centre, float scale, const Color32& color, float alpha) const;
+        void DrawCenteredText(const std::string& text, const glm::vec2& centre, float scale, const NanamiEngine::Color32& color, float alpha) const;
 
         [[serialize(0)]] int                        renderOrder_ = 0;
-        [[serialize(0)]] FIELD(Asset::SpriteFile)   bandSprite_;
-        [[serialize(0)]] FIELD(Asset::TtfFontFile)  font_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile)   bandSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::TtfFontFile)  font_;
         [[serialize(0)]] std::string                headingText_ = "— 新 た な 目 的 —";
         [[serialize(0)]] float                      centerY_px_ = 196.0f;
         [[serialize(0)]] float                      headingOffsetY_px_ = -22.0f;
         [[serialize(0)]] float                      titleOffsetY_px_ = 12.0f;
         [[serialize(0)]] float                      headingScale_ = 0.3f;
         [[serialize(0)]] float                      titleScale_ = 0.62f;
-        [[serialize(0)]] Color32                    headingColor_ = Color32(255, 206, 104);
-        [[serialize(0)]] Color32                    titleColor_ = Color32(255, 255, 247);
+        [[serialize(0)]] NanamiEngine::Color32                    headingColor_ = NanamiEngine::Color32(255, 206, 104);
+        [[serialize(0)]] NanamiEngine::Color32                    titleColor_ = NanamiEngine::Color32(255, 255, 247);
         [[serialize(0)]] float                      bandAlphaRate_ = 1.0f;
         [[serialize(0)]] float                      riseDistance_px_ = 10.0f;
         [[serialize(0)]] float                      fadeIn_secs_ = 0.4f;

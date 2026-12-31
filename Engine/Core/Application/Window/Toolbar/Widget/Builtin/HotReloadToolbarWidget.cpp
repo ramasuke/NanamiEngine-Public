@@ -3,11 +3,11 @@
 #include <fstream>
 #include <string>
 
-#include "ImGuiHelper.h"
-#include "../EditorToolbarWidgetRegistry.h"
-#include "../../../../HotReload/GameModule.h"
-#include "../../../../Configuration/Build/ApplicationConfiguration_Build.h"
-#include "../../../../../../Module/Log/NanamiEngine_Module_Log.h"
+#include <imgui.h>
+#include "Engine/Core/Application/Window/Toolbar/Widget/EditorToolbarWidgetRegistry.h"
+#include "Engine/Core/Application/HotReload/GameModule.h"
+#include "Engine/Core/Application/Configuration/Build/ApplicationConfiguration_Build.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Core::Toolbar
 {

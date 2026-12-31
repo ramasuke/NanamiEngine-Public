@@ -5,7 +5,7 @@ namespace GameCore::PlayerAvatar::MagicCaster::State
     void WarpInState::DoEnter()
     {
         // NOTE: 演出が書いたTransformを物理に押し戻されないようKinematicにする。DoExitでDynamicへ戻す
-        RigidBody().SetMotionType(Physics::MotionType::Kinematic);
+        RigidBody().SetMotionType(NanamiEngine::Module::Physics::MotionType::Kinematic);
         RigidBody().SetGravity(false);
         RigidBody().SetLinearVelocity(glm::vec3(0.0f));
         footstep_ = {};
@@ -27,7 +27,7 @@ namespace GameCore::PlayerAvatar::MagicCaster::State
     void WarpInState::DoExit()
     {
         RigidBody().SetGravity(true);
-        RigidBody().SetMotionType(Physics::MotionType::Dynamic);
+        RigidBody().SetMotionType(NanamiEngine::Module::Physics::MotionType::Dynamic);
         RigidBody().SetLinearVelocity(glm::vec3(0.0f));
     }
 }

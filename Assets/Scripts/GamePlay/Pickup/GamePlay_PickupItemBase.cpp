@@ -3,17 +3,17 @@
 #include <algorithm>
 #include <random>
 
-#include "geometric.hpp"
+#include <glm/geometric.hpp>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../Sound/SoundPlayer.h"
-#include "../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/ComponentGroup/ComponentGroup.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
 
 namespace GamePlay::Pickup
 {
@@ -26,7 +26,7 @@ namespace GamePlay::Pickup
         const float maxSideSpeed = (std::max)(launchSideSpeedMin_, launchSideSpeedMax_);
         std::uniform_real_distribution<float> sideSpeed(minSideSpeed, maxSideSpeed);
 
-        if (const auto rigidBody = Components().Catch<Component::RigidBody>().lock())
+        if (const auto rigidBody = Components().Catch<NanamiEngine::Module::Component::RigidBody>().lock())
             rigidBody->SetLinearVelocity(sideDirection * sideSpeed(random) + glm::vec3(0.0f, launchUpSpeed_, 0.0f));
     }
 
@@ -40,7 +40,7 @@ namespace GamePlay::Pickup
         if (isRemoved_)
             return;
 
-        elapsed_secs_ += Time::DeltaTime();
+        elapsed_secs_ += NanamiEngine::Time::DeltaTime();
         OnPickupUpdate(elapsed_secs_);
 
         UpdateHoming();
@@ -71,7 +71,7 @@ namespace GamePlay::Pickup
         if (!isHoming_)
             StartHoming();
 
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         homingSpeedNow_ = (std::min)(homingSpeedNow_ + homingAcceleration_ * deltaTime, homingMaxSpeed_);
 
         const glm::vec3 position = Transform().GetWorldPos();
@@ -92,10 +92,10 @@ namespace GamePlay::Pickup
     {
         isHoming_       = true;
         homingSpeedNow_ = homingSpeed_;
-        if (const auto rigidBody = Components().Catch<Component::RigidBody>().lock())
+        if (const auto rigidBody = Components().Catch<NanamiEngine::Module::Component::RigidBody>().lock())
         {
             rigidBody->SetLinearVelocity(glm::vec3(0.0f));
-            rigidBody->SetMotionType(Physics::MotionType::Kinematic);
+            rigidBody->SetMotionType(NanamiEngine::Module::Physics::MotionType::Kinematic);
             rigidBody->SetGravity(false);
         }
     }
@@ -103,9 +103,9 @@ namespace GamePlay::Pickup
     void PickupItemBase::StopHoming()
     {
         isHoming_ = false;
-        if (const auto rigidBody = Components().Catch<Component::RigidBody>().lock())
+        if (const auto rigidBody = Components().Catch<NanamiEngine::Module::Component::RigidBody>().lock())
         {
-            rigidBody->SetMotionType(Physics::MotionType::Dynamic);
+            rigidBody->SetMotionType(NanamiEngine::Module::Physics::MotionType::Dynamic);
             rigidBody->SetGravity(true);
         }
         // NOTE: 追尾で上ってきた高さから測り直さないと、崖下の拾い物がすぐ消えてしまう
@@ -133,7 +133,7 @@ namespace GamePlay::Pickup
         if (pickupSound_)
             Sound::SoundPlayer::PlaySe(*pickupSound_.get(), position);
         if (pickupParticle_)
-            Scene::GameObject::Instantiate(pickupParticle_.get(), position);
+            NanamiEngine::Scene::GameObject::Instantiate(pickupParticle_.get(), position);
     }
 
     void PickupItemBase::Remove()
@@ -145,18 +145,18 @@ namespace GamePlay::Pickup
 
     void PickupItemBase::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("launchUpSpeed_", launchUpSpeed_);
-        ImGuiHelper::OnDrawInputField("launchSideSpeedMin_", launchSideSpeedMin_);
-        ImGuiHelper::OnDrawInputField("launchSideSpeedMax_", launchSideSpeedMax_);
-        ImGuiHelper::OnDrawInputField("pickupDelay_secs_", pickupDelay_secs_);
-        ImGuiHelper::OnDrawInputField("pickupSound_", pickupSound_);
-        ImGuiHelper::OnDrawInputField("pickupParticle_", pickupParticle_);
-        ImGuiHelper::OnDrawInputField("fallOutDepth_", fallOutDepth_);
-        ImGuiHelper::OnDrawInputField("homingSpeed_", homingSpeed_);
-        ImGuiHelper::OnDrawInputField("homingAcceleration_", homingAcceleration_);
-        ImGuiHelper::OnDrawInputField("homingMaxSpeed_", homingMaxSpeed_);
-        ImGuiHelper::OnDrawInputField("homingArriveDistance_", homingArriveDistance_);
-        ImGuiHelper::OnDrawInputField("homingTargetHeight_", homingTargetHeight_);
+        LibCore::ImGuiHelper::OnDrawInputField("launchUpSpeed_", launchUpSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("launchSideSpeedMin_", launchSideSpeedMin_);
+        LibCore::ImGuiHelper::OnDrawInputField("launchSideSpeedMax_", launchSideSpeedMax_);
+        LibCore::ImGuiHelper::OnDrawInputField("pickupDelay_secs_", pickupDelay_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("pickupSound_", pickupSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("pickupParticle_", pickupParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("fallOutDepth_", fallOutDepth_);
+        LibCore::ImGuiHelper::OnDrawInputField("homingSpeed_", homingSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("homingAcceleration_", homingAcceleration_);
+        LibCore::ImGuiHelper::OnDrawInputField("homingMaxSpeed_", homingMaxSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("homingArriveDistance_", homingArriveDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("homingTargetHeight_", homingTargetHeight_);
         ImGui::Text("elapsed: %.2f  pickable: %s  homing: %s", elapsed_secs_, IsPickable() ? "true" : "false", isHoming_ ? "true" : "false");
     }
 }

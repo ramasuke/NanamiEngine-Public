@@ -1,11 +1,11 @@
 ﻿#include "GamePlay_ChannelSpellEffect.h"
 
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../Core/Game/Magic/IMagicCaster.h"
-#include "../Component/GamePlay_MagicChannel.h"
-#include "../GamePlay_MagicAim.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/Core/Game/Magic/IMagicCaster.h"
+#include "Scripts/GamePlay/Magic/Component/GamePlay_MagicChannel.h"
+#include "Scripts/GamePlay/Magic/GamePlay_MagicAim.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Magic
 {
@@ -24,7 +24,7 @@ namespace GamePlay::Magic
         if (!channelPrefab_)
             return;
 
-        const auto channelObject = Scene::GameObject::Instantiate(*channelPrefab_.get(), target.origin, target.rotation).lock();
+        const auto channelObject = NanamiEngine::Scene::GameObject::Instantiate(*channelPrefab_.get(), target.origin, target.rotation).lock();
         if (!channelObject)
             return;
 
@@ -34,11 +34,11 @@ namespace GamePlay::Magic
 
     void ChannelSpellEffect::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("channelPrefab_", channelPrefab_);
-        ImGuiHelper::OnDrawInputField("power_", power_);
-        ImGuiHelper::OnDrawInputField("duration_secs_", duration_secs_);
-        ImGuiHelper::OnDrawInputField("tickInterval_secs_", tickInterval_secs_);
-        ImGuiHelper::OnDrawInputField("range_", range_);
+        LibCore::ImGuiHelper::OnDrawInputField("channelPrefab_", channelPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("power_", power_);
+        LibCore::ImGuiHelper::OnDrawInputField("duration_secs_", duration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("tickInterval_secs_", tickInterval_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("range_", range_);
     }
 }
 

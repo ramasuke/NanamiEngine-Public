@@ -8,9 +8,9 @@
 
 #include <windows.h>
 
-#include "../../Hash/Sha256.h"
-#include "../../Text/Ascii.h"
-#include "../../Text/Utf8.h"
+#include "Packages/AssetUpdater/Hash/Sha256.h"
+#include "Packages/AssetUpdater/Text/Ascii.h"
+#include "Packages/AssetUpdater/Text/Utf8.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

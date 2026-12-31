@@ -1,10 +1,10 @@
 ﻿#include "Enemy_Behaviour_Action_RotateOnPlayer.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "../../../../../../../../PlayerAvatar/IPlayerAvatar.h"
-#include "../glm/gtx/quaternion.hpp"
-#include "../glm/gtx/vector_angle.hpp"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include <glm/gtx/quaternion.hpp>
+#include <glm/gtx/vector_angle.hpp>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -41,7 +41,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         {
             const glm::quat deltaRot = glm::angleAxis(glm::pi<float>(), glm::vec3(0, 1, 0));
 
-            const float t = glm::min(1.0f, glm::radians(rotateSpeed_) * Time::DeltaTime() / glm::pi<float>());
+            const float t = glm::min(1.0f, glm::radians(rotateSpeed_) * NanamiEngine::Time::DeltaTime() / glm::pi<float>());
             transform.SetWorldRot(glm::slerp(currentRot, deltaRot * currentRot, t));
             return TickStatus::Running;
         }
@@ -49,7 +49,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         const glm::quat deltaRot = glm::rotation(currentForward, targetDir);
         const float angleRad = glm::angle(deltaRot);
 
-        const float maxStep = glm::radians(rotateSpeed_) * Time::DeltaTime();
+        const float maxStep = glm::radians(rotateSpeed_) * NanamiEngine::Time::DeltaTime();
         const float t = glm::min(1.0f, maxStep / angleRad);
         transform.SetWorldRot(glm::slerp(currentRot, deltaRot * currentRot, t));
 

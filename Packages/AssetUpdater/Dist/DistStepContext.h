@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "DistRequest.h"
-#include "../Manifest/AssetManifest.h"
+#include "Packages/AssetUpdater/Manifest/AssetManifest.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

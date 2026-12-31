@@ -1,10 +1,10 @@
 ﻿#include "TreeDropZone.h"
-#include "../../Interface/IGameObject.h"
-#include "../../Transform/Transform.h"
-#include "../../../../Core/Application/Editor/EditorApplication.h"
-#include "../../../../Core/FileSystem/DraggingHand/EditorDraggingHand.h"
-#include "../ImGui/ImGuiHelper.h"
-#include "../../../../Core/Object/Registry/ObjectRegistry.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Core/Application/Editor/EditorApplication.h"
+#include "Engine/Core/FileSystem/DraggingHand/EditorDraggingHand.h"
+#include <imgui.h>
+#include "Engine/Core/Object/Registry/ObjectRegistry.h"
 
 namespace NanamiEngine::Module::GameObject
 {

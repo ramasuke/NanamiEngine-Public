@@ -2,7 +2,7 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <string>
 
-#include "../../../Core/Object/IObject.h"
+#include "Engine/Core/Object/IObject.h"
 
 namespace NanamiEngine::Module::Scriptable
 {

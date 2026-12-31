@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../../../Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputDevice.h"
-#include "../../../Core/Game/PlayerAvatar/Item/ItemPouch.h"
-#include "../../../Core/Game/PlayerAvatar/State/Transition/PlayerAvatarControlAcceptance.h"
+#include "Scripts/Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputDevice.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/ItemPouch.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/Transition/PlayerAvatarControlAcceptance.h"
 
 namespace GamePlay::Ui
 {

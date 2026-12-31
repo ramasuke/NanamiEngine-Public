@@ -5,7 +5,7 @@
 #include <memory>
 #include <type_traits>
 
-#include "Libs/Singleton/LibCore_SingletonBase.h"
+#include <Engine/LibCore/Singleton/LibCore_SingletonBase.h>
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {

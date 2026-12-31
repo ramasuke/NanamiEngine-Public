@@ -3,13 +3,13 @@
 #include <algorithm>
 #include <cmath>
 
-#include "gtc/matrix_transform.hpp"
-#include "gtc/quaternion.hpp"
-#include "../../../Core/Application/Time/Time.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../../../Libs/LibCore/DxLib/ShiftJis.h"
-#include "../../../../Libs/LibCore/DxLib/DxMath.h"
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/quaternion.hpp>
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/LibCore/DxLib/ShiftJis.h"
+#include "Engine/LibCore/DxLib/DxMath.h"
 
 namespace
 {
@@ -18,9 +18,9 @@ namespace
 
 namespace NanamiEngine::Module::Component
 {
-    void LookAtBone::OnModifyPose(const int modelHandle)
+    void LookAtBone::OnModifyPose(const Platform::ModelHandle modelHandle)
     {
-        if (CheckHandleASyncLoad(modelHandle) != FALSE)
+        if (CheckHandleASyncLoad(modelHandle.AsPrimitive()) != FALSE)
             return;
 
         ResolveBoneIndices(modelHandle);
@@ -29,9 +29,9 @@ namespace NanamiEngine::Module::Component
         if (boneIndices_.empty())
             return;
 
-        const glm::mat4 renderMatrix  = LibCore::Dxlib::FromDxMatrix(MV1GetMatrix(modelHandle));
+        const glm::mat4 renderMatrix  = LibCore::Dxlib::FromDxMatrix(MV1GetMatrix(modelHandle.AsPrimitive()));
         const glm::mat4 renderToWorld = Transform().GetWorldMatrix() * glm::inverse(renderMatrix);
-        const glm::mat4 headRender    = LibCore::Dxlib::FromDxMatrix(MV1GetFrameLocalWorldMatrix(modelHandle, boneIndices_.back()));
+        const glm::mat4 headRender    = LibCore::Dxlib::FromDxMatrix(MV1GetFrameLocalWorldMatrix(modelHandle.AsPrimitive(), boneIndices_.back()));
         const glm::vec3 headWorldPos  = glm::vec3(renderToWorld * headRender[3]);
         headHeight_ = headWorldPos.y - Transform().GetWorldPos().y;
 
@@ -63,10 +63,10 @@ namespace NanamiEngine::Module::Component
             const glm::quat boneRotation = glm::slerp(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), worldLook, share);
 
             // NOTE: 親ボーンの上書きが反映された姿勢を取り、自分の位置を支点に回してから親基準のローカル行列に戻す
-            const glm::mat4 boneMatrix  = LibCore::Dxlib::FromDxMatrix(MV1GetFrameLocalWorldMatrix(modelHandle, boneIndex));
-            const int       parentIndex = MV1GetFrameParent(modelHandle, boneIndex);
+            const glm::mat4 boneMatrix  = LibCore::Dxlib::FromDxMatrix(MV1GetFrameLocalWorldMatrix(modelHandle.AsPrimitive(), boneIndex));
+            const int       parentIndex = MV1GetFrameParent(modelHandle.AsPrimitive(), boneIndex);
             const glm::mat4 parentMatrix = parentIndex >= 0
-                ? LibCore::Dxlib::FromDxMatrix(MV1GetFrameLocalWorldMatrix(modelHandle, parentIndex))
+                ? LibCore::Dxlib::FromDxMatrix(MV1GetFrameLocalWorldMatrix(modelHandle.AsPrimitive(), parentIndex))
                 : renderMatrix;
 
             const auto pivot = glm::vec3(boneMatrix[3]);
@@ -75,11 +75,11 @@ namespace NanamiEngine::Module::Component
                                     * glm::translate(glm::mat4(1.0f), -pivot)
                                     * boneMatrix;
 
-            MV1SetFrameUserLocalMatrix(modelHandle, boneIndex, LibCore::Dxlib::ToDxMatrix(glm::inverse(parentMatrix) * rotated));
+            MV1SetFrameUserLocalMatrix(modelHandle.AsPrimitive(), boneIndex, LibCore::Dxlib::ToDxMatrix(glm::inverse(parentMatrix) * rotated));
         }
     }
 
-    void LookAtBone::ResolveBoneIndices(const int modelHandle)
+    void LookAtBone::ResolveBoneIndices(const Platform::ModelHandle modelHandle)
     {
         if (!boneIndicesDirty_ && boneIndicesModelHandle_ == modelHandle)
             return;
@@ -93,19 +93,19 @@ namespace NanamiEngine::Module::Component
         boneIndices_.clear();
         for (const auto& bone : bones_)
         {
-            boneIndices_.push_back(MV1SearchFrame(modelHandle, LibCore::Dxlib::Utf8ToShiftJis(bone.boneName).c_str()));
+            boneIndices_.push_back(MV1SearchFrame(modelHandle.AsPrimitive(), LibCore::Dxlib::Utf8ToShiftJis(bone.boneName).c_str()));
         }
 
         if (std::ranges::none_of(boneIndices_, [](const int index) { return index >= 0; }))
             boneIndices_.clear();
     }
 
-    void LookAtBone::ResetUserMatrices(const int modelHandle) const
+    void LookAtBone::ResetUserMatrices(const Platform::ModelHandle modelHandle) const
     {
         for (const int boneIndex : boneIndices_)
         {
             if (boneIndex >= 0)
-                MV1ResetFrameUserLocalMatrix(modelHandle, boneIndex);
+                MV1ResetFrameUserLocalMatrix(modelHandle.AsPrimitive(), boneIndex);
         }
     }
 
@@ -141,8 +141,8 @@ namespace NanamiEngine::Module::Component
             for (int i = 0; i < static_cast<int>(bones_.size()); ++i)
             {
                 ImGui::PushID(i);
-                ImGuiHelper::OnDrawInputField("boneName", bones_[i].boneName);
-                ImGuiHelper::OnDrawInputField("weight"  , bones_[i].weight);
+                LibCore::ImGuiHelper::OnDrawInputField("boneName", bones_[i].boneName);
+                LibCore::ImGuiHelper::OnDrawInputField("weight"  , bones_[i].weight);
                 if (ImGui::Button("Delete"))
                     deleteIndex = i;
                 
@@ -160,10 +160,10 @@ namespace NanamiEngine::Module::Component
             ImGui::TreePop();
         }
 
-        ImGuiHelper::OnDrawInputField("maxYawDeg_"      , maxYawDeg_);
-        ImGuiHelper::OnDrawInputField("maxPitchDeg_"    , maxPitchDeg_);
-        ImGuiHelper::OnDrawInputField("giveUpYawDeg_"   , giveUpYawDeg_);
-        ImGuiHelper::OnDrawInputField("followSharpness_", followSharpness_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxYawDeg_"      , maxYawDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxPitchDeg_"    , maxPitchDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("giveUpYawDeg_"   , giveUpYawDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("followSharpness_", followSharpness_);
 
         ImGui::Text("yaw / pitch: %.1f / %.1f", glm::degrees(yaw_), glm::degrees(pitch_));
         ImGui::Text("target: %s", target_ ? "set" : "none");

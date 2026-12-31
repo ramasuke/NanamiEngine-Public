@@ -3,11 +3,11 @@
 #include <memory>
 #include <string>
 #include "Ui_ControlGuide.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "../../../Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputDevice.h"
-#include "../../../Core/Game/PlayerAvatar/MagicCaster/State/Transition/MagicCasterAvatarStateTransition.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include "Scripts/Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputDevice.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Transition/MagicCasterAvatarStateTransition.h"
 
 namespace GamePlay::PlayerAvatar::MagicCaster
 {
@@ -17,8 +17,8 @@ namespace GamePlay::PlayerAvatar::MagicCaster
 namespace GamePlay::Ui
 {
     // NOTE: State が宣言する遷移と操作から、どの行に何を出すかを決める。魔法の枠はスペルパレットが出す
-    class MagicCasterControlGuide final : public Component::ComponentBase,
-                                          public LifeCycleCallback::IUpdatable
+    class MagicCasterControlGuide final : public NanamiEngine::Module::Component::ComponentBase,
+                                          public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void Initialize(const std::weak_ptr<GamePlay::PlayerAvatar::MagicCaster::MagicCasterAvatar>& magicCasterAvatar);
@@ -80,24 +80,24 @@ namespace GamePlay::Ui
         // NOTE: 調べる行の文言を、いちばん近い対象に合わせる
         void ApplyInteractLabel(const std::shared_ptr<GamePlay::PlayerAvatar::MagicCaster::MagicCasterAvatar>& magicCasterAvatar);
 
-        [[nodiscard]] std::shared_ptr<Asset::SpriteFile> GlyphSprite(Glyph glyph) const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile> GlyphSprite(Glyph glyph) const;
         [[nodiscard]] const std::string& LabelText(Label label) const;
 
         [[serialize(0)]] FIELD(Ui::ControlGuide) controlGuide_;
 
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyMoveSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyCastSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyRunSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyJumpSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyLockOnSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyInteractSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyMoveSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyCastSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyRunSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyJumpSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyLockOnSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyInteractSprite_;
 
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padMoveSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padCastSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padRunSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padJumpSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padLockOnSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padInteractSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padMoveSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padCastSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padRunSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padJumpSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padLockOnSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padInteractSprite_;
 
         [[serialize(0)]] std::string moveLabel_;
         [[serialize(0)]] std::string castLabel_;

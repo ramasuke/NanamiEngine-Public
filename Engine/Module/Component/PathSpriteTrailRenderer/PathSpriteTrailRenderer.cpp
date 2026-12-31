@@ -4,12 +4,12 @@
 #include <cmath>
 #include <numbers>
 
-#include "glm.hpp"
-#include "../../../Core/Application/Time/Time.h"
-#include "../../../Core/Platform/Draw2D/Draw2D.h"
-#include "../../../Core/Platform/Render/Billboard.h"
-#include "../../../Core/Platform/Render/Shader.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <glm/glm.hpp>
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Core/Platform/Draw2D/Draw2D.h"
+#include "Engine/Core/Platform/Render/Billboard.h"
+#include "Engine/Core/Platform/Render/Shader.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -57,7 +57,7 @@ namespace NanamiEngine::Module::Component
         // NOTE: 加算の光が互いや手前の粒を消さないよう、奥行きは見るが書かない
         Platform::Render::RenderState::SetZBufferWrite(false);
 
-        const int   handle  = sprite_->GetDxLibHandle();
+        const Platform::GraphHandle   handle  = sprite_->GetDxLibHandle();
         const float travel  = time_secs_ * flowSpeed_;
         const float wrapped = std::fmod(travel, spacing_);
         const int   passed  = static_cast<int>(std::floor(travel / spacing_));
@@ -105,22 +105,22 @@ namespace NanamiEngine::Module::Component
 
     void PathSpriteTrailRenderer::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
-        ImGuiHelper::OnDrawInputField("sprite_", sprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
+        LibCore::ImGuiHelper::OnDrawInputField("sprite_", sprite_);
         int mode = static_cast<int>(blendMode_);
         if (ImGui::Combo("blendMode_", &mode, LibCore::Dxlib::BlendModeLabelNames, IM_ARRAYSIZE(LibCore::Dxlib::BlendModeLabelNames)))
         {
             blendMode_ = static_cast<LibCore::Dxlib::BlendMode>(mode);
         }
-        ImGuiHelper::OnDrawInputField("trailLength_", trailLength_);
-        ImGuiHelper::OnDrawInputField("startOffset_", startOffset_);
-        ImGuiHelper::OnDrawInputField("spacing_", spacing_);
-        ImGuiHelper::OnDrawInputField("lift_", lift_);
-        ImGuiHelper::OnDrawInputField("size_", size_);
-        ImGuiHelper::OnDrawInputField("flowSpeed_", flowSpeed_);
-        ImGuiHelper::OnDrawInputField("driftAmplitude_", driftAmplitude_);
-        ImGuiHelper::OnDrawInputField("driftPeriod_secs_", driftPeriod_secs_);
-        ImGuiHelper::OnDrawInputField("alphaRate_", alphaRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("trailLength_", trailLength_);
+        LibCore::ImGuiHelper::OnDrawInputField("startOffset_", startOffset_);
+        LibCore::ImGuiHelper::OnDrawInputField("spacing_", spacing_);
+        LibCore::ImGuiHelper::OnDrawInputField("lift_", lift_);
+        LibCore::ImGuiHelper::OnDrawInputField("size_", size_);
+        LibCore::ImGuiHelper::OnDrawInputField("flowSpeed_", flowSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("driftAmplitude_", driftAmplitude_);
+        LibCore::ImGuiHelper::OnDrawInputField("driftPeriod_secs_", driftPeriod_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("alphaRate_", alphaRate_);
 
         ImGui::Text("path points: %zu, length: %.1f, visibility: %.2f", path_.size(), pathLength_, visibility_);
     }

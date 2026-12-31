@@ -3,15 +3,15 @@
 #include <cassert>
 #include <utility>
 
-#include "../../Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Module::Network
 {
     void RpcHandlerRegistry::Register(const Core::Network::RpcId id, Handler handler, const Core::ModuleHandle module)
     {
-        if (const auto [it, inserted] = handlers_.try_emplace(id.Value(), Entry{ std::move(handler), module }); !inserted)
+        if (const auto [it, inserted] = handlers_.try_emplace(id.AsPrimitive(), Entry{ std::move(handler), module }); !inserted)
         {
-            LogWarning("RpcHandlerRegistry: 同じRpcIdが二重登録されました id=" + std::to_string(id.Value()));
+            LogWarning("RpcHandlerRegistry: 同じRpcIdが二重登録されました id=" + std::to_string(id.AsPrimitive()));
             assert(false && "RpcHandlerRegistry: duplicate RpcId registration");
         }
     }
@@ -19,10 +19,10 @@ namespace NanamiEngine::Module::Network
     void RpcHandlerRegistry::Invoke(
         const Core::Network::RpcId id, const Core::Network::ByteBuffer& buffer, size_t& offset) const
     {
-        const auto it = handlers_.find(id.Value());
+        const auto it = handlers_.find(id.AsPrimitive());
         if (it == handlers_.end())
         {
-            LogWarning("RpcHandlerRegistry: 未登録のRpcIdを受信しました id=" + std::to_string(id.Value()));
+            LogWarning("RpcHandlerRegistry: 未登録のRpcIdを受信しました id=" + std::to_string(id.AsPrimitive()));
             return;
         }
         it->second.handler(buffer, offset);

@@ -1,36 +1,36 @@
 ﻿#include "SwordManAvatarStateMachine.h"
 
-#include "ArmStretch/SwordManAvatarArmStretchState.h"
-#include "Attack/Charge/SwordManAvatarChargeAttackChargingState.h"
-#include "Attack/Charge/SwordManAvatarChargeAttackReleaseState.h"
-#include "Attack/Counter/SwordManAvatarCounterAttackState.h"
-#include "Attack/Dash/SwordManAvatarDashAttackState.h"
-#include "Attack/Jump/SwordManAvatarJumpAttackAirState.h"
-#include "Attack/Jump/SwordManAvatarJumpAttackLandState.h"
-#include "Attack/Normal/SwordManAvatarNormalAttackState.h"
-#include "AttackedShocked/SwordManAvatar_AttackedShockedState.h"
-#include "AvoidRolling/SwordManAvatar_AvoidRolling.h"
-#include "Chatting/SwordManAvatarChattingState.h"
-#include "ClimbToTop/SwordManAvatarStateClimbToTop.h"
-#include "Death/SwordManAvatar_DeathState.h"
-#include "DisableState/SwordManAvatar_DisableState.h"
-#include "Down/SwordManAvatar_DownState.h"
-#include "FallDown/SwordManAvatar_FallDownState.h"
-#include "Floating/FloatingState.h"
-#include "GetUp/SwordManAvatar_GetUpState.h"
-#include "Hurt/SwordManAvatar_HurtState.h"
-#include "Idle/SwordManAvatarIdleState.h"
-#include "Jump/SwordManAvatarJumpState.h"
-#include "InjuredRun/SwordManAvatarInjuredRunState.h"
-#include "InjuredWalk/SwordManAvatarInjuredWalkState.h"
-#include "Run/SwordManAvatarRunState.h"
-#include "UseCanon/SwordManAvatarUseCanonState.h"
-#include "UseItem/SwordManAvatarUseItemState.h"
-#include "WakeUp/SwordManAvatar_WakeUpState.h"
-#include "Walk/SwordManAvatarWalkState.h"
-#include "WarpIn/SwordManAvatar_WarpInState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/ArmStretch/SwordManAvatarArmStretchState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Attack/Charge/SwordManAvatarChargeAttackChargingState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Attack/Charge/SwordManAvatarChargeAttackReleaseState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Attack/Counter/SwordManAvatarCounterAttackState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Attack/Dash/SwordManAvatarDashAttackState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Attack/Jump/SwordManAvatarJumpAttackAirState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Attack/Jump/SwordManAvatarJumpAttackLandState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Attack/Normal/SwordManAvatarNormalAttackState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/AttackedShocked/SwordManAvatar_AttackedShockedState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/AvoidRolling/SwordManAvatar_AvoidRolling.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Chatting/SwordManAvatarChattingState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/ClimbToTop/SwordManAvatarStateClimbToTop.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Death/SwordManAvatar_DeathState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/DisableState/SwordManAvatar_DisableState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Down/SwordManAvatar_DownState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/FallDown/SwordManAvatar_FallDownState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Floating/FloatingState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/GetUp/SwordManAvatar_GetUpState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Hurt/SwordManAvatar_HurtState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Idle/SwordManAvatarIdleState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Jump/SwordManAvatarJumpState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/InjuredRun/SwordManAvatarInjuredRunState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/InjuredWalk/SwordManAvatarInjuredWalkState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Run/SwordManAvatarRunState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/UseCanon/SwordManAvatarUseCanonState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/UseItem/SwordManAvatarUseItemState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/WakeUp/SwordManAvatar_WakeUpState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Walk/SwordManAvatarWalkState.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/WarpIn/SwordManAvatar_WarpInState.h"
 
-#include "../../../../../GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
+#include "Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
 
 namespace GameCore::PlayerAvatar::SwordMan
 {
@@ -69,7 +69,7 @@ namespace GameCore::PlayerAvatar::SwordMan
     void SwordManAvatarStateMachine::OnChangeState(SwordManAvatarStateType type) { Base::OnChangeState(type); }
     void SwordManAvatarStateMachine::OnChangeState(const EventSceneStateType type) { Base::OnChangeState(ToSwordManEventSceneState(type)); }
 
-    R4::Observable<std::shared_ptr<SwordManAvatarStateBase>> SwordManAvatarStateMachine::CurrentState() const
+    NanamiEngine::R4::Observable<std::shared_ptr<SwordManAvatarStateBase>> SwordManAvatarStateMachine::CurrentState() const
     {
         return swordManCurrentState_.AsObservable();
     }

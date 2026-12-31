@@ -1,8 +1,8 @@
 ﻿#include "Enemy_Behaviour_Action_PlayBGM.h"
 
-#include "../../../../../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -16,7 +16,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (bgm_ && context.IsNetworkAuthority())
         {
             GameCore::Network::PlayBgmRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, bgm_->GetGuid());
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, bgm_->GetGuid());
         }
 
         return TickStatus::Success;
@@ -24,7 +24,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::PlayBGM::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("bgm_", bgm_);
+        LibCore::ImGuiHelper::OnDrawInputField("bgm_", bgm_);
     }
 }
 

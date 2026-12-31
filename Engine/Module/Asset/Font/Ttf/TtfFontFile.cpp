@@ -1,8 +1,8 @@
 ﻿#include "TtfFontFile.h"
 #include <algorithm>
 #include <cmath>
-#include "../../../../../Libs/LibCore/DxLib/ShiftJis.h"
-#include "../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/LibCore/DxLib/ShiftJis.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -21,9 +21,9 @@ namespace NanamiEngine::Module::Asset
     TtfFontFile::~TtfFontFile()
     {
         for (const auto& [pixelSize, handle] : sizedHandles_)
-            DeleteFontToHandle(handle);
-        if (dxLibHandle_ != -1)
-            DeleteFontToHandle(dxLibHandle_);
+            DeleteFontToHandle(handle.AsPrimitive());
+        if (dxLibHandle_.IsValid())
+            DeleteFontToHandle(dxLibHandle_.AsPrimitive());
         if (!addedFontResourcePath_.empty())
             RemoveFontResourceExA(addedFontResourcePath_.c_str(), FR_PRIVATE, nullptr);
     }
@@ -32,12 +32,12 @@ namespace NanamiEngine::Module::Asset
     {
         if (AddFontResourceExA(contentPath_.c_str(), FR_PRIVATE, nullptr) > 0)
             addedFontResourcePath_ = contentPath_;
-        dxLibHandle_ = CreateFontToHandle(LibCore::Dxlib::Utf8ToShiftJis(fontName_).c_str(), size_, thickness_, fontType_, -1, edgeSize_);
+        dxLibHandle_ = Platform::FontHandle(CreateFontToHandle(LibCore::Dxlib::Utf8ToShiftJis(fontName_).c_str(), size_, thickness_, fontType_, -1, edgeSize_));
     }
 
-    int TtfFontFile::HandleForPixelSize(const int pixelSize)
+    Platform::FontHandle TtfFontFile::HandleForPixelSize(const int pixelSize)
     {
-        if (dxLibHandle_ == -1 || pixelSize == size_ || pixelSize <= 0)
+        if (!dxLibHandle_.IsValid() || pixelSize == size_ || pixelSize <= 0)
             return dxLibHandle_;
 
         if (const auto found = sizedHandles_.find(pixelSize); found != sizedHandles_.end())
@@ -49,10 +49,10 @@ namespace NanamiEngine::Module::Asset
         
         const int useASyncLoad = GetUseASyncLoadFlag();
         SetUseASyncLoadFlag(FALSE);
-        const int handle = CreateFontToHandle(LibCore::Dxlib::Utf8ToShiftJis(fontName_).c_str(), pixelSize, thickness_, fontType_, -1, edgeSize);
+        const Platform::FontHandle handle = Platform::FontHandle(CreateFontToHandle(LibCore::Dxlib::Utf8ToShiftJis(fontName_).c_str(), pixelSize, thickness_, fontType_, -1, edgeSize));
         SetUseASyncLoadFlag(useASyncLoad);
 
-        if (handle == -1)
+        if (!handle.IsValid())
             return dxLibHandle_;
 
         sizedHandles_.emplace(pixelSize, handle);

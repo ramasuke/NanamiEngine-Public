@@ -1,8 +1,9 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../AssetBase.h"
-#include "../../LifeCycleCallback/EnableAsset/IEnablableAsset.h"
-#include "../Factory/AssetFactory.h"
+#include "Engine/Module/Asset/AssetBase.h"
+#include "Engine/Module/LifeCycleCallback/EnableAsset/IEnablableAsset.h"
+#include "Engine/Module/Asset/Factory/AssetFactory.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -12,7 +13,7 @@ namespace NanamiEngine::Module::Asset
     public:
         explicit MovieFile(const std::string& contentPath = "");
         [[nodiscard]] const Guid& GetGuid       () const override;
-        [[nodiscard]] int         LoadDxLibHandle() const;
+        [[nodiscard]] Platform::GraphHandle LoadDxLibHandle() const;
         [[nodiscard]] std::string GetContentPath() const override;
 
     private:

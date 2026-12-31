@@ -1,10 +1,10 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/MV1/MV1File.h"
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/MV1/MV1File.h>
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -15,7 +15,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         TickStatus DoTick(const TickContext& context) override;
         void DoDrawGui() override;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) target_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) target_;
         [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::Mv1File) model_;
 
     public:

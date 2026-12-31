@@ -1,8 +1,8 @@
 ﻿#include "BgmPlayer.h"
 
-#include "../SoundPlayer.h"
-#include "Engine/Module/Component/AudioSource/AudioSource.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include <Engine/Module/Component/AudioSource/AudioSource.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Sound
 {
@@ -18,7 +18,7 @@ namespace GamePlay::Sound
 
     void BgmPlayObject::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("bgm_", bgm_);
+        LibCore::ImGuiHelper::OnDrawInputField("bgm_", bgm_);
     }
 }
 

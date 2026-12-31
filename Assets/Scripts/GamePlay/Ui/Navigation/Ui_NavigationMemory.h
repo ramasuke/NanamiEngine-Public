@@ -3,7 +3,7 @@
 #include <string>
 
 #include "Ui_NavigationObjective.h"
-#include "Libs/Singleton/LibCore_SingletonBase.h"
+#include <Engine/LibCore/Singleton/LibCore_SingletonBase.h>
 
 namespace GamePlay::Ui
 {

@@ -1,8 +1,8 @@
 ﻿#include "Ui_EventBoard_Row.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../Sound/UiSoundBank.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -11,8 +11,8 @@ namespace GamePlay::Ui
         if (selectButton_ && noticeRenderer_)
             return;
 
-        selectButton_   = RequireComponent<NanamiUi::Button>();
-        noticeRenderer_ = RequireComponent<Component::ImageRenderer>();
+        selectButton_   = RequireComponent<NanamiEngine::Module::NanamiUi::Button>();
+        noticeRenderer_ = RequireComponent<NanamiEngine::Module::Component::ImageRenderer>();
         baseScale_      = Transform().GetLocalScale();
     }
 
@@ -46,7 +46,7 @@ namespace GamePlay::Ui
     void EventBoardRow::SubscribeOnClickSelectButton(std::function<void()> onClick)
     {
         EnsureComponents();
-        selectButton_->OnClick().Subscribe([onClick](NanamiUi::MouseState)
+        selectButton_->OnClick().Subscribe([onClick](NanamiEngine::Module::NanamiUi::MouseState)
         {
             onClick();
         }).AddTo(this);
@@ -67,17 +67,17 @@ namespace GamePlay::Ui
 
     void EventBoardRow::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("titleText_", titleText_);
-        ImGuiHelper::OnDrawInputField("statusText_", statusText_);
-        ImGuiHelper::OnDrawInputField("ongoingStamp_", ongoingStamp_);
-        ImGuiHelper::OnDrawInputField("waxSeal_", waxSeal_);
-        ImGuiHelper::OnDrawInputField("selectedNoticeSprite_", selectedNoticeSprite_);
-        ImGuiHelper::OnDrawInputField("unselectedNoticeSprite_", unselectedNoticeSprite_);
-        ImGuiHelper::OnDrawInputField("hoverSound_", hoverSound_);
-        ImGuiHelper::OnDrawInputField("selectedScale_", selectedScale_);
-        ImGuiHelper::OnDrawInputField("ongoingStatusColor_", ongoingStatusColor_);
-        ImGuiHelper::OnDrawInputField("upcomingStatusColor_", upcomingStatusColor_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("titleText_", titleText_);
+        LibCore::ImGuiHelper::OnDrawInputField("statusText_", statusText_);
+        LibCore::ImGuiHelper::OnDrawInputField("ongoingStamp_", ongoingStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("waxSeal_", waxSeal_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedNoticeSprite_", selectedNoticeSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedNoticeSprite_", unselectedNoticeSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("hoverSound_", hoverSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedScale_", selectedScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("ongoingStatusColor_", ongoingStatusColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("upcomingStatusColor_", upcomingStatusColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

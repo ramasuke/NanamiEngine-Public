@@ -1,7 +1,7 @@
 ﻿// NOTE: 起動処理の本体はエンジン側の ApplicationLauncher にある
 #include <Windows.h>
 
-#include "Engine/Core/Application/Launch/ApplicationLauncher.h"
+#include <Engine/Core/Application/Launch/ApplicationLauncher.h>
 
 extern "C" __declspec(dllexport) DWORD NvOptimusEnablement = 0x00000001;
 

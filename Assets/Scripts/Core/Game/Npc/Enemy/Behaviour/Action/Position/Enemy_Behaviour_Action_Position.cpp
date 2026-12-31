@@ -1,6 +1,6 @@
 ﻿#include "Enemy_Behaviour_Action_Position.h"
 
-#include "../TickContext/Enemy_Behaviour_TickContext.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/TickContext/Enemy_Behaviour_TickContext.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -36,14 +36,14 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             mode_ = static_cast<Mode>(current);
         }
 
-        ImGuiHelper::OnDrawInputField("offset_", offset_);
+        LibCore::ImGuiHelper::OnDrawInputField("offset_", offset_);
         if (mode_ == Mode::EnemyOffset)
         {
-            ImGuiHelper::OnDrawInputField("offsetRotation_", offsetRotation_);
+            LibCore::ImGuiHelper::OnDrawInputField("offsetRotation_", offsetRotation_);
         }
         if (mode_ == Mode::TargetObject)
         {
-            ImGuiHelper::OnDrawInputField("targetObject_", targetObject_);
+            LibCore::ImGuiHelper::OnDrawInputField("targetObject_", targetObject_);
         }
     }
 }

@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include <cstddef>
 
-#include "../../Core/Api/NanamiApi.h"
-#include "../../Core/Api/NanamiModule.h"
+#include "Engine/Core/Api/NanamiApi.h"
+#include "Engine/Core/Api/NanamiModule.h"
 
 // NOTE: cereal の StaticObject<T> を全モジュールで共有する表の、モジュール単位の破棄口
 // NOTE: CEREAL_NANAMI_SHARED_STATIC_OBJECT が無いビルドでは表は空

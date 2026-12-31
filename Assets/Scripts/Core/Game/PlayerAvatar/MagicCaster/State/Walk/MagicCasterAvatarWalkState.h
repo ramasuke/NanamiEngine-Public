@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../MagicCasterAvatarStateBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/MagicCasterAvatarStateBase.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster::State
 {

@@ -3,18 +3,18 @@
 #include <string>
 #include <vector>
 
-#include "cereal/types/vector.hpp"
+#include <cereal/types/vector.hpp>
 
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
-#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
-#include "../../../../../../../GamePlay/Network/Game_CustomNetworkRunner.h"
-#include "../../../../../Npc/Enemy/SpawnPoint/EnemySpawnPoint.h"
-#include "../../../../../Story/Story_StageClear.h"
-#include "../../GrassLand/ArrivalMovie/StageArrivalTourShot.h"
-#include "../../../Context/Main_SceneContextBase.h"
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Packages/Cinemachine/Brain/CinemachineCameraBrain.h>
+#include <Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h>
+#include "Scripts/GamePlay/Network/Game_CustomNetworkRunner.h"
+#include "Scripts/Core/Game/Npc/Enemy/SpawnPoint/EnemySpawnPoint.h"
+#include "Scripts/Core/Game/Story/Story_StageClear.h"
+#include "Scripts/Core/Game/Scene/Main/Content/GrassLand/ArrivalMovie/StageArrivalTourShot.h"
+#include "Scripts/Core/Game/Scene/Main/Context/Main_SceneContextBase.h"
 
 namespace GameCore::Scene
 {
@@ -24,15 +24,15 @@ namespace GameCore::Scene
     public:
         void Init() override;
 
-        [[nodiscard]] std::shared_ptr<Asset::SoundFile> BGM() const { return bgm_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::SoundFile> BGM() const { return bgm_.get(); }
         [[nodiscard]] GamePlay::Network::CustomNetworkRunner& NetworkRunner() const { return *networkRunner_.get(); }
         [[nodiscard]] std::weak_ptr<GamePlay::Network::CustomNetworkRunner> WeakNetworkRunner() const { return networkRunner_.get(); }
         // NOTE: enemySpawnPointsRoot_ の子孫のうち EnemySpawnPoint を持つもの。湧かせる種別は各地点が持つ
         [[nodiscard]] std::vector<std::shared_ptr<Npc::Enemy::EnemySpawnPoint>> EnemySpawnPoints() const;
 
-        [[nodiscard]] std::shared_ptr<CineMachine::CineMachineVirtualCamera> ArrivalCamera() const { return arrivalCamera_.get(); }
-        [[nodiscard]] std::shared_ptr<CineMachine::CinemachineCameraBrain>   CameraBrain  () const { return cameraBrain_  .get(); }
-        [[nodiscard]] Asset::PrefabGameObjectFile& ArrivalPortalPrefab() const { return *arrivalPortalPrefab_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> ArrivalCamera() const { return arrivalCamera_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CinemachineCameraBrain>   CameraBrain  () const { return cameraBrain_  .get(); }
+        [[nodiscard]] NanamiEngine::Module::Asset::PrefabGameObjectFile& ArrivalPortalPrefab() const { return *arrivalPortalPrefab_.get(); }
         [[nodiscard]] bool HasArrivalPortalPrefab() const { return static_cast<bool>(arrivalPortalPrefab_); }
         [[nodiscard]] int ArrivalPortalOpenDelay_msecs () const { return arrivalPortalOpenDelay_msecs_;  }
         [[nodiscard]] int ArrivalPortalOpen_msecs      () const { return arrivalPortalOpen_msecs_;       }
@@ -53,26 +53,26 @@ namespace GameCore::Scene
         // NOTE: 空撮のカメラが2台とも置かれているか
         [[nodiscard]] bool HasArrivalOverviewCamera() const { return arrivalOverviewStartCamera_ && arrivalOverviewEndCamera_; }
         // NOTE: 空撮はこのカメラへ切ってから、終わりのカメラへ Brain の補間で動く。どちらも島の中心のマーカーを LookAt で向く
-        [[nodiscard]] std::shared_ptr<CineMachine::CineMachineVirtualCamera> ArrivalOverviewStartCamera() const { return arrivalOverviewStartCamera_.get(); }
-        [[nodiscard]] std::shared_ptr<CineMachine::CineMachineVirtualCamera> ArrivalOverviewEndCamera  () const { return arrivalOverviewEndCamera_  .get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> ArrivalOverviewStartCamera() const { return arrivalOverviewStartCamera_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> ArrivalOverviewEndCamera  () const { return arrivalOverviewEndCamera_  .get(); }
         // NOTE: 初めて着いたときの空撮の1ショット目に出す島の名前と一言。名前が空なら字幕を出さない
         [[nodiscard]] const std::string& ArrivalIslandTitle   () const { return arrivalIslandTitle_;    }
         [[nodiscard]] const std::string& ArrivalIslandSubtitle() const { return arrivalIslandSubtitle_; }
         // NOTE: 空撮のあとに巡る島の見どころ。最後の見どころからポータルへ降りるので、ポータルに近いものを最後に並べる
         [[nodiscard]] const std::vector<GrassLand::StageArrivalTourShot>& ArrivalTourShots() const { return arrivalTourShots_; }
         // NOTE: StageArrivalCaption を持つ空撮の字幕のプレハブ
-        [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile> ArrivalCaptionPrefab() const { return arrivalCaptionPrefab_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile> ArrivalCaptionPrefab() const { return arrivalCaptionPrefab_.get(); }
         // NOTE: このステージのクリア条件。どちらかが -1 なら無し
         [[nodiscard]] std::optional<Story::StageClearCondition> StageClear() const;
 
         // NOTE: 古竜を倒した後に空へ散る心臓。heartsRoot_ の子と、floatingRoot_ の子のうち名前が NestHeart で始まるもの
         [[nodiscard]] std::vector<std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>> ScatterHearts() const;
         // NOTE: LookAt で山の上を見て、心臓の山を映すカメラ
-        [[nodiscard]] std::shared_ptr<CineMachine::CineMachineVirtualCamera> EndingCamera() const { return endingCamera_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> EndingCamera() const { return endingCamera_.get(); }
         // NOTE: 心臓の色ごとの光の尾。潮・宵は光のものを使う
-        [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile> HeartTrail(const std::string& heartName) const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile> HeartTrail(const std::string& heartName) const;
         // NOTE: 心臓が抜け出す瞬間に山の上で出す閃光
-        [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile> HeartBurst() const { return heartBurst_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile> HeartBurst() const { return heartBurst_.get(); }
         [[nodiscard]] glm::vec3 HeartMoundCenter() const;
         [[nodiscard]] float EndingDelay_secs  () const { return endingDelay_secs_;   }
         [[nodiscard]] float HeartRise_secs    () const { return heartRise_secs_;     }
@@ -83,12 +83,12 @@ namespace GameCore::Scene
         [[nodiscard]] float HeartFlyDistance  () const { return heartFlyDistance_;   }
 
     private:
-        [[serialize(0)]] FIELD(Asset::SoundFile) bgm_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) bgm_;
         [[serialize(0)]] FIELD(GamePlay::Network::CustomNetworkRunner) networkRunner_;
         [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) enemySpawnPointsRoot_;
-        [[serialize(0)]] FIELD(CineMachine::CineMachineVirtualCamera) arrivalCamera_;
-        [[serialize(0)]] FIELD(CineMachine::CinemachineCameraBrain)   cameraBrain_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile)           arrivalPortalPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) arrivalCamera_;
+        [[serialize(0)]] FIELD(NanamiEngine::CineMachine::CinemachineCameraBrain)   cameraBrain_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile)           arrivalPortalPrefab_;
         [[serialize(0)]] int       arrivalPortalOpenDelay_msecs_  = 300;
         [[serialize(0)]] int       arrivalPortalOpen_msecs_       = 800;
         [[serialize(0)]] int       arrivalWalk_msecs_             = 2200;
@@ -109,14 +109,14 @@ namespace GameCore::Scene
         [[serialize(2)]] std::string arrivalIslandTitle_;
         [[serialize(2)]] std::string arrivalIslandSubtitle_;
         [[serialize(2)]] std::vector<GrassLand::StageArrivalTourShot> arrivalTourShots_;
-        [[serialize(2)]] FIELD(Asset::PrefabGameObjectFile) arrivalCaptionPrefab_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) arrivalCaptionPrefab_;
         [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) heartsRoot_;
         [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) floatingRoot_;
-        [[serialize(1)]] FIELD(CineMachine::CineMachineVirtualCamera) endingCamera_;
-        [[serialize(1)]] FIELD(Asset::PrefabGameObjectFile) greenHeartTrail_;
-        [[serialize(1)]] FIELD(Asset::PrefabGameObjectFile) lightHeartTrail_;
-        [[serialize(1)]] FIELD(Asset::PrefabGameObjectFile) fireHeartTrail_;
-        [[serialize(1)]] FIELD(Asset::PrefabGameObjectFile) heartBurst_;
+        [[serialize(1)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) endingCamera_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) greenHeartTrail_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) lightHeartTrail_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) fireHeartTrail_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) heartBurst_;
         [[serialize(1)]] float     endingDelay_secs_  = 1.0f;
         [[serialize(1)]] float     heartRise_secs_    = 1.8f;
         [[serialize(1)]] float     heartFly_secs_     = 3.2f;
@@ -124,8 +124,8 @@ namespace GameCore::Scene
         [[serialize(1)]] float     endingHold_secs_   = 3.0f;
         [[serialize(1)]] float     heartRiseHeight_   = 60.0f;
         [[serialize(1)]] float     heartFlyDistance_  = 3000.0f;
-        [[serialize(3)]] FIELD(CineMachine::CineMachineVirtualCamera) arrivalOverviewStartCamera_;
-        [[serialize(3)]] FIELD(CineMachine::CineMachineVirtualCamera) arrivalOverviewEndCamera_;
+        [[serialize(3)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) arrivalOverviewStartCamera_;
+        [[serialize(3)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) arrivalOverviewEndCamera_;
         [[serialize(3)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) heartMoundCenterPos_;
 
 #pragma region Serialization Function

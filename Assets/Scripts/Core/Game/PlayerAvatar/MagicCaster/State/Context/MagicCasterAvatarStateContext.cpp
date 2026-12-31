@@ -1,20 +1,20 @@
 ﻿#include "MagicCasterAvatarStateContext.h"
 
-#include "../../../../../../../Data/PlayerAvatar/Resource/Data_MagicCasterAvatarResource.h"
-#include "../../Status/MagicCasterAvatarStatus.h"
+#include "Data/PlayerAvatar/Resource/Data_MagicCasterAvatarResource.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Status/MagicCasterAvatarStatus.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {
     MagicCasterAvatarStateContext::MagicCasterAvatarStateContext(
         const std::shared_ptr<MagicCasterAvatarStatus     >& status      ,
         const std::shared_ptr<MagicCasterAvatarInputAction>& inputAction ,
-        const std::weak_ptr  <GameObject::IGameObject     >& playerAvatar,
+        const std::weak_ptr  <NanamiEngine::Module::GameObject::IGameObject     >& playerAvatar,
         const std::weak_ptr  <PlayerAvatarCameraGroupBase >& cameraGroup ,
-        const std::weak_ptr  <GameObject::IGameObject     >& castPoint   ,
-        const std::weak_ptr  <Asset::MagicCasterAvatarResource>& resources,
+        const std::weak_ptr  <NanamiEngine::Module::GameObject::IGameObject     >& castPoint   ,
+        const std::weak_ptr  <NanamiEngine::Module::Asset::MagicCasterAvatarResource>& resources,
         const std::weak_ptr  <Magic::IMagicCaster             >& caster,
         const std::weak_ptr  <GamePlay::PlayerAvatar::LockOnDetectionArea>& lockOnDetectionArea,
-        const std::weak_ptr  <Component::ParticleSystem   >& successAvoidRollingParticle
+        const std::weak_ptr  <NanamiEngine::Module::Component::ParticleSystem   >& successAvoidRollingParticle
         )
         : status_             (status             )
         , playerAvatarObject_ (playerAvatar       )

@@ -1,9 +1,8 @@
 ﻿#include "PlayerAvatar_QuestJournal.h"
 
 #include "PlayerAvatar_ITakeableQuest.h"
-#include "../Record/PlayerAvatar_RecordBook.h"
-#include "Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
+#include "Scripts/Core/Game/PlayerAvatar/Record/PlayerAvatar_RecordBook.h"
+#include <Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h>
 
 namespace GameCore::PlayerAvatar::Quest
 {
@@ -21,7 +20,7 @@ namespace GameCore::PlayerAvatar::Quest
 
     void QuestJournal::Reload()
     {
-        takingQuests_ = LocalPrefs::LoadOrDefault<QuestList>(TAKING_QUEST_SAVE_KEY, QuestList());
+        takingQuests_ = NanamiEngine::Module::LocalPrefs::LoadOrDefault<QuestList>(TAKING_QUEST_SAVE_KEY, QuestList());
         completedQuests_.Reload();
         takingQuests_.StartAll(Context());
         onChanged_.OnNext(NanamiEngine::R4::Unit{});
@@ -29,7 +28,7 @@ namespace GameCore::PlayerAvatar::Quest
 
     void QuestJournal::Save() const
     {
-        LocalPrefs::Save(TAKING_QUEST_SAVE_KEY, takingQuests_);
+        NanamiEngine::Module::LocalPrefs::Save(TAKING_QUEST_SAVE_KEY, takingQuests_);
         completedQuests_.Save();
     }
 

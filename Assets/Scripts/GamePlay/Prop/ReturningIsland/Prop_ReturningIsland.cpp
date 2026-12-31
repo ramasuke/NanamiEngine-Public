@@ -2,12 +2,12 @@
 
 #include <vector>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "../FloatingStone/Prop_StoryMovieParts.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include "Scripts/GamePlay/Prop/FloatingStone/Prop_StoryMovieParts.h"
 
 namespace GamePlay::Prop
 {
@@ -60,7 +60,7 @@ namespace GamePlay::Prop
         if (!stairs)
             co_return;
 
-        co_await Coroutine::WaitUntil([] { return Time::DeltaTime() > 0.0f; });
+        co_await Coroutine::WaitUntil([] { return NanamiEngine::Time::DeltaTime() > 0.0f; });
         if (IsCanceled())
             co_return;
         while (canStart && !canStart())
@@ -75,7 +75,7 @@ namespace GamePlay::Prop
             co_await Coroutine::WaitYield();
             if (IsCanceled())
                 co_return;
-            wait_secs += Time::DeltaTime();
+            wait_secs += NanamiEngine::Time::DeltaTime();
         }
 
         // NOTE: シーンに置いた位置が戻った位置で、Sink で下ろした分だけ今より上にある
@@ -87,7 +87,7 @@ namespace GamePlay::Prop
 
         struct Step
         {
-            std::shared_ptr<GameObject::IGameObject> step;
+            std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> step;
             glm::vec3 homePos;
         };
         StoryMovie::MoveBy(*stairs, -SUNK_OFFSET);
@@ -142,7 +142,7 @@ namespace GamePlay::Prop
                 finish();
                 co_return;
             }
-            elapsed_secs += Time::DeltaTime();
+            elapsed_secs += NanamiEngine::Time::DeltaTime();
             if (skip.IsSkipped() && elapsed_secs >= shot.skipGrace_secs)
                 break;
 
@@ -174,10 +174,10 @@ namespace GamePlay::Prop
 
     void ReturningIsland::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("stairs_", stairs_);
-        ImGuiHelper::OnDrawInputField("camera_", camera_);
-        ImGuiHelper::OnDrawInputField("focus_",  focus_);
-        ImGuiHelper::OnDrawInputField("blockers_", blockers_);
+        LibCore::ImGuiHelper::OnDrawInputField("stairs_", stairs_);
+        LibCore::ImGuiHelper::OnDrawInputField("camera_", camera_);
+        LibCore::ImGuiHelper::OnDrawInputField("focus_",  focus_);
+        LibCore::ImGuiHelper::OnDrawInputField("blockers_", blockers_);
         if (ImGui::TreeNode("shot_"))
         {
             shot_.OnDrawGui();
@@ -187,16 +187,16 @@ namespace GamePlay::Prop
 
     void IslandReturnShot::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("skipGrace_secs",      skipGrace_secs);
-        ImGuiHelper::OnDrawInputField("delay_secs",          delay_secs);
-        ImGuiHelper::OnDrawInputField("rise_secs",           rise_secs);
-        ImGuiHelper::OnDrawInputField("riseDepth",           riseDepth);
-        ImGuiHelper::OnDrawInputField("riseTiltDegrees",     riseTiltDegrees);
-        ImGuiHelper::OnDrawInputField("stairsDelay_secs",    stairsDelay_secs);
-        ImGuiHelper::OnDrawInputField("stairsStep_secs",     stairsStep_secs);
-        ImGuiHelper::OnDrawInputField("stairsInterval_secs", stairsInterval_secs);
-        ImGuiHelper::OnDrawInputField("stairsStepDrop",      stairsStepDrop);
-        ImGuiHelper::OnDrawInputField("hold_secs",           hold_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("skipGrace_secs",      skipGrace_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("delay_secs",          delay_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("rise_secs",           rise_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("riseDepth",           riseDepth);
+        LibCore::ImGuiHelper::OnDrawInputField("riseTiltDegrees",     riseTiltDegrees);
+        LibCore::ImGuiHelper::OnDrawInputField("stairsDelay_secs",    stairsDelay_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("stairsStep_secs",     stairsStep_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("stairsInterval_secs", stairsInterval_secs);
+        LibCore::ImGuiHelper::OnDrawInputField("stairsStepDrop",      stairsStepDrop);
+        LibCore::ImGuiHelper::OnDrawInputField("hold_secs",           hold_secs);
     }
 }
 

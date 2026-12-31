@@ -4,11 +4,11 @@
 #include <type_traits>
 #include <vector>
 
-#include "../../../../Core/Network/Object/Awakable/INetworkAwakable.h"
-#include "../../../../Core/Network/Object/Tickable/INetworkTickable.h"
-#include "../../../../Core/Network/Object/SyncParameter/Network_SyncParameter.h"
-#include "../../../../Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
-#include "../../../Component/ComponentBase.h"
+#include "Engine/Core/Network/Object/Awakable/INetworkAwakable.h"
+#include "Engine/Core/Network/Object/Tickable/INetworkTickable.h"
+#include "Engine/Core/Network/Object/SyncParameter/Network_SyncParameter.h"
+#include "Engine/Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
+#include "Engine/Module/Component/ComponentBase.h"
 
 namespace NanamiEngine::Module::Network
 {
@@ -16,22 +16,22 @@ namespace NanamiEngine::Module::Network
 
     // NOTE: ネットワークで同期する処理を持つコンポーネントの基底
     class NANAMI_API NetworkComponent : public Component::ComponentBase,
-                             public INetworkAwakable,
-                             public INetworkTickable
+                             public Core::Network::INetworkAwakable,
+                             public Core::Network::INetworkTickable
     {
     public:
         
     protected:
-        virtual void NetworkAwake(NetworkObjectId id) override;
+        virtual void NetworkAwake(Core::Network::NetworkObjectId id) override;
         virtual void NetworkedTick() override;
         
         template<typename T>
-        using SyncParam = std::shared_ptr<SyncParameter<T>>;
+        using SyncParam = std::shared_ptr<Core::Network::SyncParameter<T>>;
         
         template <typename T>
         SyncParam<T> CreateSyncParameter(T defaultValue = T())
         {
-            auto ptr = std::make_shared<SyncParameter<T>>(std::move(defaultValue));
+            auto ptr = std::make_shared<Core::Network::SyncParameter<T>>(std::move(defaultValue));
             networkObjects_.push_back(ptr);
             return ptr;
         }
@@ -85,4 +85,4 @@ namespace NanamiEngine::Module::Network
 #pragma endregion
     };
 }
-CEREAL_CLASS_VERSION(Network::NetworkComponent, 0);
+CEREAL_CLASS_VERSION(NanamiEngine::Module::Network::NetworkComponent, 0);

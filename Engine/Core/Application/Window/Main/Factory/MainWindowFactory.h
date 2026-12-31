@@ -8,9 +8,9 @@
 #include <cassert>
 #include <type_traits>
 
-#include "../../../../../../Libs/Singleton/LibCore_SingletonBase.h"
-#include "../../../ApplicationBase.h"
-#include "../Interface/IMainWindow.h"
+#include "Engine/LibCore/Singleton/LibCore_SingletonBase.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Main/Interface/IMainWindow.h"
 
 namespace NanamiEngine::Core::MainWindow
 {

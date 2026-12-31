@@ -1,9 +1,9 @@
 #pragma once
-#include "../../../../Friendly_Behaviour_ActionBase.h"
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "../../../../../../../../../../../Data/NpcChatText/Data_NpcChat.h"
-#include "../../../../../../../../../../Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include "Data/NpcChatText/Data_NpcChat.h"
+#include "Scripts/Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {
@@ -12,7 +12,7 @@ namespace GameCore::Npc::Friendly::Behaviour::Action
         TickStatus DoTick(const TickContext& context) override;
         Coroutine::Task<void> ChatAsync(TickContext context);
 
-        [[serialize(0)]] FIELD(Asset::NpcChat) chatData_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::NpcChat) chatData_;
         bool isFinishedChat_        = false;
         bool isPreviewTickChatting_ = false;
         

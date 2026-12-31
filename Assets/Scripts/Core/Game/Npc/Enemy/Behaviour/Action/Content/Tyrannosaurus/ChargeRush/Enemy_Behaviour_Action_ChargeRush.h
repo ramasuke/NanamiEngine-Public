@@ -1,13 +1,15 @@
 ﻿#pragma once
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "../../../../../../../../../../Data/Enemy/AttackWarning/Data_EnemyAttackWarning.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
-#include "../../../../../../../Damage/Physics/Game_Damage_PhysicsPower.h"
-#include "../../Other/WriteBlackBoard/Enemy_Behaviour_Action_WriteBlackBoardInt.h"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include "Data/Enemy/AttackWarning/Data_EnemyAttackWarning.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Content/Other/WriteBlackBoard/Enemy_Behaviour_Action_WriteBlackBoardInt.h"
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include "Scripts/Core/Game/StatusParameter/MoveSpeed/MoveSpeed.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace GamePlay::Prop
 {
@@ -50,7 +52,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
 
         [[serialize(0)]] float       windUp_secs_           = 0.6f;
         [[serialize(0)]] float       rotateSpeed_           = 180.0f;
-        [[serialize(0)]] float       moveSpeed_             = 90.0f;
+        [[serialize(0)]] StatusParameter::MoveSpeed moveSpeed_ = StatusParameter::MoveSpeed(90.0f);
         [[serialize(0)]] float       maxRush_secs_          = 2.5f;
         [[serialize(0)]] int         windUpAnimationNumber_ = -1;
         [[serialize(0)]] int         rushAnimationNumber_   = 58;
@@ -64,11 +66,11 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         [[serialize(0)]] std::string attackAreaName_        = "HeadButt";
         [[serialize(0)]] Damage::PhysicsPower attackPower_;
         [[serialize(0)]] std::string stuckStateKeyName_     = "StuckState";
-        [[serialize(0)]] FIELD(Asset::SoundFile) impactSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) impactSound_;
         [[serialize(0)]] WriteBlackBoard finishedWriteBlackBoard_ = WriteBlackBoard();
         [[serialize(1)]] bool        aimAtIntroPillar_      = false;
 
-        [[serialize(2)]] FIELD(Asset::EnemyAttackWarning) warning_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::EnemyAttackWarning) warning_;
         [[serialize(2)]] std::string warningBoneName_;
         [[serialize(2)]] glm::vec3 warningBoneOffset_ = glm::vec3(0.0f);
 
@@ -88,7 +90,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             archive(cereal::base_class<ActionBase>(this));
             archive(CEREAL_NVP(windUp_secs_));
             archive(CEREAL_NVP(rotateSpeed_));
-            archive(CEREAL_NVP(moveSpeed_));
+            archive(PRIMITIVE_NVP(moveSpeed_));
             archive(CEREAL_NVP(maxRush_secs_));
             archive(CEREAL_NVP(windUpAnimationNumber_));
             archive(CEREAL_NVP(rushAnimationNumber_));
@@ -114,7 +116,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             archive(cereal::base_class<ActionBase>(this));
             if (version >= 0) archive(CEREAL_NVP(windUp_secs_));
             if (version >= 0) archive(CEREAL_NVP(rotateSpeed_));
-            if (version >= 0) archive(CEREAL_NVP(moveSpeed_));
+            if (version >= 0) archive(PRIMITIVE_NVP(moveSpeed_));
             if (version >= 0) archive(CEREAL_NVP(maxRush_secs_));
             if (version >= 0) archive(CEREAL_NVP(windUpAnimationNumber_));
             if (version >= 0) archive(CEREAL_NVP(rushAnimationNumber_));

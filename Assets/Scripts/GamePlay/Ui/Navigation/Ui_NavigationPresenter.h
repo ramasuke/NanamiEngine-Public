@@ -2,12 +2,12 @@
 #include <memory>
 
 #include "Ui_NavigationObjective.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Start/IStartable.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Packages/R4/R4.h"
-#include "../../../../Data/Navigation/Data_NavigationGuide.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Start/IStartable.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Packages/R4/R4.h>
+#include "Data/Navigation/Data_NavigationGuide.h"
 
 namespace GameCore::Scene
 {
@@ -19,9 +19,9 @@ namespace GamePlay::Ui
     class BillBoardNpcChatIcon;
 
     // NOTE: 次にすることを NavigationMemory に記録する
-    class NavigationPresenter final : public Component::ComponentBase,
-                                      public LifeCycleCallback::IStartable,
-                                      public LifeCycleCallback::IUpdatable
+    class NavigationPresenter final : public NanamiEngine::Module::Component::ComponentBase,
+                                      public NanamiEngine::Module::LifeCycleCallback::IStartable,
+                                      public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         [[nodiscard]] static bool IsQuiet();
@@ -34,7 +34,7 @@ namespace GamePlay::Ui
         // NOTE: 驚きアイコンを出させる相手を target の会話アイコンに付け替える
         void PointSurpriseAt(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& target);
 
-        [[serialize(0)]] FIELD(Asset::NavigationGuide) guide_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::NavigationGuide) guide_;
 
         std::weak_ptr<GameCore::Scene::SceneContextBase> lastContext_;
         std::weak_ptr<BillBoardNpcChatIcon>              surpriseIcon_;

@@ -2,8 +2,8 @@
 
 #include <algorithm>
 
-#include "DxLib.h"
-#include "../../../../Libs/LibCore/DxLib/ShiftJis.h"
+#include <DxLib.h>
+#include "Engine/LibCore/DxLib/ShiftJis.h"
 
 namespace NanamiEngine::Platform::Draw2D
 {
@@ -67,10 +67,10 @@ namespace NanamiEngine::Platform::Draw2D
         return { width, height };
     }
 
-    std::optional<glm::ivec2> GraphSize(const int graphHandle)
+    std::optional<glm::ivec2> GraphSize(const Platform::GraphHandle graphHandle)
     {
         int width = 0, height = 0;
-        if (GetGraphSize(graphHandle, &width, &height) != 0)
+        if (GetGraphSize(graphHandle.AsPrimitive(), &width, &height) != 0)
             return std::nullopt;
         return glm::ivec2(width, height);
     }
@@ -100,20 +100,20 @@ namespace NanamiEngine::Platform::Draw2D
         SetBright(bright_);
     }
 
-    void DrawRotaGraph(const glm::vec2& center, const double scale, const double angle, const int graphHandle, const bool transparent)
+    void DrawRotaGraph(const glm::vec2& center, const double scale, const double angle, const Platform::GraphHandle graphHandle, const bool transparent)
     {
-        DrawRotaGraphF(center.x, center.y, scale, angle, graphHandle, ToFlag(transparent));
+        DrawRotaGraphF(center.x, center.y, scale, angle, graphHandle.AsPrimitive(), ToFlag(transparent));
     }
 
-    void DrawRotaGraph2(const glm::vec2& position, const glm::vec2& pivot, const double scale, const double angle, const int graphHandle, const bool transparent)
+    void DrawRotaGraph2(const glm::vec2& position, const glm::vec2& pivot, const double scale, const double angle, const Platform::GraphHandle graphHandle, const bool transparent)
     {
-        DrawRotaGraph2F(position.x, position.y, pivot.x, pivot.y, scale, angle, graphHandle, ToFlag(transparent));
+        DrawRotaGraph2F(position.x, position.y, pivot.x, pivot.y, scale, angle, graphHandle.AsPrimitive(), ToFlag(transparent));
     }
 
     void DrawRectModiGraph(const glm::vec2& p1, const glm::vec2& p2, const glm::vec2& p3, const glm::vec2& p4,
-                           const int srcX, const int srcY, const int srcWidth, const int srcHeight, const int graphHandle, const bool transparent)
+                           const int srcX, const int srcY, const int srcWidth, const int srcHeight, const Platform::GraphHandle graphHandle, const bool transparent)
     {
-        DrawRectModiGraphF(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y, p4.x, p4.y, srcX, srcY, srcWidth, srcHeight, graphHandle, ToFlag(transparent));
+        DrawRectModiGraphF(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y, p4.x, p4.y, srcX, srcY, srcWidth, srcHeight, graphHandle.AsPrimitive(), ToFlag(transparent));
     }
 
     void DrawBox(const int x1, const int y1, const int x2, const int y2, const Color32& color, const bool fill)
@@ -126,28 +126,28 @@ namespace NanamiEngine::Platform::Draw2D
         DxLib::DrawQuadrangleAA(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y, p4.x, p4.y, static_cast<unsigned int>(color.ToDxColor()), ToFlag(fill));
     }
 
-    void DrawCircleGauge(const glm::vec2& center, const double percent, const int graphHandle, const double startPercent, const double scale,
+    void DrawCircleGauge(const glm::vec2& center, const double percent, const Platform::GraphHandle graphHandle, const double startPercent, const double scale,
                          const bool reverseX, const bool reverseY)
     {
-        DrawCircleGaugeF(center.x, center.y, percent, graphHandle, startPercent, scale, ToFlag(reverseX), ToFlag(reverseY));
+        DrawCircleGaugeF(center.x, center.y, percent, graphHandle.AsPrimitive(), startPercent, scale, ToFlag(reverseX), ToFlag(reverseY));
     }
 
-    void DrawString(const glm::vec2& position, const glm::vec2& scale, const std::string& utf8, const Color32& color, const int fontHandle,
+    void DrawString(const glm::vec2& position, const glm::vec2& scale, const std::string& utf8, const Color32& color, const Platform::FontHandle fontHandle,
                     const Color32& edgeColor)
     {
         const std::string sjis = LibCore::Dxlib::Utf8ToShiftJis(utf8);
         DrawExtendStringFToHandle(position.x, position.y, scale.x, scale.y, sjis.c_str(),
-                                  static_cast<unsigned int>(color.ToDxColor()), fontHandle, static_cast<unsigned int>(edgeColor.ToDxColor()));
+                                  static_cast<unsigned int>(color.ToDxColor()), fontHandle.AsPrimitive(), static_cast<unsigned int>(edgeColor.ToDxColor()));
     }
 
-    int StringWidth(const double scale, const std::string& utf8, const int fontHandle)
+    int StringWidth(const double scale, const std::string& utf8, const Platform::FontHandle fontHandle)
     {
         const std::string sjis = LibCore::Dxlib::Utf8ToShiftJis(utf8);
-        return GetDrawExtendStringWidthToHandle(scale, sjis.c_str(), static_cast<int>(sjis.size()), fontHandle);
+        return GetDrawExtendStringWidthToHandle(scale, sjis.c_str(), static_cast<int>(sjis.size()), fontHandle.AsPrimitive());
     }
 
-    int FontSize(const int fontHandle)
+    int FontSize(const Platform::FontHandle fontHandle)
     {
-        return GetFontSizeToHandle(fontHandle);
+        return GetFontSizeToHandle(fontHandle.AsPrimitive());
     }
 }

@@ -1,6 +1,6 @@
 ﻿#include "AsyncLoad.h"
 
-#include "DxLib.h"
+#include <DxLib.h>
 
 namespace NanamiEngine::Platform::AsyncLoad
 {
@@ -20,8 +20,18 @@ namespace NanamiEngine::Platform::AsyncLoad
         return GetUseASyncLoadFlag() != FALSE;
     }
 
-    bool IsHandleLoading(const int handle)
+    bool IsHandleLoading(const ModelHandle handle)
     {
-        return CheckHandleASyncLoad(handle) == TRUE;
+        return CheckHandleASyncLoad(handle.AsPrimitive()) == TRUE;
+    }
+
+    bool IsHandleLoading(const GraphHandle handle)
+    {
+        return CheckHandleASyncLoad(handle.AsPrimitive()) == TRUE;
+    }
+
+    bool IsHandleLoading(const SoundHandle handle)
+    {
+        return CheckHandleASyncLoad(handle.AsPrimitive()) == TRUE;
     }
 }

@@ -1,10 +1,10 @@
 ﻿#include "Packet_Dispatch_SyncTransform.h"
 
-#include "../../../../Object/Registry/INetworkObjectInstanceRegistry.h"
-#include "../../../../../../Module/GameObject/Interface/IGameObject.h"
-#include "../../../../../../Module/GameObject/Transform/Transform.h"
-#include "../../../../../Application/Time/Time.h"
-#include "../../../../../Application/Configuration/Network/ApplicationConfiguration_Network.h"
+#include "Engine/Core/Network/Object/Registry/INetworkObjectInstanceRegistry.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Core/Application/Configuration/Network/ApplicationConfiguration_Network.h"
 
 namespace NanamiEngine::Core::Network
 {
@@ -31,7 +31,7 @@ namespace NanamiEngine::Core::Network
             return;
 
         // NOTE: 送り手は実時間の間隔で送ってくるので、timeScale のかかるゲーム時間ではなく実時間で刻む
-        auto& buffer = snapshotBuffer_[networkObjectId.Value()];
+        auto& buffer = snapshotBuffer_[networkObjectId.AsPrimitive()];
         buffer.push_back({.receiveTime = Time::RealtimeSinceStartup(), .position = position, .rotation = rotation });
         if (buffer.size() > kMaxBufferSize)
             buffer.pop_front();
@@ -39,7 +39,7 @@ namespace NanamiEngine::Core::Network
 
     void SyncTransformDispatcher::Forget(const NetworkObjectId id)
     {
-        snapshotBuffer_.erase(id.Value());
+        snapshotBuffer_.erase(id.AsPrimitive());
     }
 
     void SyncTransformDispatcher::Update()

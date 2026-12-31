@@ -1,7 +1,7 @@
 ﻿#include "Ui_EventBoard_Tab.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -10,8 +10,8 @@ namespace GamePlay::Ui
         if (selectButton_ && boardRenderer_)
             return;
 
-        selectButton_  = RequireComponent<NanamiUi::Button>();
-        boardRenderer_ = RequireComponent<Component::ImageRenderer>();
+        selectButton_  = RequireComponent<NanamiEngine::Module::NanamiUi::Button>();
+        boardRenderer_ = RequireComponent<NanamiEngine::Module::Component::ImageRenderer>();
         basePos_       = Transform().GetLocalPos();
         baseScale_     = Transform().GetLocalScale();
     }
@@ -54,7 +54,7 @@ namespace GamePlay::Ui
     void EventBoardTab::SubscribeOnClick(std::function<void()> onClick)
     {
         EnsureComponents();
-        selectButton_->OnClick().Subscribe([onClick](NanamiUi::MouseState)
+        selectButton_->OnClick().Subscribe([onClick](NanamiEngine::Module::NanamiUi::MouseState)
         {
             onClick();
         }).AddTo(this);
@@ -62,15 +62,15 @@ namespace GamePlay::Ui
 
     void EventBoardTab::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("labelText_", labelText_);
-        ImGuiHelper::OnDrawInputField("badgeRoot_", badgeRoot_);
-        ImGuiHelper::OnDrawInputField("badgeCountText_", badgeCountText_);
-        ImGuiHelper::OnDrawInputField("selectedSprite_", selectedSprite_);
-        ImGuiHelper::OnDrawInputField("unselectedSprite_", unselectedSprite_);
-        ImGuiHelper::OnDrawInputField("selectedLabelColor_", selectedLabelColor_);
-        ImGuiHelper::OnDrawInputField("unselectedLabelColor_", unselectedLabelColor_);
-        ImGuiHelper::OnDrawInputField("selectedScale_", selectedScale_);
-        ImGuiHelper::OnDrawInputField("selectedDrop_px_", selectedDrop_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("labelText_", labelText_);
+        LibCore::ImGuiHelper::OnDrawInputField("badgeRoot_", badgeRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("badgeCountText_", badgeCountText_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedSprite_", selectedSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedSprite_", unselectedSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedLabelColor_", selectedLabelColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedLabelColor_", unselectedLabelColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedScale_", selectedScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedDrop_px_", selectedDrop_px_);
     }
 }
 

@@ -1,5 +1,7 @@
 # Build files
 *.exe
+!Libs/AutoSerial/tools/auto_serial_gen.exe
+*.auto_serial.h
 *.obj
 *.pdb
 *.ilk

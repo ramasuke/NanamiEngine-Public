@@ -4,14 +4,15 @@
 #include <vector>
 
 #include "SwordManAvatarStateType.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "../../State/PlayerAvatarStateBase.h"
-#include "../Animation/SwordManAvatarAnimation.h"
-#include "../InputAction/SwordManAvatarInputAction.h"
-#include "../Status/SwordManAvatarStatus.h"
-#include "Context/SwordManAvatarStateContext.h"
-#include "Transition/SwordManAvatarStateTransition.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include "Scripts/Core/Game/PlayerAvatar/State/PlayerAvatarStateBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Animation/SwordManAvatarAnimation.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/InputAction/SwordManAvatarInputAction.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/SwordManAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Context/SwordManAvatarStateContext.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Transition/SwordManAvatarStateTransition.h"
+#include "Scripts/Core/Game/StatusParameter/MoveSpeed/MoveSpeed.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -36,8 +37,8 @@ namespace GameCore::PlayerAvatar::SwordMan
     protected:
         struct MoveSpeedRamp
         {
-            float current           = 0.0f;
-            float decelerationStart = 0.0f;
+            StatusParameter::MoveSpeed current;
+            StatusParameter::MoveSpeed decelerationStart;
         };
         struct FootstepLatch
         {
@@ -50,7 +51,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         };
         struct AttackTurn
         {
-            std::weak_ptr<GameObject::IGameObject> autoAimTarget;
+            std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> autoAimTarget;
             float yawVelocity = 0.0f;
         };
 
@@ -58,8 +59,8 @@ namespace GameCore::PlayerAvatar::SwordMan
         void OnLockOnEngaged() const override;
         // NOTE: 使うモーションのステートへ移ったら true
         bool UseSelectedPouchItem() const;
-        [[nodiscard]] std::shared_ptr<GameObject::IGameObject> FindNearestLockOnTarget() const;
-        [[nodiscard]] std::shared_ptr<GameObject::IGameObject> ResolveAttackTarget(AttackTurn& turn) const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> FindNearestLockOnTarget() const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> ResolveAttackTarget(AttackTurn& turn) const;
 
     protected:
         // NOTE: 派生ステートに Context / Status の部品を渡すサンドボックスパターンの窓口
@@ -70,13 +71,13 @@ namespace GameCore::PlayerAvatar::SwordMan
         [[nodiscard]] PlayerAttackArea& NormalAttackArea   () const { return Context().NormalAttackArea   (); }
         [[nodiscard]] PlayerAttackArea& DashAttackArea     () const { return Context().DashAttackArea     (); }
         [[nodiscard]] GamePlay::PlayerAvatar::LockOnDetectionArea& LockOnDetectionArea() const { return Context().LockOnDetectionArea(); }
-        [[nodiscard]] Component::ParticleSystem& SuccessAvoidRollingParticle() const { return Context().SuccessAvoidRollingParticle(); }
+        [[nodiscard]] NanamiEngine::Module::Component::ParticleSystem& SuccessAvoidRollingParticle() const { return Context().SuccessAvoidRollingParticle(); }
 
-        void TryEmitFootstep(FootstepLatch& latch, const std::vector<FIELD(Asset::SoundFile)>& footstepSounds) const;
-        void PlayRandomSe(const std::vector<FIELD(Asset::SoundFile)>& sounds, const glm::vec3& position) const;
+        void TryEmitFootstep(FootstepLatch& latch, const std::vector<FIELD(NanamiEngine::Module::Asset::SoundFile)>& footstepSounds) const;
+        void PlayRandomSe(const std::vector<FIELD(NanamiEngine::Module::Asset::SoundFile)>& sounds, const glm::vec3& position) const;
         void PlayAttackSe(bool isHit) const;
         // NOTE: 専用の空振り／ヒット音を鳴らす。未設定の側は共通の音で代替する
-        void PlayAttackSe(bool isHit, const FIELD(Asset::SoundFile)& whiffSound, const FIELD(Asset::SoundFile)& hitSound) const;
+        void PlayAttackSe(bool isHit, const FIELD(NanamiEngine::Module::Asset::SoundFile)& whiffSound, const FIELD(NanamiEngine::Module::Asset::SoundFile)& hitSound) const;
         void ResetMoveSpeedFromVelocity(MoveSpeedRamp& ramp) const;
         void LungeForward(float speed) const;
         // NOTE: 再生中の移動系クリップのブレンド率の合計 [0,1]。AnimationTree が無ければ 1
@@ -90,7 +91,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         void RotateTowardsAttackTarget(AttackTurn& turn, float smoothTime_secs, float maxRotateSpeed) const;
         void DealDamageText(PlayerAttackArea& attackArea, Damage::PhysicsPower power) const;
         // NOTE: 攻撃の演出を出し、オンラインなら他のピアにも出させる。rotation / scale が無ければプレハブのまま
-        void SpawnAttackParticle(Asset::PrefabGameObjectFile& prefab, const glm::vec3& position,
+        void SpawnAttackParticle(NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab, const glm::vec3& position,
                                  const std::optional<glm::quat>& rotation = std::nullopt, std::optional<float> scale = std::nullopt) const;
         void ShakeHitTargets(PlayerAttackArea& attackArea, const HitFeelParam& hitFeel) const;
         // NOTE: 弾かれたら AttackedShocked へ遷移する

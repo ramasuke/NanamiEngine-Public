@@ -1,11 +1,11 @@
 ﻿#include "Friendly_Behaviour_Action_SwordManQuest.h"
 
-#include "../../../../../../../../../../../GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
-#include "../../../../../../../../../PlayerAvatar/PlayerAvatar.h"
-#include "../../../../../../../../../PlayerAvatar/SwordMan/Status/Quest/SwordMan_QuestFactory.h"
-#include "cereal/archives/portable_binary.hpp"
-#include "../../../../../../../../../PlayerAvatar/SwordMan/Status/Quest/SwordMan_QuestHeaders.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Quest/SwordMan_QuestFactory.h"
+#include <cereal/archives/portable_binary.hpp>
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Quest/SwordMan_QuestHeaders.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {

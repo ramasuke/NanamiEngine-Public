@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../Interface/IAssetUpdater.h"
+#include "Packages/AssetUpdater/Interface/IAssetUpdater.h"
 
 namespace NanamiEngine::AssetUpdater
 {

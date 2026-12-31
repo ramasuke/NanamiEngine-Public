@@ -10,10 +10,10 @@
 
 #include <windows.h>
 
-#include "../Hash/Sha256.h"
-#include "../Text/Utf8.h"
-#include "../cereal/include/cereal/external/rapidjson/stringbuffer.h"
-#include "../cereal/include/cereal/external/rapidjson/prettywriter.h"
+#include "Packages/AssetUpdater/Hash/Sha256.h"
+#include "Packages/AssetUpdater/Text/Utf8.h"
+#include <cereal/external/rapidjson/stringbuffer.h>
+#include <cereal/external/rapidjson/prettywriter.h>
 
 namespace NanamiEngine::AssetUpdater
 {

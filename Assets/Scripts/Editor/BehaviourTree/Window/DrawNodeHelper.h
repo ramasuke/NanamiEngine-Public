@@ -2,7 +2,7 @@
 #include <memory>
 #include <optional>
 
-#include "ImGuiHelper.h"
+#include <imgui.h>
 
 namespace Editor::Npc::Behaviour
 {

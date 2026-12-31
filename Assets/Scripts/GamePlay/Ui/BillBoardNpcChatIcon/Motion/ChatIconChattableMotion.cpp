@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -18,9 +18,9 @@ namespace GamePlay::Ui
 
     void ChatIconChattableMotion::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("popDuration_secs_", popDuration_secs_);
-        ImGuiHelper::OnDrawInputField("bounceAmplitude_", bounceAmplitude_);
-        ImGuiHelper::OnDrawInputField("bounceSpeed_", bounceSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("popDuration_secs_", popDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("bounceAmplitude_", bounceAmplitude_);
+        LibCore::ImGuiHelper::OnDrawInputField("bounceSpeed_", bounceSpeed_);
     }
 }
 

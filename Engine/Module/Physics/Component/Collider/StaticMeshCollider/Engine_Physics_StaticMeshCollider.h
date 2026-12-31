@@ -1,11 +1,11 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../Engine_Physics_ColliderBase.h"
-#include "../../../../Component/ComponentBase.h"
-#include "../../../../Asset/MV1/MV1File.h"
-#include "../../../../../Core/Object/Field/Field.h"
-#include "../JoltPhysics/Jolt/Jolt.h"
-#include "../JoltPhysics/Jolt/Physics/Collision/Shape/Shape.h"
+#include "Engine/Module/Physics/Component/Collider/Engine_Physics_ColliderBase.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/Asset/MV1/MV1File.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include <Jolt/Jolt.h>
+#include <Jolt/Physics/Collision/Shape/Shape.h>
 
 namespace NanamiEngine::Module::Component
 {

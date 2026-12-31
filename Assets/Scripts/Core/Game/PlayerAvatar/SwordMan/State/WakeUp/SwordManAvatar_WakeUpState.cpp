@@ -1,7 +1,7 @@
 #include "SwordManAvatar_WakeUpState.h"
 
-#include "../../../../../../GamePlay/PlayerAvatar/WakeUpArea/WakeUpArea.h"
-#include "../../../Wakeable/IPlayerWakeable.h"
+#include "Scripts/GamePlay/PlayerAvatar/WakeUpArea/WakeUpArea.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wakeable/IPlayerWakeable.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {

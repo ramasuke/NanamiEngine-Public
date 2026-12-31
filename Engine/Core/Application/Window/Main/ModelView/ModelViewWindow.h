@@ -3,10 +3,10 @@
 #include <memory>
 #include <optional>
 
-#include "../MainWindowBase.h"
-#include "../Factory/MainWindowFactory.h"
-#include "../Preview/ModelPreviewStage.h"
-#include "../../../../../Module/Asset/MV1/MV1File.h"
+#include "Engine/Core/Application/Window/Main/MainWindowBase.h"
+#include "Engine/Core/Application/Window/Main/Factory/MainWindowFactory.h"
+#include "Engine/Core/Application/Window/Main/Preview/ModelPreviewStage.h"
+#include "Engine/Module/Asset/MV1/MV1File.h"
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {

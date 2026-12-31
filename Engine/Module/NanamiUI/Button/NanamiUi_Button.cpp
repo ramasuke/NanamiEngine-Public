@@ -1,9 +1,9 @@
 ﻿#include "NanamiUi_Button.h"
 #include <DxLib.h>
 
-#include "../NanamiUi_IInteractivableRenderer.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/NanamiUI/NanamiUi_IInteractivableRenderer.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace
 {
@@ -129,8 +129,8 @@ namespace NanamiEngine::Module
             GetColor(0, 255, 0),
             false
         );
-        ImGuiHelper::OnDrawInputField("onIdleSprite_", onIdleSprite_);
-        ImGuiHelper::OnDrawInputField("onHoverSprite_", onHoverSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("onIdleSprite_", onIdleSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("onHoverSprite_", onHoverSprite_);
     }
 
     bool NanamiUi::Button::CheckInnerMousePointer() const
@@ -148,5 +148,7 @@ namespace NanamiEngine::Module
 }
 
 #pragma region SerializationMacro
+// NOTE: 登録名は保存済みファイルに型名として残るので綴りを変えず、ここで名前を見えるようにする
+namespace NanamiUi = NanamiEngine::Module::NanamiUi;
 ENGINE_REGISTER_COMPONENT(NanamiUi::Button);
 #pragma endregion

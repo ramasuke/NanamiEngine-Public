@@ -1,5 +1,5 @@
 ﻿#include "Data_FriendlyNpcBaseStatus.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {
@@ -11,8 +11,8 @@ namespace NanamiEngine::Module::Asset
     
     void FriendlyNpcResources::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("chattingIconPrefab_" , chattingIconPrefab_ );
-        ImGuiHelper::OnDrawInputField("chattableIconPrefab_", chattableIconPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("chattingIconPrefab_" , chattingIconPrefab_ );
+        LibCore::ImGuiHelper::OnDrawInputField("chattableIconPrefab_", chattableIconPrefab_);
     }
 }
 

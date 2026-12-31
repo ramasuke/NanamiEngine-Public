@@ -1,13 +1,13 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "Module/AssignPlayerId/Packet_Dispatch_AssignPlayerId.h"
-#include "Module/SpawnNetworkObject/Packet_Dispatch_SpawnNetworkObject.h"
-#include "Module/SyncTransform/Packet_Dispatch_SyncTransform.h"
-#include "Module/SyncAnimation/Packet_Dispatch_SyncAnimation.h"
-#include "../../Object/Registry/INetworkObjectInstanceRegistry.h"
-#include "Module/SyncParameter/Packet_Dispatch_SyncParameter.h"
-#include "Module/Rpc/Packet_Dispatch_Rpc.h"
-#include "Module/Session/Packet_Dispatch_Session.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Module/AssignPlayerId/Packet_Dispatch_AssignPlayerId.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Module/SpawnNetworkObject/Packet_Dispatch_SpawnNetworkObject.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Module/SyncTransform/Packet_Dispatch_SyncTransform.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Module/SyncAnimation/Packet_Dispatch_SyncAnimation.h"
+#include "Engine/Core/Network/Object/Registry/INetworkObjectInstanceRegistry.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Module/SyncParameter/Packet_Dispatch_SyncParameter.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Module/Rpc/Packet_Dispatch_Rpc.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Module/Session/Packet_Dispatch_Session.h"
 
 namespace NanamiEngine::Core::Network
 {

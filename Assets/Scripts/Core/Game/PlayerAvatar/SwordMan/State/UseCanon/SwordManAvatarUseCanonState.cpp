@@ -1,9 +1,9 @@
 ﻿#include "SwordManAvatarUseCanonState.h"
 
-#include "../../../../Game.h"
-#include "../../../../Scene/Main/Content/FirstTouchDownMainIsLand/Context/FirstTouchDownMainIsLandSceneContext.h"
-#include "../../../../Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../Input/PlayerAvatarInput_void.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Content/FirstTouchDownMainIsLand/Context/FirstTouchDownMainIsLandSceneContext.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 void GameCore::PlayerAvatar::SwordMan::State::SwordManAvatarUseCannonState::DoEnter()
 {

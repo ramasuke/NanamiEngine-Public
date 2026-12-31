@@ -2,9 +2,10 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
 
-#include "../Interface/IMainWindow.h"
-#include "../../../Editor/Camera/Free/Editor3DCamera.h"
-#include "../../../../../Module/Asset/MV1/MV1File.h"
+#include "Engine/Core/Application/Window/Main/Interface/IMainWindow.h"
+#include "Engine/Core/Application/Editor/Camera/Free/Editor3DCamera.h"
+#include "Engine/Module/Asset/MV1/MV1File.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Scene
 {
@@ -43,7 +44,7 @@ namespace NanamiEngine::Core::MainWindow
         void DrawPreviewObjectGui() const;
 
         // NOTE: 表示中モデルの DxLib ハンドル。未設定・ロード待ちなら -1
-        [[nodiscard]] int ModelHandle() const;
+        [[nodiscard]] Platform::ModelHandle ModelHandle() const;
         [[nodiscard]] std::shared_ptr<Module::Component::ModelRenderer> Renderer() const { return modelRenderer_.lock(); }
         [[nodiscard]] glm::mat4 PreviewWorldMatrix() const;
 

@@ -3,11 +3,11 @@
 #include <string>
 #include <vector>
 
-#include "cereal/types/memory.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "cereal/types/vector.hpp"
-#include "Engine/Module/ScriptableObject/ScriptableObject.h"
-#include "../../Scripts/Core/Game/Condition/Condition_ICondition.h"
+#include <cereal/types/memory.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <cereal/types/vector.hpp>
+#include <Engine/Module/ScriptableObject/ScriptableObject.h>
+#include "Scripts/Core/Game/Condition/Condition_ICondition.h"
 
 namespace NanamiEngine::Module::Asset
 {

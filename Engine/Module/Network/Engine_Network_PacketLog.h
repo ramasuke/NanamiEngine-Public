@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "../../Core/Network/Packet/NetworkSystem_Packet.h"
+#include "Engine/Core/Network/Packet/NetworkSystem_Packet.h"
 
 namespace NanamiEngine::Module::Network
 {

@@ -5,12 +5,12 @@
 #include <vector>
 
 #include "MagicCasterAvatarStateType.h"
-#include "../../State/PlayerAvatarStateBase.h"
-#include "../Animation/MagicCasterAvatarAnimation.h"
-#include "../InputAction/MagicCasterAvatarInputAction.h"
-#include "../Status/MagicCasterAvatarStatus.h"
-#include "Context/MagicCasterAvatarStateContext.h"
-#include "Transition/MagicCasterAvatarStateTransition.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/PlayerAvatarStateBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Animation/MagicCasterAvatarAnimation.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/InputAction/MagicCasterAvatarInputAction.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Status/MagicCasterAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Context/MagicCasterAvatarStateContext.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Transition/MagicCasterAvatarStateTransition.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {
@@ -38,7 +38,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
         };
 
         // NOTE: 以下サンドボックスパターン
-        [[nodiscard]] std::weak_ptr<GameObject::IGameObject>     CastPoint       () const { return Context().CastPoint(); }
+        [[nodiscard]] std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>     CastPoint       () const { return Context().CastPoint(); }
         [[nodiscard]] Magic::IMagicCaster&                       Caster          () const { return Context().Caster(); }
         [[nodiscard]] int                                        PendingSpellSlot() const { return Context().PendingSpellSlot(); }
         [[nodiscard]] std::shared_ptr<const Magic::IMagicSpell>  PendingSpell    () const { return Context().PendingSpell(); }

@@ -1,9 +1,9 @@
 ﻿#include "TransformSync.h"
 
-#include "../../BonePose/BonePose.h"
-#include "../../../../GameObject/Transform/Transform.h"
-#include "../../../../../../Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Component/BoneSync/BonePose/BonePose.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Bone
 {

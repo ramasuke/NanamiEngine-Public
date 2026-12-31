@@ -1,5 +1,5 @@
 ﻿#include "Data_MagicCasterAvatarResource.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {
@@ -17,29 +17,29 @@ namespace NanamiEngine::Module::Asset
 
     void MagicCasterAvatarResource::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("basicSpell_", basicSpell_);
-        ImGuiHelper::OnDrawInputField("counterSpell_", counterSpell_);
+        LibCore::ImGuiHelper::OnDrawInputField("basicSpell_", basicSpell_);
+        LibCore::ImGuiHelper::OnDrawInputField("counterSpell_", counterSpell_);
         if (ImGui::TreeNode("loadout_"))
         {
             for (size_t i = 0; i < loadout_.size(); ++i)
-                ImGuiHelper::OnDrawInputField("loadout_" + std::to_string(i), loadout_[i]);
+                LibCore::ImGuiHelper::OnDrawInputField("loadout_" + std::to_string(i), loadout_[i]);
             ImGui::TreePop();
         }
-        ImGuiHelper::OnDrawInputField("groundCheckRadius_", groundCheckRadius_);
-        ImGuiHelper::OnDrawInputField("groundCheckUpOffset_", groundCheckUpOffset_);
-        ImGuiHelper::OnDrawInputField("groundCheckDistance_", groundCheckDistance_);
-        ImGuiHelper::OnDrawInputField("maxWalkableSlope_deg_", maxWalkableSlope_deg_);
-        ImGuiHelper::OnDrawInputField("slopeCheckRadius_", slopeCheckRadius_);
-        ImGuiHelper::OnDrawInputField("slopeCheckUpOffset_", slopeCheckUpOffset_);
-        ImGuiHelper::OnDrawInputField("slopeCheckDistance_", slopeCheckDistance_);
-        ImGuiHelper::OnDrawInputField("dealDamageTextBillBoardPrefab_", dealDamageTextBillBoardPrefab_);
-        ImGuiHelper::OnDrawInputField("avoidRollingSound_", avoidRollingSound_);
-        ImGuiHelper::OnDrawInputField("justAvoidRollingSound_", justAvoidRollingSound_);
-        ImGuiHelper::OnDrawInputField("avoidRollingStartSpeed_", avoidRollingStartSpeed_);
-        ImGuiHelper::OnDrawInputField("avoidRollingEndSpeed_", avoidRollingEndSpeed_);
-        ImGuiHelper::OnDrawInputField("footstepParticlePrefab_", footstepParticlePrefab_);
-        ImGuiHelper::OnDrawInputField("footstepContactHeight_", footstepContactHeight_);
-        ImGuiHelper::OnDrawInputField("footstepBoneNames_", footstepBoneNames_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("groundCheckRadius_", groundCheckRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("groundCheckUpOffset_", groundCheckUpOffset_);
+        LibCore::ImGuiHelper::OnDrawInputField("groundCheckDistance_", groundCheckDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxWalkableSlope_deg_", maxWalkableSlope_deg_);
+        LibCore::ImGuiHelper::OnDrawInputField("slopeCheckRadius_", slopeCheckRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("slopeCheckUpOffset_", slopeCheckUpOffset_);
+        LibCore::ImGuiHelper::OnDrawInputField("slopeCheckDistance_", slopeCheckDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("dealDamageTextBillBoardPrefab_", dealDamageTextBillBoardPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("avoidRollingSound_", avoidRollingSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("justAvoidRollingSound_", justAvoidRollingSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("avoidRollingStartSpeed_", avoidRollingStartSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("avoidRollingEndSpeed_", avoidRollingEndSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("footstepParticlePrefab_", footstepParticlePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("footstepContactHeight_", footstepContactHeight_);
+        LibCore::ImGuiHelper::OnDrawInputField("footstepBoneNames_", footstepBoneNames_, [this]
         {
             if (ImGui::Button("Add Footstep Bone"))
                 footstepBoneNames_.emplace_back();

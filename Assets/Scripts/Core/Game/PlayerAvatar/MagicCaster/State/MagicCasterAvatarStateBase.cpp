@@ -2,14 +2,14 @@
 
 #include <utility>
 
-#include "Engine/Module/Component/BoneSync/BoneSync.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../../../../Data/PlayerAvatar/Resource/Data_MagicCasterAvatarResource.h"
-#include "../../Input/PlayerAvatarInput_void.h"
-#include "../../LockOnTarget/ILockOnTarget.h"
-#include "../../../../../GamePlay/Item/GamePlay_ItemUseCue.h"
-#include "../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../Spell/MagicCasterSpellSlot.h"
+#include <Engine/Module/Component/BoneSync/BoneSync.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Data/PlayerAvatar/Resource/Data_MagicCasterAvatarResource.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
+#include "Scripts/Core/Game/PlayerAvatar/LockOnTarget/ILockOnTarget.h"
+#include "Scripts/GamePlay/Item/GamePlay_ItemUseCue.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Spell/MagicCasterSpellSlot.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {
@@ -23,7 +23,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
         if (!Resources().HasFootstepParticlePrefab())
             return;
 
-        const auto boneSync = Player().Components().Catch<Component::BoneSync>().lock();
+        const auto boneSync = Player().Components().Catch<NanamiEngine::Module::Component::BoneSync>().lock();
         if (!boneSync)
             return;
 
@@ -55,7 +55,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
             bone.armed = false;
 
             const glm::vec3 stepPos(bonePose->Position().x, featStepPos.y, bonePose->Position().z);
-            Scene::GameObject::Instantiate(Resources().FootstepParticlePrefab(), stepPos);
+            NanamiEngine::Scene::GameObject::Instantiate(Resources().FootstepParticlePrefab(), stepPos);
         }
     }
 

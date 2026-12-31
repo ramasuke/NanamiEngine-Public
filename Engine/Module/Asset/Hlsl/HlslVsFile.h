@@ -2,9 +2,10 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <string>
 
-#include "../../LifeCycleCallback/EnableAsset/IEnablableAsset.h"
-#include "../AssetBase.h"
-#include "../Factory/AssetFactory.h"
+#include "Engine/Module/LifeCycleCallback/EnableAsset/IEnablableAsset.h"
+#include "Engine/Module/Asset/AssetBase.h"
+#include "Engine/Module/Asset/Factory/AssetFactory.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -17,7 +18,7 @@ namespace NanamiEngine::Module::Asset
         HlslVsFile(const HlslVsFile&)            = delete;
         HlslVsFile& operator=(const HlslVsFile&) = delete;
         [[nodiscard]] const Guid& GetGuid       () const override;
-        [[nodiscard]] int         GetVsHandle    () const;
+        [[nodiscard]] Platform::VertexShaderHandle GetVsHandle    () const;
         [[nodiscard]] std::string GetContentPath () const override;
 
     private:
@@ -26,7 +27,7 @@ namespace NanamiEngine::Module::Asset
 
         std::string contentPath_;
         Guid        guid_;
-        int         vsHandle_ = -1;
+        Platform::VertexShaderHandle         vsHandle_ = Platform::VertexShaderHandle::Invalid();
 
 #pragma region Serialization Function
     public:

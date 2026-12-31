@@ -3,7 +3,7 @@
 #include <string>
 
 #include "UpdateCheckStatus.h"
-#include "../Manifest/AssetManifest.h"
+#include "Packages/AssetUpdater/Manifest/AssetManifest.h"
 
 namespace NanamiEngine::AssetUpdater
 {

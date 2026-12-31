@@ -6,7 +6,7 @@
     <NanamiEngineDir Condition="!HasTrailingSlash('$(NanamiEngineDir)')">$(NanamiEngineDir)\</NanamiEngineDir>
     <!-- Editor | Game -->
     <NanamiApplicationMode Condition="'$(NanamiApplicationMode)'==''">Editor</NanamiApplicationMode>
-    <!-- CRT: true で、DLL 化の前提になる /MD にする。Effekseer 系 lib の MD 版は再ビルドして同梱済み。
+    <!-- CRT: true で、DLL 化の前提になる /MD にする。Effekseer 系 lib の MD 版は 再ビルドして同梱済み。
          false にすると MT 版の lib を使う従来の /MT に戻る -->
     <NanamiUseDynamicCrt Condition="'$(NanamiUseDynamicCrt)'==''">true</NanamiUseDynamicCrt>
     <!-- エンジンを DLL にするか。Editor モードは exe + NanamiEngine.dll、出荷用の Game モードは静的 lib のまま。
@@ -16,8 +16,8 @@
     <NanamiEngineLibDir>$(NanamiEngineDir)lib\$(NanamiApplicationMode)\$(Configuration)\</NanamiEngineLibDir>
     <!-- 静的 lib、または DLL の import lib。どちらも同じパス -->
     <NanamiEngineLib>$(NanamiEngineLibDir)NanamiEngine.lib</NanamiEngineLib>
-    <NanamiEngineIncludeDirs>$(NanamiEngineDir);$(NanamiEngineDir)Libs\glm;$(NanamiEngineDir)Libs\プロジェクトに追加すべきファイル_VC用;$(NanamiEngineDir)Libs\cereal\include;$(NanamiEngineDir)Libs\ImGui;$(NanamiEngineDir)Libs\ImGuizmo;$(NanamiEngineDir)Libs\rxcpp;$(NanamiEngineDir)Libs\JoltPhysics;$(NanamiEngineDir)Libs\tweeny;$(NanamiEngineDir)Libs\enet\include</NanamiEngineIncludeDirs>
-    <NanamiEngineLibraryDirs>$(NanamiEngineDir)Libs\ImGui;$(NanamiEngineDir)Libs\glm;$(NanamiEngineDir)Libs\プロジェクトに追加すべきファイル_VC用;$(NanamiEngineDir)Libs\ImGuizmo;$(NanamiEngineDir)Libs\JoltPhysics;$(NanamiEngineDir)Libs\tweeny</NanamiEngineLibraryDirs>
+    <NanamiEngineIncludeDirs>$(NanamiEngineDir);$(NanamiEngineDir)Libs;$(NanamiEngineDir)Libs\DxLib;$(NanamiEngineDir)Libs\cereal\include;$(NanamiEngineDir)Libs\ImGui;$(NanamiEngineDir)Libs\ImGuizmo;$(NanamiEngineDir)Libs\rxcpp;$(NanamiEngineDir)Libs\JoltPhysics;$(NanamiEngineDir)Libs\tweeny;$(NanamiEngineDir)Libs\enet\include;$(NanamiEngineDir)Libs\AutoUnit\include;$(NanamiEngineDir)Libs\AutoSerial\include</NanamiEngineIncludeDirs>
+    <NanamiEngineLibraryDirs>$(NanamiEngineDir)Libs\ImGui;$(NanamiEngineDir)Libs\glm;$(NanamiEngineDir)Libs\DxLib;$(NanamiEngineDir)Libs\ImGuizmo;$(NanamiEngineDir)Libs\JoltPhysics;$(NanamiEngineDir)Libs\tweeny</NanamiEngineLibraryDirs>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -82,4 +82,6 @@
       <DisableSpecificWarnings>4251;4275;%(DisableSpecificWarnings)</DisableSpecificWarnings>
     </ClCompile>
   </ItemDefinitionGroup>
+  <!-- AUTO_SERIAL_CLASS を書いたヘッダーの隣に x.auto_serial.h を作るステップ。コンパイルの前に走る -->
+  <Import Project="$(NanamiEngineDir)Libs\AutoSerial\AutoSerial.targets" />
 </Project>

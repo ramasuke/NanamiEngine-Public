@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../../../Friendly_Behaviour_ActionBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "../../../../../../../../../Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include "Scripts/Editor/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionFactory.h"
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {
@@ -10,7 +10,7 @@ namespace GameCore::Npc::Friendly::Behaviour::Action
         TickStatus DoTick(const TickContext& context) override;
         void DoDrawGui() override;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) enableGameObject_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) enableGameObject_;
         [[serialize(0)]] bool isEnable_ = false;
 
 #pragma region Serialization

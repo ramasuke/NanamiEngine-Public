@@ -2,8 +2,8 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
 
-#include "../../../GameObject/Interface/IGameObject.h"
-#include "../cereal/include/cereal/cereal.hpp"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include <cereal/cereal.hpp>
 
 namespace NanamiEngine::Module::Physics
 {

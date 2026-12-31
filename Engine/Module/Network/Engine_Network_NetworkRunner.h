@@ -2,14 +2,14 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
 
-#include "../../Core/Network/Engine_Network_INetworkSystem.h"
-#include "../../Core/Network/Mode/NetworkSystem_NetworkStartSettings.h"
-#include "../../Core/Network/Packet/Dispatcher/Packet_PacketDispatcherGroup.h"
+#include "Engine/Core/Network/Engine_Network_INetworkSystem.h"
+#include "Engine/Core/Network/Mode/NetworkSystem_NetworkStartSettings.h"
+#include "Engine/Core/Network/Packet/Dispatcher/Packet_PacketDispatcherGroup.h"
 #define WIN32_LEAN_AND_MEAN
-#include "../../Core/Coroutine/Task/Task.h"
-#include "../../Core/Object/Field/Field.h"
-#include "../Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../Component/ComponentBase.h"
+#include "Engine/Core/Coroutine/Task/Task.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
+#include "Engine/Module/Component/ComponentBase.h"
 
 namespace NanamiEngine::Core::Network
 {
@@ -96,4 +96,4 @@ namespace NanamiEngine::Module::Network
     };
 }
 
-CEREAL_CLASS_VERSION(Network::NetworkRunnerBase, 1);
+CEREAL_CLASS_VERSION(NanamiEngine::Module::Network::NetworkRunnerBase, 1);

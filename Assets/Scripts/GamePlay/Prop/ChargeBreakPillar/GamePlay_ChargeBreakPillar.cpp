@@ -3,18 +3,18 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "../ChargeStuckObstacle/GamePlay_ChargeStuckObstacle.h"
-#include "../../Sound/SoundPlayer.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include "Scripts/GamePlay/Prop/ChargeStuckObstacle/GamePlay_ChargeStuckObstacle.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
 
 namespace GamePlay::Prop
 {
-    std::shared_ptr<ChargeBreakPillar> ChargeBreakPillar::FindFrom(GameObject::IGameObject& hitObject)
+    std::shared_ptr<ChargeBreakPillar> ChargeBreakPillar::FindFrom(NanamiEngine::Module::GameObject::IGameObject& hitObject)
     {
         if (auto pillar = hitObject.Components().Catch<ChargeBreakPillar>().lock())
             return pillar;
@@ -32,7 +32,7 @@ namespace GamePlay::Prop
         std::shared_ptr<ChargeBreakPillar> nearest;
         float nearestSq = 0.0f;
         NanamiEngine::Core::Application::ApplicationBase::GameWindow()->MainScene().ForEachGameObject(
-            [&nearest, &nearestSq, &position](const std::shared_ptr<GameObject::IGameObject>& gameObject)
+            [&nearest, &nearestSq, &position](const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
             {
                 const auto pillar = gameObject->Components().Catch<ChargeBreakPillar>().lock();
                 if (!pillar)
@@ -54,7 +54,7 @@ namespace GamePlay::Prop
         std::shared_ptr<ChargeBreakPillar> nearest;
         float nearestSq = 0.0f;
         NanamiEngine::Core::Application::ApplicationBase::GameWindow()->MainScene().ForEachGameObject(
-            [&nearest, &nearestSq, &position](const std::shared_ptr<GameObject::IGameObject>& gameObject)
+            [&nearest, &nearestSq, &position](const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
             {
                 const auto pillar = gameObject->Components().Catch<ChargeBreakPillar>().lock();
                 if (!pillar || !pillar->isIntroTarget_ || pillar->isCollapsed_)
@@ -74,7 +74,7 @@ namespace GamePlay::Prop
     void ChargeBreakPillar::TrembleAll(const glm::vec3& center, const float radius)
     {
         NanamiEngine::Core::Application::ApplicationBase::GameWindow()->MainScene().ForEachGameObject(
-            [&center, radius](const std::shared_ptr<GameObject::IGameObject>& gameObject)
+            [&center, radius](const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
             {
                 const auto pillar = gameObject->Components().Catch<ChargeBreakPillar>().lock();
                 if (!pillar)
@@ -117,7 +117,7 @@ namespace GamePlay::Prop
 
         const glm::vec3 position = DustPosition();
         if (breakParticle_)
-            Scene::GameObject::Instantiate(breakParticle_.get(), position);
+            NanamiEngine::Scene::GameObject::Instantiate(breakParticle_.get(), position);
         if (breakSound_)
             Sound::SoundPlayer::PlaySe(*breakSound_.get(), position);
         return true;
@@ -144,7 +144,7 @@ namespace GamePlay::Prop
 
         const glm::vec3 dustPosition = DustPosition();
         if (trembleParticle_)
-            Scene::GameObject::Instantiate(trembleParticle_.get(), dustPosition);
+            NanamiEngine::Scene::GameObject::Instantiate(trembleParticle_.get(), dustPosition);
         if (trembleSound_)
             Sound::SoundPlayer::PlaySe(*trembleSound_.get(), dustPosition);
     }
@@ -166,7 +166,7 @@ namespace GamePlay::Prop
             return;
         }
 
-        trembleElapsed_secs_ += Time::DeltaTime();
+        trembleElapsed_secs_ += NanamiEngine::Time::DeltaTime();
         const float t = tremble_secs_ > 0.0f ? std::clamp(trembleElapsed_secs_ / tremble_secs_, 0.0f, 1.0f) : 1.0f;
         // NOTE: 小刻みに往復させながら収める
         const float angle = trembleAngle_deg_ * (1.0f - t) * std::sin(trembleElapsed_secs_ * 38.0f);
@@ -185,7 +185,7 @@ namespace GamePlay::Prop
             return;
         }
 
-        fallElapsed_secs_ += Time::DeltaTime();
+        fallElapsed_secs_ += NanamiEngine::Time::DeltaTime();
         const float t = fallDuration_secs_ > 0.0f ? std::clamp(fallElapsed_secs_ / fallDuration_secs_, 0.0f, 1.0f) : 1.0f;
         // NOTE: 倒れ始めはゆっくり、地面に近づくほど速くなる
         const float eased = t * t * t;
@@ -197,7 +197,7 @@ namespace GamePlay::Prop
         isLanded_ = true;
         const glm::vec3 landPosition = top->Transform().GetWorldPos();
         if (landParticle_)
-            Scene::GameObject::Instantiate(landParticle_.get(), landPosition);
+            NanamiEngine::Scene::GameObject::Instantiate(landParticle_.get(), landPosition);
         if (landSound_)
             Sound::SoundPlayer::PlaySe(*landSound_.get(), landPosition);
     }
@@ -209,21 +209,21 @@ namespace GamePlay::Prop
 
     void ChargeBreakPillar::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("top_", top_);
-        ImGuiHelper::OnDrawInputField("standingCollider_", standingCollider_);
-        ImGuiHelper::OnDrawInputField("dustPoint_", dustPoint_);
-        ImGuiHelper::OnDrawInputField("breakParticle_", breakParticle_);
-        ImGuiHelper::OnDrawInputField("landParticle_", landParticle_);
-        ImGuiHelper::OnDrawInputField("breakSound_", breakSound_);
-        ImGuiHelper::OnDrawInputField("landSound_", landSound_);
-        ImGuiHelper::OnDrawInputField("collapseDamage_", collapseDamage_);
-        ImGuiHelper::OnDrawInputField("fallAngle_deg_", fallAngle_deg_);
-        ImGuiHelper::OnDrawInputField("fallDuration_secs_", fallDuration_secs_);
-        ImGuiHelper::OnDrawInputField("isIntroTarget_", isIntroTarget_);
-        ImGuiHelper::OnDrawInputField("trembleParticle_", trembleParticle_);
-        ImGuiHelper::OnDrawInputField("trembleSound_", trembleSound_);
-        ImGuiHelper::OnDrawInputField("trembleAngle_deg_", trembleAngle_deg_);
-        ImGuiHelper::OnDrawInputField("tremble_secs_", tremble_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("top_", top_);
+        LibCore::ImGuiHelper::OnDrawInputField("standingCollider_", standingCollider_);
+        LibCore::ImGuiHelper::OnDrawInputField("dustPoint_", dustPoint_);
+        LibCore::ImGuiHelper::OnDrawInputField("breakParticle_", breakParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("landParticle_", landParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("breakSound_", breakSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("landSound_", landSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("collapseDamage_", collapseDamage_);
+        LibCore::ImGuiHelper::OnDrawInputField("fallAngle_deg_", fallAngle_deg_);
+        LibCore::ImGuiHelper::OnDrawInputField("fallDuration_secs_", fallDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("isIntroTarget_", isIntroTarget_);
+        LibCore::ImGuiHelper::OnDrawInputField("trembleParticle_", trembleParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("trembleSound_", trembleSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("trembleAngle_deg_", trembleAngle_deg_);
+        LibCore::ImGuiHelper::OnDrawInputField("tremble_secs_", tremble_secs_);
         ImGui::Text("collapsed: %s  landed: %s", isCollapsed_ ? "true" : "false", isLanded_ ? "true" : "false");
 
         // NOTE: 配置の確認用。カメラの奥へ倒す

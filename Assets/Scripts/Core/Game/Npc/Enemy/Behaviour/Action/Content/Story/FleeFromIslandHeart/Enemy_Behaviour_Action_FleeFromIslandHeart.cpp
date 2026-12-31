@@ -3,15 +3,15 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../glm/gtx/quaternion.hpp"
-#include "../../../../../../../Story/Story_IslandHeartDeparture.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "../../../../../../../../../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <glm/gtx/quaternion.hpp>
+#include "Scripts/Core/Game/Story/Story_IslandHeartDeparture.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -35,7 +35,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
         auto& rigidBody = context.EnemyRigidBody();
         const glm::vec3 selfPos = context.EnemyTransform().GetWorldPos();
-        const float dt = Time::DeltaTime();
+        const float dt = NanamiEngine::Time::DeltaTime();
 
         if (state_ == State::Waiting)
         {
@@ -80,7 +80,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             timer_secs_ = 0.0f;
         }
 
-        glm::vec3 velocity = fleeDirection_ * moveSpeed_;
+        glm::vec3 velocity = moveSpeed_ * fleeDirection_;
         velocity.y = rigidBody.LinearVelocity().y;
         rigidBody.SetLinearVelocity(velocity);
         Face(context, fleeDirection_);
@@ -114,7 +114,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         const glm::quat deltaRot   = dot < -0.9999f
             ? glm::angleAxis(glm::pi<float>(), glm::vec3(0, 1, 0))
             : glm::rotation(forward, direction);
-        const float t = glm::min(1.0f, glm::radians(rotateSpeed_) * Time::DeltaTime() / angleRad);
+        const float t = glm::min(1.0f, glm::radians(rotateSpeed_) * NanamiEngine::Time::DeltaTime() / angleRad);
         transform.SetWorldRot(glm::slerp(currentRot, deltaRot * currentRot, t));
     }
 
@@ -122,23 +122,23 @@ namespace GameCore::Npc::Enemy::Behaviour
     {
         // NOTE: 権威側限定Tickなら、他ピアにも同じ NetworkObjectId の個体を消させる
         if (context.IsNetworkAuthority())
-            GameCore::Network::EnemyLeaveRpc::Send(context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable);
+            GameCore::Network::EnemyLeaveRpc::Send(context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable);
 
         context.EnemyGameObject().OnDestroy();
     }
 
     void Action::FleeFromIslandHeart::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("reactMin_secs_",          reactMin_secs_);
-        ImGuiHelper::OnDrawInputField("reactMax_secs_",          reactMax_secs_);
-        ImGuiHelper::OnDrawInputField("startle_secs_",           startle_secs_);
-        ImGuiHelper::OnDrawInputField("moveSpeed_",              moveSpeed_);
-        ImGuiHelper::OnDrawInputField("rotateSpeed_",            rotateSpeed_);
-        ImGuiHelper::OnDrawInputField("fleeSpreadDegrees_",      fleeSpreadDegrees_);
-        ImGuiHelper::OnDrawInputField("vanishDistance_",         vanishDistance_);
-        ImGuiHelper::OnDrawInputField("maxFlee_secs_",           maxFlee_secs_);
-        ImGuiHelper::OnDrawInputField("animationStartleNumber_", animationStartleNumber_);
-        ImGuiHelper::OnDrawInputField("animationMoveNumber_",    animationMoveNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("reactMin_secs_",          reactMin_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("reactMax_secs_",          reactMax_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("startle_secs_",           startle_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveSpeed_",              moveSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("rotateSpeed_",            rotateSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("fleeSpreadDegrees_",      fleeSpreadDegrees_);
+        LibCore::ImGuiHelper::OnDrawInputField("vanishDistance_",         vanishDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxFlee_secs_",           maxFlee_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("animationStartleNumber_", animationStartleNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("animationMoveNumber_",    animationMoveNumber_);
     }
 }
 

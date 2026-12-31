@@ -1,25 +1,25 @@
 ﻿#include "Game.h"
 
-#include "Scene/Main/Content/FirstTouchDownMainIsLand/FirstTouchDownMainIsLandScene.h"
-#include "Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
-#include "Scene/Main/Group/Main_GameSceneGroup.h"
-#include "Scene/Main/Content/Title/TitleScene.h"
-#include "Scene/Sub/Context/Sub_SceneContextBase.h"
-#include "Scene/Sub/Group/Sub_GameSceneGroup.h"
-#include "Story/Story_StoryProgress.h"
-#include "Settings/GameSettings.h"
-#include "../../GamePlay/Sound/SoundPlayer.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "Packages/ControlLock/ControlLock.h"
+#include "Scripts/Core/Game/Scene/Main/Content/FirstTouchDownMainIsLand/FirstTouchDownMainIsLandScene.h"
+#include "Scripts/Core/Game/Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Main/Content/Title/TitleScene.h"
+#include "Scripts/Core/Game/Scene/Sub/Context/Sub_SceneContextBase.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_GameSceneGroup.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include "Scripts/Core/Game/Settings/GameSettings.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include <Packages/ControlLock/ControlLock.h>
 #if NANAMI_DEBUG_SHEET_ENABLED
 #include <limits>
 
-#include "Packages/DebugSheet/DebugSheet.h"
-#include "../../GamePlay/Debug/DebugSheet/HealthCheat.h"
-#include "../../GamePlay/Debug/DebugSheet/SaveDataReset.h"
+#include <Packages/DebugSheet/DebugSheet.h>
+#include "Scripts/GamePlay/Debug/DebugSheet/HealthCheat.h"
+#include "Scripts/GamePlay/Debug/DebugSheet/SaveDataReset.h"
 #endif
 
 namespace GameCore
@@ -64,10 +64,10 @@ namespace GameCore
     {
         // NOTE: メインシーンの入れ替えを跨いで出し続けるのでウィンドウに直接置く
         const auto scene = stageLoadingSceneFile_->LoadScene();
-        Core::Application::ApplicationBase::GameWindow()->AddContent(scene);
+        NanamiEngine::Core::Application::ApplicationBase::GameWindow()->AddContent(scene);
         stageLoadingScene_ = scene;
 
-        scene->ForEachGameObject([this](const std::shared_ptr<GameObject::IGameObject>& gameObject)
+        scene->ForEachGameObject([this](const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
         {
             if (loadingScreen_)
                 return;
@@ -92,7 +92,7 @@ namespace GameCore
 
         // NOTE: ロード画面と同じく、メインシーンの入れ替えを跨いで残す
         const auto scene = gameOverSceneFile_->LoadScene();
-        Core::Application::ApplicationBase::GameWindow()->AddContent(scene);
+        NanamiEngine::Core::Application::ApplicationBase::GameWindow()->AddContent(scene);
         gameOverScene_ = scene;
     }
 
@@ -143,7 +143,7 @@ namespace GameCore
         if (subSceneGroup_)
             subSceneGroup_->Clear();
 
-        const auto gameWindow = Core::Application::ApplicationBase::GameWindow();
+        const auto gameWindow = NanamiEngine::Core::Application::ApplicationBase::GameWindow();
         gameWindow->RemoveContent(stageLoadingScene_.lock());
         gameWindow->RemoveContent(gameOverScene_.lock());
 
@@ -161,8 +161,8 @@ namespace GameCore
     
     void Game::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("sceneContexts_", sceneContexts_);
-        ImGuiHelper::OnDrawInputField("sceneGroup_"   , sceneGroup_   );
+        LibCore::ImGuiHelper::OnDrawInputField("sceneContexts_", sceneContexts_);
+        LibCore::ImGuiHelper::OnDrawInputField("sceneGroup_"   , sceneGroup_   );
         
         if (ImGui::Button("ChangeTitleScene"))
         {
@@ -181,10 +181,10 @@ namespace GameCore
             sceneGroup_->RequestChangeScene(Scene::Main::SceneType::GrassLand);
         }
 
-        ImGuiHelper::OnDrawInputField("subSceneGroup_"      , subSceneGroup_   );
-        ImGuiHelper::OnDrawInputField("subSceneContexts_"   , subSceneContexts_);
-        ImGuiHelper::OnDrawInputField("stageLoadingSceneFile_", stageLoadingSceneFile_);
-        ImGuiHelper::OnDrawInputField("gameOverSceneFile_", gameOverSceneFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("subSceneGroup_"      , subSceneGroup_   );
+        LibCore::ImGuiHelper::OnDrawInputField("subSceneContexts_"   , subSceneContexts_);
+        LibCore::ImGuiHelper::OnDrawInputField("stageLoadingSceneFile_", stageLoadingSceneFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("gameOverSceneFile_", gameOverSceneFile_);
 
         Story::StoryProgress::Instance().OnDrawGui();
     }

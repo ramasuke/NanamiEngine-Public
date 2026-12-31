@@ -8,29 +8,29 @@
 #include <utility>
 #include <vector>
 
-#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
-#include "Engine/Core/Application/Configuration/Physics/ApplicationConfiguration_Physics.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/AnimationTree/AnimationTree.h"
-#include "Engine/Module/AnimationTree/Node/ClipNode/AnimationClipNode.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Component/BoneSync/BoneSync.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "Engine/Module/Physics/Component/Collider/Engine_Physics_ICollider.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
-#include "../../../../../../Data/PlayerAvatar/Resource/Data_SwordManAvatarResource.h"
-#include "../../../../../GamePlay/Item/GamePlay_ItemUseCue.h"
-#include "../../../../../GamePlay/PlayerAvatar/InteractableArea/InteractableArea.h"
-#include "../../../../../GamePlay/PlayerAvatar/HitShakeReceiver/PlayerHitShakeReceiver.h"
-#include "../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../../../../../GamePlay/Spawn/GamePlay_PrefabSpawner.h"
-#include "../../../../../GamePlay/Ui/DealDamageTextBillBoard/UI_DealDamageTextBillBoard.h"
-#include "../../../Npc/Friendly/IFriendlyNpc.h"
-#include "../../Interactable/IPlayerInteractable.h"
-#include "../../Input/PlayerAvatarInput_void.h"
-#include "../../LockOnTarget/ILockOnTarget.h"
-#include "../../LockOnTarget/PlayerAvatarLockOn.h"
+#include <Engine/Core/Application/Configuration/ApplicationConfiguration.h>
+#include <Engine/Core/Application/Configuration/Physics/ApplicationConfiguration_Physics.h>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/AnimationTree/AnimationTree.h>
+#include <Engine/Module/AnimationTree/Node/ClipNode/AnimationClipNode.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Component/BoneSync/BoneSync.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include <Engine/Module/Physics/Component/Collider/Engine_Physics_ICollider.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Packages/Cinemachine/Brain/CinemachineCameraBrain.h>
+#include "Data/PlayerAvatar/Resource/Data_SwordManAvatarResource.h"
+#include "Scripts/GamePlay/Item/GamePlay_ItemUseCue.h"
+#include "Scripts/GamePlay/PlayerAvatar/InteractableArea/InteractableArea.h"
+#include "Scripts/GamePlay/PlayerAvatar/HitShakeReceiver/PlayerHitShakeReceiver.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include "Scripts/GamePlay/Ui/DealDamageTextBillBoard/UI_DealDamageTextBillBoard.h"
+#include "Scripts/Core/Game/Npc/Friendly/IFriendlyNpc.h"
+#include "Scripts/Core/Game/PlayerAvatar/Interactable/IPlayerInteractable.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
+#include "Scripts/Core/Game/PlayerAvatar/LockOnTarget/ILockOnTarget.h"
+#include "Scripts/Core/Game/PlayerAvatar/LockOnTarget/PlayerAvatarLockOn.h"
 
 namespace
 {
@@ -78,12 +78,12 @@ namespace GameCore::PlayerAvatar::SwordMan
     {
     }
 
-    void SwordManAvatarStateBase::TryEmitFootstep(FootstepLatch& latch, const std::vector<FIELD(Asset::SoundFile)>& footstepSounds) const
+    void SwordManAvatarStateBase::TryEmitFootstep(FootstepLatch& latch, const std::vector<FIELD(NanamiEngine::Module::Asset::SoundFile)>& footstepSounds) const
     {
         if (!Resources().HasFootstepParticlePrefab() && footstepSounds.empty())
             return;
 
-        const auto boneSync = Player().Components().Catch<Component::BoneSync>().lock();
+        const auto boneSync = Player().Components().Catch<NanamiEngine::Module::Component::BoneSync>().lock();
         if (!boneSync)
             return;
 
@@ -116,13 +116,13 @@ namespace GameCore::PlayerAvatar::SwordMan
 
             const glm::vec3 stepPos(bonePose->Position().x, featStepPos.y, bonePose->Position().z);
             if (Resources().HasFootstepParticlePrefab())
-                Scene::GameObject::Instantiate(Resources().FootstepParticlePrefab(), stepPos);
+                NanamiEngine::Scene::GameObject::Instantiate(Resources().FootstepParticlePrefab(), stepPos);
 
             PlayRandomSe(footstepSounds, stepPos);
         }
     }
 
-    void SwordManAvatarStateBase::PlayRandomSe(const std::vector<FIELD(Asset::SoundFile)>& sounds, const glm::vec3& position) const
+    void SwordManAvatarStateBase::PlayRandomSe(const std::vector<FIELD(NanamiEngine::Module::Asset::SoundFile)>& sounds, const glm::vec3& position) const
     {
         if (sounds.empty())
             return;
@@ -136,11 +136,11 @@ namespace GameCore::PlayerAvatar::SwordMan
     void SwordManAvatarStateBase::PlayAttackSe(const bool isHit) const
     {
         const bool playsHitSound = isHit && Resources().HasAttackHitSound();
-        const Asset::SoundFile& sound = playsHitSound ? Resources().AttackHitSound() : Resources().AttackWhiffSound();
+        const NanamiEngine::Module::Asset::SoundFile& sound = playsHitSound ? Resources().AttackHitSound() : Resources().AttackWhiffSound();
         GamePlay::Sound::SoundPlayer::PlaySe(sound, Transform().GetWorldPos());
     }
 
-    void SwordManAvatarStateBase::PlayAttackSe(const bool isHit, const FIELD(Asset::SoundFile)& whiffSound, const FIELD(Asset::SoundFile)& hitSound) const
+    void SwordManAvatarStateBase::PlayAttackSe(const bool isHit, const FIELD(NanamiEngine::Module::Asset::SoundFile)& whiffSound, const FIELD(NanamiEngine::Module::Asset::SoundFile)& hitSound) const
     {
         if (const auto sound = (isHit ? hitSound : whiffSound).get())
         {
@@ -160,7 +160,7 @@ namespace GameCore::PlayerAvatar::SwordMan
     void SwordManAvatarStateBase::ResetMoveSpeedFromVelocity(MoveSpeedRamp& ramp) const
     {
         const glm::vec3 velocity = RigidBody().LinearVelocity();
-        ramp.current           = glm::length(glm::vec2(velocity.x, velocity.z));
+        ramp.current           = StatusParameter::MoveSpeed(glm::length(glm::vec2(velocity.x, velocity.z)));
         ramp.decelerationStart = ramp.current;
     }
 
@@ -182,31 +182,30 @@ namespace GameCore::PlayerAvatar::SwordMan
 
     void SwordManAvatarStateBase::MoveForward(MoveSpeedRamp& ramp, const StatusParameter::MoveSpeed maxSpeed, const float accelerationTime_secs, const float decelerationTime_secs) const
     {
-        const float targetSpeed = maxSpeed.Value();
         const float fixedDeltaTime = 1.0f / static_cast<float>(NanamiEngine::Core::Application::Configuration::PhysicsConfiguration::GetFixedUpdateRate());
-        if (ramp.current < targetSpeed)
+        if (ramp.current < maxSpeed)
         {
             ramp.current = accelerationTime_secs <= 0.0f
-                ? targetSpeed
-                : (std::min)(ramp.current + targetSpeed / accelerationTime_secs * fixedDeltaTime, targetSpeed);
+                ? maxSpeed
+                : (std::min)(ramp.current + maxSpeed / accelerationTime_secs * fixedDeltaTime, maxSpeed);
             // NOTE: exit time 待ちやブレンド中で攻撃などのクリップが残っている間は、移動クリップの重みの分しか速度を出さない
-            ramp.current = (std::min)(ramp.current, targetSpeed * LocomotionBlendRate());
+            ramp.current = (std::min)(ramp.current, maxSpeed * LocomotionBlendRate());
         }
-        else if (ramp.current > targetSpeed)
+        else if (ramp.current > maxSpeed)
         {
             ramp.current = decelerationTime_secs <= 0.0f
-                ? targetSpeed
-                : (std::max)(ramp.current - (ramp.decelerationStart - targetSpeed) / decelerationTime_secs * fixedDeltaTime, targetSpeed);
+                ? maxSpeed
+                : (std::max)(ramp.current - (ramp.decelerationStart - maxSpeed) / decelerationTime_secs * fixedDeltaTime, maxSpeed);
         }
 
         const auto inputMove = Input().Move().ReadValue();
-        Actions().MoveForward(StatusParameter::MoveSpeed(ramp.current) * glm::vec3(inputMove.x, 0.0f, inputMove.y), Status().GetMoveRotateSpeed());
+        Actions().MoveForward(ramp.current * glm::vec3(inputMove.x, 0.0f, inputMove.y), Status().GetMoveRotateSpeed());
     }
 
     void SwordManAvatarStateBase::DealDamageText(PlayerAttackArea& attackArea, const Damage::PhysicsPower power) const
     {
-        Physics::LayerMask mask = Physics::CreateLayerMask();
-        Physics::AddLayer(mask, Physics::Layer::Default);
+        NanamiEngine::Module::Physics::LayerMask mask = NanamiEngine::Module::Physics::CreateLayerMask();
+        NanamiEngine::Module::Physics::AddLayer(mask, NanamiEngine::Module::Physics::Layer::Default);
 
         for (const auto& attackTarget : attackArea.Targets())
         {
@@ -218,7 +217,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             const auto targetPos = attackTarget.GameObject().Transform().GetWorldPos();
             const auto direction = targetPos - origin;
 
-            const auto raycastHit = Physics::Raycast(
+            const auto raycastHit = NanamiEngine::Module::Physics::Raycast(
                                             origin,
                                             direction,
                                             glm::length(direction),
@@ -229,7 +228,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         }
     }
 
-    void SwordManAvatarStateBase::SpawnAttackParticle(Asset::PrefabGameObjectFile& prefab, const glm::vec3& position,
+    void SwordManAvatarStateBase::SpawnAttackParticle(NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab, const glm::vec3& position,
                                                       const std::optional<glm::quat>& rotation, const std::optional<float> scale) const
     {
         GamePlay::Spawn::SpawnOrientedPrefabSynced(prefab, position, rotation, scale, Player());
@@ -269,10 +268,10 @@ namespace GameCore::PlayerAvatar::SwordMan
         if (reach <= 0.0f)
             return false;
 
-        Physics::LayerMask mask = Physics::CreateLayerMask();
-        Physics::AddLayer(mask, Physics::Layer::Default);
+        NanamiEngine::Module::Physics::LayerMask mask = NanamiEngine::Module::Physics::CreateLayerMask();
+        NanamiEngine::Module::Physics::AddLayer(mask, NanamiEngine::Module::Physics::Layer::Default);
 
-        const auto raycastHit = Physics::Raycast(origin, direction, reach, mask);
+        const auto raycastHit = NanamiEngine::Module::Physics::Raycast(origin, direction, reach, mask);
         if (!raycastHit.Hit())
             return false;
 
@@ -326,7 +325,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         const float rate = Status().AttackPowerRate();
         if (rate == 1.0f)
             return base;
-        return base.WithValue(static_cast<int>(static_cast<float>(base.Value()) * rate));
+        return base.WithValue(Damage::DamageAmount(static_cast<int>(static_cast<float>(base.Value().AsPrimitive()) * rate)));
     }
 
     void SwordManAvatarStateBase::OnLockOnEngaged() const
@@ -402,12 +401,12 @@ namespace GameCore::PlayerAvatar::SwordMan
         const glm::vec3 forward = currentRot * glm::vec3(0.0f, 0.0f, -1.0f);
         const float currentYaw = std::atan2(-forward.x, -forward.z);
         const float targetYaw  = std::atan2(-toTarget.x, -toTarget.z);
-        const float newYaw = SmoothDampAngle(currentYaw, targetYaw, turn.yawVelocity, smoothTime_secs, maxRotateSpeed, Time::DeltaTime());
+        const float newYaw = SmoothDampAngle(currentYaw, targetYaw, turn.yawVelocity, smoothTime_secs, maxRotateSpeed, NanamiEngine::Time::DeltaTime());
 
         Transform().SetWorldRot(glm::angleAxis(newYaw - currentYaw, glm::vec3(0.0f, 1.0f, 0.0f)) * currentRot);
     }
 
-    std::shared_ptr<GameObject::IGameObject> SwordManAvatarStateBase::ResolveAttackTarget(AttackTurn& turn) const
+    std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> SwordManAvatarStateBase::ResolveAttackTarget(AttackTurn& turn) const
     {
         if (ExpiredCamera())
             return nullptr;
@@ -424,7 +423,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         return target;
     }
 
-    std::shared_ptr<GameObject::IGameObject> SwordManAvatarStateBase::FindNearestLockOnTarget() const
+    std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> SwordManAvatarStateBase::FindNearestLockOnTarget() const
     {
         return LockOnControl().FindNearestTarget(Transform().GetWorldPos());
     }

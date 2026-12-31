@@ -1,19 +1,19 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Scene/SceneFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Scene/SceneFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
 
 namespace GameCore::Scene::Sub
 {
-    class SceneContextBase : public Component::ComponentBase
+    class SceneContextBase : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         virtual ~SceneContextBase() override = default;
         void Initialize();
-        [[nodiscard]] const Asset::SceneFile& GetSceneFile() const { return *sceneFile_.get(); }
+        [[nodiscard]] const NanamiEngine::Module::Asset::SceneFile& GetSceneFile() const { return *sceneFile_.get(); }
 
     private:
-        [[serialize(1)]] FIELD(Asset::SceneFile) sceneFile_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::SceneFile) sceneFile_;
         
     protected:
         virtual void DoInitialize() = 0;

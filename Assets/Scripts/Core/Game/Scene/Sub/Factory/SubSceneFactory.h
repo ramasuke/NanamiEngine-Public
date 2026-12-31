@@ -4,7 +4,7 @@
 #include <functional>
 #include <vector>
 
-#include "../Type/SubSceneType.h"
+#include "Scripts/Core/Game/Scene/Sub/Type/SubSceneType.h"
 
 namespace GameCore::Scene::Sub
 {

@@ -6,7 +6,7 @@
 #include <typeindex>
 #include <unordered_map>
 
-#include "../Interface/IMainWindow.h"
+#include "Engine/Core/Application/Window/Main/Interface/IMainWindow.h"
 
 namespace NanamiEngine::Core::MainWindow
 {

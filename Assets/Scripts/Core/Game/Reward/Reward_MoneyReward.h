@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Reward_IReward.h"
-#include "../StatusParameter/Money/Money.h"
+#include "Scripts/Core/Game/StatusParameter/Money/Money.h"
 
 namespace GameCore::Reward
 {

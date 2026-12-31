@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/Sprite/AnimationFile/SpriteAnimationFile.h"
-#include "../../Component/ComponentBase.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/Sprite/AnimationFile/SpriteAnimationFile.h"
+#include "Engine/Module/Component/ComponentBase.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -57,4 +57,4 @@ namespace NanamiEngine::Module::NanamiUi
     };
 }
 
-CEREAL_CLASS_VERSION(NanamiUi::BillboardAnimation3D, 0);
+CEREAL_CLASS_VERSION(NanamiEngine::Module::NanamiUi::BillboardAnimation3D, 0);

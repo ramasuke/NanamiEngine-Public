@@ -1,7 +1,7 @@
 ﻿#include "Friendly_Behaviour_Action_SetFreezePhysics.h"
 
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {
@@ -14,7 +14,7 @@ namespace GameCore::Npc::Friendly::Behaviour
 
     void Action::SetFreezePhysics::DoDrawGui()
     {
-        Physics::DrawConstraintCheckBoxsGui(constraints_);
+        NanamiEngine::Module::Physics::DrawConstraintCheckBoxsGui(constraints_);
     }
 }
 

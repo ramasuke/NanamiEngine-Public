@@ -1,9 +1,9 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include <../JoltPhysics/Jolt/Jolt.h>
-#include <../JoltPhysics/Jolt/Physics/Body/BodyID.h>
+#include <Jolt/Jolt.h>
+#include <Jolt/Physics/Body/BodyID.h>
 
-#include "Manifold/Engine_Physics_Manifold.h"
+#include "Engine/Module/Physics/ContactListener/ContactedData/Manifold/Engine_Physics_Manifold.h"
 
 namespace NanamiEngine::Module::Physics
 {

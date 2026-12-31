@@ -4,11 +4,12 @@
 #include <string>
 #include <vector>
 
-#include "vec3.hpp"
-#include "../ComponentBase.h"
-#include "../Animator/IAnimationPoseModifier.h"
-#include "../cereal/include/cereal/types/string.hpp"
-#include "../cereal/include/cereal/types/vector.hpp"
+#include <glm/vec3.hpp>
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/Component/Animator/IAnimationPoseModifier.h"
+#include <cereal/types/string.hpp>
+#include <cereal/types/vector.hpp>
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -33,9 +34,9 @@ namespace NanamiEngine::Module::Component
         [[nodiscard]] std::optional<float> HeadHeight() const { return headHeight_; }
 
     private:
-        void OnModifyPose(int modelHandle) override;
-        void ResolveBoneIndices(int modelHandle);
-        void ResetUserMatrices(int modelHandle) const;
+        void OnModifyPose(Platform::ModelHandle modelHandle) override;
+        void ResolveBoneIndices(Platform::ModelHandle modelHandle);
+        void ResetUserMatrices(Platform::ModelHandle modelHandle) const;
         void UpdateAngles(const glm::vec3& headWorldPos);
 
         [[serialize(0)]] std::vector<BoneWeight> bones_ = { { "mixamorig:Neck", 0.4f }, { "mixamorig:Head", 0.6f } };
@@ -51,7 +52,7 @@ namespace NanamiEngine::Module::Component
         float yaw_   = 0.0f;
         float pitch_ = 0.0f;
         std::vector<int> boneIndices_;
-        int boneIndicesModelHandle_ = -1;
+        Platform::ModelHandle boneIndicesModelHandle_ = Platform::ModelHandle::Invalid();
         bool boneIndicesDirty_ = true;
 
 #pragma region Serialization Function

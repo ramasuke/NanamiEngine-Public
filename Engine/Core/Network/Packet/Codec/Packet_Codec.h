@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../NetworkSystem_Packet.h"
-#include "../ByteBuffer/Packet_ByteBuffer.h"
+#include "Engine/Core/Network/Packet/NetworkSystem_Packet.h"
+#include "Engine/Core/Network/Packet/ByteBuffer/Packet_ByteBuffer.h"
 
 namespace NanamiEngine::Core::Network
 {

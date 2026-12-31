@@ -1,10 +1,10 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include <vector>
-#include "../glm/fwd.hpp"
-#include "../../Packet_Dispatch_PacketDispatcherBase.h"
-#include "../../../../ObjectId/Engine_Network_NetworkObjectId.h"
-#include "../../../../Object/Registry/INetworkObjectInstanceRegistry.h"
+#include <glm/fwd.hpp>
+#include "Engine/Core/Network/Packet/Dispatcher/Packet_Dispatch_PacketDispatcherBase.h"
+#include "Engine/Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
+#include "Engine/Core/Network/Object/Registry/INetworkObjectInstanceRegistry.h"
 
 namespace NanamiEngine::Module::GameObject
 {

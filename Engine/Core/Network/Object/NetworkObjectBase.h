@@ -5,9 +5,8 @@
 #include <vector>
 
 #include "INetworkObject.h"
-#include "../ObjectId/Engine_Network_NetworkObjectId.h"
+#include "Engine/Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
 
-using namespace NanamiEngine::Core::Network;
 
 namespace NanamiEngine::Core::Network
 {

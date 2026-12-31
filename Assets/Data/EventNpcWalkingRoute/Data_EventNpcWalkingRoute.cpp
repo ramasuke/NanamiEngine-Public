@@ -1,8 +1,8 @@
 ﻿#include "Data_EventNpcWalkingRoute.h"
 
-#include "Engine/Module/3DRender/Shapes/Shapes.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/3DRender/Shapes/Shapes.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {
@@ -16,7 +16,7 @@ namespace NanamiEngine::Module::Asset
         if (route_.size() < 2)
             return;
 
-        const Color32 cyan(0, 255, 255);
+        const NanamiEngine::Color32 cyan(0, 255, 255);
         for (size_t i = 0; i + 1 < route_.size(); ++i)
         {
             const auto& a = route_[i    ].Position();

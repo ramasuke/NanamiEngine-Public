@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "vec3.hpp"
-#include "gtc/quaternion.hpp"
+#include <glm/vec3.hpp>
+#include <glm/gtc/quaternion.hpp>
 
 namespace GameCore::Magic
 {

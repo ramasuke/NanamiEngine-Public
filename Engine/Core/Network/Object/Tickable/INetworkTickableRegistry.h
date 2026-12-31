@@ -1,7 +1,7 @@
 #pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include <memory>
-#include "../../../../Module/Guid/Guid.h"
+#include "Engine/Module/Guid/Guid.h"
 #include "INetworkTickable.h"
 
 namespace NanamiEngine::Core::Network

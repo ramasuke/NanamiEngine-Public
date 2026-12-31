@@ -1,5 +1,5 @@
 ﻿#include "../../Custom_RpcType.h"
-#include "../../../../Game/Npc/Enemy/Boss/BossEnemyBase.h"
+#include "Scripts/Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
 
 namespace
 {

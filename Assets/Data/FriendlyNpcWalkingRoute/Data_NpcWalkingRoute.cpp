@@ -1,9 +1,9 @@
 ﻿#include "Data_NpcWalkingRoute.h"
 
-#include "Engine/Module/3DRender/Shapes/Shapes.h"
+#include <Engine/Module/3DRender/Shapes/Shapes.h>
 
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {
@@ -16,7 +16,7 @@ namespace NanamiEngine::Module::Asset
     {
         if (walkingRoute_.size() >= 2)
         {
-            const Color32 yellow(255, 255, 0);
+            const NanamiEngine::Color32 yellow(255, 255, 0);
 
             for (size_t i = 0; i + 1 < walkingRoute_.size(); ++i)
             {

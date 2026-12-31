@@ -1,7 +1,7 @@
 ﻿#include "SpriteAnimationFile.h"
 
-#include "DxLib.h"
-#include "../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <DxLib.h>
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -35,16 +35,17 @@ namespace NanamiEngine::Module::Asset
         case AnimationSourceType::Individual:
             break;
         case AnimationSourceType::SpriteSheet:
-            spritesDxlibHandle_.assign(splitCount_, -1);
+            std::vector<int> handles(splitCount_, -1);
             if (LoadDivGraph(sprite_->GetContentPath().c_str(),
                 splitCount_,
                 splitXCount_,
                 splitYCount_,
                 splitSizeX_,
                 splitSizeY_,
-                spritesDxlibHandle_.data()) == -1)
+                handles.data()) != -1)
             {
-                spritesDxlibHandle_.clear();
+                for (const int handle : handles)
+                    spritesDxlibHandle_.emplace_back(handle);
             }
             break;
         }
@@ -52,10 +53,10 @@ namespace NanamiEngine::Module::Asset
 
     void SpriteAnimationFile::ReleaseSprites()
     {
-        for (const int handle : spritesDxlibHandle_)
+        for (const auto handle : spritesDxlibHandle_)
         {
-            if (handle != -1)
-                DeleteGraph(handle);
+            if (handle.IsValid())
+                DeleteGraph(handle.AsPrimitive());
         }
         spritesDxlibHandle_.clear();
     }
@@ -72,19 +73,19 @@ namespace NanamiEngine::Module::Asset
         switch (sourceType_)
         {
         case AnimationSourceType::Individual:
-            ImGuiHelper::OnDrawInputField("spriteFiles_", sprites_, [this]
+            LibCore::ImGuiHelper::OnDrawInputField("spriteFiles_", sprites_, [this]
             {
                 if (ImGui::Button("Add"))
                     sprites_.emplace_back();
             });
             break;
         case AnimationSourceType::SpriteSheet:
-            ImGuiHelper::OnDrawInputField("sprite_", sprite_);
-            ImGuiHelper::OnDrawInputField("splitCount_", splitCount_);
-            ImGuiHelper::OnDrawInputField("splitXCount_", splitXCount_);
-            ImGuiHelper::OnDrawInputField("splitYCount_", splitYCount_);
-            ImGuiHelper::OnDrawInputField("splitX_", splitSizeX_);
-            ImGuiHelper::OnDrawInputField("splitY_", splitSizeY_);
+            LibCore::ImGuiHelper::OnDrawInputField("sprite_", sprite_);
+            LibCore::ImGuiHelper::OnDrawInputField("splitCount_", splitCount_);
+            LibCore::ImGuiHelper::OnDrawInputField("splitXCount_", splitXCount_);
+            LibCore::ImGuiHelper::OnDrawInputField("splitYCount_", splitYCount_);
+            LibCore::ImGuiHelper::OnDrawInputField("splitX_", splitSizeX_);
+            LibCore::ImGuiHelper::OnDrawInputField("splitY_", splitSizeY_);
             break;
         }
     }

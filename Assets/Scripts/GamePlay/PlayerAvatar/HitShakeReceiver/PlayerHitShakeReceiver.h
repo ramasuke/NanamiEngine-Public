@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 
 namespace NanamiEngine::Module::Component
 {
@@ -10,8 +10,8 @@ namespace NanamiEngine::Module::Component
 namespace GamePlay::PlayerAvatar
 {
     // NOTE: プレイヤーの攻撃を受けたときに、同じGameObjectのModelRendererの描画位置だけを減衰振動させる
-    class PlayerHitShakeReceiver final : public Component::ComponentBase,
-                                         public LifeCycleCallback::IUpdatable
+    class PlayerHitShakeReceiver final : public NanamiEngine::Module::Component::ComponentBase,
+                                         public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void Play(const glm::vec3& direction, float amplitude, float duration_secs);
@@ -19,7 +19,7 @@ namespace GamePlay::PlayerAvatar
     private:
         void OnUpdate() override;
 
-        std::weak_ptr<Component::ModelRenderer> modelRenderer_;
+        std::weak_ptr<NanamiEngine::Module::Component::ModelRenderer> modelRenderer_;
         glm::vec3 direction_     = {};
         float     duration_secs_ = 0.0f;
         // NOTE: 振幅の減衰 amplitude * (1 - t)^2

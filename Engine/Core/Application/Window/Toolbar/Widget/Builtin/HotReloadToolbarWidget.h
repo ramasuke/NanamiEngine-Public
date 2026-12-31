@@ -2,8 +2,8 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <filesystem>
 
-#include "../IEditorToolbarWidget.h"
-#include "../../../../Process/AsyncProcess.h"
+#include "Engine/Core/Application/Window/Toolbar/Widget/IEditorToolbarWidget.h"
+#include "Engine/Core/Application/Process/AsyncProcess.h"
 
 namespace NanamiEngine::Core::Toolbar
 {

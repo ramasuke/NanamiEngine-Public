@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../cereal/include/cereal/cereal.hpp"
+#include <cereal/cereal.hpp>
 
 namespace GameCore
 {

@@ -4,13 +4,13 @@
 #include <memory>
 #include <unordered_map>
 #include <functional>
-#include "ImGuiHelper.h"
+#include <imgui.h>
 #include "IPlayerAvatarStateMachine.h"
 #include "IReadOnlyPlayerAvatarStateMachine.h"
-#include "EventScene/IPlayerAvatarEventSceneStateMachine.h"
-#include "../../../Network/Rpc/Custom_RpcType.h"
-#include "../State/IPlayerAvatarState.h"
-#include "Packages/R4/R4.h"
+#include "Scripts/Core/Game/PlayerAvatar/StateMachine/EventScene/IPlayerAvatarEventSceneStateMachine.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/IPlayerAvatarState.h"
+#include <Packages/R4/R4.h>
 
 namespace GameCore::PlayerAvatar
 {
@@ -53,16 +53,16 @@ namespace GameCore::PlayerAvatar
                 currentState_.Value()->OnUpdate();
         }
 
-        void NetworkTick(const Core::Network::NetworkObjectId id, const bool hasStateAuthority) override
+        void NetworkTick(const NanamiEngine::Core::Network::NetworkObjectId id, const bool hasStateAuthority) override
         {
             if (!hasStateAuthority)
                 return;
 
-            if (id == Core::Network::NetworkObjectId::Invalid())
+            if (id == NanamiEngine::Core::Network::NetworkObjectId::Invalid())
                 return;
 
             Network::SyncAvatarStateRpc::Send(
-                id, Core::Network::DeliveryMode::Unreliable, GetCurrentStateValue());
+                id, NanamiEngine::Core::Network::DeliveryMode::Unreliable, GetCurrentStateValue());
         }
         
         void OnFixedUpdate() override

@@ -1,11 +1,11 @@
 ﻿#include "DrawBillboard3D.h"
 
 #include <algorithm>
-#include "DxLib.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Log/NanamiEngine_Module_Log.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../../../Libs/LibCore/DxLib/DxMath.h"
+#include <DxLib.h>
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/LibCore/DxLib/DxMath.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -39,7 +39,7 @@ namespace NanamiEngine::Module::NanamiUi
             0.5f,
             Transform().GetWorldScale().x,
             angle_,
-            spriteFile_->GetDxLibHandle(),
+            spriteFile_->GetDxLibHandle().AsPrimitive(),
             true
         );
 
@@ -49,12 +49,14 @@ namespace NanamiEngine::Module::NanamiUi
 
     void Billboard3D::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("billboardSprite_", spriteFile_);
-        ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
-        ImGuiHelper::OnDrawInputField("angle_", angle_);
+        LibCore::ImGuiHelper::OnDrawInputField("billboardSprite_", spriteFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
+        LibCore::ImGuiHelper::OnDrawInputField("angle_", angle_);
     }
 }
 
 #pragma region SerializationMacro
+// NOTE: 登録名は保存済みファイルに型名として残るので綴りを変えず、ここで名前を見えるようにする
+namespace NanamiUi = NanamiEngine::Module::NanamiUi;
 ENGINE_REGISTER_COMPONENT(NanamiUi::Billboard3D);
 #pragma endregion

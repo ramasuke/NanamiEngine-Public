@@ -1,15 +1,15 @@
 ﻿#pragma once
-#include "vec3.hpp"
-#include "gtc/quaternion.hpp"
-#include "Engine/Module/Component/ComponentBase.h"
+#include <glm/vec3.hpp>
+#include <glm/gtc/quaternion.hpp>
+#include <Engine/Module/Component/ComponentBase.h>
 
 namespace GamePlay::Prop
 {
     // NOTE: 遠景の浮島をゆっくり上下させ、わずかに傾ける。置いた位置と向きを中心に揺れる
     // NOTE: 遠景用なので当たり判定は動かさない前提。位相は GameObject ごとにずらすので、並べても揃って動かない
-    class FloatingDrift final : public Component::ComponentBase,
-                                public LifeCycleCallback::IAwakable,
-                                public LifeCycleCallback::IUpdatable
+    class FloatingDrift final : public NanamiEngine::Module::Component::ComponentBase,
+                                public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                                public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     private:
         void OnAwake () override;

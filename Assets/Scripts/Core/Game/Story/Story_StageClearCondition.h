@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Story_StoryFlag.h"
-#include "../Npc/Enemy/Type/EnemyKind.h"
+#include "Scripts/Core/Game/Npc/Enemy/Type/EnemyKind.h"
 
 namespace GameCore::Story
 {

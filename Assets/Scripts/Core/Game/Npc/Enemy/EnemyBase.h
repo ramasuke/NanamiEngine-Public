@@ -1,16 +1,17 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h"
-#include "../../../../../Data/Drop/Data_DropTable.h"
-#include "../../../../../Data/EnemyBehaviour/Data_EnemyBehaviourFile.h"
-#include "../../Damage/Flinch/Game_Damage_FlinchPower.h"
-#include "../../PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
-#include "../../PlayerAvatar/LockOnTarget/ILockOnTarget.h"
-#include "../../PlayerAvatar/LockOnTarget/LockOnPoint.h"
-#include "Status/EnemyStatus.h"
-#include "Type/EnemyKind.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h>
+#include "Data/Drop/Data_DropTable.h"
+#include "Data/EnemyBehaviour/Data_EnemyBehaviourFile.h"
+#include "Scripts/Core/Game/Damage/Flinch/Game_Damage_FlinchPower.h"
+#include "Scripts/Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
+#include "Scripts/Core/Game/PlayerAvatar/LockOnTarget/ILockOnTarget.h"
+#include "Scripts/Core/Game/PlayerAvatar/LockOnTarget/LockOnPoint.h"
+#include "Scripts/Core/Game/Npc/Enemy/Status/EnemyStatus.h"
+#include "Scripts/Core/Game/Npc/Enemy/Type/EnemyKind.h"
 
 #include <optional>
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
 
 namespace GameCore::Npc::Enemy
 {
@@ -19,9 +20,9 @@ namespace GameCore::Npc::Enemy
 
 namespace GameCore::Npc
 {
-    class EnemyBase : public Module::Network::NetworkComponent,
-                      public LifeCycleCallback::IAwakable,
-                      public LifeCycleCallback::IUpdatable,
+    class EnemyBase : public NanamiEngine::Module::Network::NetworkComponent,
+                      public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                      public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
                       public PlayerAvatar::ITakablePlayerAttack,
                       public PlayerAvatar::ILockOnTarget
     {
@@ -31,7 +32,7 @@ namespace GameCore::Npc
         [[nodiscard]] virtual std::shared_ptr<Enemy::BehaviourTree> BehaviourTree() const { return behaviour_; }
         [[nodiscard]] glm::vec3 LockOnPosition() override;
         void NotifyDefeated();
-        void ApplyNetworkHealth(int value);
+        void ApplyNetworkHealth(StatusParameter::Health health);
 
     protected:
         virtual void DoAwake() { }
@@ -47,7 +48,7 @@ namespace GameCore::Npc
 
         bool isNetworkSyncStatus_ = false;
         SyncParam<Enemy::EnemyStatus> currentStatus_ = CreateSyncParameter(Enemy::EnemyStatus());
-        FIELD(Asset::EnemyBehaviourFile) behaviourData_;
+        FIELD(NanamiEngine::Module::Asset::EnemyBehaviourFile) behaviourData_;
         std::shared_ptr<Enemy::BehaviourTree> behaviour_;
         std::shared_ptr<std::queue<std::unique_ptr<IDamage>>> onDamagedStack_;
         std::optional<Damage::FlinchPower> pendingFlinchPower_;
@@ -56,7 +57,7 @@ namespace GameCore::Npc
         std::optional<int> lastSentHealth_;
         Enemy::IShowHealthGaugeProvider* showHealthGaugeProvider_ = nullptr;
         [[serialize(5)]] FIELD(PlayerAvatar::LockOnPoint) lockOnPoint_;
-        [[serialize(6)]] FIELD(Asset::DropTable) dropTable_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::Asset::DropTable) dropTable_;
 
 #pragma region Serialization Function
     public:

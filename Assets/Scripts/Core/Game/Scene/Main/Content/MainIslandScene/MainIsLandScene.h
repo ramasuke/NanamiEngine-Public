@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../../Base/Main_GameSceneBase.h"
-#include "../../../../../../../Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
-#include "Context/MainIsLandSceneContext.h"
+#include "Scripts/Core/Game/Scene/Main/Base/Main_GameSceneBase.h"
+#include "Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
+#include "Scripts/Core/Game/Scene/Main/Content/MainIslandScene/Context/MainIsLandSceneContext.h"
 
 namespace GameCore::Scene::Main
 {
@@ -31,7 +31,7 @@ namespace GameCore::Scene::Main
         void ApplyStageRewards();
         
         std::weak_ptr<IPlayerAvatar> playerAvatar_;
-        Asset::PlayerAvatarAttachments attachments_;
+        NanamiEngine::Module::Asset::PlayerAvatarAttachments attachments_;
         bool isDeparting_ = false;
     };
 }

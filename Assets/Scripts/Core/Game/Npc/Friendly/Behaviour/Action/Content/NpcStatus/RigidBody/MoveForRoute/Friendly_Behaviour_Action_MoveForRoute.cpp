@@ -1,15 +1,15 @@
 ﻿#include "Friendly_Behaviour_Action_MoveForRoute.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "gtc/quaternion.hpp"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <glm/gtc/quaternion.hpp>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace
 {
     void RotateTowardsDirY(
-        GameObject::Transform& transform,
+        NanamiEngine::Module::GameObject::Transform& transform,
         const glm::vec3& direction,
         const float rotateSpeed)
     {
@@ -52,7 +52,7 @@ namespace
         }
 
         const float angleDiff = glm::angle(targetRot * glm::inverse(currentRot));
-        const float maxStep   = rotateSpeed * Time::DeltaTime();
+        const float maxStep   = rotateSpeed * NanamiEngine::Time::DeltaTime();
 
         const float t = glm::min(1.0f, maxStep / angleDiff);
 
@@ -100,8 +100,8 @@ namespace GameCore::Npc::Friendly::Behaviour
         const glm::vec3 moveDir = glm::normalize(toTarget);
 
         glm::vec3 velocity = rigidBody.LinearVelocity();
-        velocity.x = moveDir.x * moveSpeed_;
-        velocity.z = moveDir.z * moveSpeed_;
+        velocity.x = moveDir.x * moveSpeed_.AsPrimitive();
+        velocity.z = moveDir.z * moveSpeed_.AsPrimitive();
 
         rigidBody.SetLinearVelocity(velocity);
 
@@ -110,10 +110,10 @@ namespace GameCore::Npc::Friendly::Behaviour
 
     void Action::MoveForRoute::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("moveRoute_", moveRoute_);
-        ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);
-        ImGuiHelper::OnDrawInputField("turnRotateSpeed_", turnRotateSpeed_);
-        ImGuiHelper::OnDrawInputField("arriveDistance_", arriveDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveRoute_", moveRoute_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("turnRotateSpeed_", turnRotateSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("arriveDistance_", arriveDistance_);
     }
 }
 

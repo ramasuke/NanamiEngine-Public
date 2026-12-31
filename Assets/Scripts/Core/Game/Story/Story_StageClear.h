@@ -2,7 +2,7 @@
 #include <functional>
 
 #include "Story_StageClearCondition.h"
-#include "Packages/R4/R4.h"
+#include <Packages/R4/R4.h>
 
 namespace GameCore::Story
 {

@@ -6,8 +6,8 @@
 
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "winmm.lib")
-#include "enet/enet.h"
-#include "../Mode/NetworkSystem_HostEndpoint.h"
+#include <enet/enet.h>
+#include "Engine/Core/Network/Mode/NetworkSystem_HostEndpoint.h"
 
 namespace NanamiEngine::Core::Network
 {

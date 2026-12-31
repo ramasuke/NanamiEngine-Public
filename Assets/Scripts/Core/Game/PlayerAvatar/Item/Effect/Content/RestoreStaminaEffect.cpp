@@ -1,8 +1,8 @@
 ﻿#include "RestoreStaminaEffect.h"
 
-#include "../IItemEffectTarget.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/Effect/IItemEffectTarget.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::PlayerAvatar::Item
 {

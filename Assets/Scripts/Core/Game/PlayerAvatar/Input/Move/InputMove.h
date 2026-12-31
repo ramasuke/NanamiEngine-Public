@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "vec2.hpp"
-#include "../PlayerAvatarInput.h"
+#include <glm/vec2.hpp>
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput.h"
 
 namespace GameCore::PlayerAvatar::Input
 {

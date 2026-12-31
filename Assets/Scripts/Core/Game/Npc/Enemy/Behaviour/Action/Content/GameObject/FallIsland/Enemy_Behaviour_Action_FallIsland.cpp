@@ -1,11 +1,11 @@
 ﻿#include "Enemy_Behaviour_Action_FallIsland.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace
 {
@@ -21,7 +21,7 @@ namespace
         float tiltSinkDistance;
     };
 
-    Coroutine::Task<void> FallAsync(const std::weak_ptr<GameObject::IGameObject> target, const FallMotion motion)
+    Coroutine::Task<void> FallAsync(const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> target, const FallMotion motion)
     {
         glm::vec3 startPos{};
         glm::quat startRot{};
@@ -47,7 +47,7 @@ namespace
         };
 
         // NOTE: ぐらりと傾く。行き過ぎて少し揺れ戻る
-        for (float t = 0.0f; t < motion.tiltSecs; t += Time::DeltaTime())
+        for (float t = 0.0f; t < motion.tiltSecs; t += NanamiEngine::Time::DeltaTime())
         {
             const float u      = t / motion.tiltSecs;
             const float ease   = 0.5f - 0.5f * glm::cos(glm::pi<float>() * u);
@@ -59,7 +59,7 @@ namespace
         }
 
         // NOTE: 傾いたまま加速して落ちていく
-        for (float t = 0.0f; t < motion.fallSecs; t += Time::DeltaTime())
+        for (float t = 0.0f; t < motion.fallSecs; t += NanamiEngine::Time::DeltaTime())
         {
             const float u = t / motion.fallSecs;
             if (!apply(motion.tiltAngleDeg + motion.fallAngleDeg * glm::pow(u, 1.5f), motion.tiltSinkDistance + motion.fallDistance * u * u))
@@ -93,15 +93,15 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::FallIsland::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("target_", target_);
-        ImGuiHelper::OnDrawInputField("pivotPos_", pivotPos_);
-        ImGuiHelper::OnDrawInputField("tiltAxis_", tiltAxis_);
-        ImGuiHelper::OnDrawInputField("tiltAngleDeg_", tiltAngleDeg_);
-        ImGuiHelper::OnDrawInputField("tiltSecs_", tiltSecs_);
-        ImGuiHelper::OnDrawInputField("fallAngleDeg_", fallAngleDeg_);
-        ImGuiHelper::OnDrawInputField("fallDistance_", fallDistance_);
-        ImGuiHelper::OnDrawInputField("fallSecs_", fallSecs_);
-        ImGuiHelper::OnDrawInputField("tiltSinkDistance_", tiltSinkDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("target_", target_);
+        LibCore::ImGuiHelper::OnDrawInputField("pivotPos_", pivotPos_);
+        LibCore::ImGuiHelper::OnDrawInputField("tiltAxis_", tiltAxis_);
+        LibCore::ImGuiHelper::OnDrawInputField("tiltAngleDeg_", tiltAngleDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("tiltSecs_", tiltSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("fallAngleDeg_", fallAngleDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("fallDistance_", fallDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("fallSecs_", fallSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("tiltSinkDistance_", tiltSinkDistance_);
     }
 }
 

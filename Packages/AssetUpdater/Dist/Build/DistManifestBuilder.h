@@ -4,7 +4,7 @@
 #include <filesystem>
 #include <string>
 
-#include "../../Manifest/AssetManifest.h"
+#include "Packages/AssetUpdater/Manifest/AssetManifest.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

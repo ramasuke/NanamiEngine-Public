@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../EnemyBase.h"
-#include "../ShowHealthGaugeProvider/IShowHealthGaugeProvider.h"
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Core/Game/Npc/Enemy/EnemyBase.h"
+#include "Scripts/Core/Game/Npc/Enemy/ShowHealthGaugeProvider/IShowHealthGaugeProvider.h"
 
 namespace GamePlay::Ui
 {
@@ -24,7 +24,7 @@ namespace GameCore::Npc
         template <class Archive>
         void LoadLegacyBossFields(Archive& archive, const std::uint32_t derivedVersion)
         {
-            [[serialize(3)]] FIELD(Asset::PrefabGameObjectFile) bossHealthGaugePrefab_;
+            [[serialize(3)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) bossHealthGaugePrefab_;
             if (derivedVersion >= 3) archive(CEREAL_NVP(bossHealthGaugePrefab_));
             if (derivedVersion >= 2) archive(CEREAL_NVP(bossName_));
         }
@@ -49,7 +49,7 @@ namespace GameCore::Npc
         {
             archive(cereal::base_class<EnemyBase>(this));
             // NOTE: 旧版のゲージのプレハブ。今は使わないので読み捨てる
-            [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) bossHealthGaugePrefab_;
+            [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) bossHealthGaugePrefab_;
             if (version == 0) archive(CEREAL_NVP(bossHealthGaugePrefab_));
             archive(CEREAL_NVP(bossName_));
         }

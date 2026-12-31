@@ -2,10 +2,10 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Packages/Cinemachine/Brain/CinemachineCameraBrain.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Title
 {
@@ -20,12 +20,12 @@ namespace GamePlay::Title
         for (std::size_t i = 0; i < children.size(); ++i)
         {
             const auto& child = children[i];
-            const auto camera = child->Components().Catch<CineMachine::CineMachineVirtualCamera>().lock();
+            const auto camera = child->Components().Catch<NanamiEngine::CineMachine::CineMachineVirtualCamera>().lock();
             if (!camera)
                 continue;
 
             const auto ends = child->Transform().GetChildren();
-            const auto endCamera = ends.empty() ? nullptr : ends.front()->Components().Catch<CineMachine::CineMachineVirtualCamera>().lock();
+            const auto endCamera = ends.empty() ? nullptr : ends.front()->Components().Catch<NanamiEngine::CineMachine::CineMachineVirtualCamera>().lock();
 
             Shot shot;
             shot.camera    = camera;
@@ -49,7 +49,7 @@ namespace GamePlay::Title
             return;
 
         // NOTE: シーン切り替え直後は DeltaTime が 0 で凍っているので、動き出してから始める
-        const float deltaSecs = Time::DeltaTime();
+        const float deltaSecs = NanamiEngine::Time::DeltaTime();
         if (!isStarted_)
         {
             BeginShot(0);
@@ -88,7 +88,7 @@ namespace GamePlay::Title
             return;
 
         // NOTE: 始めの姿勢へは切り、終わりのカメラへはショットの長さをかけて補間する。緩急を付けてクレーンのように見せる
-        if (auto* brain = CineMachine::CinemachineCameraBrain::Instance())
+        if (auto* brain = NanamiEngine::CineMachine::CinemachineCameraBrain::Instance())
             brain->SnapToVirtualCamera(*camera);
         endCamera->SetBlendIn(shot.duration_secs, LibCore::EaseType::InOutSine);
         endCamera->SetPriority(shotPriority_);
@@ -103,16 +103,16 @@ namespace GamePlay::Title
 
     void TitleCameraDirector::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("shotsRoot_", shotsRoot_);
-        ImGuiHelper::OnDrawInputField("dipMask_", dipMask_);
-        ImGuiHelper::OnDrawInputField("shotDurations_secs_", shotDurations_secs_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("shotsRoot_", shotsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("dipMask_", dipMask_);
+        LibCore::ImGuiHelper::OnDrawInputField("shotDurations_secs_", shotDurations_secs_, [this]
         {
             if (ImGui::Button("Add"))
                 shotDurations_secs_.push_back(defaultShotDuration_secs_);
         });
-        ImGuiHelper::OnDrawInputField("defaultShotDuration_secs_", defaultShotDuration_secs_);
-        ImGuiHelper::OnDrawInputField("dipDuration_secs_", dipDuration_secs_);
-        ImGuiHelper::OnDrawInputField("shotPriority_", shotPriority_);
+        LibCore::ImGuiHelper::OnDrawInputField("defaultShotDuration_secs_", defaultShotDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("dipDuration_secs_", dipDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("shotPriority_", shotPriority_);
         ImGui::Text("shot: %d / %d  elapsed: %.2f", static_cast<int>(currentIndex_), static_cast<int>(shots_.size()), elapsed_secs_);
     }
 }

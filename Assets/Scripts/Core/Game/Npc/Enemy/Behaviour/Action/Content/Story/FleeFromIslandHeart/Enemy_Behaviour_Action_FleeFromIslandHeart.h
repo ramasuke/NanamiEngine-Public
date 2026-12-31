@@ -1,10 +1,12 @@
 ﻿#pragma once
 #include <random>
 
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include "Scripts/Core/Game/StatusParameter/MoveSpeed/MoveSpeed.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -22,7 +24,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         [[serialize(0)]] float reactMax_secs_       = 1.2f;
         // NOTE: 心臓の方を向いて立ち止まる長さ
         [[serialize(0)]] float startle_secs_        = 1.0f;
-        [[serialize(0)]] float moveSpeed_           = 8.0f;
+        [[serialize(0)]] StatusParameter::MoveSpeed moveSpeed_ = StatusParameter::MoveSpeed(8.0f);
         [[serialize(0)]] float rotateSpeed_         = 540.0f;
         // NOTE: 心臓から真っ直ぐ離れる向きを、左右へこの角度までばらけさせる
         [[serialize(0)]] float fleeSpreadDegrees_   = 35.0f;
@@ -48,7 +50,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             archive(CEREAL_NVP(reactMin_secs_));
             archive(CEREAL_NVP(reactMax_secs_));
             archive(CEREAL_NVP(startle_secs_));
-            archive(CEREAL_NVP(moveSpeed_));
+            archive(PRIMITIVE_NVP(moveSpeed_));
             archive(CEREAL_NVP(rotateSpeed_));
             archive(CEREAL_NVP(fleeSpreadDegrees_));
             archive(CEREAL_NVP(vanishDistance_));
@@ -63,7 +65,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             if (version >= 0) archive(CEREAL_NVP(reactMin_secs_));
             if (version >= 0) archive(CEREAL_NVP(reactMax_secs_));
             if (version >= 0) archive(CEREAL_NVP(startle_secs_));
-            if (version >= 0) archive(CEREAL_NVP(moveSpeed_));
+            if (version >= 0) archive(PRIMITIVE_NVP(moveSpeed_));
             if (version >= 0) archive(CEREAL_NVP(rotateSpeed_));
             if (version >= 0) archive(CEREAL_NVP(fleeSpreadDegrees_));
             if (version >= 0) archive(CEREAL_NVP(vanishDistance_));

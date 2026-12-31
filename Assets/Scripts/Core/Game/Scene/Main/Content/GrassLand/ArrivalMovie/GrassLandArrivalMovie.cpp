@@ -4,28 +4,28 @@
 #include <cmath>
 #include <cstdint>
 
-#include "Engine/Core/Platform/Input/Input.h"
+#include <Engine/Core/Platform/Input/Input.h>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "Engine/Module/Component/ModelRenderer/ModelRenderer.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
-#include "Libs/tweeny/Tweeny/tweeny.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Follow/VirtualCameraFollowBehaviour.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/LookAt/VirtualCameraLookAtBehaviour.h"
-#include "../../../../../PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../../PlayerAvatar/StateMachine/EventScene/PlayerAvatarEventSceneStateType.h"
-#include "../../../../../Story/Story_StoryProgress.h"
-#include "../../../../../../../GamePlay/Ui/StageArrival/Ui_StageArrivalCaption.h"
-#include "../Context/GrassLandSceneContext.h"
-#include "../../DrySand/Context/DrySandSceneContext.h"
-#include "../../DragonNest/Context/DragonNestSceneContext.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include <Engine/Module/Component/ModelRenderer/ModelRenderer.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include <Tweeny/tweeny.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Follow/VirtualCameraFollowBehaviour.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/LookAt/VirtualCameraLookAtBehaviour.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/StateMachine/EventScene/PlayerAvatarEventSceneStateType.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include "Scripts/GamePlay/Ui/StageArrival/Ui_StageArrivalCaption.h"
+#include "Scripts/Core/Game/Scene/Main/Content/GrassLand/Context/GrassLandSceneContext.h"
+#include "Scripts/Core/Game/Scene/Main/Content/DrySand/Context/DrySandSceneContext.h"
+#include "Scripts/Core/Game/Scene/Main/Content/DragonNest/Context/DragonNestSceneContext.h"
 
 namespace GameCore::Scene::GrassLand
 {
@@ -133,8 +133,8 @@ namespace GameCore::Scene::GrassLand
 
         if (const auto camera = context->ArrivalCamera())
         {
-            cameraFollow_ = camera->Components().Catch<CineMachine::Behaviour::VirtualCameraFollowBehaviour>();
-            cameraLookAt_ = camera->Components().Catch<CineMachine::Behaviour::VirtualCameraLookAtBehaviour>();
+            cameraFollow_ = camera->Components().Catch<NanamiEngine::CineMachine::Behaviour::VirtualCameraFollowBehaviour>();
+            cameraLookAt_ = camera->Components().Catch<NanamiEngine::CineMachine::Behaviour::VirtualCameraLookAtBehaviour>();
             camera->SetPriority(ARRIVAL_CAMERA_PRIORITY);
 
             SnapCamera(cameraStartPos_, PortalCenter());
@@ -164,7 +164,7 @@ namespace GameCore::Scene::GrassLand
     Coroutine::Task<void> StageArrivalMovie<TContext>::PlayAsync(std::shared_ptr<StageArrivalMovie> self)
     {
         // NOTE: シーン切り替え直後のフレームスキップ中は DeltaTime が 0 で、コルーチンごと凍る
-        co_await Coroutine::WaitUntil([] { return Time::DeltaTime() > 0.0f; });
+        co_await Coroutine::WaitUntil([] { return NanamiEngine::Time::DeltaTime() > 0.0f; });
         if (self->isCanceled_ || !self->isBegun_)
             co_return;
 
@@ -201,17 +201,17 @@ namespace GameCore::Scene::GrassLand
         const glm::vec3 closedScale = self->portalScale_ * ARRIVAL_PORTAL_MIN_OPEN_RATE;
         auto portalScaleTween = tweeny::from(closedScale)
             .to(closedScale       ).during(openDelay_msecs )
-            .to(self->portalScale_).during(open_msecs      ).via(Tween::Ease(EaseType::OutBack))
+            .to(self->portalScale_).during(open_msecs      ).via(LibCore::Tween::Ease(LibCore::EaseType::OutBack))
             .to(self->portalScale_).during(closeDelay_msecs)
-            .to(closedScale       ).during(close_msecs     ).via(Tween::Ease(EaseType::InBack));
+            .to(closedScale       ).during(close_msecs     ).via(LibCore::Tween::Ease(LibCore::EaseType::InBack));
 
         const glm::vec3 walkFrom = self->WalkPos(0.0f);
         auto walkTween = tweeny::from(walkFrom)
             .to(walkFrom           ).during(walkStart_msecs)
-            .to(self->WalkPos(1.0f)).during(walk_msecs     ).via(Tween::Ease(EaseType::Linear));
+            .to(self->WalkPos(1.0f)).during(walk_msecs     ).via(LibCore::Tween::Ease(LibCore::EaseType::Linear));
 
         auto cameraOffsetTween = tweeny::from(self->cameraStartPos_ - anchor)
-            .to(self->cameraEndPos_ - anchor).during(walkStart_msecs + walk_msecs).via(Tween::Ease(EaseType::InOutSine));
+            .to(self->cameraEndPos_ - anchor).during(walkStart_msecs + walk_msecs).via(LibCore::Tween::Ease(LibCore::EaseType::InOutSine));
 
         const std::uint32_t end_msecs = (std::max)(walkTween.duration() + static_cast<std::uint32_t>(hold_msecs), portalScaleTween.duration());
 
@@ -234,7 +234,7 @@ namespace GameCore::Scene::GrassLand
             if (!avatar)
                 break;
 
-            const float deltaTime = Time::DeltaTime();
+            const float deltaTime = NanamiEngine::Time::DeltaTime();
             elapsed_secs += deltaTime;
             portalScale .Tick(deltaTime);
             walk        .Tick(deltaTime);
@@ -326,8 +326,8 @@ namespace GameCore::Scene::GrassLand
     template<class TContext>
     Coroutine::Task<bool> StageArrivalMovie<TContext>::PlayShotAsync(
           std::shared_ptr<StageArrivalMovie> self
-        , const std::shared_ptr<CineMachine::CineMachineVirtualCamera> start
-        , const std::shared_ptr<CineMachine::CineMachineVirtualCamera> end
+        , const std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> start
+        , const std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> end
         , const int duration_msecs)
     {
         const auto context = self->context_.lock();
@@ -357,7 +357,7 @@ namespace GameCore::Scene::GrassLand
             if (self->isCanceled_)
                 co_return false;
 
-            elapsed_secs += Time::DeltaTime();
+            elapsed_secs += NanamiEngine::Time::DeltaTime();
 
             // NOTE: 字幕は次のショットへ切り替わる前に消しきる
             if (const auto caption = self->caption_.lock())

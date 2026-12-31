@@ -1,10 +1,10 @@
 ﻿#include "GamePlay_FloatingDrift.h"
 
 #include <cmath>
-#include "gtc/constants.hpp"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <glm/gtc/constants.hpp>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Prop
 {
@@ -18,7 +18,7 @@ namespace GamePlay::Prop
 
     void FloatingDrift::OnUpdate()
     {
-        time_secs_ += Time::DeltaTime();
+        time_secs_ += NanamiEngine::Time::DeltaTime();
 
         const float bob = bobPeriod_secs_ > 0.0f
             ? std::sin(time_secs_ / bobPeriod_secs_ * glm::two_pi<float>() + phase_) * bobHeight_ : 0.0f;
@@ -36,10 +36,10 @@ namespace GamePlay::Prop
 
     void FloatingDrift::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("bobHeight_",       bobHeight_      );
-        ImGuiHelper::OnDrawInputField("bobPeriod_secs_",  bobPeriod_secs_ );
-        ImGuiHelper::OnDrawInputField("tiltDegrees_",     tiltDegrees_    );
-        ImGuiHelper::OnDrawInputField("tiltPeriod_secs_", tiltPeriod_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("bobHeight_",       bobHeight_      );
+        LibCore::ImGuiHelper::OnDrawInputField("bobPeriod_secs_",  bobPeriod_secs_ );
+        LibCore::ImGuiHelper::OnDrawInputField("tiltDegrees_",     tiltDegrees_    );
+        LibCore::ImGuiHelper::OnDrawInputField("tiltPeriod_secs_", tiltPeriod_secs_);
     }
 }
 

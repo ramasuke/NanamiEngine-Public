@@ -16,7 +16,7 @@ namespace Editor::Npc::Enemy
         }
     }
     
-    void EnemyNpcBehaviourWindow::OnDrawGui(Core::MainWindow::MainWindowDrawGuiContext context)
+    void EnemyNpcBehaviourWindow::OnDrawGui(NanamiEngine::Core::MainWindow::MainWindowDrawGuiContext context)
     {
         std::vector<std::shared_ptr<GameCore::Npc::Enemy::BehaviourTree>> closedContents;
 

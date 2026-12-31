@@ -1,21 +1,21 @@
 ﻿#pragma once
 #include <vector>
 
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
-#include "../../../../Data/Character/Data_CharacterData.h"
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h>
+#include "Data/Character/Data_CharacterData.h"
 
 namespace GamePlay::Prop
 {
     // NOTE: 酒場の展示台。名簿に載るキャラの実モデルを台の上に立て、選んだ一体だけを見せる
-    class CharacterPodium final : public Component::ComponentBase,
-                                  public LifeCycleCallback::IStartable
+    class CharacterPodium final : public NanamiEngine::Module::Component::ComponentBase,
+                                  public NanamiEngine::Module::LifeCycleCallback::IStartable
     {
     public:
-        [[nodiscard]] const std::vector<std::shared_ptr<Asset::CharacterData>>& Characters() const { return characters_; }
+        [[nodiscard]] const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::CharacterData>>& Characters() const { return characters_; }
 
         // NOTE: 選ばれた一体だけを見せる。範囲外なら全部隠す
         void ShowCharacter(size_t index) const;
@@ -25,13 +25,13 @@ namespace GamePlay::Prop
     private:
         void OnStart() override;
 
-        [[serialize(0)]] std::vector<FIELD(Asset::CharacterData)> characterAssets_;
-        [[serialize(0)]] FIELD(CineMachine::CineMachineVirtualCamera) podiumCamera_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) displayRoot_;
+        [[serialize(0)]] std::vector<FIELD(NanamiEngine::Module::Asset::CharacterData)> characterAssets_;
+        [[serialize(0)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) podiumCamera_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) displayRoot_;
         [[serialize(0)]] int focusPriority_ = 100;
 
-        std::vector<std::shared_ptr<Asset::CharacterData>> characters_;
-        std::vector<std::weak_ptr<GameObject::IGameObject>> displayModels_;
+        std::vector<std::shared_ptr<NanamiEngine::Module::Asset::CharacterData>> characters_;
+        std::vector<std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>> displayModels_;
 
 #pragma region Serialization Function
     public:

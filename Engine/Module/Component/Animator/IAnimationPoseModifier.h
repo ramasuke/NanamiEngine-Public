@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -8,6 +9,6 @@ namespace NanamiEngine::Module::Component
     {
     public:
         virtual ~IAnimationPoseModifier() = default;
-        virtual void OnModifyPose(int modelHandle) = 0;
+        virtual void OnModifyPose(Platform::ModelHandle modelHandle) = 0;
     };
 }

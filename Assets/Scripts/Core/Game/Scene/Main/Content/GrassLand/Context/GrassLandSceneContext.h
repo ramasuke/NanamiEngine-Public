@@ -3,20 +3,20 @@
 #include <string>
 #include <vector>
 
-#include "cereal/types/vector.hpp"
+#include <cereal/types/vector.hpp>
 
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
-#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
-#include "../../../../../../../GamePlay/Network/Game_CustomNetworkRunner.h"
-#include "../../../../../Npc/Enemy/SpawnPoint/EnemySpawnPoint.h"
-#include "../../../../../Story/Story_StageClear.h"
-#include "../../../../../../../GamePlay/Prop/FloatingStone/Prop_FloatingStone.h"
-#include "../ArrivalMovie/StageArrivalTourShot.h"
-#include "../../../Context/Main_SceneContextBase.h"
-#include "../../../Type/MainSceneType.h"
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Packages/Cinemachine/Brain/CinemachineCameraBrain.h>
+#include <Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h>
+#include "Scripts/GamePlay/Network/Game_CustomNetworkRunner.h"
+#include "Scripts/Core/Game/Npc/Enemy/SpawnPoint/EnemySpawnPoint.h"
+#include "Scripts/Core/Game/Story/Story_StageClear.h"
+#include "Scripts/GamePlay/Prop/FloatingStone/Prop_FloatingStone.h"
+#include "Scripts/Core/Game/Scene/Main/Content/GrassLand/ArrivalMovie/StageArrivalTourShot.h"
+#include "Scripts/Core/Game/Scene/Main/Context/Main_SceneContextBase.h"
+#include "Scripts/Core/Game/Scene/Main/Type/MainSceneType.h"
 
 namespace GameCore::Scene
 {
@@ -25,17 +25,17 @@ namespace GameCore::Scene
     public:
         void Init() override;
 
-        [[nodiscard]] std::shared_ptr<Asset::SoundFile> BGM() const { return bgm_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::SoundFile> BGM() const { return bgm_.get(); }
         [[nodiscard]] GamePlay::Network::CustomNetworkRunner& NetworkRunner() const { return *networkRunner_.get(); }
         [[nodiscard]] std::weak_ptr<GamePlay::Network::CustomNetworkRunner> WeakNetworkRunner() const { return networkRunner_.get(); }
         // NOTE: enemySpawnPointsRoot_ の子孫のうち EnemySpawnPoint を持つもの。湧かせる種別は各地点が持つ
         [[nodiscard]] std::vector<std::shared_ptr<Npc::Enemy::EnemySpawnPoint>> EnemySpawnPoints() const;
 
         // WARNING: Follow/LookAt の target はプレイヤーのスポーン地点のマーカーにしておくこと
-        [[nodiscard]] std::shared_ptr<CineMachine::CineMachineVirtualCamera> ArrivalCamera() const { return arrivalCamera_.get(); }
-        [[nodiscard]] std::shared_ptr<CineMachine::CinemachineCameraBrain>   CameraBrain  () const { return cameraBrain_  .get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> ArrivalCamera() const { return arrivalCamera_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CinemachineCameraBrain>   CameraBrain  () const { return cameraBrain_  .get(); }
         // NOTE: 到着演出でスポーン地点に立てるポータル。プレハブのルートのスケールが開ききったときの大きさになる
-        [[nodiscard]] Asset::PrefabGameObjectFile& ArrivalPortalPrefab() const { return *arrivalPortalPrefab_.get(); }
+        [[nodiscard]] NanamiEngine::Module::Asset::PrefabGameObjectFile& ArrivalPortalPrefab() const { return *arrivalPortalPrefab_.get(); }
         [[nodiscard]] bool HasArrivalPortalPrefab() const { return static_cast<bool>(arrivalPortalPrefab_); }
         // NOTE: ロード画面が明けてからポータルが開き始めるまで
         [[nodiscard]] int ArrivalPortalOpenDelay_msecs () const { return arrivalPortalOpenDelay_msecs_;  }
@@ -65,33 +65,33 @@ namespace GameCore::Scene
         [[nodiscard]] int ArrivalOverviewDescend_msecs() const { return arrivalOverviewDescend_msecs_; }
         [[nodiscard]] bool HasArrivalOverviewCamera() const { return arrivalOverviewStartCamera_ && arrivalOverviewEndCamera_; }
         // NOTE: 空撮はこのカメラへ切ってから、終わりのカメラへ Brain の補間で動く。どちらも島の中心のマーカーを LookAt で向く
-        [[nodiscard]] std::shared_ptr<CineMachine::CineMachineVirtualCamera> ArrivalOverviewStartCamera() const { return arrivalOverviewStartCamera_.get(); }
-        [[nodiscard]] std::shared_ptr<CineMachine::CineMachineVirtualCamera> ArrivalOverviewEndCamera  () const { return arrivalOverviewEndCamera_  .get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> ArrivalOverviewStartCamera() const { return arrivalOverviewStartCamera_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> ArrivalOverviewEndCamera  () const { return arrivalOverviewEndCamera_  .get(); }
         // NOTE: 初めて着いたときの空撮の1ショット目に出す島の名前と一言。名前が空なら字幕を出さない
         [[nodiscard]] const std::string& ArrivalIslandTitle   () const { return arrivalIslandTitle_;    }
         [[nodiscard]] const std::string& ArrivalIslandSubtitle() const { return arrivalIslandSubtitle_; }
         // NOTE: 空撮のあとに巡る島の見どころ。最後の見どころからポータルへ降りるので、ポータルに近いものを最後に並べる
         [[nodiscard]] const std::vector<GrassLand::StageArrivalTourShot>& ArrivalTourShots() const { return arrivalTourShots_; }
         // NOTE: StageArrivalCaption を持つ空撮の字幕のプレハブ
-        [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile> ArrivalCaptionPrefab() const { return arrivalCaptionPrefab_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile> ArrivalCaptionPrefab() const { return arrivalCaptionPrefab_.get(); }
         // NOTE: このステージのクリア条件。どちらかが -1 なら無し
         [[nodiscard]] std::optional<Story::StageClearCondition> StageClear() const;
 
         // NOTE: この context を使う SceneType。同じ草原のシーンをイベント用の GrassLandEvent ステージでも使う
         [[nodiscard]] Main::SceneType SceneType() const { return static_cast<Main::SceneType>(sceneType_); }
         // NOTE: kind の敵を湧かせるときに使う prefab。差し替えがなければ nullptr
-        [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile> EnemyPrefabOverride(Npc::Enemy::EnemyKind kind) const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile> EnemyPrefabOverride(Npc::Enemy::EnemyKind kind) const;
 
         // NOTE: 村の跡に落ちている緑の浮遊石。大顎を倒すと飛び去り、それ以降は出さない
         [[nodiscard]] std::shared_ptr<GamePlay::Prop::FloatingStone> FloatingStone() const { return floatingStone_.get(); }
 
     private:
-        [[serialize(1)]] FIELD(Asset::SoundFile) bgm_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::SoundFile) bgm_;
         [[serialize(2)]] FIELD(GamePlay::Network::CustomNetworkRunner) networkRunner_;
         [[serialize(6)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) enemySpawnPointsRoot_;
-        [[serialize(8)]] FIELD(CineMachine::CineMachineVirtualCamera) arrivalCamera_;
-        [[serialize(8)]] FIELD(CineMachine::CinemachineCameraBrain)   cameraBrain_;
-        [[serialize(8)]] FIELD(Asset::PrefabGameObjectFile)           arrivalPortalPrefab_;
+        [[serialize(8)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) arrivalCamera_;
+        [[serialize(8)]] FIELD(NanamiEngine::CineMachine::CinemachineCameraBrain)   cameraBrain_;
+        [[serialize(8)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile)           arrivalPortalPrefab_;
         [[serialize(9)]] int       arrivalPortalOpenDelay_msecs_  = 300;
         [[serialize(9)]] int       arrivalPortalOpen_msecs_       = 800;
         [[serialize(9)]] int       arrivalWalk_msecs_             = 2200;
@@ -113,14 +113,14 @@ namespace GameCore::Scene
         [[serialize(16)]] std::string arrivalIslandTitle_;
         [[serialize(16)]] std::string arrivalIslandSubtitle_;
         [[serialize(16)]] std::vector<GrassLand::StageArrivalTourShot> arrivalTourShots_;
-        [[serialize(16)]] FIELD(Asset::PrefabGameObjectFile) arrivalCaptionPrefab_;
-        [[serialize(17)]] FIELD(CineMachine::CineMachineVirtualCamera) arrivalOverviewStartCamera_;
-        [[serialize(17)]] FIELD(CineMachine::CineMachineVirtualCamera) arrivalOverviewEndCamera_;
+        [[serialize(16)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) arrivalCaptionPrefab_;
+        [[serialize(17)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) arrivalOverviewStartCamera_;
+        [[serialize(17)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) arrivalOverviewEndCamera_;
         // NOTE: 外部ツールから設定できるよう SceneType / EnemyKind を int で持つ
         [[serialize(18)]] int sceneType_ = static_cast<int>(Main::SceneType::GrassLand);
         // NOTE: この種別の敵を、イベントの強い個体の enemyOverridePrefab_ で湧かせる。-1 なら差し替えない
         [[serialize(18)]] int enemyOverrideKind_ = -1;
-        [[serialize(18)]] FIELD(Asset::PrefabGameObjectFile) enemyOverridePrefab_;
+        [[serialize(18)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) enemyOverridePrefab_;
 
 #pragma region Serialization Function
     public:
@@ -169,7 +169,7 @@ namespace GameCore::Scene
             if (version >= 1) archive(CEREAL_NVP(bgm_));
             if (version >= 2) archive(CEREAL_NVP(networkRunner_));
             // NOTE: 旧版の敵プレハブの直指定。今は使わないので読み捨てる
-            [[serialize(5)]] FIELD(Asset::PrefabGameObjectFile) enemyPrefab_;
+            [[serialize(5)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) enemyPrefab_;
             if (version >= 5 && version <= 6) archive(CEREAL_NVP(enemyPrefab_));
             if (version >= 6) archive(CEREAL_NVP(enemySpawnPointsRoot_));
             // NOTE: 旧版の全地点共通の敵種別。今は各地点が持つので読み捨てる
@@ -219,9 +219,9 @@ namespace GameCore::Scene
             {
                 // NOTE: 旧版の浮遊石の演出パーツ。今は FloatingStone が持つので読み捨てる
                 [[serialize(12)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) oldStone;
-                [[serialize(12)]] FIELD(CineMachine::CineMachineVirtualCamera)         oldStoneCamera;
-                [[serialize(12)]] FIELD(Asset::PrefabGameObjectFile)                   oldLiftOffParticle;
-                [[serialize(12)]] FIELD(Asset::PrefabGameObjectFile)                   oldFlightParticle;
+                [[serialize(12)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera)         oldStoneCamera;
+                [[serialize(12)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile)                   oldLiftOffParticle;
+                [[serialize(12)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile)                   oldFlightParticle;
                 archive(cereal::make_nvp("floatingStone_",        oldStone));
                 archive(cereal::make_nvp("floatingStoneCamera_",  oldStoneCamera));
                 archive(cereal::make_nvp("stoneLiftOffParticle_", oldLiftOffParticle));

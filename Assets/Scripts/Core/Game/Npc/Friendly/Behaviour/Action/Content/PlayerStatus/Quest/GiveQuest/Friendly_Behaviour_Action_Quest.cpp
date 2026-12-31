@@ -1,12 +1,12 @@
 ﻿#include "Friendly_Behaviour_Action_Quest.h"
 
-#include "ImGuiHelper.h"
-#include "../../../../../../../../PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../../../../../PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
-#include "../../../../../../../../PlayerAvatar/Quest/PlayerAvatar_TakeableQuestFactory.h"
-#include "../../../../../../../../PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
-#include "../../../../../../../../PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <imgui.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_TakeableQuestFactory.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {

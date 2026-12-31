@@ -1,15 +1,15 @@
 ﻿#include "Transform.h"
 #define GLM_ENABLE_EXPERIMENTAL
-#include <gtx/quaternion.hpp>
+#include <glm/gtx/quaternion.hpp>
 #include <algorithm>
 
-#include "ImGuiHelper.h"
-#include "../../../../Libs/LibCore/cereal/PrefabExtractArchive/PrefabExtractArchive.h"
-#include "../../../Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../Scene/GameObject/SceneGameObject/SceneGameObject.h"
-#include "../Interface/IGameObject.h"
-#include "cereal/archives/json.hpp"
-#include "cereal/archives/portable_binary.hpp"
+#include <imgui.h>
+#include "Engine/LibCore/cereal/PrefabExtractArchive/PrefabExtractArchive.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Module/Scene/GameObject/SceneGameObject/SceneGameObject.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/archives/portable_binary.hpp>
 
 namespace NanamiEngine::Module::GameObject
 {

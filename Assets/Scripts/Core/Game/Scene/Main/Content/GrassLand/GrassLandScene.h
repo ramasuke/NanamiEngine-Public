@@ -1,9 +1,9 @@
 ﻿#pragma once
 #include <memory>
 
-#include "../../Base/Main_GameSceneBase.h"
-#include "Context/GrassLandSceneContext.h"
-#include "Packages/R4/R4.h"
+#include "Scripts/Core/Game/Scene/Main/Base/Main_GameSceneBase.h"
+#include "Scripts/Core/Game/Scene/Main/Content/GrassLand/Context/GrassLandSceneContext.h"
+#include <Packages/R4/R4.h>
 
 namespace GameCore::Scene::GrassLand
 {

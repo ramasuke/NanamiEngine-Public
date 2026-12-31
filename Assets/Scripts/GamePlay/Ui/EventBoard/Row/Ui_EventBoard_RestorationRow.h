@@ -2,23 +2,23 @@
 #include <functional>
 #include <memory>
 
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ImageRenderer/ImageRenderer.h"
-#include "Engine/Module/LifeCycleCallback/Awake/IAwakable.h"
-#include "Engine/Module/NanamiUI/Button/NanamiUi_Button.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "../Model/RestorationBoardModel.h"
-#include "../../../Sound/UiSoundBank.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ImageRenderer/ImageRenderer.h>
+#include <Engine/Module/LifeCycleCallback/Awake/IAwakable.h>
+#include <Engine/Module/NanamiUI/Button/NanamiUi_Button.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include "Scripts/GamePlay/Ui/EventBoard/Model/RestorationBoardModel.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: 掲示板の「復興」に貼った普請の札1枚。行は表示窓の分だけ作って使い回すので、中身は Bind のたびに差し替える
-    class EventBoardRestorationRow final : public Component::ComponentBase,
-                                           public LifeCycleCallback::IAwakable
+    class EventBoardRestorationRow final : public NanamiEngine::Module::Component::ComponentBase,
+                                           public NanamiEngine::Module::LifeCycleCallback::IAwakable
     {
     public:
         void Bind(const RestorationBoardEntry& entry);
@@ -31,22 +31,22 @@ namespace GamePlay::Ui
         void EnsureComponents();
         void RefreshAppearance() const;
 
-        FIELD(NanamiUi::Button) selectButton_;
-        FIELD(Component::ImageRenderer) ticketRenderer_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) nameText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) costText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) noteText_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) stateStamp_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) waxSeal_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) restoredStampSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) lockedStampSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) selectedTicketSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) unselectedTicketSprite_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) hoverSound_;
+        FIELD(NanamiEngine::Module::NanamiUi::Button) selectButton_;
+        FIELD(NanamiEngine::Module::Component::ImageRenderer) ticketRenderer_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) nameText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) costText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) noteText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) stateStamp_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) waxSeal_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) restoredStampSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) lockedStampSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) selectedTicketSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) unselectedTicketSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) hoverSound_;
         [[serialize(0)]] float selectedScale_ = 1.05f;
-        [[serialize(0)]] Color32 defaultNoteColor_ = Color32(104, 78, 54);
-        [[serialize(0)]] Color32 refusedNoteColor_ = Color32(146, 38, 30);
-        [[serialize(1)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(0)]] NanamiEngine::Color32 defaultNoteColor_ = NanamiEngine::Color32(104, 78, 54);
+        [[serialize(0)]] NanamiEngine::Color32 refusedNoteColor_ = NanamiEngine::Color32(146, 38, 30);
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
 
         glm::vec3 baseScale_ = glm::vec3(1.0f);
         bool isHighlighted_ = false;
@@ -59,7 +59,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(nameText_));
             archive(CEREAL_NVP(costText_));
             archive(CEREAL_NVP(noteText_));
@@ -79,7 +79,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(nameText_));
             if (version >= 0) archive(CEREAL_NVP(costText_));
             if (version >= 0) archive(CEREAL_NVP(noteText_));

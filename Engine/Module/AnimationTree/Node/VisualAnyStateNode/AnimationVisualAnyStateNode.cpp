@@ -1,17 +1,17 @@
 ﻿#include "AnimationVisualAnyStateNode.h"
-#include "../../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::AnimationTree
 {
-    void AnimationVisualAnyStateNode::InitForGamePlay(int modelHandle)
+    void AnimationVisualAnyStateNode::InitForGamePlay(Platform::ModelHandle modelHandle)
     {
     }
 
-    void AnimationVisualAnyStateNode::OnUpdateAnimation(int modelHandle, float timeScale)
+    void AnimationVisualAnyStateNode::OnUpdateAnimation(Platform::ModelHandle modelHandle, float timeScale)
     {
     }
 
-    void AnimationVisualAnyStateNode::OnExitNode(int modelHandle)
+    void AnimationVisualAnyStateNode::OnExitNode(Platform::ModelHandle modelHandle)
     {
     }
 

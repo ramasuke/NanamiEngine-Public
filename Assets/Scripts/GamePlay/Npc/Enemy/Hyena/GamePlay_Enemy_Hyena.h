@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "Engine/Module/NanamiUI/Slider/NanamiUi_Slider.h"
-#include "../../../../Core/Game/Npc/Enemy/EnemyBase.h"
+#include <Engine/Module/NanamiUI/Slider/NanamiUi_Slider.h>
+#include "Scripts/Core/Game/Npc/Enemy/EnemyBase.h"
 
 namespace GamePlay::Npc::Enemy
 {

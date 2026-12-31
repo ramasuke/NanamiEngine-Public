@@ -1,7 +1,7 @@
 ﻿#include "ApplicationConfiguration_Physics.h"
-#include "../../../../Module/ProjectConfig/Engine_Module_ProjectConfig.h"
-#include "../../../../Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
-#include "ImGuiHelper.h"
+#include "Engine/Module/ProjectConfig/Engine_Module_ProjectConfig.h"
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include <imgui.h>
 #include <cereal/types/string.hpp>
 #include <cereal/types/vector.hpp>
 

@@ -20,5 +20,5 @@ void GamePlay::Data::Chat::OnDrawGui()
         text_ = buffer;
     }
 
-    ImGuiHelper::OnDrawInputField("color_", textColor_);
+    LibCore::ImGuiHelper::OnDrawInputField("color_", textColor_);
 }

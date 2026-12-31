@@ -2,8 +2,8 @@
 
 #include <cstdlib>
 
-#include "Engine/Core/Platform/Input/Input.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Platform/Input/Input.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace
 {
@@ -51,11 +51,11 @@ namespace GamePlay::Ui
 
     void LoadingHintCard::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("text_", text_);
-        ImGuiHelper::OnDrawInputField("glyph_", glyph_);
-        ImGuiHelper::OnDrawInputField("keyboardGlyphSprite_", keyboardGlyphSprite_);
-        ImGuiHelper::OnDrawInputField("padGlyphSprite_", padGlyphSprite_);
-        ImGuiHelper::OnDrawInputField("hintText_", hintText_);
+        LibCore::ImGuiHelper::OnDrawInputField("text_", text_);
+        LibCore::ImGuiHelper::OnDrawInputField("glyph_", glyph_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyboardGlyphSprite_", keyboardGlyphSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padGlyphSprite_", padGlyphSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("hintText_", hintText_);
     }
 }
 

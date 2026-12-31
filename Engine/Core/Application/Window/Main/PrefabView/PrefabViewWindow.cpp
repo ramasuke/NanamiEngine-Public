@@ -6,7 +6,7 @@
 #include <string>
 #include <string_view>
 
-#include "../../../../../Module/Scene/GameObject/SceneGameObject/SceneGameObject.h"
+#include "Engine/Module/Scene/GameObject/SceneGameObject/SceneGameObject.h"
 
 namespace
 {
@@ -25,19 +25,19 @@ namespace
     }
 }
 
-Core::MainWindow::PrefabViewWindow::PrefabViewWindow()
+NanamiEngine::Core::MainWindow::PrefabViewWindow::PrefabViewWindow()
     : MainWindowBase(false)
 {
     
 }
 
-void Core::MainWindow::PrefabViewWindow::OnUpdate()
+void NanamiEngine::Core::MainWindow::PrefabViewWindow::OnUpdate()
 {
     LifeCycle().OnUpdateForEditor();
     camera_.OnUpdate();
 }
 
-void Core::MainWindow::PrefabViewWindow::OnDrawGui(MainWindowDrawGuiContext context)
+void NanamiEngine::Core::MainWindow::PrefabViewWindow::OnDrawGui(MainWindowDrawGuiContext context)
 {
     ImGui::Begin("Prefab");
     OnDrawAddChildGameObjectButton();
@@ -76,7 +76,7 @@ void Core::MainWindow::PrefabViewWindow::OnDrawGui(MainWindowDrawGuiContext cont
         else
         {
             // NOTE: 検索中は階層を無視し、子孫まで含めて名前が一致するものをフラットに並べる
-            const auto drawIfMatches = [&prefabSearchText](const std::shared_ptr<GameObject::IGameObject>& target)
+            const auto drawIfMatches = [&prefabSearchText](const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& target)
             {
                 if (target && ContainsCaseInsensitive(target->Name(), prefabSearchText))
                     target->OnDrawTreeGui(false);
@@ -107,12 +107,12 @@ void Core::MainWindow::PrefabViewWindow::OnDrawGui(MainWindowDrawGuiContext cont
     ImGui::End();
 }
 
-void Core::MainWindow::PrefabViewWindow::OnDrawAddChildGameObjectButton() const
+void NanamiEngine::Core::MainWindow::PrefabViewWindow::OnDrawAddChildGameObjectButton() const
 {
     if (ImGui::Button("AddGameObject"))
     {
-        const auto childGameObject = std::make_shared<Scene::SceneGameObject>();
-        childGameObject->InitGameObject(std::weak_ptr<GameObject::IGameObject>(), childGameObject);
+        const auto childGameObject = std::make_shared<NanamiEngine::Scene::SceneGameObject>();
+        childGameObject->InitGameObject(std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>(), childGameObject);
         
         const auto it = contents_.begin();
         const auto firstContent = it->second;
@@ -120,7 +120,7 @@ void Core::MainWindow::PrefabViewWindow::OnDrawAddChildGameObjectButton() const
     }
 }
 
-void Core::MainWindow::PrefabViewWindow::OnSave()
+void NanamiEngine::Core::MainWindow::PrefabViewWindow::OnSave()
 {
     for (const auto& gameObject : contents_ | std::views::values)
     {

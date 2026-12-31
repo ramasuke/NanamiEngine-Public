@@ -3,13 +3,13 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "../../Sound/UiSoundBank.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 using GameCore::Scene::Main::SceneLoadStep;
 
@@ -186,7 +186,7 @@ namespace GamePlay::Ui
             return;
 
         // NOTE: 重いフレームで一気に進みすぎないよう上限を掛ける
-        const float deltaSecs = std::min(Time::UnscaledDeltaTime(), 0.25f);
+        const float deltaSecs = std::min(NanamiEngine::Time::UnscaledDeltaTime(), 0.25f);
         stepElapsedSecs_ += deltaSecs;
         shownElapsedSecs_ += deltaSecs;
         animationSecs_ += deltaSecs;
@@ -198,11 +198,11 @@ namespace GamePlay::Ui
             routeMap->Tick(displayedProgress_, animationSecs_, deltaSecs);
     }
 
-    std::shared_ptr<Asset::LoadingRouteData> LoadingScreenUi::FindRoute(
+    std::shared_ptr<NanamiEngine::Module::Asset::LoadingRouteData> LoadingScreenUi::FindRoute(
         const std::optional<GameCore::Scene::Main::SceneType> from,
         const GameCore::Scene::Main::SceneType to) const
     {
-        std::shared_ptr<Asset::LoadingRouteData> best;
+        std::shared_ptr<NanamiEngine::Module::Asset::LoadingRouteData> best;
         int bestScore = 0;
         for (const auto& field : routes_)
         {
@@ -373,7 +373,7 @@ namespace GamePlay::Ui
             return displayedProgress_;
 
         const float deserializeProgress01 =
-            Core::Application::ApplicationBase::GameWindow()->SceneLoadProgress01();
+            NanamiEngine::Core::Application::ApplicationBase::GameWindow()->SceneLoadProgress01();
 
         return LoadingScreenWeightBefore(step_, hasNetworkStep_)
              + LoadingScreenStepWeight(step_, hasNetworkStep_)
@@ -389,27 +389,27 @@ namespace GamePlay::Ui
 
     void LoadingScreenUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
-        ImGuiHelper::OnDrawInputField("cover_", cover_);
-        ImGuiHelper::OnDrawInputField("routeMap_", routeMap_);
-        ImGuiHelper::OnDrawInputField("routes_", routes_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("cover_", cover_);
+        LibCore::ImGuiHelper::OnDrawInputField("routeMap_", routeMap_);
+        LibCore::ImGuiHelper::OnDrawInputField("routes_", routes_, [this]
         {
             if (ImGui::Button("Add##routes_"))
                 routes_.emplace_back();
         });
-        ImGuiHelper::OnDrawInputField("statusText_", statusText_);
-        ImGuiHelper::OnDrawInputField("percentText_", percentText_);
-        ImGuiHelper::OnDrawInputField("hintCard_", hintCard_);
-        ImGuiHelper::OnDrawInputField("fadeInSecs_", fadeInSecs_);
-        ImGuiHelper::OnDrawInputField("fadeOutSecs_", fadeOutSecs_);
-        ImGuiHelper::OnDrawInputField("minShowSecs_", minShowSecs_);
-        ImGuiHelper::OnDrawInputField("progressFollowRate_", progressFollowRate_);
-        ImGuiHelper::OnDrawInputField("finishSecs_", finishSecs_);
-        ImGuiHelper::OnDrawInputField("bgm_", bgm_);
+        LibCore::ImGuiHelper::OnDrawInputField("statusText_", statusText_);
+        LibCore::ImGuiHelper::OnDrawInputField("percentText_", percentText_);
+        LibCore::ImGuiHelper::OnDrawInputField("hintCard_", hintCard_);
+        LibCore::ImGuiHelper::OnDrawInputField("fadeInSecs_", fadeInSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("fadeOutSecs_", fadeOutSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("minShowSecs_", minShowSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("progressFollowRate_", progressFollowRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("finishSecs_", finishSecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("bgm_", bgm_);
         ImGui::SliderInt("bgmVolume_", &bgmVolume_, 0, 255);
         ImGui::Text("progress: %.3f", displayedProgress_);
         ImGui::Text("step: %d  phase: %d", static_cast<int>(step_), static_cast<int>(phase_));
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

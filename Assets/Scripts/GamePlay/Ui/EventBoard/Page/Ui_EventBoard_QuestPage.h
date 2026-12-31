@@ -3,24 +3,25 @@
 #include <memory>
 #include <vector>
 
-#include "cereal/types/vector.hpp"
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ImageRenderer/ImageRenderer.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "../Model/QuestBoardModel.h"
-#include "../Row/Ui_EventBoard_QuestRow.h"
-#include "../Row/EventBoardRowPool.h"
+#include <cereal/types/vector.hpp>
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ImageRenderer/ImageRenderer.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include "Scripts/GamePlay/Ui/EventBoard/Model/QuestBoardModel.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Row/Ui_EventBoard_QuestRow.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Row/EventBoardRowPool.h"
+#include <Engine/Core/Platform/Handle/DxHandle.h>
 
 namespace GamePlay::Ui
 {
     // NOTE: 掲示板の「依頼」の頁。依頼書の札の一覧と、選んだ依頼書の詳細
-    class EventBoardQuestPage final : public Component::ComponentBase
+    class EventBoardQuestPage final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         void BuildRows(size_t count);
@@ -33,38 +34,38 @@ namespace GamePlay::Ui
         // NOTE: entry が nullptr なら「依頼なし」を出す
         void ShowDetail(const QuestBoardEntry* entry) const;
         // NOTE: 大きさがまちまちなステージのサムネイルを写真枠いっぱいに縮める
-        void FitPhotoToFrame(int photoHandle) const;
+        void FitPhotoToFrame(NanamiEngine::Platform::GraphHandle photoHandle) const;
 
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) rowPrefab_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) rowsRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) rowPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) rowsRoot_;
         [[serialize(0)]] float rowSpacing_px_ = 150.0f;
         [[serialize(0)]] int maxVisibleRows_ = 4;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) moreAboveMark_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) moreBelowMark_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) moreAboveMark_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) moreBelowMark_;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) detailRoot_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) detailPhotoRoot_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) detailPhoto_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) detailEventChip_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailEventText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailTitleText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailClientText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailPlaceText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailStateText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailGoalText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailRewardText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) detailLimitText_;
-        [[serialize(0)]] std::vector<FIELD(NanamiUi::TextRenderer)> detailDescriptionLines_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) detailSeal_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) emptyText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) detailRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) detailPhotoRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) detailPhoto_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) detailEventChip_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailEventText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailTitleText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailClientText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailPlaceText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailStateText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailGoalText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailRewardText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) detailLimitText_;
+        [[serialize(0)]] std::vector<FIELD(NanamiEngine::Module::NanamiUi::TextRenderer)> detailDescriptionLines_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) detailSeal_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) emptyText_;
 
-        [[serialize(0)]] FIELD(Asset::SpriteFile) openSealSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) takingSealSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) clearedSealSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) preparingSealSprite_;
-        [[serialize(0)]] Color32 takingStateColor_  = Color32(146, 38, 30);
-        [[serialize(0)]] Color32 defaultStateColor_ = Color32(48, 30, 20);
-        [[serialize(1)]] FIELD(Asset::SpriteFile) lockedSealSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) openSealSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) takingSealSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) clearedSealSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) preparingSealSprite_;
+        [[serialize(0)]] NanamiEngine::Color32 takingStateColor_  = NanamiEngine::Color32(146, 38, 30);
+        [[serialize(0)]] NanamiEngine::Color32 defaultStateColor_ = NanamiEngine::Color32(48, 30, 20);
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) lockedSealSprite_;
         // NOTE: 写真枠の内側の大きさ。サムネイルはこれを覆う倍率に縮める
         [[serialize(2)]] glm::vec2 detailPhotoSize_px_ = glm::vec2(400.0f, 240.0f);
 
@@ -77,7 +78,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(rowPrefab_));
             archive(CEREAL_NVP(rowsRoot_));
             archive(CEREAL_NVP(rowSpacing_px_));
@@ -112,7 +113,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(rowPrefab_));
             if (version >= 0) archive(CEREAL_NVP(rowsRoot_));
             if (version >= 0) archive(CEREAL_NVP(rowSpacing_px_));
@@ -129,7 +130,7 @@ namespace GamePlay::Ui
             if (version >= 0) archive(CEREAL_NVP(detailPlaceText_));
             if (version < 3)
             {
-                std::vector<FIELD(Component::ImageRenderer)> legacyDetailRankPips;
+                std::vector<FIELD(NanamiEngine::Module::Component::ImageRenderer)> legacyDetailRankPips;
                 archive(cereal::make_nvp("detailRankPips_", legacyDetailRankPips));
             }
             if (version >= 0) archive(CEREAL_NVP(detailStateText_));
@@ -141,8 +142,8 @@ namespace GamePlay::Ui
             if (version >= 0) archive(CEREAL_NVP(emptyText_));
             if (version < 3)
             {
-                FIELD(Asset::SpriteFile) legacyFilledPipSprite;
-                FIELD(Asset::SpriteFile) legacyEmptyPipSprite;
+                FIELD(NanamiEngine::Module::Asset::SpriteFile) legacyFilledPipSprite;
+                FIELD(NanamiEngine::Module::Asset::SpriteFile) legacyEmptyPipSprite;
                 archive(cereal::make_nvp("filledPipSprite_", legacyFilledPipSprite));
                 archive(cereal::make_nvp("emptyPipSprite_", legacyEmptyPipSprite));
             }

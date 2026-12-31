@@ -2,8 +2,8 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <string>
 
-#include "../Install/AssetUpdaterPaths.h"
-#include "../Interface/IAssetUpdater.h"
+#include "Packages/AssetUpdater/Install/AssetUpdaterPaths.h"
+#include "Packages/AssetUpdater/Interface/IAssetUpdater.h"
 
 namespace NanamiEngine::AssetUpdater
 {

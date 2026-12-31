@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../ComponentBase.h"
-#include "../../LifeCycleCallback/LateUpdate/LateUpdate.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/LifeCycleCallback/LateUpdate/LateUpdate.h"
 
 namespace NanamiEngine::Module::Component
 {

@@ -1,8 +1,8 @@
 ﻿#include "Game_CustomNetworkRunner.h"
 
-#include "Engine/Core/Network/EnetUDPNetworkSystem.h"
-#include "Relay/EnetRelayNetworkSystem.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Network/EnetUDPNetworkSystem.h>
+#include "Scripts/GamePlay/Network/Relay/EnetRelayNetworkSystem.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Network
 {
@@ -49,18 +49,18 @@ namespace GamePlay::Network
         activeRelay_.reset();
     }
 
-    void CustomNetworkRunner::DoDispatchReceivedPacket(const Core::Network::Packet& packet)
+    void CustomNetworkRunner::DoDispatchReceivedPacket(const NanamiEngine::Core::Network::Packet& packet)
     {
         customDispatcherGroup_->DispatchReceivedPacket(packet);
     }
 
-    std::unique_ptr<Core::Network::INetworkSystem> CustomNetworkRunner::DoCreateUseNetworkSystem(
-        const Core::Network::NetworkStartSettings& settings) const
+    std::unique_ptr<NanamiEngine::Core::Network::INetworkSystem> CustomNetworkRunner::DoCreateUseNetworkSystem(
+        const NanamiEngine::Core::Network::NetworkStartSettings& settings) const
     {
         if (pendingRelayStart_)
             return std::make_unique<EnetRelayNetworkSystem>(pendingRelayStart_->settings, pendingRelayStart_->sessionKey,
                                                             pendingRelayStart_->room, pendingRelayStart_->status);
-        return std::make_unique<Core::Network::EnetUDPNetworkSystem>(settings);
+        return std::make_unique<NanamiEngine::Core::Network::EnetUDPNetworkSystem>(settings);
     }
 
     std::weak_ptr<GameCore::IPlayerAvatar> CustomNetworkRunner::SpawnPlayerAvatar(
@@ -74,9 +74,9 @@ namespace GamePlay::Network
             rotation);
     }
 
-    std::shared_ptr<Module::GameObject::IGameObject> CustomNetworkRunner::SpawnEnemy(
+    std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> CustomNetworkRunner::SpawnEnemy(
         const GameCore::Npc::Enemy::EnemyKind kind,
-        const std::shared_ptr<Asset::PrefabGameObjectFile>& prefab,
+        const std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile>& prefab,
         const glm::vec3 position,
         const glm::quat rotation)
     {
@@ -89,8 +89,8 @@ namespace GamePlay::Network
 
     void CustomNetworkRunner::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("playerAvatarFactory_", playerAvatarFactory_);
-        ImGuiHelper::OnDrawInputField("enemyFactory_", enemyFactory_);
+        LibCore::ImGuiHelper::OnDrawInputField("playerAvatarFactory_", playerAvatarFactory_);
+        LibCore::ImGuiHelper::OnDrawInputField("enemyFactory_", enemyFactory_);
 
         ImGui::Separator();
         if (activeRelay_)
@@ -109,5 +109,5 @@ namespace GamePlay::Network
 }
 
 #pragma region SerializationMacro
-NANAMI_REGISTER_TYPE(GamePlay::Network::CustomNetworkRunner, Network::NetworkRunnerBase);
+NANAMI_REGISTER_TYPE(GamePlay::Network::CustomNetworkRunner, NanamiEngine::Module::Network::NetworkRunnerBase);
 #pragma endregion

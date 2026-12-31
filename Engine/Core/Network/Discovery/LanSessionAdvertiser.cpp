@@ -3,7 +3,7 @@
 #include <array>
 
 #include "LanSessionMessage.h"
-#include "../../../Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Core::Network
 {

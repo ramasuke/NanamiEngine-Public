@@ -1,9 +1,10 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../Component/ComponentBase.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/Movie/MovieFile.h"
-#include "../../../../Libs/LibCore/DxLib/BlendMode.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/Movie/MovieFile.h"
+#include "Engine/LibCore/DxLib/BlendMode.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -26,9 +27,9 @@ namespace NanamiEngine::Module::NanamiUi
         [[serialize(0)]] FIELD(Asset::MovieFile) movieFile_;
         [[serialize(0)]] bool isRoop_      = true;
         [[serialize(0)]] int  renderOrder_ = 0;
-        [[serialize(1)]] Dxlib::BlendMode blendMode_ = Dxlib::BlendMode::Alpha;
+        [[serialize(1)]] LibCore::Dxlib::BlendMode blendMode_ = LibCore::Dxlib::BlendMode::Alpha;
         [[serialize(1)]] int blendRate_ = 255;
-        int   movieHandle_ = -1;
+        Platform::GraphHandle   movieHandle_ = Platform::GraphHandle::Invalid();
 
 #pragma region Serialization Function
     public:

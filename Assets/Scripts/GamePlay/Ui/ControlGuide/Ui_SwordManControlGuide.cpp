@@ -2,10 +2,10 @@
 
 #include <optional>
 
-#include "../../../Core/Game/PlayerAvatar/Interactable/IPlayerInteractable.h"
-#include "../../../Core/Game/PlayerAvatar/SwordMan/Status/ControlGuideFocus/SwordMan_IControlGuideFocusPresentation.h"
-#include "../../PlayerAvatar/SwordMan/SwordManAvatar.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/Interactable/IPlayerInteractable.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/ControlGuideFocus/SwordMan_IControlGuideFocusPresentation.h"
+#include "Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -267,7 +267,7 @@ namespace GamePlay::Ui
         presentation.ReportFocusAnchor(controlGuide_->RowAnchor(static_cast<std::size_t>(focusedRow)));
     }
 
-    std::shared_ptr<Asset::SpriteFile> SwordManControlGuide::GlyphSprite(const Glyph glyph) const
+    std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile> SwordManControlGuide::GlyphSprite(const Glyph glyph) const
     {
         const bool isPad = device_ == PlayerAvatarInputDevice::Gamepad;
         switch (glyph)
@@ -315,43 +315,43 @@ namespace GamePlay::Ui
     {
         ImGui::Text("device_: %s", device_ == PlayerAvatarInputDevice::Gamepad ? "Gamepad" : "KeyboardMouse");
 
-        ImGuiHelper::OnDrawInputField("controlGuide_", controlGuide_);
-        ImGuiHelper::OnDrawInputField("keyMoveSprite_", keyMoveSprite_);
-        ImGuiHelper::OnDrawInputField("keyMoveHorizontalSprite_", keyMoveHorizontalSprite_);
-        ImGuiHelper::OnDrawInputField("keyAttackSprite_", keyAttackSprite_);
-        ImGuiHelper::OnDrawInputField("keyRunSprite_", keyRunSprite_);
-        ImGuiHelper::OnDrawInputField("keyJumpSprite_", keyJumpSprite_);
-        ImGuiHelper::OnDrawInputField("keyAvoidRollingSprite_", keyAvoidRollingSprite_);
-        ImGuiHelper::OnDrawInputField("keyLockOnSprite_", keyLockOnSprite_);
-        ImGuiHelper::OnDrawInputField("keyInteractSprite_", keyInteractSprite_);
-        ImGuiHelper::OnDrawInputField("padMoveSprite_", padMoveSprite_);
-        ImGuiHelper::OnDrawInputField("padMoveHorizontalSprite_", padMoveHorizontalSprite_);
-        ImGuiHelper::OnDrawInputField("padAttackSprite_", padAttackSprite_);
-        ImGuiHelper::OnDrawInputField("padRunSprite_", padRunSprite_);
-        ImGuiHelper::OnDrawInputField("padJumpSprite_", padJumpSprite_);
-        ImGuiHelper::OnDrawInputField("padAvoidRollingSprite_", padAvoidRollingSprite_);
-        ImGuiHelper::OnDrawInputField("padLockOnSprite_", padLockOnSprite_);
-        ImGuiHelper::OnDrawInputField("padInteractSprite_", padInteractSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("controlGuide_", controlGuide_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyMoveSprite_", keyMoveSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyMoveHorizontalSprite_", keyMoveHorizontalSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyAttackSprite_", keyAttackSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyRunSprite_", keyRunSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyJumpSprite_", keyJumpSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyAvoidRollingSprite_", keyAvoidRollingSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyLockOnSprite_", keyLockOnSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyInteractSprite_", keyInteractSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padMoveSprite_", padMoveSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padMoveHorizontalSprite_", padMoveHorizontalSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padAttackSprite_", padAttackSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padRunSprite_", padRunSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padJumpSprite_", padJumpSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padAvoidRollingSprite_", padAvoidRollingSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padLockOnSprite_", padLockOnSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padInteractSprite_", padInteractSprite_);
 
-        ImGuiHelper::OnDrawInputField("moveLabel_", moveLabel_);
-        ImGuiHelper::OnDrawInputField("attackLabel_", attackLabel_);
-        ImGuiHelper::OnDrawInputField("dashAttackLabel_", dashAttackLabel_);
-        ImGuiHelper::OnDrawInputField("jumpAttackLabel_", jumpAttackLabel_);
-        ImGuiHelper::OnDrawInputField("chargeAttackHoldLabel_", chargeAttackHoldLabel_);
-        ImGuiHelper::OnDrawInputField("chargeAttackReleaseLabel_", chargeAttackReleaseLabel_);
-        ImGuiHelper::OnDrawInputField("runLabel_", runLabel_);
-        ImGuiHelper::OnDrawInputField("jumpLabel_", jumpLabel_);
-        ImGuiHelper::OnDrawInputField("avoidRollingLabel_", avoidRollingLabel_);
-        ImGuiHelper::OnDrawInputField("lockOnLabel_", lockOnLabel_);
-        ImGuiHelper::OnDrawInputField("lockOnReleaseLabel_", lockOnReleaseLabel_);
-        ImGuiHelper::OnDrawInputField("chatLabel_", chatLabel_);
-        ImGuiHelper::OnDrawInputField("wakeUpLabel_", wakeUpLabel_);
-        ImGuiHelper::OnDrawInputField("cannonTurnLabel_", cannonTurnLabel_);
-        ImGuiHelper::OnDrawInputField("cannonFireLabel_", cannonFireLabel_);
-        ImGuiHelper::OnDrawInputField("openLabel_", openLabel_);
-        ImGuiHelper::OnDrawInputField("gatherLabel_", gatherLabel_);
-        ImGuiHelper::OnDrawInputField("readLabel_", readLabel_);
-        ImGuiHelper::OnDrawInputField("boardLabel_", boardLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveLabel_", moveLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("attackLabel_", attackLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("dashAttackLabel_", dashAttackLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("jumpAttackLabel_", jumpAttackLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("chargeAttackHoldLabel_", chargeAttackHoldLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("chargeAttackReleaseLabel_", chargeAttackReleaseLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("runLabel_", runLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("jumpLabel_", jumpLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("avoidRollingLabel_", avoidRollingLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockOnLabel_", lockOnLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockOnReleaseLabel_", lockOnReleaseLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("chatLabel_", chatLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("wakeUpLabel_", wakeUpLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("cannonTurnLabel_", cannonTurnLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("cannonFireLabel_", cannonFireLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("openLabel_", openLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("gatherLabel_", gatherLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("readLabel_", readLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("boardLabel_", boardLabel_);
     }
 }
 

@@ -1,17 +1,17 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include <vector>
-#include "../IVirtualCameraBehaviour.h"
-#include "../../../../../Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "../../../../../Engine/Core/Object/Field/Field.h"
-#include "../../../../../Engine/Module/Component/ComponentBase.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/IVirtualCameraBehaviour.h"
+#include "Engine/LibCore/cereal/glm/GlmHelper.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/LibCore/Tween/Player/TweenPlayer.h"
 
 namespace NanamiEngine::CineMachine::Behaviour
 {
-    class NANAMI_API ShakeCameraBehaviour final : public Component::ComponentBase,
-                                       public LifeCycleCallback::IAwakable,
-                                       public LifeCycleCallback::IUpdatable,
+    class NANAMI_API ShakeCameraBehaviour final : public Module::Component::ComponentBase,
+                                       public Module::LifeCycleCallback::IAwakable,
+                                       public Module::LifeCycleCallback::IUpdatable,
                                        public IVirtualCameraBehaviour
     {
     public:
@@ -48,7 +48,7 @@ namespace NanamiEngine::CineMachine::Behaviour
         glm::vec3 seed_ = glm::vec3(13.37f, 71.13f, 42.42f);
         [[serialize(2)]] float sustainFrequency_       = 9.0f;
         [[serialize(2)]] float sustainSmoothTime_secs_ = 0.12f;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) cameraBrain_;
+        [[serialize(0)]] FIELD(Module::GameObject::IGameObject) cameraBrain_;
 
 #pragma region Serialization Function
     public:
@@ -57,9 +57,9 @@ namespace NanamiEngine::CineMachine::Behaviour
         template <class Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
-            if (version <= 0) archive(cereal::base_class<LifeCycleCallback::IAwakable>(this));
-            if (version <= 0) archive(cereal::base_class<LifeCycleCallback::IUpdatable>(this));
+            archive(cereal::base_class<Module::Component::ComponentBase>(this));
+            if (version <= 0) archive(cereal::base_class<Module::LifeCycleCallback::IAwakable>(this));
+            if (version <= 0) archive(cereal::base_class<Module::LifeCycleCallback::IUpdatable>(this));
             archive(cereal::base_class<IVirtualCameraBehaviour>(this));
             archive(CEREAL_NVP(posAmplitude_));
             archive(CEREAL_NVP(angleAmplitude_));
@@ -75,9 +75,9 @@ namespace NanamiEngine::CineMachine::Behaviour
         template <class Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
-            if (version <= 0) archive(cereal::base_class<LifeCycleCallback::IAwakable>(this));
-            if (version <= 0) archive(cereal::base_class<LifeCycleCallback::IUpdatable>(this));
+            archive(cereal::base_class<Module::Component::ComponentBase>(this));
+            if (version <= 0) archive(cereal::base_class<Module::LifeCycleCallback::IAwakable>(this));
+            if (version <= 0) archive(cereal::base_class<Module::LifeCycleCallback::IUpdatable>(this));
             archive(cereal::base_class<IVirtualCameraBehaviour>(this));
             if (version >= 0) archive(CEREAL_NVP(posAmplitude_));
             if (version >= 0) archive(CEREAL_NVP(angleAmplitude_));
@@ -93,4 +93,4 @@ namespace NanamiEngine::CineMachine::Behaviour
     };
 }
 
-CEREAL_CLASS_VERSION(CineMachine::Behaviour::ShakeCameraBehaviour, 2);
+CEREAL_CLASS_VERSION(NanamiEngine::CineMachine::Behaviour::ShakeCameraBehaviour, 2);

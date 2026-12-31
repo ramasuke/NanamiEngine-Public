@@ -3,11 +3,13 @@
 #include <string>
 #include <vector>
 
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/ScriptableObject/ScriptableObject.h"
-#include "../../Scripts/Core/Game/Story/Story_Facility.h"
-#include "../../Scripts/Core/Game/Story/Story_StoryFlag.h"
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/ScriptableObject/ScriptableObject.h>
+#include "Scripts/Core/Game/Story/Story_Facility.h"
+#include "Scripts/Core/Game/Story/Story_StoryFlag.h"
+#include "Scripts/Core/Game/StatusParameter/Money/Money.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -25,7 +27,7 @@ namespace NanamiEngine::Module::Asset
         [[nodiscard]] GameCore::Story::Facility       Facility        () const { return static_cast<GameCore::Story::Facility>(facility_); }
         [[nodiscard]] const std::string&              Name            () const { return name_;             }
         [[nodiscard]] const std::vector<std::string>& DescriptionLines() const { return descriptionLines_; }
-        [[nodiscard]] int                             Cost            () const { return cost_;             }
+        [[nodiscard]] GameCore::StatusParameter::Money Cost            () const { return cost_;             }
         [[nodiscard]] std::optional<GameCore::Story::StoryFlag> RequiredStoryFlag() const;
         [[nodiscard]] std::optional<GameCore::Story::Facility>  RequiredFacility () const;
         /** @brief 「草原の大顎を倒してから」など、前提を満たしていないときに出す文言 */
@@ -35,7 +37,7 @@ namespace NanamiEngine::Module::Asset
         [[serialize(0)]] int                      facility_ = 0;
         [[serialize(0)]] std::string              name_;
         [[serialize(0)]] std::vector<std::string> descriptionLines_;
-        [[serialize(0)]] int                      cost_ = 0;
+        [[serialize(0)]] GameCore::StatusParameter::Money cost_;
         [[serialize(0)]] int                      requiredStoryFlag_ = -1;
         [[serialize(0)]] int                      requiredFacility_ = -1;
         [[serialize(0)]] std::string              conditionText_;
@@ -51,7 +53,7 @@ namespace NanamiEngine::Module::Asset
             archive(CEREAL_NVP(facility_));
             archive(CEREAL_NVP(name_));
             archive(CEREAL_NVP(descriptionLines_));
-            archive(CEREAL_NVP(cost_));
+            archive(PRIMITIVE_NVP(cost_));
             archive(CEREAL_NVP(requiredStoryFlag_));
             archive(CEREAL_NVP(requiredFacility_));
             archive(CEREAL_NVP(conditionText_));
@@ -64,7 +66,7 @@ namespace NanamiEngine::Module::Asset
             if (version >= 0) archive(CEREAL_NVP(facility_));
             if (version >= 0) archive(CEREAL_NVP(name_));
             if (version >= 0) archive(CEREAL_NVP(descriptionLines_));
-            if (version >= 0) archive(CEREAL_NVP(cost_));
+            if (version >= 0) archive(PRIMITIVE_NVP(cost_));
             if (version >= 0) archive(CEREAL_NVP(requiredStoryFlag_));
             if (version >= 0) archive(CEREAL_NVP(requiredFacility_));
             if (version >= 0) archive(CEREAL_NVP(conditionText_));

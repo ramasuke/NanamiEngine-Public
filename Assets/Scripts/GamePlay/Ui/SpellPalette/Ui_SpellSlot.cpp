@@ -1,8 +1,8 @@
 ﻿#include "Ui_SpellSlot.h"
 
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -16,7 +16,7 @@ namespace GamePlay::Ui
             contentBaseScale_ = content_->Transform().GetLocalScale();
     }
 
-    void SpellSlot::SetSpell(const std::weak_ptr<Asset::SpriteFile>& icon, const std::string& costText)
+    void SpellSlot::SetSpell(const std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>& icon, const std::string& costText)
     {
         CatchParts();
 
@@ -40,7 +40,7 @@ namespace GamePlay::Ui
             cooldownText_->SetText(text);
     }
 
-    void SpellSlot::SetGlyph(const std::weak_ptr<Asset::SpriteFile>& glyph, const glm::vec2& direction)
+    void SpellSlot::SetGlyph(const std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>& glyph, const glm::vec2& direction)
     {
         CatchParts();
 
@@ -76,19 +76,19 @@ namespace GamePlay::Ui
 
     void SpellSlot::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("content_", content_);
-        ImGuiHelper::OnDrawInputField("socket_", socket_);
-        ImGuiHelper::OnDrawInputField("active_", active_);
-        ImGuiHelper::OnDrawInputField("icon_", icon_);
-        ImGuiHelper::OnDrawInputField("manaLackShade_", manaLackShade_);
-        ImGuiHelper::OnDrawInputField("cooldown_", cooldown_);
-        ImGuiHelper::OnDrawInputField("cooldownText_", cooldownText_);
-        ImGuiHelper::OnDrawInputField("costPill_", costPill_);
-        ImGuiHelper::OnDrawInputField("costText_", costText_);
-        ImGuiHelper::OnDrawInputField("glyph_", glyph_);
+        LibCore::ImGuiHelper::OnDrawInputField("content_", content_);
+        LibCore::ImGuiHelper::OnDrawInputField("socket_", socket_);
+        LibCore::ImGuiHelper::OnDrawInputField("active_", active_);
+        LibCore::ImGuiHelper::OnDrawInputField("icon_", icon_);
+        LibCore::ImGuiHelper::OnDrawInputField("manaLackShade_", manaLackShade_);
+        LibCore::ImGuiHelper::OnDrawInputField("cooldown_", cooldown_);
+        LibCore::ImGuiHelper::OnDrawInputField("cooldownText_", cooldownText_);
+        LibCore::ImGuiHelper::OnDrawInputField("costPill_", costPill_);
+        LibCore::ImGuiHelper::OnDrawInputField("costText_", costText_);
+        LibCore::ImGuiHelper::OnDrawInputField("glyph_", glyph_);
         costColor_.OnDrawGui();
         costLackColor_.OnDrawGui();
-        ImGuiHelper::OnDrawInputField("glyphDistance_", glyphDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("glyphDistance_", glyphDistance_);
     }
 }
 

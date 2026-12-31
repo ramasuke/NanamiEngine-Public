@@ -1,6 +1,6 @@
 ﻿#include "Ui_EventBoard_EventPage.h"
 
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -62,29 +62,29 @@ namespace GamePlay::Ui
 
     void EventBoardEventPage::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
-        ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
-        ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
-        ImGuiHelper::OnDrawInputField("maxVisibleRows_", maxVisibleRows_);
-        ImGuiHelper::OnDrawInputField("moreAboveMark_", moreAboveMark_);
-        ImGuiHelper::OnDrawInputField("moreBelowMark_", moreBelowMark_);
-        ImGuiHelper::OnDrawInputField("detailRoot_", detailRoot_);
-        ImGuiHelper::OnDrawInputField("detailBanner_", detailBanner_);
-        ImGuiHelper::OnDrawInputField("detailTitleText_", detailTitleText_);
-        ImGuiHelper::OnDrawInputField("detailTagText_", detailTagText_);
-        ImGuiHelper::OnDrawInputField("detailPeriodText_", detailPeriodText_);
-        ImGuiHelper::OnDrawInputField("detailStatusText_", detailStatusText_);
-        ImGuiHelper::OnDrawInputField("detailOngoingStamp_", detailOngoingStamp_);
-        ImGuiHelper::OnDrawInputField("detailDescriptionLines_", detailDescriptionLines_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxVisibleRows_", maxVisibleRows_);
+        LibCore::ImGuiHelper::OnDrawInputField("moreAboveMark_", moreAboveMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("moreBelowMark_", moreBelowMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailRoot_", detailRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailBanner_", detailBanner_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailTitleText_", detailTitleText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailTagText_", detailTagText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailPeriodText_", detailPeriodText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailStatusText_", detailStatusText_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailOngoingStamp_", detailOngoingStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailDescriptionLines_", detailDescriptionLines_, [this]
         {
             if (ImGui::Button("Add Line"))
             {
                 detailDescriptionLines_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("emptyText_", emptyText_);
-        ImGuiHelper::OnDrawInputField("ongoingStatusColor_", ongoingStatusColor_);
-        ImGuiHelper::OnDrawInputField("upcomingStatusColor_", upcomingStatusColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("emptyText_", emptyText_);
+        LibCore::ImGuiHelper::OnDrawInputField("ongoingStatusColor_", ongoingStatusColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("upcomingStatusColor_", upcomingStatusColor_);
     }
 }
 

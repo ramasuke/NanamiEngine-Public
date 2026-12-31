@@ -1,9 +1,9 @@
 ﻿#include "Ui_ControlGuideRow.h"
 
-#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/ComponentGroup/ComponentGroup.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -14,7 +14,7 @@ namespace GamePlay::Ui
         isPartsCaught_ = true;
 
         if (const auto entity = Entity().lock())
-            layoutElement_ = entity->Components().Catch<NanamiUi::LayoutElement>();
+            layoutElement_ = entity->Components().Catch<NanamiEngine::Module::NanamiUi::LayoutElement>();
         if (content_)
             contentBasePos_ = content_->Transform().GetLocalPos();
         if (focusArrow_)
@@ -37,7 +37,7 @@ namespace GamePlay::Ui
             labelShadow_->Transform().SetLocalScale(glm::vec3(labelShadowBaseScale_.x * squeeze, labelShadowBaseScale_.y, labelShadowBaseScale_.z));
     }
 
-    void ControlGuideRow::SetContent(const std::weak_ptr<Asset::SpriteFile>& glyph, const std::string& label)
+    void ControlGuideRow::SetContent(const std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>& glyph, const std::string& label)
     {
         CatchParts();
 
@@ -80,19 +80,19 @@ namespace GamePlay::Ui
 
     void ControlGuideRow::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("content_", content_);
-        ImGuiHelper::OnDrawInputField("strip_", strip_);
-        ImGuiHelper::OnDrawInputField("accentGlow_", accentGlow_);
-        ImGuiHelper::OnDrawInputField("glyph_", glyph_);
-        ImGuiHelper::OnDrawInputField("glyphFlash_", glyphFlash_);
-        ImGuiHelper::OnDrawInputField("labelShadow_", labelShadow_);
-        ImGuiHelper::OnDrawInputField("label_", label_);
-        ImGuiHelper::OnDrawInputField("focusStrip_", focusStrip_);
-        ImGuiHelper::OnDrawInputField("focusArrow_", focusArrow_);
-        ImGuiHelper::OnDrawInputField("focusCheck_", focusCheck_);
+        LibCore::ImGuiHelper::OnDrawInputField("content_", content_);
+        LibCore::ImGuiHelper::OnDrawInputField("strip_", strip_);
+        LibCore::ImGuiHelper::OnDrawInputField("accentGlow_", accentGlow_);
+        LibCore::ImGuiHelper::OnDrawInputField("glyph_", glyph_);
+        LibCore::ImGuiHelper::OnDrawInputField("glyphFlash_", glyphFlash_);
+        LibCore::ImGuiHelper::OnDrawInputField("labelShadow_", labelShadow_);
+        LibCore::ImGuiHelper::OnDrawInputField("label_", label_);
+        LibCore::ImGuiHelper::OnDrawInputField("focusStrip_", focusStrip_);
+        LibCore::ImGuiHelper::OnDrawInputField("focusArrow_", focusArrow_);
+        LibCore::ImGuiHelper::OnDrawInputField("focusCheck_", focusCheck_);
         labelColor_.OnDrawGui();
         focusLabelColor_.OnDrawGui();
-        ImGuiHelper::OnDrawInputField("labelMaxWidth_px_", labelMaxWidth_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("labelMaxWidth_px_", labelMaxWidth_px_);
     }
 }
 

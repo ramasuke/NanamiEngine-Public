@@ -1,10 +1,10 @@
 ﻿#include "ChangeToMainIslandScene.h"
 
-#include "../../../../../../../Game.h"
-#include "../../../../../../../Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
-#include "../../../../../../../Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -20,7 +20,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::ChangeMainSceneRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, Scene::Main::SceneType::MainIsland, true);
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, Scene::Main::SceneType::MainIsland, true);
         }
 
         // NOTE: ボスを倒して戻るので、ロード画面の地図に踏破の印を押す
@@ -33,7 +33,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::ChangeToMainIslandScene::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("sceneFile_", sceneFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("sceneFile_", sceneFile_);
     }
 }
 

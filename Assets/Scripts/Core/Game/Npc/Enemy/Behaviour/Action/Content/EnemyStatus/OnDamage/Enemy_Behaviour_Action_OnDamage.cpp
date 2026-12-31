@@ -1,12 +1,12 @@
 ﻿#include "Enemy_Behaviour_Action_OnDamage.h"
 
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../../../../../../../../../GamePlay/Spawn/GamePlay_PrefabSpawner.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "../../../../../../../Damage/Game_Damage_IDamage.h"
-#include "../../../../../Status/EnemyStatus.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include "Scripts/Core/Game/Damage/Game_Damage_IDamage.h"
+#include "Scripts/Core/Game/Npc/Enemy/Status/EnemyStatus.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -19,14 +19,14 @@ namespace GameCore::Npc::Enemy::Behaviour
         while (!damageStacks.empty())
         {
             const auto& onDamaged = damageStacks.front();
-            const int   damage = onDamaged->DamageValue();
+            const auto  damage = onDamaged->DamageValue();
 
             context.EnemyStatus()->Get().OnDamage(damage);
 
             if (knockbackForcePerDamage_ > 0.0f)
             {
                 const glm::vec3 knockbackDirection = onDamaged->DamageDirection();
-                const float knockbackSpeed = static_cast<float>(damage) * knockbackForcePerDamage_;
+                const float knockbackSpeed = static_cast<float>(damage.AsPrimitive()) * knockbackForcePerDamage_;
                 glm::vec3 knockbackVelocity = knockbackDirection * knockbackSpeed;
                 knockbackVelocity.y = context.EnemyRigidBody().LinearVelocity().y;
                 context.EnemyRigidBody().SetLinearVelocity(knockbackVelocity);
@@ -43,7 +43,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             if (context.IsNetworkAuthority())
             {
                 GameCore::Network::SpawnPrefabRpc::Send(
-                    context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable,
+                    context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable,
                     damageEffectPrefab_->GetGuid(), position, 0.0f);
             }
         }
@@ -53,11 +53,11 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::OnDamage::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("damageEffect_", damageEffectPrefab_);
-        ImGuiHelper::OnDrawInputField("damageEffectOffset_", damageEffectOffset_);
-        ImGuiHelper::OnDrawInputField("animatorSetParam_", animatorSetParam_);
-        ImGuiHelper::OnDrawInputField("isOnDamagedReturnBehaviour_", isOnDamagedReturnBehaviour_);
-        ImGuiHelper::OnDrawInputField("knockbackForcePerDamage_", knockbackForcePerDamage_);
+        LibCore::ImGuiHelper::OnDrawInputField("damageEffect_", damageEffectPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("damageEffectOffset_", damageEffectOffset_);
+        LibCore::ImGuiHelper::OnDrawInputField("animatorSetParam_", animatorSetParam_);
+        LibCore::ImGuiHelper::OnDrawInputField("isOnDamagedReturnBehaviour_", isOnDamagedReturnBehaviour_);
+        LibCore::ImGuiHelper::OnDrawInputField("knockbackForcePerDamage_", knockbackForcePerDamage_);
     }
 }
 

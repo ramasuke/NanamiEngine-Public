@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../../Npc/Enemy/Type/EnemyKind.h"
-#include "Engine/Module/Guid/Guid.h"
-#include "Packages/R4/R4.h"
+#include "Scripts/Core/Game/Npc/Enemy/Type/EnemyKind.h"
+#include <Engine/Module/Guid/Guid.h>
+#include <Packages/R4/R4.h>
 
 namespace GameCore::PlayerAvatar::Record
 {

@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include "Engine_Network_INetworkSystem.h"
-#include "Object/Registry/NetworkObjectInstanceRegistry.h"
+#include "Engine/Core/Network/Object/Registry/NetworkObjectInstanceRegistry.h"
 
 namespace NanamiEngine::Core::Network
 {

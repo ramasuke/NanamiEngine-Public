@@ -1,16 +1,16 @@
 ﻿#include "PlayerAvatarStateCondition.h"
 
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "../../../../../GamePlay/PlayerAvatar/InteractableArea/InteractableArea.h"
-#include "../../../../../GamePlay/PlayerAvatar/WakeUpArea/WakeUpArea.h"
-#include "../../../../../GamePlay/Prop/Canon/Prop_Canon.h"
-#include "../../../../../GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
-#include "../../../Game.h"
-#include "../../../Scene/Main/Content/FirstTouchDownMainIsLand/Context/FirstTouchDownMainIsLandSceneContext.h"
-#include "../../../Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../Scene/Sub/Content/ChattingUI/ChattingUIScene.h"
-#include "../../../Scene/Sub/Group/Sub_GameSceneGroup.h"
-#include "../../../Scene/Sub/Type/SubSceneType.h"
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include "Scripts/GamePlay/PlayerAvatar/InteractableArea/InteractableArea.h"
+#include "Scripts/GamePlay/PlayerAvatar/WakeUpArea/WakeUpArea.h"
+#include "Scripts/GamePlay/Prop/Canon/Prop_Canon.h"
+#include "Scripts/GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Content/FirstTouchDownMainIsLand/Context/FirstTouchDownMainIsLandSceneContext.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/ChattingUI/ChattingUIScene.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Type/SubSceneType.h"
 
 namespace GameCore::PlayerAvatar::State
 {
@@ -27,11 +27,11 @@ namespace GameCore::PlayerAvatar::State
 
     bool PlayerAvatarStateCondition::IsGround(const float radius) const
     {
-        Physics::LayerMask mask;
-        Physics::AddLayer(mask, Physics::Layer::Default);
+        NanamiEngine::Module::Physics::LayerMask mask;
+        NanamiEngine::Module::Physics::AddLayer(mask, NanamiEngine::Module::Physics::Layer::Default);
 
         // NOTE: Rayだと段差の縁や地形の隙間で抜けて Floating になるため球判定
-        return Physics::SphereCast(stateContext_->PlayerAvatarFeatStepPos() + glm::vec3(0.0f, stateContext_->GroundCheckUpOffset() + radius, 0.0f),
+        return NanamiEngine::Module::Physics::SphereCast(stateContext_->PlayerAvatarFeatStepPos() + glm::vec3(0.0f, stateContext_->GroundCheckUpOffset() + radius, 0.0f),
                                    radius,
                                    glm::vec3(0, -1, 0), stateContext_->GroundCheckDistance(),
                                    mask).Hit();

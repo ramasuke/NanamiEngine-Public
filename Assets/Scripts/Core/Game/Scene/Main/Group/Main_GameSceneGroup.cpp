@@ -1,20 +1,20 @@
 ﻿#include "Main_GameSceneGroup.h"
 
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "Engine/Module/Exception/Engine_Module_Exception.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Application/Window/Main/Game/GameWindow.h>
+#include <Engine/Module/Exception/Engine_Module_Exception.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
 #include <cassert>
 #include <exception>
 #include <stdexcept>
 #include <utility>
-#include "../Content/FirstTouchDownMainIsLand/FirstTouchDownMainIsLandScene.h"
-#include "../Content/DragonNest/DragonNestScene.h"
-#include "../Content/DrySand/DrySandScene.h"
-#include "../Content/GrassLand/GrassLandScene.h"
-#include "../Content/MainIslandScene/MainIsLandScene.h"
-#include "../Content/Title/TitleScene.h"
+#include "Scripts/Core/Game/Scene/Main/Content/FirstTouchDownMainIsLand/FirstTouchDownMainIsLandScene.h"
+#include "Scripts/Core/Game/Scene/Main/Content/DragonNest/DragonNestScene.h"
+#include "Scripts/Core/Game/Scene/Main/Content/DrySand/DrySandScene.h"
+#include "Scripts/Core/Game/Scene/Main/Content/GrassLand/GrassLandScene.h"
+#include "Scripts/Core/Game/Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
+#include "Scripts/Core/Game/Scene/Main/Content/Title/TitleScene.h"
 
 namespace GameCore::Scene::Main
 {
@@ -100,7 +100,7 @@ namespace GameCore::Scene::Main
 
     void GameSceneGroup::Dispose()
     {
-        const auto gameWindow = Core::Application::ApplicationBase::GameWindow();
+        const auto gameWindow = NanamiEngine::Core::Application::ApplicationBase::GameWindow();
         if (gameWindow->IsSceneLoading())
             gameWindow->CancelSceneLoad();
 
@@ -138,10 +138,10 @@ namespace GameCore::Scene::Main
     void GameSceneGroup::SwitchScene(const ChangeRequest& request)
     {
         // WARNING: 切り替え直後のフレームを飛ばさないと物理でエラーが出る
-        Time::SkipNextFrame();
-        Time::SkipNextFrame();
+        NanamiEngine::Time::SkipNextFrame();
+        NanamiEngine::Time::SkipNextFrame();
 
-        const auto gameWindow = Core::Application::ApplicationBase::GameWindow();
+        const auto gameWindow = NanamiEngine::Core::Application::ApplicationBase::GameWindow();
         if (gameWindow->IsSceneLoading())
             gameWindow->CancelSceneLoad();
 

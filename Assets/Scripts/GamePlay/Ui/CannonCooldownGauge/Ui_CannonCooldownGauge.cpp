@@ -4,11 +4,11 @@
 #include <cmath>
 #include <numbers>
 
-#include "Engine/Core/Platform/Draw2D/Draw2D.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Platform/Draw2D/Draw2D.h>
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -21,7 +21,7 @@ namespace GamePlay::Ui
         constexpr LibCore::Tween::EaseFunctor SPARK_POP_EASE{ LibCore::EaseType::OutBack, 1.9f };
 
         using LibCore::Dxlib::BlendMode;
-        using ScopedDrawState = Platform::Draw2D::ScopedDrawState;
+        using ScopedDrawState = NanamiEngine::Platform::Draw2D::ScopedDrawState;
 
         float Rate(const float elapsed, const float duration)
         {
@@ -30,7 +30,7 @@ namespace GamePlay::Ui
 
         void SetAlphaBlend(const BlendMode blendMode, const float alpha)
         {
-            Platform::Draw2D::SetBlendModeAlpha(blendMode, alpha);
+            NanamiEngine::Platform::Draw2D::SetBlendModeAlpha(blendMode, alpha);
         }
 
         glm::vec2 Rotate(const glm::vec2& v, const float angle)
@@ -82,7 +82,7 @@ namespace GamePlay::Ui
 
     void CannonCooldownGauge::OnUpdate()
     {
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         time_secs_         += deltaTime;
         readyElapsed_secs_  = std::min(readyElapsed_secs_ + deltaTime, 1000.0f);
         shootElapsed_secs_  = std::min(shootElapsed_secs_ + deltaTime, 1000.0f);
@@ -163,14 +163,14 @@ namespace GamePlay::Ui
         return pose;
     }
 
-    void CannonCooldownGauge::DrawCenteredText(const std::string& utf8Text, const glm::vec2& centre, const float scale, const Color32& color, const float alpha) const
+    void CannonCooldownGauge::DrawCenteredText(const std::string& utf8Text, const glm::vec2& centre, const float scale, const NanamiEngine::Color32& color, const float alpha) const
     {
-        const int fontHandle = font_->DxLibHandle();
-        const float width  = static_cast<float>(Platform::Draw2D::StringWidth(scale, utf8Text, fontHandle));
-        const float height = static_cast<float>(Platform::Draw2D::FontSize(fontHandle)) * scale;
+        const NanamiEngine::Platform::FontHandle fontHandle = font_->DxLibHandle();
+        const float width  = static_cast<float>(NanamiEngine::Platform::Draw2D::StringWidth(scale, utf8Text, fontHandle));
+        const float height = static_cast<float>(NanamiEngine::Platform::Draw2D::FontSize(fontHandle)) * scale;
 
         SetAlphaBlend(BlendMode::Alpha, alpha);
-        Platform::Draw2D::DrawString(glm::vec2(centre.x - width * 0.5f, centre.y - height * 0.5f), glm::vec2(scale, scale), utf8Text, color, fontHandle, font_->EdgeColor());
+        NanamiEngine::Platform::Draw2D::DrawString(glm::vec2(centre.x - width * 0.5f, centre.y - height * 0.5f), glm::vec2(scale, scale), utf8Text, color, fontHandle, font_->EdgeColor());
     }
 
     void CannonCooldownGauge::OnUserInterfaceRender()
@@ -179,7 +179,7 @@ namespace GamePlay::Ui
             return;
 
         const ScopedDrawState drawState;
-        Platform::Draw2D::SetFilterMode(Platform::Draw2D::FilterMode::Bilinear);
+        NanamiEngine::Platform::Draw2D::SetFilterMode(NanamiEngine::Platform::Draw2D::FilterMode::Bilinear);
 
         const Pose pose = EvaluatePose();
         const auto worldPos = Transform().GetWorldPos();
@@ -187,44 +187,44 @@ namespace GamePlay::Ui
         const double scale = pose.scale;
 
         SetAlphaBlend(BlendMode::Alpha, 1.0f);
-        Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x + pillOffset_.x, root.y + pillOffset_.y), 1.0, 0.0, promptPillSprite_->GetDxLibHandle());
+        NanamiEngine::Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x + pillOffset_.x, root.y + pillOffset_.y), 1.0, 0.0, promptPillSprite_->GetDxLibHandle());
         if (promptPillGlowSprite_ && pose.promptFlash > 0.0f)
         {
             SetAlphaBlend(BlendMode::Alpha, pose.promptFlash);
-            Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x + pillOffset_.x, root.y + pillOffset_.y), 1.0, 0.0, promptPillGlowSprite_->GetDxLibHandle());
+            NanamiEngine::Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x + pillOffset_.x, root.y + pillOffset_.y), 1.0, 0.0, promptPillGlowSprite_->GetDxLibHandle());
         }
         const auto& mouseSprite = pose.isPromptLit && promptMouseLitSprite_ ? promptMouseLitSprite_ : promptMouseSprite_;
         SetAlphaBlend(BlendMode::Alpha, 1.0f);
-        Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x + mouseOffset_.x, root.y + mouseOffset_.y), 1.0, 0.0, mouseSprite->GetDxLibHandle());
+        NanamiEngine::Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x + mouseOffset_.x, root.y + mouseOffset_.y), 1.0, 0.0, mouseSprite->GetDxLibHandle());
 
         if (haloSprite_ && pose.halo > 0.0f)
         {
             SetAlphaBlend(BlendMode::Alpha, pose.halo);
-            Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x, root.y), scale, 0.0, haloSprite_->GetDxLibHandle());
+            NanamiEngine::Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x, root.y), scale, 0.0, haloSprite_->GetDxLibHandle());
         }
         if (shockwaveSprite_ && pose.shockwaveRate >= 0.0f && shockwaveSpriteRadius_ > 0.0f)
         {
             const float radius = shockwaveStartRadius_ + (shockwaveEndRadius_ - shockwaveStartRadius_) * EASE_OUT_CUBIC.Ease(pose.shockwaveRate);
             SetAlphaBlend(BlendMode::Add, std::pow(1.0f - pose.shockwaveRate, 1.5f));
-            Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x, root.y), radius / shockwaveSpriteRadius_, 0.0, shockwaveSprite_->GetDxLibHandle());
+            NanamiEngine::Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x, root.y), radius / shockwaveSpriteRadius_, 0.0, shockwaveSprite_->GetDxLibHandle());
         }
 
         SetAlphaBlend(BlendMode::Alpha, 1.0f);
-        Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x, root.y), scale, 0.0, frameSprite_->GetDxLibHandle());
+        NanamiEngine::Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x, root.y), scale, 0.0, frameSprite_->GetDxLibHandle());
 
         const auto& fillSprite = pose.isGold ? fillGoldSprite_ : fillTealSprite_;
-        Platform::Draw2D::DrawCircleGauge(glm::vec2(root.x, root.y), pose.gaugePercent, fillSprite->GetDxLibHandle(), 0.0, scale);
+        NanamiEngine::Platform::Draw2D::DrawCircleGauge(glm::vec2(root.x, root.y), pose.gaugePercent, fillSprite->GetDxLibHandle(), 0.0, scale);
         if (fillFlashSprite_ && pose.flash > 0.0f)
         {
             SetAlphaBlend(BlendMode::Alpha, pose.flash);
-            Platform::Draw2D::DrawCircleGauge(glm::vec2(root.x, root.y), pose.gaugePercent, fillFlashSprite_->GetDxLibHandle(), 0.0, scale);
+            NanamiEngine::Platform::Draw2D::DrawCircleGauge(glm::vec2(root.x, root.y), pose.gaugePercent, fillFlashSprite_->GetDxLibHandle(), 0.0, scale);
         }
         if (tipSprite_ && pose.isTipVisible && pose.gaugePercent > 1.0f)
         {
             const float angle = pose.gaugePercent / 100.0f * TAU;
             const float radius = gaugeRadius_ * pose.scale;
             SetAlphaBlend(BlendMode::Alpha, 1.0f);
-            Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x + std::sin(angle) * radius, root.y - std::cos(angle) * radius), 1.0, 0.0, tipSprite_->GetDxLibHandle());
+            NanamiEngine::Platform::Draw2D::DrawRotaGraph(glm::vec2(root.x + std::sin(angle) * radius, root.y - std::cos(angle) * radius), 1.0, 0.0, tipSprite_->GetDxLibHandle());
         }
 
         const glm::vec2 bombPivot = root + (bombPivotOffset_ + pose.bombOffset) * pose.scale;
@@ -232,17 +232,17 @@ namespace GamePlay::Ui
         if (pose.bombAlpha > 0.0f)
         {
             const int bright = static_cast<int>((1.0f - std::clamp(pose.bombDim, 0.0f, 1.0f)) * 255.0f);
-            Platform::Draw2D::SetBright(bright, bright, bright);
+            NanamiEngine::Platform::Draw2D::SetBright(bright, bright, bright);
             SetAlphaBlend(BlendMode::Alpha, pose.bombAlpha);
-            Platform::Draw2D::DrawRotaGraph2(glm::vec2(bombPivot.x, bombPivot.y), glm::vec2(bombPivotInSprite_.x, bombPivotInSprite_.y), bombScale, pose.bombAngle, bombSprite_->GetDxLibHandle());
-            Platform::Draw2D::SetBright(255, 255, 255);
+            NanamiEngine::Platform::Draw2D::DrawRotaGraph2(glm::vec2(bombPivot.x, bombPivot.y), glm::vec2(bombPivotInSprite_.x, bombPivotInSprite_.y), bombScale, pose.bombAngle, bombSprite_->GetDxLibHandle());
+            NanamiEngine::Platform::Draw2D::SetBright(255, 255, 255);
         }
 
         if (sparkSprite_ && pose.spark > 0.0f)
         {
             const glm::vec2 sparkPos = bombPivot + Rotate(sparkOffsetFromBombPivot_, pose.bombAngle) * bombScale;
             SetAlphaBlend(BlendMode::Alpha, 1.0f);
-            Platform::Draw2D::DrawRotaGraph(glm::vec2(sparkPos.x, sparkPos.y), pose.spark * bombScale, time_secs_ * 3.0f, sparkSprite_->GetDxLibHandle());
+            NanamiEngine::Platform::Draw2D::DrawRotaGraph(glm::vec2(sparkPos.x, sparkPos.y), pose.spark * bombScale, time_secs_ * 3.0f, sparkSprite_->GetDxLibHandle());
 
             if (emberSprite_ && pose.shockwaveRate >= 0.0f && emberSpriteRadius_ > 0.0f)
             {
@@ -253,7 +253,7 @@ namespace GamePlay::Ui
                 for (int i = 0; i < emberCount_; ++i)
                 {
                     const float angle = emberStartAngle_deg_ * DEG_TO_RAD + TAU * static_cast<float>(i) / static_cast<float>(std::max(emberCount_, 1));
-                    Platform::Draw2D::DrawRotaGraph(glm::vec2(sparkPos.x + std::cos(angle) * distance, sparkPos.y + std::sin(angle) * distance), emberScale, 0.0, emberSprite_->GetDxLibHandle());
+                    NanamiEngine::Platform::Draw2D::DrawRotaGraph(glm::vec2(sparkPos.x + std::cos(angle) * distance, sparkPos.y + std::sin(angle) * distance), emberScale, 0.0, emberSprite_->GetDxLibHandle());
                 }
             }
         }
@@ -287,25 +287,25 @@ namespace GamePlay::Ui
         }
         ImGui::Text("isReady_: %d  readyElapsed_secs_: %.2f  shootElapsed_secs_: %.2f", isReady_, readyElapsed_secs_, shootElapsed_secs_);
 
-        ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
-        ImGuiHelper::OnDrawInputField("frameSprite_", frameSprite_);
-        ImGuiHelper::OnDrawInputField("fillTealSprite_", fillTealSprite_);
-        ImGuiHelper::OnDrawInputField("fillGoldSprite_", fillGoldSprite_);
-        ImGuiHelper::OnDrawInputField("fillFlashSprite_", fillFlashSprite_);
-        ImGuiHelper::OnDrawInputField("tipSprite_", tipSprite_);
-        ImGuiHelper::OnDrawInputField("haloSprite_", haloSprite_);
-        ImGuiHelper::OnDrawInputField("shockwaveSprite_", shockwaveSprite_);
-        ImGuiHelper::OnDrawInputField("bombSprite_", bombSprite_);
-        ImGuiHelper::OnDrawInputField("sparkSprite_", sparkSprite_);
-        ImGuiHelper::OnDrawInputField("emberSprite_", emberSprite_);
-        ImGuiHelper::OnDrawInputField("promptPillSprite_", promptPillSprite_);
-        ImGuiHelper::OnDrawInputField("promptPillGlowSprite_", promptPillGlowSprite_);
-        ImGuiHelper::OnDrawInputField("promptMouseSprite_", promptMouseSprite_);
-        ImGuiHelper::OnDrawInputField("promptMouseLitSprite_", promptMouseLitSprite_);
-        ImGuiHelper::OnDrawInputField("font_", font_);
-        ImGuiHelper::OnDrawInputField("gaugeRadius_", gaugeRadius_);
-        ImGuiHelper::OnDrawInputField("shockwaveSpriteRadius_", shockwaveSpriteRadius_);
-        ImGuiHelper::OnDrawInputField("emberSpriteRadius_", emberSpriteRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
+        LibCore::ImGuiHelper::OnDrawInputField("frameSprite_", frameSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("fillTealSprite_", fillTealSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("fillGoldSprite_", fillGoldSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("fillFlashSprite_", fillFlashSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("tipSprite_", tipSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("haloSprite_", haloSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("shockwaveSprite_", shockwaveSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("bombSprite_", bombSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("sparkSprite_", sparkSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("emberSprite_", emberSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("promptPillSprite_", promptPillSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("promptPillGlowSprite_", promptPillGlowSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("promptMouseSprite_", promptMouseSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("promptMouseLitSprite_", promptMouseLitSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("font_", font_);
+        LibCore::ImGuiHelper::OnDrawInputField("gaugeRadius_", gaugeRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("shockwaveSpriteRadius_", shockwaveSpriteRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("emberSpriteRadius_", emberSpriteRadius_);
         ImGui::InputFloat2("bombPivotOffset_", &bombPivotOffset_.x);
         ImGui::InputFloat2("bombPivotInSprite_", &bombPivotInSprite_.x);
         ImGui::InputFloat2("sparkOffsetFromBombPivot_", &sparkOffsetFromBombPivot_.x);
@@ -313,42 +313,42 @@ namespace GamePlay::Ui
         ImGui::InputFloat2("mouseOffset_", &mouseOffset_.x);
         ImGui::InputFloat2("promptTextOffset_", &promptTextOffset_.x);
         ImGui::InputFloat2("countTextOffset_", &countTextOffset_.x);
-        ImGuiHelper::OnDrawInputField("coolingPromptText_", coolingPromptText_);
-        ImGuiHelper::OnDrawInputField("readyPromptText_", readyPromptText_);
-        ImGuiHelper::OnDrawInputField("promptTextScale_", promptTextScale_);
-        ImGuiHelper::OnDrawInputField("countTextScale_", countTextScale_);
-        ImGuiHelper::OnDrawInputField("promptTextColor_", promptTextColor_);
-        ImGuiHelper::OnDrawInputField("promptReadyTextColor_", promptReadyTextColor_);
-        ImGuiHelper::OnDrawInputField("countTextColor_", countTextColor_);
-        ImGuiHelper::OnDrawInputField("bombDimRate_", bombDimRate_);
-        ImGuiHelper::OnDrawInputField("readyFlashDuration_secs_", readyFlashDuration_secs_);
-        ImGuiHelper::OnDrawInputField("readyPunchAmplitude_", readyPunchAmplitude_);
-        ImGuiHelper::OnDrawInputField("readyPunchFrequency_", readyPunchFrequency_);
-        ImGuiHelper::OnDrawInputField("readyPunchDamping_", readyPunchDamping_);
-        ImGuiHelper::OnDrawInputField("shockwaveDuration_secs_", shockwaveDuration_secs_);
-        ImGuiHelper::OnDrawInputField("shockwaveStartRadius_", shockwaveStartRadius_);
-        ImGuiHelper::OnDrawInputField("shockwaveEndRadius_", shockwaveEndRadius_);
-        ImGuiHelper::OnDrawInputField("emberCount_", emberCount_);
-        ImGuiHelper::OnDrawInputField("emberDistance_", emberDistance_);
-        ImGuiHelper::OnDrawInputField("sparkPopDuration_secs_", sparkPopDuration_secs_);
-        ImGuiHelper::OnDrawInputField("wobbleAngle_deg_", wobbleAngle_deg_);
-        ImGuiHelper::OnDrawInputField("wobbleFrequency_hz_", wobbleFrequency_hz_);
-        ImGuiHelper::OnDrawInputField("haloPulseFrequency_hz_", haloPulseFrequency_hz_);
-        ImGuiHelper::OnDrawInputField("drainDuration_secs_", drainDuration_secs_);
-        ImGuiHelper::OnDrawInputField("launchDuration_secs_", launchDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("coolingPromptText_", coolingPromptText_);
+        LibCore::ImGuiHelper::OnDrawInputField("readyPromptText_", readyPromptText_);
+        LibCore::ImGuiHelper::OnDrawInputField("promptTextScale_", promptTextScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("countTextScale_", countTextScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("promptTextColor_", promptTextColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("promptReadyTextColor_", promptReadyTextColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("countTextColor_", countTextColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("bombDimRate_", bombDimRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("readyFlashDuration_secs_", readyFlashDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("readyPunchAmplitude_", readyPunchAmplitude_);
+        LibCore::ImGuiHelper::OnDrawInputField("readyPunchFrequency_", readyPunchFrequency_);
+        LibCore::ImGuiHelper::OnDrawInputField("readyPunchDamping_", readyPunchDamping_);
+        LibCore::ImGuiHelper::OnDrawInputField("shockwaveDuration_secs_", shockwaveDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("shockwaveStartRadius_", shockwaveStartRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("shockwaveEndRadius_", shockwaveEndRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("emberCount_", emberCount_);
+        LibCore::ImGuiHelper::OnDrawInputField("emberDistance_", emberDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("sparkPopDuration_secs_", sparkPopDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("wobbleAngle_deg_", wobbleAngle_deg_);
+        LibCore::ImGuiHelper::OnDrawInputField("wobbleFrequency_hz_", wobbleFrequency_hz_);
+        LibCore::ImGuiHelper::OnDrawInputField("haloPulseFrequency_hz_", haloPulseFrequency_hz_);
+        LibCore::ImGuiHelper::OnDrawInputField("drainDuration_secs_", drainDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("launchDuration_secs_", launchDuration_secs_);
         ImGui::InputFloat2("launchOffset_", &launchOffset_.x);
-        ImGuiHelper::OnDrawInputField("recoilAmplitude_", recoilAmplitude_);
+        LibCore::ImGuiHelper::OnDrawInputField("recoilAmplitude_", recoilAmplitude_);
         emberCount_ = std::max(emberCount_, 0);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
-        ImGuiHelper::OnDrawInputField("bombBrighten_secs_", bombBrighten_secs_);
-        ImGuiHelper::OnDrawInputField("wobbleSettle_secs_", wobbleSettle_secs_);
-        ImGuiHelper::OnDrawInputField("countFadeOut_secs_", countFadeOut_secs_);
-        ImGuiHelper::OnDrawInputField("countPopIn_secs_", countPopIn_secs_);
-        ImGuiHelper::OnDrawInputField("bombFadeIn_secs_", bombFadeIn_secs_);
-        ImGuiHelper::OnDrawInputField("launchShrinkRate_", launchShrinkRate_);
-        ImGuiHelper::OnDrawInputField("recoilFrequency_", recoilFrequency_);
-        ImGuiHelper::OnDrawInputField("recoilDamping_", recoilDamping_);
-        ImGuiHelper::OnDrawInputField("emberStartAngle_deg_", emberStartAngle_deg_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("bombBrighten_secs_", bombBrighten_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("wobbleSettle_secs_", wobbleSettle_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("countFadeOut_secs_", countFadeOut_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("countPopIn_secs_", countPopIn_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("bombFadeIn_secs_", bombFadeIn_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("launchShrinkRate_", launchShrinkRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("recoilFrequency_", recoilFrequency_);
+        LibCore::ImGuiHelper::OnDrawInputField("recoilDamping_", recoilDamping_);
+        LibCore::ImGuiHelper::OnDrawInputField("emberStartAngle_deg_", emberStartAngle_deg_);
     }
 }
 

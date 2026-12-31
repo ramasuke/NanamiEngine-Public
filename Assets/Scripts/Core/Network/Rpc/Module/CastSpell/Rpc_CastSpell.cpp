@@ -1,11 +1,11 @@
 ﻿#include "../../Custom_RpcType.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Object/Registry/ObjectRegistry.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "../../../../../../Data/Magic/Data_MagicSpellData.h"
-#include "../../../../../GamePlay/Magic/GamePlay_MagicCasting.h"
-#include "../../../../Game/Magic/IMagicCaster.h"
-#include "../../../../Game/Magic/MagicCastTarget.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Object/Registry/ObjectRegistry.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include "Data/Magic/Data_MagicSpellData.h"
+#include "Scripts/GamePlay/Magic/GamePlay_MagicCasting.h"
+#include "Scripts/Core/Game/Magic/IMagicCaster.h"
+#include "Scripts/Core/Game/Magic/MagicCastTarget.h"
 
 namespace
 {

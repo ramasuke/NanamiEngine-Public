@@ -1,20 +1,20 @@
 ﻿#include "MagicCasterAvatarStateMachine.h"
 
-#include "AvoidRolling/MagicCasterAvatarAvoidRollingState.h"
-#include "Cast/MagicCasterAvatarCastState.h"
-#include "Chatting/MagicCasterAvatarChattingState.h"
-#include "Death/MagicCasterAvatarDeathState.h"
-#include "DisableState/MagicCasterAvatarDisableState.h"
-#include "Floating/MagicCasterAvatarFloatingState.h"
-#include "Hurt/MagicCasterAvatarHurtState.h"
-#include "Idle/MagicCasterAvatarIdleState.h"
-#include "Jump/MagicCasterAvatarJumpState.h"
-#include "Run/MagicCasterAvatarRunState.h"
-#include "UseItem/MagicCasterAvatarUseItemState.h"
-#include "Walk/MagicCasterAvatarWalkState.h"
-#include "WarpIn/MagicCasterAvatarWarpInState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/AvoidRolling/MagicCasterAvatarAvoidRollingState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Cast/MagicCasterAvatarCastState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Chatting/MagicCasterAvatarChattingState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Death/MagicCasterAvatarDeathState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/DisableState/MagicCasterAvatarDisableState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Floating/MagicCasterAvatarFloatingState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Hurt/MagicCasterAvatarHurtState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Idle/MagicCasterAvatarIdleState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Jump/MagicCasterAvatarJumpState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Run/MagicCasterAvatarRunState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/UseItem/MagicCasterAvatarUseItemState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/Walk/MagicCasterAvatarWalkState.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/WarpIn/MagicCasterAvatarWarpInState.h"
 
-#include "../../../../../GamePlay/PlayerAvatar/MagicCaster/MagicCasterAvatar.h"
+#include "Scripts/GamePlay/PlayerAvatar/MagicCaster/MagicCasterAvatar.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {
@@ -54,7 +54,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
     void MagicCasterAvatarStateMachine::OnChangeState(MagicCasterAvatarStateType type) { Base::OnChangeState(type); }
     void MagicCasterAvatarStateMachine::OnChangeState(const EventSceneStateType type) { Base::OnChangeState(ToMagicCasterEventSceneState(type)); }
 
-    R4::Observable<std::shared_ptr<MagicCasterAvatarStateBase>> MagicCasterAvatarStateMachine::CurrentState() const
+    NanamiEngine::R4::Observable<std::shared_ptr<MagicCasterAvatarStateBase>> MagicCasterAvatarStateMachine::CurrentState() const
     {
         return magicCasterCurrentState_.AsObservable();
     }

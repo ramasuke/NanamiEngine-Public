@@ -1,7 +1,7 @@
 ﻿#include "AnimationNodePathAdditionConditionGroup.h"
-#include "../AdditionCondition/AnimationNodePathAdditionCondition.h"
+#include "Engine/Module/AnimationTree/NodePath/AdditionCondition/AnimationNodePathAdditionCondition.h"
 
-#include "../../../../../Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
 
 void NanamiEngine::Module::AnimationTree::AnimationNodePathAdditionConditionGroup::OnDrawGui()
 {

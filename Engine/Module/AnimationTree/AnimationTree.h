@@ -2,12 +2,13 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <optional>
 
-#include "../../Core/Object/IObject.h"
-#include "../Asset/Factory/AssetFactory.h"
-#include "../../../Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "Node/EntryNode/AnimatorEntryNode.h"
-#include "Node/VisualAnyStateNode/AnimationVisualAnyStateNode.h"
-#include "NodePath/AnimationNodePath.h"
+#include "Engine/Core/Object/IObject.h"
+#include "Engine/Module/Asset/Factory/AssetFactory.h"
+#include "Engine/LibCore/BlackBoard/Group/ParameterGroup.h"
+#include "Engine/Module/AnimationTree/Node/EntryNode/AnimatorEntryNode.h"
+#include "Engine/Module/AnimationTree/Node/VisualAnyStateNode/AnimationVisualAnyStateNode.h"
+#include "Engine/Module/AnimationTree/NodePath/AnimationNodePath.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Gui::Graph
 {
@@ -42,7 +43,7 @@ namespace NanamiEngine::Module::AnimationTree
         explicit AnimationTree(std::string filePath = "");
         [[nodiscard]] const Guid& GetGuid() const override { return guid_; }
         void OnSave();
-        void OnUpdate(int modelHandle, float timeScale) const;
+        void OnUpdate(Platform::ModelHandle modelHandle, float timeScale) const;
         void OnDrawGraphEditorGui(bool readOnly = false);
         void OnDrawGui() override;
         [[nodiscard]] BlackBoard::ParameterGroup& Param() const { return *additionConditionParameters_; }
@@ -51,10 +52,10 @@ namespace NanamiEngine::Module::AnimationTree
         [[nodiscard]] const std::vector<std::shared_ptr<IAnimationNode>>& CurrentNodes() const { return currentNodes_; }
 
         // WARNING: 再生に使う前に必ず呼ぶ
-        void InitForAnimator(int modelHandle);
+        void InitForAnimator(Platform::ModelHandle modelHandle);
 
         [[nodiscard]] AnimationStateSnapshot GetCurrentState() const;
-        void ApplyRemoteState(const AnimationStateSnapshot& state, int modelHandle);
+        void ApplyRemoteState(const AnimationStateSnapshot& state, Platform::ModelHandle modelHandle);
 
         // NOTE: 指定名クリップの再生進捗
         [[nodiscard]] std::optional<ClipProgress> GetClipProgress(const std::string& clipName) const;
@@ -65,8 +66,8 @@ namespace NanamiEngine::Module::AnimationTree
         friend class AnimationTreeGraphDelegate;
 
         void AddCurrentNode    (const std::shared_ptr<IAnimationNode>& node);
-        void AddCurrentNodePath(AnimationNodePath* nodePath, int modelHandle, float timeScale);
-        void RemoveCurrentNode (const std::shared_ptr<IAnimationNode>& node, int modelHandle);
+        void AddCurrentNodePath(AnimationNodePath* nodePath, Platform::ModelHandle modelHandle, float timeScale);
+        void RemoveCurrentNode (const std::shared_ptr<IAnimationNode>& node, Platform::ModelHandle modelHandle);
 
         [[nodiscard]] std::vector<std::shared_ptr<AnimationNodePath>> AllNodePaths() const;
         std::weak_ptr<IAnimationNode> FindNode(const Guid& guid);

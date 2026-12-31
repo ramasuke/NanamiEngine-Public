@@ -10,6 +10,12 @@
     <OutDir>$(ProjectDir)x64\Game\$(Configuration)\</OutDir>
     <IntDir>x64\Game\$(Configuration)\obj\</IntDir>
   </PropertyGroup>
+  <!-- ゲームのコード同士は Assets からのパスで include する。"Scripts/..." や "Data/..." と書く -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)Assets;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <ItemGroup Condition="'$(NanamiEngineShared)'!='true'">
     <!-- WinMain と NvOptimusEnablement は exe に無いといけない。静的 lib 構成ではゲーム exe がコンパイルする。
          DLL 構成では NanamiHost.vcxproj で作る NanamiHost.exe が持つ -->

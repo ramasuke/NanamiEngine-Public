@@ -4,7 +4,7 @@
 
 namespace GameCore::PlayerAvatar
 {
-    void ItemPouch::Setup(const std::vector<Asset::ItemStack>& initialItems)
+    void ItemPouch::Setup(const std::vector<NanamiEngine::Module::Asset::ItemStack>& initialItems)
     {
         slots_.clear();
         for (const auto& stack : initialItems)
@@ -32,7 +32,7 @@ namespace GameCore::PlayerAvatar
         return selected != nullptr && selected->count > 0;
     }
 
-    std::shared_ptr<Asset::ItemData> ItemPouch::SelectedUsableItem() const
+    std::shared_ptr<NanamiEngine::Module::Asset::ItemData> ItemPouch::SelectedUsableItem() const
     {
         if (!CanUseSelected())
             return nullptr;
@@ -55,7 +55,7 @@ namespace GameCore::PlayerAvatar
         ++revision_;
     }
 
-    std::shared_ptr<Asset::ItemData> ItemPouch::UseSelected(Item::IItemEffectTarget& target, const std::shared_ptr<GameObject::IGameObject>& user)
+    std::shared_ptr<NanamiEngine::Module::Asset::ItemData> ItemPouch::UseSelected(Item::IItemEffectTarget& target, const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& user)
     {
         auto item = SelectedUsableItem();
         if (!item)
@@ -67,7 +67,7 @@ namespace GameCore::PlayerAvatar
         return item;
     }
 
-    bool ItemPouch::Use(const Asset::ItemData& item, Item::IItemEffectTarget& target, const std::shared_ptr<GameObject::IGameObject>& user)
+    bool ItemPouch::Use(const NanamiEngine::Module::Asset::ItemData& item, Item::IItemEffectTarget& target, const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& user)
     {
         const auto index = FindSlotIndex(item);
         if (!index || slots_[*index].count <= 0 || !item.HasEffect())
@@ -79,7 +79,7 @@ namespace GameCore::PlayerAvatar
         return true;
     }
 
-    std::optional<std::size_t> ItemPouch::FindSlotIndex(const Asset::ItemData& item) const
+    std::optional<std::size_t> ItemPouch::FindSlotIndex(const NanamiEngine::Module::Asset::ItemData& item) const
     {
         const auto it = std::ranges::find_if(slots_, [&](const Slot& slot) { return slot.item.get() == &item; });
         if (it == slots_.end())
@@ -87,18 +87,18 @@ namespace GameCore::PlayerAvatar
         return static_cast<std::size_t>(it - slots_.begin());
     }
 
-    int ItemPouch::CountOf(const Asset::ItemData& item) const
+    int ItemPouch::CountOf(const NanamiEngine::Module::Asset::ItemData& item) const
     {
         const auto index = FindSlotIndex(item);
         return index ? slots_[*index].count : 0;
     }
 
-    int ItemPouch::ReceivableCount(const Asset::ItemData& item) const
+    int ItemPouch::ReceivableCount(const NanamiEngine::Module::Asset::ItemData& item) const
     {
         return std::max(0, item.MaxStack() - CountOf(item));
     }
 
-    int ItemPouch::Add(const std::shared_ptr<Asset::ItemData>& item, const int count)
+    int ItemPouch::Add(const std::shared_ptr<NanamiEngine::Module::Asset::ItemData>& item, const int count)
     {
         if (!item || count <= 0)
             return 0;

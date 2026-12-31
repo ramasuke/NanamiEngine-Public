@@ -1,11 +1,11 @@
 ﻿#include "PlayerAvatar_DefeatMainStoryQuest.h"
 
-#include "../PlayerAvatar_QuestContext.h"
-#include "../PlayerAvatar_TakeableQuestFactory.h"
-#include "../Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "../../Record/PlayerAvatar_IRecordBook.h"
-#include "../../../Story/Story_StoryProgress.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestContext.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_TakeableQuestFactory.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Record/PlayerAvatar_IRecordBook.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::PlayerAvatar::Quest::MainStory
 {

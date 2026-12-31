@@ -1,15 +1,15 @@
 ﻿#pragma once
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/LifeCycleCallback/Start/IStartable.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/LifeCycleCallback/Start/IStartable.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
 
 namespace GamePlay::Weather
 {
     // NOTE: シーンにいる間ずっと線形フォグを掛け、抜けるときに切る
-    class SceneFog final : public Component::ComponentBase,
-                           public LifeCycleCallback::IStartable,
-                           public LifeCycleCallback::IUpdatable
+    class SceneFog final : public NanamiEngine::Module::Component::ComponentBase,
+                           public NanamiEngine::Module::LifeCycleCallback::IStartable,
+                           public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         // NOTE: true の間は自分でフォグを掛けず、使う側が掛ける
@@ -40,7 +40,7 @@ namespace GamePlay::Weather
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(fogColor_));
             archive(CEREAL_NVP(fogStart_));
             archive(CEREAL_NVP(fogEnd_));
@@ -49,7 +49,7 @@ namespace GamePlay::Weather
         template<class Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(fogColor_));
             if (version >= 0) archive(CEREAL_NVP(fogStart_));
             if (version >= 0) archive(CEREAL_NVP(fogEnd_));

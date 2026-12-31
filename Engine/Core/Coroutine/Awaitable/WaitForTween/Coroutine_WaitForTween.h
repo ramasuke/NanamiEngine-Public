@@ -2,14 +2,14 @@
 #include <coroutine>
 #include <tuple>
 
-#include "../Engine_Coroutine_ITickableWaitable.h"
-#include "../TweenClock/Coroutine_TweenClock.h"
-#include "../../../../Module/GameObject/Transform/Transform.h"
-#include "../../../Application/ApplicationBase.h"
-#include "../../../Application/Window/Main/Game/GameWindow.h"
-#include "../../Scheduler/CoroutineScheduler.h"
-#include "../glm/gtx/quaternion.hpp"
-#include "../tweeny/Tweeny/tween.h"
+#include "Engine/Core/Coroutine/Awaitable/Engine_Coroutine_ITickableWaitable.h"
+#include "Engine/Core/Coroutine/Awaitable/TweenClock/Coroutine_TweenClock.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Core/Coroutine/Scheduler/CoroutineScheduler.h"
+#include <glm/gtx/quaternion.hpp>
+#include <Tweeny/tween.h>
 
 namespace Coroutine
 {
@@ -17,7 +17,7 @@ namespace Coroutine
     class WaitForTween final : public ITickableWaitable
     {
     public:
-        explicit WaitForTween(GameObject::Transform& transformRef,
+        explicit WaitForTween(NanamiEngine::Module::GameObject::Transform& transformRef,
                               tweeny::tween<Types...> tween)
             : tween_(std::move(tween))
             , transformRef_(transformRef)
@@ -32,7 +32,7 @@ namespace Coroutine
         {
             parentHandle_ = parentHandle;
 
-            Core::Application::ApplicationBase::GameWindow()
+            NanamiEngine::Core::Application::ApplicationBase::GameWindow()
                 ->LifeCycle().Coroutine()
                 ->RegisterTickable(this);
         }
@@ -55,19 +55,19 @@ namespace Coroutine
         tweeny::tween<Types...> tween_;
         TweenClock clock_;
         std::coroutine_handle<> parentHandle_{};
-        GameObject::Transform& transformRef_;
+        NanamiEngine::Module::GameObject::Transform& transformRef_;
 
-        static void ApplyTween(GameObject::Transform& transform, const glm::vec3& pos)
+        static void ApplyTween(NanamiEngine::Module::GameObject::Transform& transform, const glm::vec3& pos)
         {
             transform.SetWorldPos(pos);
         }
 
-        static void ApplyTween(GameObject::Transform& transform, const glm::quat& rot)
+        static void ApplyTween(NanamiEngine::Module::GameObject::Transform& transform, const glm::quat& rot)
         {
             transform.SetWorldRot(rot);
         }
 
-        static void ApplyTween(GameObject::Transform& transform,
+        static void ApplyTween(NanamiEngine::Module::GameObject::Transform& transform,
                                const std::tuple<glm::vec3, glm::quat>& values)
         {
             transform.SetWorldPos(std::get<0>(values));

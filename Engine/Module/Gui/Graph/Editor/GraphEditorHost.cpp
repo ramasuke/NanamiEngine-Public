@@ -1,11 +1,11 @@
 ﻿#include "GraphEditorHost.h"
 
-#include "imgui_internal.h"
-#include "../LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../../../../Core/Application/ApplicationBase.h"
-#include "../../../../Core/Application/Window/Popup/Group/PopupWindowGroup.h"
-#include "../../../../Core/Application/Window/Popup/Inspector/InspectorWindow.h"
-#include "../../../../../Libs/LibCore/ImGui/Wrapper/ImGuiWrapper.h"
+#include <imgui_internal.h>
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Popup/Group/PopupWindowGroup.h"
+#include "Engine/Core/Application/Window/Popup/Inspector/InspectorWindow.h"
+#include "Engine/LibCore/ImGui/Wrapper/ImGuiWrapper.h"
 
 namespace NanamiEngine::Module::Gui::Graph
 {

@@ -2,8 +2,8 @@
 
 #include <algorithm>
 
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -18,7 +18,7 @@ namespace NanamiEngine::Module::NanamiUi
 
         const auto renderPos   = Transform().GetWorldPos  ();
         const auto renderScale = Transform().GetWorldScale();
-        const int  handle      = spriteFile_->GetDxLibHandle();
+        const Platform::GraphHandle  handle      = spriteFile_->GetDxLibHandle();
 
         const double start = startPercent_;
         const double end   = start + static_cast<double>(spanPercent_) * std::clamp(fillRate_, 0.0f, 1.0f);
@@ -26,12 +26,12 @@ namespace NanamiEngine::Module::NanamiUi
         SetDrawBlendMode(static_cast<int>(blendMode_), blendRate_);
         if (end <= 100.0)
         {
-            DrawCircleGaugeF(renderPos.x, renderPos.y, end, handle, start, renderScale.x, FALSE, FALSE);
+            DrawCircleGaugeF(renderPos.x, renderPos.y, end, handle.AsPrimitive(), start, renderScale.x, FALSE, FALSE);
         }
         else
         {
-            DrawCircleGaugeF(renderPos.x, renderPos.y, 100.0, handle, start, renderScale.x, FALSE, FALSE);
-            DrawCircleGaugeF(renderPos.x, renderPos.y, end - 100.0, handle, 0.0, renderScale.x, FALSE, FALSE);
+            DrawCircleGaugeF(renderPos.x, renderPos.y, 100.0, handle.AsPrimitive(), start, renderScale.x, FALSE, FALSE);
+            DrawCircleGaugeF(renderPos.x, renderPos.y, end - 100.0, handle.AsPrimitive(), 0.0, renderScale.x, FALSE, FALSE);
         }
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
     }
@@ -54,16 +54,16 @@ namespace NanamiEngine::Module::NanamiUi
     void CircleGaugeRenderer::OnDrawGui()
     {
         int mode = static_cast<int>(blendMode_);
-        if (ImGui::Combo("BlendMode", &mode, Dxlib::BlendModeLabelNames, IM_ARRAYSIZE(Dxlib::BlendModeLabelNames)))
+        if (ImGui::Combo("BlendMode", &mode, LibCore::Dxlib::BlendModeLabelNames, IM_ARRAYSIZE(LibCore::Dxlib::BlendModeLabelNames)))
         {
-            blendMode_ = static_cast<Dxlib::BlendMode>(mode);
+            blendMode_ = static_cast<LibCore::Dxlib::BlendMode>(mode);
         }
         ImGui::InputInt("BlendRate", &blendRate_);
         blendRate_ = std::clamp(blendRate_, 0, 255);
-        ImGuiHelper::OnDrawInputField("spriteFile_", spriteFile_);
-        ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
-        ImGuiHelper::OnDrawInputField("startPercent_", startPercent_);
-        ImGuiHelper::OnDrawInputField("spanPercent_", spanPercent_);
+        LibCore::ImGuiHelper::OnDrawInputField("spriteFile_", spriteFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
+        LibCore::ImGuiHelper::OnDrawInputField("startPercent_", startPercent_);
+        LibCore::ImGuiHelper::OnDrawInputField("spanPercent_", spanPercent_);
         ImGui::SliderFloat("fillRate_", &fillRate_, 0.0f, 1.0f);
     }
 }

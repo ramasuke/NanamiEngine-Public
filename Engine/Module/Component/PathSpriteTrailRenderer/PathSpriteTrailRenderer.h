@@ -3,13 +3,13 @@
 #include <vector>
 
 #include "Engine/Core/Api/NanamiApi.h"
-#include "vec3.hpp"
-#include "../ComponentBase.h"
-#include "../../../../Libs/LibCore/DxLib/BlendMode.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/Sprite/SpriteFile.h"
-#include "../../LifeCycleCallback/Update/IUpdatable.h"
-#include "../../LifeCycleCallback/UserInterfaceRenderable/IUserInterfaceRenderable.h"
+#include <glm/vec3.hpp>
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/LibCore/DxLib/BlendMode.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/Sprite/SpriteFile.h"
+#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
+#include "Engine/Module/LifeCycleCallback/UserInterfaceRenderable/IUserInterfaceRenderable.h"
 
 namespace NanamiEngine::Module::Component
 {

@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include <cstddef>
 
-#include "../../Core/Api/NanamiApi.h"
-#include "../../Core/Api/NanamiModule.h"
+#include "Engine/Core/Api/NanamiApi.h"
+#include "Engine/Core/Api/NanamiModule.h"
 
 // NOTE: ゲーム DLL が cereal に登録した多相型を表から消す
 // WARNING: 順序はインスタンス破棄 → Unregister → FreeLibrary → ClearClassVersions

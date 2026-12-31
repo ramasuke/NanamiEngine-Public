@@ -5,16 +5,15 @@
 #include <vector>
 
 #include "BoardListCursor.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
-#include "../../../../../Data/EventNotice/Data_EventNotice.h"
-#include "../../../../Core/Game/Condition/Condition_ConditionContext.h"
+#include "Data/EventNotice/Data_EventNotice.h"
+#include "Scripts/Core/Game/Condition/Condition_ConditionContext.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: 掲示板に並べる催し1件。表示用の文字列は開いた時刻で作っておく
     struct EventBoardEntry
     {
-        std::shared_ptr<Asset::EventNotice> notice;
+        std::shared_ptr<NanamiEngine::Module::Asset::EventNotice> notice;
         bool        isOngoing = false;
         std::string periodText;
         std::string statusText;
@@ -25,7 +24,7 @@ namespace GamePlay::Ui
     {
     public:
         EventBoardModel(
-            const std::vector<std::shared_ptr<Asset::EventNotice>>& notices,
+            const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::EventNotice>>& notices,
             std::chrono::sys_seconds now,
             const GameCore::Condition::ConditionContext& unlockContext,
             size_t visibleRowCount);

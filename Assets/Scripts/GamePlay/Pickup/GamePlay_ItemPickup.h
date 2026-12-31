@@ -2,10 +2,10 @@
 #include <memory>
 #include <optional>
 
-#include "vec3.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "../../../Data/Item/Data_ItemData.h"
+#include <glm/vec3.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include "Data/Item/Data_ItemData.h"
 #include "GamePlay_PickupItemBase.h"
 
 namespace GamePlay::Pickup
@@ -15,17 +15,17 @@ namespace GamePlay::Pickup
     {
     public:
         // NOTE: 生成直後に呼ぶ。中身を決め、sideDirection 側へ跳ね上げる
-        void Drop(const std::shared_ptr<Asset::ItemData>& item, int count, const glm::vec3& sideDirection);
+        void Drop(const std::shared_ptr<NanamiEngine::Module::Asset::ItemData>& item, int count, const glm::vec3& sideDirection);
 
     private:
         void OnPickupUpdate(float elapsed_secs) override;
         [[nodiscard]] bool CanReceive(const GameCore::PlayerAvatar::IPlayerAvatarStatus& picker) const override;
         void Receive(GameCore::PlayerAvatar::IPlayerAvatarStatus& pickerStatus) override;
 
-        [[serialize(0)]] FIELD(Asset::ItemData) item_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::ItemData) item_;
         [[serialize(0)]] int count_ = 1;
         // NOTE: 回して上下させる見た目の子。ルートは回転を止めてあるので、足元の光は水平のまま
-        [[serialize(0)]] FIELD(GameObject::IGameObject) model_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) model_;
         [[serialize(0)]] float spinSpeed_degPerSec_ = 45.0f;
         [[serialize(0)]] float bobHeight_           = 0.32f;
         [[serialize(0)]] float bobPeriod_secs_      = 2.0f;

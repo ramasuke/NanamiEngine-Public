@@ -1,13 +1,13 @@
 ﻿#pragma once
-#include "vec2.hpp"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/InitRenderable/IInitRenderable.h"
+#include <glm/vec2.hpp>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/InitRenderable/IInitRenderable.h>
 
 namespace GamePlay::Weather
 {
     // NOTE: シーンに 1 つ置く風の供給元。振幅は使う側が持つ
-    class WindZone final : public Component::ComponentBase,
-                           public LifeCycleCallback::IInitRenderable
+    class WindZone final : public NanamiEngine::Module::Component::ComponentBase,
+                           public NanamiEngine::Module::LifeCycleCallback::IInitRenderable
     {
     public:
         // NOTE: シーンに未配置でも使う側が壊れないよう、インスタンスが無ければ既定値を返す

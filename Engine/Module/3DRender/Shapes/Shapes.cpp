@@ -1,9 +1,9 @@
 ﻿#define GLM_ENABLE_EXPERIMENTAL 
 #include "Shapes.h"
-#include "DxLib.h"
-#include "gtc/constants.hpp"
-#include "gtx/quaternion.hpp"
-#include "../../../../Libs/LibCore/DxLib/DxMath.h"
+#include <DxLib.h>
+#include <glm/gtc/constants.hpp>
+#include <glm/gtx/quaternion.hpp>
+#include "Engine/LibCore/DxLib/DxMath.h"
 
 void NanamiEngine::Module::Render3D::Shapes::DrawLine3D(const glm::vec3& from, const glm::vec3& to, const Color32& color)
 {

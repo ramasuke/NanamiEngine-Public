@@ -2,10 +2,10 @@
 #include <optional>
 
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../Libs/LibCore/Tween/Ease/Type/EaseType.h"
-#include "../../../Engine/Module/Component/ComponentBase.h"
-#include "../../R4/R4.h"
-#include "Behaviour/IVirtualCameraBehaviour.h"
+#include "Engine/LibCore/Tween/Ease/Type/EaseType.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Packages/R4/R4.h"
+#include "Packages/Cinemachine/VirtualCamera/Behaviour/IVirtualCameraBehaviour.h"
 
 namespace NanamiEngine::CineMachine
 {
@@ -19,10 +19,10 @@ namespace NanamiEngine::CineMachine
         LibCore::EaseType ease         = LibCore::EaseType::SmoothStep;
     };
     
-    class NANAMI_API CineMachineVirtualCamera final : public Component::ComponentBase,
-                                           public LifeCycleCallback::IAwakable,
-                                           public LifeCycleCallback::IStartable,
-                                           public LifeCycleCallback::IDebugRenderable
+    class NANAMI_API CineMachineVirtualCamera final : public Module::Component::ComponentBase,
+                                           public Module::LifeCycleCallback::IAwakable,
+                                           public Module::LifeCycleCallback::IStartable,
+                                           public Module::LifeCycleCallback::IDebugRenderable
     {
     public:
         [[nodiscard]] R4::ReadOnlyReactiveProperty<int> Priority() const { return priority_.AsReadOnly(); }

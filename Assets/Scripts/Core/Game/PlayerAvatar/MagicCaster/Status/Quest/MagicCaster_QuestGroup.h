@@ -3,10 +3,10 @@
 #include <memory>
 #include <vector>
 
-#include "../../../Quest/PlayerAvatar_IQuestGroup.h"
-#include "../../../Quest/PlayerAvatar_QuestList.h"
-#include "../../../Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "cereal/cereal.hpp"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestList.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include <cereal/cereal.hpp>
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {

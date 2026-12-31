@@ -1,15 +1,15 @@
 ﻿#include "../../Custom_RpcType.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Core/Object/Registry/ObjectRegistry.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
-#include "../../../../../../Data/NpcChatText/Data_NpcChat.h"
-#include "../../../../../GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
-#include "../../../../Game/Game.h"
-#include "../../../../Game/Scene/Sub/Content/ChattingUI/ChattingUIScene.h"
-#include "../../../../Game/Scene/Sub/Group/Sub_GameSceneGroup.h"
-#include "../../../../Game/Scene/Sub/Type/SubSceneType.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Core/Object/Registry/ObjectRegistry.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include <Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h>
+#include "Data/NpcChatText/Data_NpcChat.h"
+#include "Scripts/GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/ChattingUI/ChattingUIScene.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Type/SubSceneType.h"
 
 namespace
 {

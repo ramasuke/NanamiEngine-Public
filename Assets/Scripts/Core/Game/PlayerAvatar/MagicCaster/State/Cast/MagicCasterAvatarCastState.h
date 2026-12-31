@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../MagicCasterAvatarStateBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/MagicCasterAvatarStateBase.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster::State
 {
@@ -22,7 +22,7 @@ namespace GameCore::PlayerAvatar::MagicCaster::State
         void FollowCastEffect() const;
 
         std::shared_ptr<const Magic::IMagicSpell> spell_;
-        std::weak_ptr<GameObject::IGameObject> castEffect_;
+        std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject> castEffect_;
         int  slot_     = 0;
         bool hasFired_ = false;
     };

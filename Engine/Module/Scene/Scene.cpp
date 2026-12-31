@@ -5,17 +5,17 @@
 #include <fstream>
 #include <string_view>
 
-#include "../Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../Asset/Preload/Engine_Asset_AssetPreloader.h"
-#include "../GameObject/PrefabGameObject/PrefabGameObject.h"
-#include "../Log/NanamiEngine_Module_Log.h"
-#include "../../Core/Application/ApplicationBase.h"
-#include "../../Core/Application/LifeCycle/ApplicationLifeCycle.h"
-#include "../Serialization/Engine_Module_Serialization.h"
-#include "cereal/archives/json.hpp"
-#include "GameObject/CopiedPrefabGameObject/CopiedPrefabGameObject.h"
-#include "GameObject/Helper/GameObject.h"
-#include "GameObject/SceneGameObject/SceneGameObject.h"
+#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
+#include "Engine/Module/Asset/Preload/Engine_Asset_AssetPreloader.h"
+#include "Engine/Module/GameObject/PrefabGameObject/PrefabGameObject.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/LifeCycle/ApplicationLifeCycle.h"
+#include "Engine/Module/Serialization/Engine_Module_Serialization.h"
+#include <cereal/archives/json.hpp>
+#include "Engine/Module/Scene/GameObject/CopiedPrefabGameObject/CopiedPrefabGameObject.h"
+#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
+#include "Engine/Module/Scene/GameObject/SceneGameObject/SceneGameObject.h"
 
 namespace
 {
@@ -34,13 +34,13 @@ namespace
     }
 }
 
-void Scene::Scene::Deserialize(
+void NanamiEngine::Scene::Scene::Deserialize(
     const std::string& filePath,
     DeserializedContent& outContent,
     DeserializeProgress* progress)
 {
     // NOTE: 共有キューだと未登録の参照が null で確定するので、FIELD の初期化待ちは outContent に貯める
-    const Core::Application::FieldInitStagingScope stagingScope(outContent.pendingFieldContexts);
+    const NanamiEngine::Core::Application::FieldInitStagingScope stagingScope(outContent.pendingFieldContexts);
 
     // NOTE: 未作成のファイルは空の Scene。破損していれば DeserializeException
     NanamiEngine::Module::Serialization::LoadJsonFileIfExists(filePath, [&outContent, progress](cereal::JSONInputArchive& archive)
@@ -55,7 +55,7 @@ void Scene::Scene::Deserialize(
         outContent.gameObjects.reserve(count);
         for (std::size_t i = 0; i < count; ++i)
         {
-            std::shared_ptr<Module::GameObject::IGameObject> gameObject;
+            std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> gameObject;
             archive(cereal::make_nvp("gameObject_" + std::to_string(i), gameObject));
             if (gameObject)
                 outContent.gameObjects.push_back(std::move(gameObject));
@@ -66,30 +66,30 @@ void Scene::Scene::Deserialize(
     });
 }
 
-Scene::Scene::Scene(const std::string& filePath)
+NanamiEngine::Scene::Scene::Scene(const std::string& filePath)
 {
     filePath_ = filePath;
     // NOTE: 中のオブジェクトが初めて描画するときに同期ロードで止まらないよう、参照先の読み込みを先に要求しておく
-    Module::Asset::AssetPreloader::RequestForScene(filePath_);
+    NanamiEngine::Module::Asset::AssetPreloader::RequestForScene(filePath_);
 
     DeserializedContent content;
     Deserialize(filePath_, content, nullptr);
     AdoptDeserializedContent(std::move(content));
 }
 
-Scene::Scene::Scene(const std::string& filePath, DeserializedContent&& content)
+NanamiEngine::Scene::Scene::Scene(const std::string& filePath, DeserializedContent&& content)
 {
     filePath_ = filePath;
     AdoptDeserializedContent(std::move(content));
 }
 
-void Scene::Scene::AdoptDeserializedContent(
+void NanamiEngine::Scene::Scene::AdoptDeserializedContent(
     DeserializedContent&& content)
 {
     name_ = std::move(content.name);
 
     // NOTE: 同期読み込みと順序を揃えるため、貯めた FIELD を InitGameObject より先に共有キューへ戻す
-    Core::Application::ApplicationBase::ApplicationLifeCycle().AddStagedFieldInittables(content.pendingFieldContexts);
+    NanamiEngine::Core::Application::ApplicationBase::ApplicationLifeCycle().AddStagedFieldInittables(content.pendingFieldContexts);
 
     for (const auto& gameObject : content.gameObjects)
     {
@@ -99,7 +99,7 @@ void Scene::Scene::AdoptDeserializedContent(
     content.gameObjects.clear();
 }
 
-Scene::Scene::~Scene()
+NanamiEngine::Scene::Scene::~Scene()
 {
     for (auto& weakGameObject : gameObjects_ | std::views::values)
     {
@@ -110,7 +110,7 @@ Scene::Scene::~Scene()
     }
 }
 
-void Scene::Scene::CopiedInit(
+void NanamiEngine::Scene::Scene::CopiedInit(
     const std::string& contentPath)
 {
     for (auto& weakGameObject : gameObjects_ | std::views::values)
@@ -127,14 +127,14 @@ void Scene::Scene::CopiedInit(
     filePath_ = contentPath;
 }
 
-void Scene::Scene::AddGameObject(
-    const std::weak_ptr<Module::GameObject::IGameObject>& add)
+void NanamiEngine::Scene::Scene::AddGameObject(
+    const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& add)
 {
-    Core::Application::ApplicationBase::ApplicationLifeCycle().OnUpdateFieldInittables();
+    NanamiEngine::Core::Application::ApplicationBase::ApplicationLifeCycle().OnUpdateFieldInittables();
     addGameObjectQueue_.push(add);
 }
 
-void Scene::Scene::RemoveImplementAllGameObject()
+void NanamiEngine::Scene::Scene::RemoveImplementAllGameObject()
 {
     std::vector<Guid> toRemove;
 
@@ -153,7 +153,7 @@ void Scene::Scene::RemoveImplementAllGameObject()
     }
 }
 
-bool Scene::Scene::TryOnRemoveGameObject(const std::weak_ptr<Module::GameObject::IGameObject>& remove)
+bool NanamiEngine::Scene::Scene::TryOnRemoveGameObject(const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& remove)
 {
     if (const auto shared = remove.lock())
     {
@@ -166,17 +166,17 @@ bool Scene::Scene::TryOnRemoveGameObject(const std::weak_ptr<Module::GameObject:
     return false;
 }
 
-void Scene::Scene::RemoveGameObject(const std::weak_ptr<Module::GameObject::IGameObject>& remove)
+void NanamiEngine::Scene::Scene::RemoveGameObject(const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& remove)
 {
     removeGameObjectQueue_.push(remove);
 }
 
-void Scene::Scene::OnUpdatePushedContents()
+void NanamiEngine::Scene::Scene::OnUpdatePushedContents()
 {
     while (!addGameObjectQueue_.empty())
     {
-        const std::weak_ptr<Module::GameObject::IGameObject>& addWeak = addGameObjectQueue_.front();
-        if (const std::shared_ptr<Module::GameObject::IGameObject> add = addWeak.lock())
+        const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& addWeak = addGameObjectQueue_.front();
+        if (const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> add = addWeak.lock())
         {
             gameObjects_[add->GetGuid()] = addWeak;
         }
@@ -185,8 +185,8 @@ void Scene::Scene::OnUpdatePushedContents()
 
     while (!removeGameObjectQueue_.empty())
     {
-        const std::weak_ptr<Module::GameObject::IGameObject>& removeWeak = removeGameObjectQueue_.front();
-        if (const std::shared_ptr<Module::GameObject::IGameObject> remove = removeWeak.lock())
+        const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& removeWeak = removeGameObjectQueue_.front();
+        if (const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> remove = removeWeak.lock())
         {
             gameObjects_.erase(remove->GetGuid());
         }
@@ -194,7 +194,7 @@ void Scene::Scene::OnUpdatePushedContents()
     }
 }
 
-void Scene::Scene::OnDrawGui(const std::function<void(Scene*)>& onRemoveScene, Core::FileSystem::EditorDraggingHand& fileDraggingHand, const std::string& searchFilter)
+void NanamiEngine::Scene::Scene::OnDrawGui(const std::function<void(Scene*)>& onRemoveScene, NanamiEngine::Core::FileSystem::EditorDraggingHand& fileDraggingHand, const std::string& searchFilter)
 {
     if (ImGui::IsItemHovered() && ImGui::IsMouseClicked(ImGuiMouseButton_Right))
     {
@@ -227,7 +227,7 @@ void Scene::Scene::OnDrawGui(const std::function<void(Scene*)>& onRemoveScene, C
         return;
     }
 
-    for (const std::weak_ptr<Module::GameObject::IGameObject>& weakGameObject : gameObjects_ | std::views::values)
+    for (const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& weakGameObject : gameObjects_ | std::views::values)
     {
         if (const std::shared_ptr<Module::GameObject::IGameObject> gameObject = weakGameObject.lock())
         {
@@ -239,7 +239,7 @@ void Scene::Scene::OnDrawGui(const std::function<void(Scene*)>& onRemoveScene, C
     }
 }
 
-void Scene::Scene::OnDrawFileDropGui(Core::FileSystem::EditorDraggingHand& fileDraggingHand)
+void NanamiEngine::Scene::Scene::OnDrawFileDropGui(NanamiEngine::Core::FileSystem::EditorDraggingHand& fileDraggingHand)
 {
     if (ImGui::BeginDragDropTarget())
     {
@@ -264,13 +264,13 @@ void Scene::Scene::OnDrawFileDropGui(Core::FileSystem::EditorDraggingHand& fileD
     }
 }
 
-void Scene::Scene::Deserialize(
+void NanamiEngine::Scene::Scene::Deserialize(
     std::istream& stream,
     const std::string& label,
     DeserializedContent& outContent,
     DeserializeProgress* progress)
 {
-    const Core::Application::FieldInitStagingScope stagingScope(outContent.pendingFieldContexts);
+    const NanamiEngine::Core::Application::FieldInitStagingScope stagingScope(outContent.pendingFieldContexts);
     NanamiEngine::Module::Serialization::Detail::ReadWith<cereal::JSONInputArchive>(stream, label, [&outContent, progress](cereal::JSONInputArchive& archive)
     {
         archive(cereal::make_nvp("name", outContent.name));
@@ -283,7 +283,7 @@ void Scene::Scene::Deserialize(
         outContent.gameObjects.reserve(count);
         for (std::size_t i = 0; i < count; ++i)
         {
-            std::shared_ptr<Module::GameObject::IGameObject> gameObject;
+            std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> gameObject;
             archive(cereal::make_nvp("gameObject_" + std::to_string(i), gameObject));
             if (gameObject)
                 outContent.gameObjects.push_back(std::move(gameObject));
@@ -294,7 +294,7 @@ void Scene::Scene::Deserialize(
     });
 }
 
-void Scene::Scene::OnSave()
+void NanamiEngine::Scene::Scene::OnSave()
 {
     std::ofstream ofStream(filePath_);
     if (!ofStream.is_open())
@@ -302,7 +302,7 @@ void Scene::Scene::OnSave()
     SaveTo(ofStream);
 }
 
-void Scene::Scene::SaveTo(std::ostream& stream)
+void NanamiEngine::Scene::Scene::SaveTo(std::ostream& stream)
 {
     cereal::JSONOutputArchive archive(stream);
     archive(cereal::make_nvp("name", name_));
@@ -328,7 +328,7 @@ void Scene::Scene::SaveTo(std::ostream& stream)
     }
 }
 
-std::shared_ptr<GameObject::IGameObject> Scene::Scene::CatchGameObject(
+std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> NanamiEngine::Scene::Scene::CatchGameObject(
     const Guid& id) const
 {
     if (const auto it = gameObjects_.find(id); it != gameObjects_.end()) {
@@ -337,13 +337,13 @@ std::shared_ptr<GameObject::IGameObject> Scene::Scene::CatchGameObject(
     return nullptr;
 }
 
-void Scene::Scene::ForEachGameObject(
-    const std::function<void(const std::shared_ptr<Module::GameObject::IGameObject>&)>& action) const
+void NanamiEngine::Scene::Scene::ForEachGameObject(
+    const std::function<void(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>&)>& action) const
 {
     // NOTE: 親を持つ GameObject も gameObjects_ に残っていることがあるので、ルートから辿って重複を避ける
-    for (const std::weak_ptr<Module::GameObject::IGameObject>& weakGameObject : gameObjects_ | std::views::values)
+    for (const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& weakGameObject : gameObjects_ | std::views::values)
     {
-        const std::shared_ptr<Module::GameObject::IGameObject> rootGameObject = weakGameObject.lock();
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> rootGameObject = weakGameObject.lock();
         if (!rootGameObject || rootGameObject->Transform().GetParent() != nullptr)
             continue;
 

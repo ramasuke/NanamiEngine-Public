@@ -1,10 +1,10 @@
 ﻿#pragma once
-#include "../../CameraGroup/PlayerAvatarCameraGroupBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/CameraGroup/PlayerAvatarCameraGroupBase.h"
 
 namespace GameCore::PlayerAvatar::SwordMan
 {
     class SwordManAvatarCameraGroup final : public PlayerAvatarCameraGroupBase,
-                                            public LifeCycleCallback::IAwakable
+                                            public NanamiEngine::Module::LifeCycleCallback::IAwakable
     {
     public:
         

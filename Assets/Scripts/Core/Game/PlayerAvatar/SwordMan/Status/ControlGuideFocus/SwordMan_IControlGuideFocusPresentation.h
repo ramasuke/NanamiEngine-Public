@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include <optional>
 
-#include "Libs/glm/vec2.hpp"
-#include "../../State/Transition/SwordManControlGuideFocus.h"
+#include <glm/vec2.hpp>
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/Transition/SwordManControlGuideFocus.h"
 
 namespace GameCore::PlayerAvatar::SwordMan
 {

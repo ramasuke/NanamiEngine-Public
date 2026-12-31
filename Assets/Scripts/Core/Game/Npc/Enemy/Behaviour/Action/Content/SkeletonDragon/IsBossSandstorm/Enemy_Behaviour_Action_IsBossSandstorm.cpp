@@ -1,6 +1,6 @@
 ﻿#include "Enemy_Behaviour_Action_IsBossSandstorm.h"
-#include "../../../../../../../../../GamePlay/Weather/Sandstorm.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Weather/Sandstorm.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -11,7 +11,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::IsBossSandstorm::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("isActive_", isActive_);
+        LibCore::ImGuiHelper::OnDrawInputField("isActive_", isActive_);
     }
 }
 

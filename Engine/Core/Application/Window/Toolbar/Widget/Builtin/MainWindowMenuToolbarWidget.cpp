@@ -2,11 +2,11 @@
 
 #include <vector>
 
-#include "ImGuiHelper.h"
-#include "../EditorToolbarWidgetRegistry.h"
-#include "../../../../ApplicationBase.h"
-#include "../../../Main/Factory/MainWindowFactory.h"
-#include "../../../../../../Module/Gui/StaticReflection/Engine_Module_StaticReflection.h"
+#include <imgui.h>
+#include "Engine/Core/Application/Window/Toolbar/Widget/EditorToolbarWidgetRegistry.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Main/Factory/MainWindowFactory.h"
+#include "Engine/Module/Gui/StaticReflection/Engine_Module_StaticReflection.h"
 
 namespace NanamiEngine::Core::Toolbar
 {

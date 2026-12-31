@@ -2,16 +2,18 @@
 #include <memory>
 #include <string>
 
-#include "cereal/types/memory.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "cereal/types/string.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/ScriptableObject/ScriptableObject.h"
-#include "../../Scripts/Core/Game/Magic/IMagicSpell.h"
-#include "../../Scripts/Core/Game/Magic/IMagicSpellEffect.h"
+#include <cereal/types/memory.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <cereal/types/string.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/ScriptableObject/ScriptableObject.h>
+#include "Scripts/Core/Game/Magic/IMagicSpell.h"
+#include "Scripts/Core/Game/Magic/IMagicSpellEffect.h"
+#include "Scripts/Core/Game/StatusParameter/Mana/Mana.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -26,7 +28,7 @@ namespace NanamiEngine::Module::Asset
         [[nodiscard]] const std::string&          DisplayName           () const override { return displayName_;            }
         [[nodiscard]] std::shared_ptr<SpriteFile> IconSprite            () const override { return iconSprite_.get();       }
         [[nodiscard]] std::shared_ptr<SoundFile>  CastSound             () const override { return castSound_.get();        }
-        [[nodiscard]] float                       ManaCost              () const override { return manaCost_;               }
+        [[nodiscard]] GameCore::StatusParameter::Mana                       ManaCost              () const override { return manaCost_;               }
         [[nodiscard]] float                       Cooldown_secs         () const override { return cooldown_secs_;          }
         [[nodiscard]] float                       CastFireTime_secs     () const override { return castFireTime_secs_;      }
         [[nodiscard]] float                       CastTotalDuration_secs() const override { return castTotalDuration_secs_; }
@@ -40,7 +42,7 @@ namespace NanamiEngine::Module::Asset
         [[serialize(0)]] std::string       displayName_;
         [[serialize(0)]] FIELD(SpriteFile) iconSprite_;
         [[serialize(0)]] FIELD(SoundFile)  castSound_;
-        [[serialize(0)]] float             manaCost_               = 10.0f;
+        [[serialize(0)]] GameCore::StatusParameter::Mana manaCost_ = GameCore::StatusParameter::Mana(10.0f);
         [[serialize(0)]] float             cooldown_secs_          = 1.0f;
         [[serialize(0)]] float             castFireTime_secs_      = 0.35f;
         [[serialize(0)]] float             castTotalDuration_secs_ = 0.75f;
@@ -59,7 +61,7 @@ namespace NanamiEngine::Module::Asset
             archive(CEREAL_NVP(displayName_));
             archive(CEREAL_NVP(iconSprite_));
             archive(CEREAL_NVP(castSound_));
-            archive(CEREAL_NVP(manaCost_));
+            archive(PRIMITIVE_NVP(manaCost_));
             archive(CEREAL_NVP(cooldown_secs_));
             archive(CEREAL_NVP(castFireTime_secs_));
             archive(CEREAL_NVP(castTotalDuration_secs_));
@@ -75,7 +77,7 @@ namespace NanamiEngine::Module::Asset
             if (version >= 0) archive(CEREAL_NVP(displayName_));
             if (version >= 0) archive(CEREAL_NVP(iconSprite_));
             if (version >= 0) archive(CEREAL_NVP(castSound_));
-            if (version >= 0) archive(CEREAL_NVP(manaCost_));
+            if (version >= 0) archive(PRIMITIVE_NVP(manaCost_));
             if (version >= 0) archive(CEREAL_NVP(cooldown_secs_));
             if (version >= 0) archive(CEREAL_NVP(castFireTime_secs_));
             if (version >= 0) archive(CEREAL_NVP(castTotalDuration_secs_));

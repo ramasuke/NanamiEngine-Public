@@ -1,7 +1,7 @@
 ﻿#include "Enemy_Behaviour_Action_ReadBlackBoardInt.h"
 
-#include "Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/LibCore/BlackBoard/Group/ParameterGroup.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -15,8 +15,8 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::ReadBlackBoard::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("keyName_", keyName_);
-        ImGuiHelper::OnDrawInputField("equalValue_", equalValue_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyName_", keyName_);
+        LibCore::ImGuiHelper::OnDrawInputField("equalValue_", equalValue_);
     }
 }
 

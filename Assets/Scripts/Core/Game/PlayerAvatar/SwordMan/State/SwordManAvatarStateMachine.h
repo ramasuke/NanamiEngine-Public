@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../../StateMachine/PlayerAvatarStateMachineBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/StateMachine/PlayerAvatarStateMachineBase.h"
 #include "SwordManAvatarStateBase.h"
 
 namespace GamePlay::PlayerAvatar::SwordMan
@@ -26,14 +26,14 @@ namespace GameCore::PlayerAvatar::SwordMan
         void OnChangeState(SwordManAvatarStateType type) override;
         void OnChangeState(EventSceneStateType type) override;
 
-        R4::Observable<std::shared_ptr<SwordManAvatarStateBase>> CurrentState() const;
+        NanamiEngine::R4::Observable<std::shared_ptr<SwordManAvatarStateBase>> CurrentState() const;
         [[nodiscard]] std::shared_ptr<const SwordManAvatarStateBase> CurrentStateValue() const;
 
     private:
         [[nodiscard]] bool YieldsToControlLock() const override;
 
-        R4::ReactiveProperty<std::shared_ptr<SwordManAvatarStateBase>> swordManCurrentState_;
-        R4::SerialDisposable baseStateSubscription_;
+        NanamiEngine::R4::ReactiveProperty<std::shared_ptr<SwordManAvatarStateBase>> swordManCurrentState_;
+        NanamiEngine::R4::SerialDisposable baseStateSubscription_;
     };
 
     std::unique_ptr<SwordManAvatarStateMachine> CreateStateMachine(

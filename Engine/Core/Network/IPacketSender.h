@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../Packages/R4/R4.h"
-#include "PlayerId/PlayerId.h"
+#include "Packages/R4/R4.h"
+#include "Engine/Core/Network/PlayerId/PlayerId.h"
 
 namespace NanamiEngine::Core::Network
 {

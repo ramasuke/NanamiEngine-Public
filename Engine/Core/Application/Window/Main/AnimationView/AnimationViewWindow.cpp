@@ -7,10 +7,10 @@
 #include <string>
 #include <string_view>
 
-#include "../../../Time/Time.h"
-#include "../../../../../Module/Component/ModelRenderer/ModelRenderer.h"
-#include "../../../../../../Libs/LibCore/DxLib/ShiftJis.h"
-#include "../../../../../../Libs/LibCore/DxLib/DxMath.h"
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Module/Component/ModelRenderer/ModelRenderer.h"
+#include "Engine/LibCore/DxLib/ShiftJis.h"
+#include "Engine/LibCore/DxLib/DxMath.h"
 
 namespace NanamiEngine::Core::MainWindow
 {
@@ -18,16 +18,16 @@ namespace NanamiEngine::Core::MainWindow
     {
         constexpr float FRAME_STEP_SECS = 1.0f / 60.0f;
 
-        std::string FrameName(const int modelHandle, const int frameIndex)
+        std::string FrameName(const Platform::ModelHandle modelHandle, const int frameIndex)
         {
-            const char* name = MV1GetFrameName(modelHandle, frameIndex);
+            const char* name = MV1GetFrameName(modelHandle.AsPrimitive(), frameIndex);
             return name ? LibCore::Dxlib::ShiftJisToUtf8(name) : std::string();
         }
 
         // NOTE: ルートモーションを持ちそうなフレームを名前で探す。見つからなければ先頭フレーム
-        int FindDefaultRootFrame(const int modelHandle)
+        int FindDefaultRootFrame(const Platform::ModelHandle modelHandle)
         {
-            const int frameNum = MV1GetFrameNum(modelHandle);
+            const int frameNum = MV1GetFrameNum(modelHandle.AsPrimitive());
             for (const std::string_view keyword : { "hips", "pelvis", "root" })
             {
                 for (int frame = 0; frame < frameNum; ++frame)
@@ -42,11 +42,11 @@ namespace NanamiEngine::Core::MainWindow
         }
 
         // NOTE: 初期姿勢でのフレーム原点のワールド座標
-        VECTOR FrameBasePosition(const int modelHandle, const int frameIndex, const MATRIX& worldMatrix)
+        VECTOR FrameBasePosition(const Platform::ModelHandle modelHandle, const int frameIndex, const MATRIX& worldMatrix)
         {
-            MATRIX localToWorld = MV1GetFrameBaseLocalMatrix(modelHandle, frameIndex);
-            for (int parent = MV1GetFrameParent(modelHandle, frameIndex); parent >= 0; parent = MV1GetFrameParent(modelHandle, parent))
-                localToWorld = MMult(localToWorld, MV1GetFrameBaseLocalMatrix(modelHandle, parent));
+            MATRIX localToWorld = MV1GetFrameBaseLocalMatrix(modelHandle.AsPrimitive(), frameIndex);
+            for (int parent = MV1GetFrameParent(modelHandle.AsPrimitive(), frameIndex); parent >= 0; parent = MV1GetFrameParent(modelHandle.AsPrimitive(), parent))
+                localToWorld = MMult(localToWorld, MV1GetFrameBaseLocalMatrix(modelHandle.AsPrimitive(), parent));
             return VTransform(VGet(0.0f, 0.0f, 0.0f), MMult(localToWorld, worldMatrix));
         }
     }
@@ -71,7 +71,7 @@ namespace NanamiEngine::Core::MainWindow
         stage_.PollModelLoad();
 
         // NOTE: LifeCycle の描画より前に、このフレームのアニメーション姿勢を確定させる
-        const int   modelHandle = stage_.ModelHandle();
+        const Platform::ModelHandle   modelHandle = stage_.ModelHandle();
         const float deltaSecs   = isPlaying_ ? Time::DeltaTime() : 0.0f;
 
         slotA_.Sync(modelHandle, nameCheck_);
@@ -99,7 +99,7 @@ namespace NanamiEngine::Core::MainWindow
         ImGui::Begin("AnimationView");
 
         stage_.DrawViewportGui();
-        const int modelHandle = stage_.ModelHandle();
+        const Platform::ModelHandle modelHandle = stage_.ModelHandle();
 
         ImGui::SeparatorText("Model");
         ImGui::TextUnformatted("Model .mv1 (drop here)");
@@ -142,19 +142,19 @@ namespace NanamiEngine::Core::MainWindow
         stage_.SetModel(Application::ApplicationBase::MainWindows().Catch<AnimationViewWindow>(), model);
     }
 
-    void AnimationViewWindow::UpdateRootMotionLock(const int modelHandle)
+    void AnimationViewWindow::UpdateRootMotionLock(const Platform::ModelHandle modelHandle)
     {
         const auto renderer = stage_.Renderer();
         if (!renderer)
             return;
 
-        if (modelHandle != -1 && appliedModelGuid_ && !(rootFrameModelGuid_ && *rootFrameModelGuid_ == *appliedModelGuid_))
+        if (modelHandle.IsValid() && appliedModelGuid_ && !(rootFrameModelGuid_ && *rootFrameModelGuid_ == *appliedModelGuid_))
         {
             rootFrameIndex_     = FindDefaultRootFrame(modelHandle);
             rootFrameModelGuid_ = appliedModelGuid_;
         }
 
-        if (!lockRootMotion_ || modelHandle == -1 || rootFrameIndex_ < 0 || rootFrameIndex_ >= MV1GetFrameNum(modelHandle))
+        if (!lockRootMotion_ || !modelHandle.IsValid() || rootFrameIndex_ < 0 || rootFrameIndex_ >= MV1GetFrameNum(modelHandle.AsPrimitive()))
         {
             renderer->SetRenderOffset(glm::vec3(0.0f));
             return;
@@ -162,9 +162,9 @@ namespace NanamiEngine::Core::MainWindow
 
         // NOTE: ModelRenderer は描画時にオフセット込みの行列を設定し直すので、ここではオフセット無しの行列で姿勢を取る
         const MATRIX world = LibCore::Dxlib::ToDxMatrix(stage_.PreviewWorldMatrix());
-        MV1SetMatrix(modelHandle, world);
+        MV1SetMatrix(modelHandle.AsPrimitive(), world);
         const VECTOR basePos    = FrameBasePosition(modelHandle, rootFrameIndex_, world);
-        const VECTOR currentPos = MV1GetFramePosition(modelHandle, rootFrameIndex_);
+        const VECTOR currentPos = MV1GetFramePosition(modelHandle.AsPrimitive(), rootFrameIndex_);
         renderer->SetRenderOffset(glm::vec3(basePos.x - currentPos.x, 0.0f, basePos.z - currentPos.z));
     }
 
@@ -198,13 +198,13 @@ namespace NanamiEngine::Core::MainWindow
             ImGui::SetTooltip("MV1AttachAnim NameCheck (AnimationClipNode uses its nameCheck_, OFF by default)");
     }
 
-    void AnimationViewWindow::DrawRootMotionGui(const int modelHandle)
+    void AnimationViewWindow::DrawRootMotionGui(const Platform::ModelHandle modelHandle)
     {
         ImGui::Checkbox("Lock Root Motion (XZ)", &lockRootMotion_);
-        if (modelHandle == -1)
+        if (!modelHandle.IsValid())
             return;
 
-        const int         frameNum = MV1GetFrameNum(modelHandle);
+        const int         frameNum = MV1GetFrameNum(modelHandle.AsPrimitive());
         const std::string preview  = (rootFrameIndex_ >= 0 && rootFrameIndex_ < frameNum)
                                          ? std::format("{}: {}", rootFrameIndex_, FrameName(modelHandle, rootFrameIndex_))
                                          : std::string("(none)");

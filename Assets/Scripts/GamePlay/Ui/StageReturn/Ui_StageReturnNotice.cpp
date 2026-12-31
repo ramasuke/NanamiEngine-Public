@@ -2,10 +2,10 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -81,9 +81,9 @@ namespace GamePlay::Ui
     {
         struct Row
         {
-            std::shared_ptr<NanamiUi::TextRenderer> label;
-            std::shared_ptr<NanamiUi::BlendImageRenderer> underline;
-            std::shared_ptr<NanamiUi::BlendImageRenderer> stamp;
+            std::shared_ptr<NanamiEngine::Module::NanamiUi::TextRenderer> label;
+            std::shared_ptr<NanamiEngine::Module::NanamiUi::BlendImageRenderer> underline;
+            std::shared_ptr<NanamiEngine::Module::NanamiUi::BlendImageRenderer> stamp;
         };
         const Row rows[ROW_COUNT] = {
             {returnLabel_.get(), returnUnderline_.get(), returnStamp_.get()},
@@ -105,7 +105,7 @@ namespace GamePlay::Ui
         PressStamp(index >= 0 && index < ROW_COUNT ? rows[index].stamp : nullptr);
     }
 
-    void StageReturnNoticeUi::PressStamp(const std::shared_ptr<NanamiUi::BlendImageRenderer>& stamp)
+    void StageReturnNoticeUi::PressStamp(const std::shared_ptr<NanamiEngine::Module::NanamiUi::BlendImageRenderer>& stamp)
     {
         // NOTE: 押している途中の判子は大きさを戻してから次を押す
         if (const auto pressing = pressingStamp_.lock(); pressing && stampScaleTween_.IsPlaying())
@@ -130,7 +130,7 @@ namespace GamePlay::Ui
         if (phase_ == Phase::Hidden)
             return;
 
-        const float deltaSecs = Time::DeltaTime();
+        const float deltaSecs = NanamiEngine::Time::DeltaTime();
         UpdateEnter(deltaSecs);
         UpdateStamp(deltaSecs);
     }
@@ -178,32 +178,32 @@ namespace GamePlay::Ui
 
     void StageReturnNoticeUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
-        ImGuiHelper::OnDrawInputField("noticeRoot_", noticeRoot_);
-        ImGuiHelper::OnDrawInputField("veilBlack_", veilBlack_);
-        ImGuiHelper::OnDrawInputField("veil_", veil_);
-        ImGuiHelper::OnDrawInputField("soloNotice_", soloNotice_);
-        ImGuiHelper::OnDrawInputField("hostNotice_", hostNotice_);
-        ImGuiHelper::OnDrawInputField("hostNoteText_", hostNoteText_);
-        ImGuiHelper::OnDrawInputField("returnLabel_", returnLabel_);
-        ImGuiHelper::OnDrawInputField("returnUnderline_", returnUnderline_);
-        ImGuiHelper::OnDrawInputField("returnStamp_", returnStamp_);
-        ImGuiHelper::OnDrawInputField("stayLabel_", stayLabel_);
-        ImGuiHelper::OnDrawInputField("stayUnderline_", stayUnderline_);
-        ImGuiHelper::OnDrawInputField("stayStamp_", stayStamp_);
-        ImGuiHelper::OnDrawInputField("settingsLabel_", settingsLabel_);
-        ImGuiHelper::OnDrawInputField("settingsUnderline_", settingsUnderline_);
-        ImGuiHelper::OnDrawInputField("settingsStamp_", settingsStamp_);
-        ImGuiHelper::OnDrawInputField("confirmButton_", confirmButton_);
-        ImGuiHelper::OnDrawInputField("cancelButton_", cancelButton_);
-        ImGuiHelper::OnDrawInputField("selectedColor_", selectedColor_);
-        ImGuiHelper::OnDrawInputField("unselectedColor_", unselectedColor_);
-        ImGuiHelper::OnDrawInputField("veilBlendRate_", veilBlendRate_);
-        ImGuiHelper::OnDrawInputField("veilBlackBlendRate_", veilBlackBlendRate_);
-        ImGuiHelper::OnDrawInputField("dropDistance_px_", dropDistance_px_);
-        ImGuiHelper::OnDrawInputField("enterDuration_secs_", enterDuration_secs_);
-        ImGuiHelper::OnDrawInputField("stampDuration_secs_", stampDuration_secs_);
-        ImGuiHelper::OnDrawInputField("stampStartScale_", stampStartScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("visualRoot_", visualRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("noticeRoot_", noticeRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("veilBlack_", veilBlack_);
+        LibCore::ImGuiHelper::OnDrawInputField("veil_", veil_);
+        LibCore::ImGuiHelper::OnDrawInputField("soloNotice_", soloNotice_);
+        LibCore::ImGuiHelper::OnDrawInputField("hostNotice_", hostNotice_);
+        LibCore::ImGuiHelper::OnDrawInputField("hostNoteText_", hostNoteText_);
+        LibCore::ImGuiHelper::OnDrawInputField("returnLabel_", returnLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("returnUnderline_", returnUnderline_);
+        LibCore::ImGuiHelper::OnDrawInputField("returnStamp_", returnStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("stayLabel_", stayLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("stayUnderline_", stayUnderline_);
+        LibCore::ImGuiHelper::OnDrawInputField("stayStamp_", stayStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("settingsLabel_", settingsLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("settingsUnderline_", settingsUnderline_);
+        LibCore::ImGuiHelper::OnDrawInputField("settingsStamp_", settingsStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("confirmButton_", confirmButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("cancelButton_", cancelButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedColor_", selectedColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedColor_", unselectedColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("veilBlendRate_", veilBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("veilBlackBlendRate_", veilBlackBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("dropDistance_px_", dropDistance_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("enterDuration_secs_", enterDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampDuration_secs_", stampDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("stampStartScale_", stampStartScale_);
     }
 }
 

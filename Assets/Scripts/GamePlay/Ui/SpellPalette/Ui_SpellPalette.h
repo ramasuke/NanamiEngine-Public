@@ -2,19 +2,19 @@
 #include <array>
 #include <memory>
 
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/CircleGaugeRenderer/CircleGaugeRenderer.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
-#include "../../../Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputDevice.h"
-#include "../../../Core/Game/PlayerAvatar/MagicCaster/Spell/MagicCasterSpellSlot.h"
-#include "../../Sound/UiSoundBank.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/CircleGaugeRenderer/CircleGaugeRenderer.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include "Scripts/Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputDevice.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Spell/MagicCasterSpellSlot.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::PlayerAvatar::MagicCaster
 {
@@ -26,8 +26,8 @@ namespace GamePlay::Ui
     class SpellSlot;
 
     // NOTE: 画面左下の魔法陣。2ページを LT+RB か右クリックで入れ替え、外周の弧が MP
-    class SpellPalette final : public Component::ComponentBase,
-                               public LifeCycleCallback::IUpdatable
+    class SpellPalette final : public NanamiEngine::Module::Component::ComponentBase,
+                               public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     public:
         void Initialize(const std::weak_ptr<GamePlay::PlayerAvatar::MagicCaster::MagicCasterAvatar>& avatar);
@@ -48,43 +48,43 @@ namespace GamePlay::Ui
         [[nodiscard]] glm::vec3 BackAnchorPos (int direction) const;
         [[nodiscard]] int FrontPage() const { return pageSwap_.Value() >= 0.5f ? 1 : 0; }
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) slotsRoot_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) slotPrefab_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) anchorTop_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) anchorRight_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) anchorBottom_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) anchorLeft_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) anchorTopRight_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) anchorBottomRight_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) anchorBottomLeft_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) anchorTopLeft_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) nameTop_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) nameRight_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) nameBottom_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) nameLeft_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) halo_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) circle_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) manaTrack_;
-        [[serialize(0)]] FIELD(NanamiUi::CircleGaugeRenderer) manaFill_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) manaTip_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) manaLabel_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) manaValue_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) paletteGlyph_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) pageGlyph_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) pageText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) slotsRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) slotPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) anchorTop_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) anchorRight_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) anchorBottom_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) anchorLeft_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) anchorTopRight_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) anchorBottomRight_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) anchorBottomLeft_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) anchorTopLeft_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) nameTop_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) nameRight_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) nameBottom_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) nameLeft_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) halo_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) circle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) manaTrack_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::CircleGaugeRenderer) manaFill_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) manaTip_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) manaLabel_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) manaValue_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) paletteGlyph_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) pageGlyph_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) pageText_;
 
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padGlyphTop_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padGlyphRight_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padGlyphBottom_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padGlyphLeft_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyGlyphTop_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyGlyphRight_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyGlyphBottom_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyGlyphLeft_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padPaletteSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyPaletteSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) padPageSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) keyPageSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padGlyphTop_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padGlyphRight_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padGlyphBottom_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padGlyphLeft_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyGlyphTop_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyGlyphRight_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyGlyphBottom_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyGlyphLeft_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padPaletteSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyPaletteSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) padPageSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) keyPageSprite_;
 
         // NOTE: MP の弧。manaFill_ の startPercent_ / spanPercent_ と同じ弧を、先端の光を置くために角度で持つ
         [[serialize(0)]] float manaArcRadius_ = 138.0f;
@@ -99,8 +99,8 @@ namespace GamePlay::Ui
         [[serialize(0)]] float manaLackIconRate_ = 0.45f;
         [[serialize(0)]] float fadeDuration_secs_ = 0.2f;
         [[serialize(0)]] float pageSwapDuration_secs_ = 0.15f;
-        [[serialize(0)]] Color32 manaValueColor_ = Color32(248, 246, 255);
-        [[serialize(1)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(0)]] NanamiEngine::Color32 manaValueColor_ = NanamiEngine::Color32(248, 246, 255);
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
 
         std::weak_ptr<GamePlay::PlayerAvatar::MagicCaster::MagicCasterAvatar> avatar_;
         std::array<std::weak_ptr<SpellSlot>, GameCore::PlayerAvatar::MagicCaster::SPELL_LOADOUT_SLOT_COUNT> slotViews_;

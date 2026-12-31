@@ -4,7 +4,7 @@
 #include <optional>
 #include <string>
 
-#include "../Packet/ByteBuffer/Packet_ByteBuffer.h"
+#include "Engine/Core/Network/Packet/ByteBuffer/Packet_ByteBuffer.h"
 
 namespace NanamiEngine::Core::Network
 {

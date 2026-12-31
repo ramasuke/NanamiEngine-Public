@@ -6,11 +6,12 @@
 #include <unordered_map>
 #include <vector>
 
-#include "../ComponentBase.h"
-#include "../../LifeCycleCallback/LateUpdate/LateUpdate.h"
-#include "../../LifeCycleCallback/PreFixedUpdate/IPreFixedUpdate.h"
-#include "BonePose/BonePose.h"
-#include "Sync/Transform/TransformSync.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/LifeCycleCallback/LateUpdate/LateUpdate.h"
+#include "Engine/Module/LifeCycleCallback/PreFixedUpdate/IPreFixedUpdate.h"
+#include "Engine/Module/Component/BoneSync/BonePose/BonePose.h"
+#include "Engine/Module/Component/BoneSync/Sync/Transform/TransformSync.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -31,12 +32,12 @@ namespace NanamiEngine::Module::Component
         void OnPreFixedUpdate() override;
         void OnLateUpdate    () override;
         void SyncBones();
-        [[nodiscard]] int                      CurrentModelHandle() const;
+        [[nodiscard]] Platform::ModelHandle CurrentModelHandle() const;
         [[nodiscard]] std::vector<std::string> GetBoneNames() const;
 
         [[serialize(0)]] std::vector<std::unique_ptr<Bone::BoneSyncBase>> syncs_;
         mutable std::unordered_map<std::string, int> boneIndexCache_;
-        mutable int boneIndexCacheModelHandle_ = -1;
+        mutable Platform::ModelHandle boneIndexCacheModelHandle_ = Platform::ModelHandle::Invalid();
 
 #pragma region Serialization Function
     public:

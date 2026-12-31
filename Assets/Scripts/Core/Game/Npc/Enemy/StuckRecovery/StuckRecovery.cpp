@@ -3,16 +3,16 @@
 #include <array>
 #include <cmath>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "../../../PlayerAvatar/IPlayerAvatar.h"
-#include "gtc/constants.hpp"
-#include "gtc/quaternion.hpp"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/LibCore/BlackBoard/Group/ParameterGroup.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include <glm/gtc/constants.hpp>
+#include <glm/gtc/quaternion.hpp>
 
 namespace GameCore::Npc::Enemy
 {
@@ -20,7 +20,7 @@ namespace GameCore::Npc::Enemy
     {
         constexpr int NUDGE_DIRECTION_COUNT = 8;
 
-        bool IsPartOf(GameObject::IGameObject& object, GameObject::IGameObject& root)
+        bool IsPartOf(NanamiEngine::Module::GameObject::IGameObject& object, NanamiEngine::Module::GameObject::IGameObject& root)
         {
             if (&object == &root)
                 return true;
@@ -60,7 +60,7 @@ namespace GameCore::Npc::Enemy
             return found;
         }
 
-        int ReadInt(const BlackBoard::ParameterGroup* parameters, const std::string& keyName, const int fallback)
+        int ReadInt(const NanamiEngine::Module::BlackBoard::ParameterGroup* parameters, const std::string& keyName, const int fallback)
         {
             if (!parameters)
                 return fallback;
@@ -70,7 +70,7 @@ namespace GameCore::Npc::Enemy
         }
     }
 
-    void StuckRecovery::Tick(GameObject::IGameObject& self, NanamiEngine::Module::Component::RigidBody& rigidBody, const BlackBoard::ParameterGroup* parameters)
+    void StuckRecovery::Tick(NanamiEngine::Module::GameObject::IGameObject& self, NanamiEngine::Module::Component::RigidBody& rigidBody, const NanamiEngine::Module::BlackBoard::ParameterGroup* parameters)
     {
         const glm::vec3 position = self.Transform().GetWorldPos();
         if (!isInitialized_)
@@ -80,7 +80,7 @@ namespace GameCore::Npc::Enemy
             ResetAt(position);
         }
 
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         if (deltaTime <= 0.0f)
             return;
 
@@ -125,7 +125,7 @@ namespace GameCore::Npc::Enemy
         prevVelocity_ = rigidBody.LinearVelocity();
     }
 
-    bool StuckRecovery::IsMonitoring(const BlackBoard::ParameterGroup* parameters) const
+    bool StuckRecovery::IsMonitoring(const NanamiEngine::Module::BlackBoard::ParameterGroup* parameters) const
     {
         if (ReadInt(parameters, stuckStateKeyName_, 0) != 0)
             return false;
@@ -195,7 +195,7 @@ namespace GameCore::Npc::Enemy
         return stranded_secs_ >= strandedWindow_secs_;
     }
 
-    void StuckRecovery::StartNudge(GameObject::IGameObject& self)
+    void StuckRecovery::StartNudge(NanamiEngine::Module::GameObject::IGameObject& self)
     {
         const glm::vec3 position = self.Transform().GetWorldPos();
         const glm::vec3 origin   = position + glm::vec3(0.0f, castHeight_, 0.0f);
@@ -217,7 +217,7 @@ namespace GameCore::Npc::Enemy
             const glm::vec3 direction = glm::vec3(std::sin(angle), 0.0f, std::cos(angle));
 
             float open = castDistance_;
-            const auto hit = Physics::SphereCast(origin, castRadius_, direction, castDistance_, Physics::ToMask(Physics::Layer::Default));
+            const auto hit = NanamiEngine::Module::Physics::SphereCast(origin, castRadius_, direction, castDistance_, NanamiEngine::Module::Physics::ToMask(NanamiEngine::Module::Physics::Layer::Default));
             if (hit.Hit() && hit.Normal().y <= wallMaxNormalY_ && !IsPartOf(hit.HitObject(), self))
                 open = hit.Distance();
 
@@ -239,8 +239,8 @@ namespace GameCore::Npc::Enemy
         NanamiEngine::Module::Log("StuckRecovery: nudge " + std::to_string(nudgeCount_) + "/" + std::to_string(maxNudges_));
     }
 
-    void StuckRecovery::Warp(GameObject::IGameObject& self, NanamiEngine::Module::Component::RigidBody& rigidBody,
-                             const BlackBoard::ParameterGroup* parameters, const char* reason)
+    void StuckRecovery::Warp(NanamiEngine::Module::GameObject::IGameObject& self, NanamiEngine::Module::Component::RigidBody& rigidBody,
+                             const NanamiEngine::Module::BlackBoard::ParameterGroup* parameters, const char* reason)
     {
         const glm::vec3 position = self.Transform().GetWorldPos();
 
@@ -290,31 +290,31 @@ namespace GameCore::Npc::Enemy
         if (!ImGui::TreeNode("StuckRecovery"))
             return;
 
-        ImGuiHelper::OnDrawInputField("minMoveSpeed_",        minMoveSpeed_       );
-        ImGuiHelper::OnDrawInputField("progressRate_",        progressRate_       );
-        ImGuiHelper::OnDrawInputField("nudgeAfter_secs_",     nudgeAfter_secs_    );
-        ImGuiHelper::OnDrawInputField("maxNudges_",           maxNudges_          );
-        ImGuiHelper::OnDrawInputField("nudge_secs_",          nudge_secs_         );
-        ImGuiHelper::OnDrawInputField("nudgeSpeed_",          nudgeSpeed_         );
-        ImGuiHelper::OnDrawInputField("nudgeLiftSpeed_",      nudgeLiftSpeed_     );
-        ImGuiHelper::OnDrawInputField("castHeight_",          castHeight_         );
-        ImGuiHelper::OnDrawInputField("castRadius_",          castRadius_         );
-        ImGuiHelper::OnDrawInputField("castDistance_",        castDistance_       );
-        ImGuiHelper::OnDrawInputField("wallMaxNormalY_",      wallMaxNormalY_     );
-        ImGuiHelper::OnDrawInputField("warpAfter_secs_",      warpAfter_secs_     );
-        ImGuiHelper::OnDrawInputField("strandedDistance_",    strandedDistance_   );
-        ImGuiHelper::OnDrawInputField("strandedWindow_secs_", strandedWindow_secs_);
-        ImGuiHelper::OnDrawInputField("strandedTolerance_",   strandedTolerance_  );
-        ImGuiHelper::OnDrawInputField("fallDropHeight_",      fallDropHeight_     );
-        ImGuiHelper::OnDrawInputField("recordInterval_secs_", recordInterval_secs_);
-        ImGuiHelper::OnDrawInputField("maxRecords_",          maxRecords_         );
-        ImGuiHelper::OnDrawInputField("minWarpDistance_",     minWarpDistance_    );
-        ImGuiHelper::OnDrawInputField("warpLift_",            warpLift_           );
-        ImGuiHelper::OnDrawInputField("stateKeyName_",        stateKeyName_       );
-        ImGuiHelper::OnDrawInputField("activeStateValue_",    activeStateValue_   );
-        ImGuiHelper::OnDrawInputField("stuckStateKeyName_",   stuckStateKeyName_  );
-        ImGuiHelper::OnDrawInputField("actKeyName_",          actKeyName_         );
-        ImGuiHelper::OnDrawInputField("readyActValue_",       readyActValue_      );
+        LibCore::ImGuiHelper::OnDrawInputField("minMoveSpeed_",        minMoveSpeed_       );
+        LibCore::ImGuiHelper::OnDrawInputField("progressRate_",        progressRate_       );
+        LibCore::ImGuiHelper::OnDrawInputField("nudgeAfter_secs_",     nudgeAfter_secs_    );
+        LibCore::ImGuiHelper::OnDrawInputField("maxNudges_",           maxNudges_          );
+        LibCore::ImGuiHelper::OnDrawInputField("nudge_secs_",          nudge_secs_         );
+        LibCore::ImGuiHelper::OnDrawInputField("nudgeSpeed_",          nudgeSpeed_         );
+        LibCore::ImGuiHelper::OnDrawInputField("nudgeLiftSpeed_",      nudgeLiftSpeed_     );
+        LibCore::ImGuiHelper::OnDrawInputField("castHeight_",          castHeight_         );
+        LibCore::ImGuiHelper::OnDrawInputField("castRadius_",          castRadius_         );
+        LibCore::ImGuiHelper::OnDrawInputField("castDistance_",        castDistance_       );
+        LibCore::ImGuiHelper::OnDrawInputField("wallMaxNormalY_",      wallMaxNormalY_     );
+        LibCore::ImGuiHelper::OnDrawInputField("warpAfter_secs_",      warpAfter_secs_     );
+        LibCore::ImGuiHelper::OnDrawInputField("strandedDistance_",    strandedDistance_   );
+        LibCore::ImGuiHelper::OnDrawInputField("strandedWindow_secs_", strandedWindow_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("strandedTolerance_",   strandedTolerance_  );
+        LibCore::ImGuiHelper::OnDrawInputField("fallDropHeight_",      fallDropHeight_     );
+        LibCore::ImGuiHelper::OnDrawInputField("recordInterval_secs_", recordInterval_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxRecords_",          maxRecords_         );
+        LibCore::ImGuiHelper::OnDrawInputField("minWarpDistance_",     minWarpDistance_    );
+        LibCore::ImGuiHelper::OnDrawInputField("warpLift_",            warpLift_           );
+        LibCore::ImGuiHelper::OnDrawInputField("stateKeyName_",        stateKeyName_       );
+        LibCore::ImGuiHelper::OnDrawInputField("activeStateValue_",    activeStateValue_   );
+        LibCore::ImGuiHelper::OnDrawInputField("stuckStateKeyName_",   stuckStateKeyName_  );
+        LibCore::ImGuiHelper::OnDrawInputField("actKeyName_",          actKeyName_         );
+        LibCore::ImGuiHelper::OnDrawInputField("readyActValue_",       readyActValue_      );
         ImGui::Text("stuck %.2fs / nudge %d / records %d", stuck_secs_, nudgeCount_, static_cast<int>(goodPositions_.size()));
         ImGui::TreePop();
     }

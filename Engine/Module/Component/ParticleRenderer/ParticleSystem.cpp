@@ -1,10 +1,10 @@
 ﻿#include "ParticleSystem.h"
-#include "EffekseerForDXLib.h"
-#include "../../../Core/Application/Time/Time.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <EffekseerForDXLib.h>
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-void Component::ParticleSystem::Play()
+void NanamiEngine::Module::Component::ParticleSystem::Play()
 {
     TryStopPlaying();
     
@@ -12,26 +12,26 @@ void Component::ParticleSystem::Play()
         return;
 
     firstUpdate_ = true;
-    playingEffectHandle_ = PlayEffekseer3DEffect(resourceEffectHandle_);
+    playingEffectHandle_ = Platform::PlayingEffectHandle(PlayEffekseer3DEffect(resourceEffectHandle_.AsPrimitive()));
     TryUpdateRenderPos();
     TryUpdateRenderRot();
     TryUpdateRenderScale();
 }
 
-void Component::ParticleSystem::Stop()
+void NanamiEngine::Module::Component::ParticleSystem::Stop()
 {
     TryStopPlaying();
 }
 
-void Component::ParticleSystem::OnUpdate()
+void NanamiEngine::Module::Component::ParticleSystem::OnUpdate()
 {
     if (!IsEnable())
         return;
     
-    playingDuring_secs_ += Time::DeltaTime();
+    playingDuring_secs_ += NanamiEngine::Time::DeltaTime();
 }
 
-void Component::ParticleSystem::InitRenderer()
+void NanamiEngine::Module::Component::ParticleSystem::InitRenderer()
 {
     if (!particleFile_)
         return;
@@ -40,11 +40,11 @@ void Component::ParticleSystem::InitRenderer()
     resourceEffectHandle_ = particleFile_->LoadDxLibHandle();
     if (IsEnable() && playMode_ != Particle::PlayMode::Manual)
     {
-        playingEffectHandle_ = PlayEffekseer3DEffect(resourceEffectHandle_);
+        playingEffectHandle_ = Platform::PlayingEffectHandle(PlayEffekseer3DEffect(resourceEffectHandle_.AsPrimitive()));
     }
 }
 
-void Component::ParticleSystem::OnRender()
+void NanamiEngine::Module::Component::ParticleSystem::OnRender()
 {
     if (!IsEnable())
         return;
@@ -55,15 +55,15 @@ void Component::ParticleSystem::OnRender()
         if (playingDuring_secs_ >= playingDuration_secs_)
         {
             // NOTE: 止めてから再生し直すと、残っていた粒が一斉に消えて途切れて見えるので、前の再生は最後まで流す
-            if (fadingEffectHandle_ != -1)
-                StopEffekseer3DEffect(fadingEffectHandle_);
+            if (fadingEffectHandle_.IsValid())
+                StopEffekseer3DEffect(fadingEffectHandle_.AsPrimitive());
             fadingEffectHandle_  = playingEffectHandle_;
             firstUpdate_         = true;
-            playingEffectHandle_ = PlayEffekseer3DEffect(resourceEffectHandle_);
+            playingEffectHandle_ = Platform::PlayingEffectHandle(PlayEffekseer3DEffect(resourceEffectHandle_.AsPrimitive()));
             playingDuring_secs_  = 0;
         }
-        if (fadingEffectHandle_ != -1 && IsEffekseer3DEffectPlaying(fadingEffectHandle_) != 0)
-            fadingEffectHandle_ = -1;
+        if (fadingEffectHandle_.IsValid() && IsEffekseer3DEffectPlaying(fadingEffectHandle_.AsPrimitive()) != 0)
+            fadingEffectHandle_ = Platform::PlayingEffectHandle::Invalid();
         break;
     case Particle::PlayMode::Destroy:
         if (playingDuring_secs_ >= playingDuration_secs_)
@@ -84,90 +84,90 @@ void Component::ParticleSystem::OnRender()
     firstUpdate_ = false;
 }
 
-void Component::ParticleSystem::TryUpdateRenderPos()
+void NanamiEngine::Module::Component::ParticleSystem::TryUpdateRenderPos()
 {
     const auto pos = Transform().GetWorldPos();
 
     if (firstUpdate_ || pos != prevPos_)
     {
-        SetPosPlayingEffekseer3DEffect(playingEffectHandle_, pos.x, pos.y, pos.z);
-        if (fadingEffectHandle_ != -1)
-            SetPosPlayingEffekseer3DEffect(fadingEffectHandle_, pos.x, pos.y, pos.z);
+        SetPosPlayingEffekseer3DEffect(playingEffectHandle_.AsPrimitive(), pos.x, pos.y, pos.z);
+        if (fadingEffectHandle_.IsValid())
+            SetPosPlayingEffekseer3DEffect(fadingEffectHandle_.AsPrimitive(), pos.x, pos.y, pos.z);
         prevPos_ = pos;
     }
 }
 
-void Component::ParticleSystem::TryUpdateRenderRot()
+void NanamiEngine::Module::Component::ParticleSystem::TryUpdateRenderRot()
 {
     const auto rot = Transform().GetWorldRot();
 
     if (firstUpdate_ || rot != prevRot_)
     {
         const auto eulerAngle = glm::eulerAngles(rot);
-        SetRotationPlayingEffekseer3DEffect(playingEffectHandle_, eulerAngle.x, eulerAngle.y, eulerAngle.z);
-        if (fadingEffectHandle_ != -1)
-            SetRotationPlayingEffekseer3DEffect(fadingEffectHandle_, eulerAngle.x, eulerAngle.y, eulerAngle.z);
+        SetRotationPlayingEffekseer3DEffect(playingEffectHandle_.AsPrimitive(), eulerAngle.x, eulerAngle.y, eulerAngle.z);
+        if (fadingEffectHandle_.IsValid())
+            SetRotationPlayingEffekseer3DEffect(fadingEffectHandle_.AsPrimitive(), eulerAngle.x, eulerAngle.y, eulerAngle.z);
         prevRot_ = rot;
     }
 }
 
-void Component::ParticleSystem::TryUpdateRenderScale()
+void NanamiEngine::Module::Component::ParticleSystem::TryUpdateRenderScale()
 {
     const auto scale = Transform().GetWorldScale();
 
     if (firstUpdate_ || scale != prevScale_)
     {
-        SetScalePlayingEffekseer3DEffect(playingEffectHandle_, scale.x, scale.y, scale.z);
-        if (fadingEffectHandle_ != -1)
-            SetScalePlayingEffekseer3DEffect(fadingEffectHandle_, scale.x, scale.y, scale.z);
+        SetScalePlayingEffekseer3DEffect(playingEffectHandle_.AsPrimitive(), scale.x, scale.y, scale.z);
+        if (fadingEffectHandle_.IsValid())
+            SetScalePlayingEffekseer3DEffect(fadingEffectHandle_.AsPrimitive(), scale.x, scale.y, scale.z);
         prevScale_ = scale;
     }
 }
 
-void Component::ParticleSystem::OnDestroy()
+void NanamiEngine::Module::Component::ParticleSystem::OnDestroy()
 {
     TryStopPlaying();
     TryReleaseEffectResource();
 }
 
-void Component::ParticleSystem::TryStopPlaying()
+void NanamiEngine::Module::Component::ParticleSystem::TryStopPlaying()
 {
-    if (playingEffectHandle_ != -1)
+    if (playingEffectHandle_.IsValid())
     {
         // WARNING: DeleteEffekseerEffect はリソースハンドル専用なので、再生ハンドルは StopEffekseer3DEffect で止める
-        StopEffekseer3DEffect(playingEffectHandle_);
-        playingEffectHandle_ = -1;
+        StopEffekseer3DEffect(playingEffectHandle_.AsPrimitive());
+        playingEffectHandle_ = Platform::PlayingEffectHandle::Invalid();
     }
-    if (fadingEffectHandle_ != -1)
+    if (fadingEffectHandle_.IsValid())
     {
-        StopEffekseer3DEffect(fadingEffectHandle_);
-        fadingEffectHandle_ = -1;
+        StopEffekseer3DEffect(fadingEffectHandle_.AsPrimitive());
+        fadingEffectHandle_ = Platform::PlayingEffectHandle::Invalid();
     }
 }
 
-void Component::ParticleSystem::TryReleaseEffectResource()
+void NanamiEngine::Module::Component::ParticleSystem::TryReleaseEffectResource()
 {
-    if (resourceEffectHandle_ != -1)
+    if (resourceEffectHandle_.IsValid())
     {
         // NOTE: ParticleFile::LoadDxLibHandle はインスタンスごとに新しく読み込むので、読み込んだ Component 側で解放する
-        DeleteEffekseerEffect(resourceEffectHandle_);
-        resourceEffectHandle_ = -1;
+        DeleteEffekseerEffect(resourceEffectHandle_.AsPrimitive());
+        resourceEffectHandle_ = Platform::EffectResourceHandle::Invalid();
     }
 }
 
-void Component::ParticleSystem::OnDrawGui()
+void NanamiEngine::Module::Component::ParticleSystem::OnDrawGui()
 {
     if (ImGui::Button("Change Enable"))
     {
         SetEnable(!IsEnable());
     }
     
-    ImGuiHelper::OnDrawInputField("particleFile_", particleFile_);
-    ImGuiHelper::OnDrawInputField("resourceEffectHandle_", resourceEffectHandle_);
-    ImGuiHelper::OnDrawInputField("playingEffectHandle_", playingEffectHandle_);
-    ImGuiHelper::OnDrawInputField("playingDuration_secs_", playingDuration_secs_);
-    ImGuiHelper::OnDrawInputField("playingDuring_secs_", playingDuring_secs_);
-    ImGuiHelper::OnDrawEnumField("playMode_", playMode_, Particle::SCENE_TYPES, Particle::ToString);
+    LibCore::ImGuiHelper::OnDrawInputField("particleFile_", particleFile_);
+    ImGui::Text("resourceEffectHandle_: %d", resourceEffectHandle_.AsPrimitive());
+    ImGui::Text("playingEffectHandle_: %d", playingEffectHandle_.AsPrimitive());
+    LibCore::ImGuiHelper::OnDrawInputField("playingDuration_secs_", playingDuration_secs_);
+    LibCore::ImGuiHelper::OnDrawInputField("playingDuring_secs_", playingDuring_secs_);
+    LibCore::ImGuiHelper::OnDrawEnumField("playMode_", playMode_, Particle::SCENE_TYPES, Particle::ToString);
 
     if (ImGui::Button("Load EffectResource"))
     {

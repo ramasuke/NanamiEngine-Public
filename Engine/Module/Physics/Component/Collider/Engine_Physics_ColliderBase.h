@@ -1,16 +1,16 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 #include "Engine_Physics_ICollider.h"
-#include "../../../Component/ComponentBase.h"
-#include "../JoltPhysics/Jolt/Jolt.h"
-#include "../JoltPhysics/Jolt/Core/Reference.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include <Jolt/Jolt.h>
+#include <Jolt/Core/Reference.h>
 #include "Engine_Physics_Constraints.h"
 #include "Engine_Physics_ColliderShapeKind.h"
-#include "../../../LifeCycleCallback/GuidRenderer/IDebugRenderable.h"
-#include "fwd.hpp"
-#include "../../Layer/Engine_Physics_PhysicsLayer.h"
-#include "../../MotionType/Engine_Physics_MotionType.h"
-#include "detail/type_quat.hpp"
+#include "Engine/Module/LifeCycleCallback/GuidRenderer/IDebugRenderable.h"
+#include <glm/fwd.hpp>
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include "Engine/Module/Physics/MotionType/Engine_Physics_MotionType.h"
+#include <glm/detail/type_quat.hpp>
 
 namespace JPH
 {

@@ -2,9 +2,9 @@
 #include <memory>
 #include <string>
 
-#include "../../Task/Task.h"
-#include "../../../../Module/Scene/Scene.h"
-#include "../../../../../Packages/R4/R4.h"
+#include "Engine/Core/Coroutine/Task/Task.h"
+#include "Engine/Module/Scene/Scene.h"
+#include "Packages/R4/R4.h"
 
 namespace Coroutine
 {

@@ -2,7 +2,7 @@
 
 #include <random>
 #include <algorithm>
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -18,7 +18,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::Random::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("Success Rate (%)", successRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("Success Rate (%)", successRate_);
     }
 }
 

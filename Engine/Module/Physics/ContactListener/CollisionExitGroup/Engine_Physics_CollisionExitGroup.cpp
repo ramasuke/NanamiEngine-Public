@@ -1,12 +1,12 @@
 ﻿#include "Engine_Physics_CollisionExitGroup.h"
 
-#include "../../../Component/ComponentBase.h"
-#include "../../../GameObject/ComponentGroup/ComponentGroup.h"
-#include "../../ContactCallback/ICollisionExitable/Engine_Physics_ICollisionExitable.h"
-#include "../../UserData/Engine_Physics_UserData.h"
-#include "Jolt/Physics/PhysicsSystem.h"
-#include "Jolt/Physics/Body/BodyLockInterface.h"
-#include "Jolt/Physics/Body/BodyLockMulti.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Module/Physics/ContactCallback/ICollisionExitable/Engine_Physics_ICollisionExitable.h"
+#include "Engine/Module/Physics/UserData/Engine_Physics_UserData.h"
+#include <Jolt/Physics/PhysicsSystem.h>
+#include <Jolt/Physics/Body/BodyLockInterface.h>
+#include <Jolt/Physics/Body/BodyLockMulti.h>
 
 namespace NanamiEngine::Module::Physics
 {

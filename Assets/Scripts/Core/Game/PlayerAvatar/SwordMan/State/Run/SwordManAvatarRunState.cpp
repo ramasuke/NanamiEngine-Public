@@ -1,7 +1,7 @@
 ﻿#include "SwordManAvatarRunState.h"
 
-#include "../../../../../../../Data/PlayerAvatar/Resource/Data_SwordManAvatarResource.h"
-#include "../../../Input/PlayerAvatarInput_void.h"
+#include "Data/PlayerAvatar/Resource/Data_SwordManAvatarResource.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 void GameCore::PlayerAvatar::SwordMan::State::SwordManAvatarRunState::DoEnter()
 {

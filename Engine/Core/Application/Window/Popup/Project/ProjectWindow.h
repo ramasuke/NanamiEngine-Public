@@ -3,8 +3,8 @@
 #include <optional>
 #include <string>
 
-#include "../Interface/IPopupWindow.h"
-#include "../Factory/PopUpWindowFactory.h"
+#include "Engine/Core/Application/Window/Popup/Interface/IPopupWindow.h"
+#include "Engine/Core/Application/Window/Popup/Factory/PopupWindowFactory.h"
 
 namespace NanamiEngine::Core::FileSystem
 {

@@ -1,15 +1,15 @@
 ﻿#include "Ui_StageSelect_StageUI.h"
 
-#include "../../../../Core/Game/Game.h"
-#include "../../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "../../../Sound/UiSoundBank.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
     void StageSelectStageUi::SubscribeOnClickSelectButton(std::function<void()> onClick)
     {
-        selectButton_->OnClick().Subscribe([onClick](NanamiUi::MouseState)
+        selectButton_->OnClick().Subscribe([onClick](NanamiEngine::Module::NanamiUi::MouseState)
         {
             onClick();
         }).AddTo(this);
@@ -48,9 +48,9 @@ namespace GamePlay::Ui
 
     void StageSelectStageUi::OnAwake()
     {
-        selectButton_   = RequireComponent<NanamiUi::Button>();
-        imageRenderer_  = RequireComponent<Component::ImageRenderer>();
-        glowAnimation_  = RequireComponent<NanamiUi::ImageAnimationRenderer>();
+        selectButton_   = RequireComponent<NanamiEngine::Module::NanamiUi::Button>();
+        imageRenderer_  = RequireComponent<NanamiEngine::Module::Component::ImageRenderer>();
+        glowAnimation_  = RequireComponent<NanamiEngine::Module::NanamiUi::ImageAnimationRenderer>();
         difficultyPips_->SetDifficulty(stageData_->Difficulty());
         SetLocked(isLocked_);
         SetHighlighted(false);
@@ -66,7 +66,7 @@ namespace GamePlay::Ui
             isHovering_ = false;
             RefreshAppearance();
         }).AddTo(this);
-        selectButton_->OnClick().Subscribe([this](NanamiUi::MouseState)
+        selectButton_->OnClick().Subscribe([this](NanamiEngine::Module::NanamiUi::MouseState)
         {
             Sound::UiSoundBank::Play(uiSounds_, selectButtonClickSound_, Sound::UiSe::Confirm);
         }).AddTo(this);
@@ -74,17 +74,17 @@ namespace GamePlay::Ui
 
     void StageSelectStageUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("nameText_", nameText_);
-        ImGuiHelper::OnDrawInputField("selectButtonHoverSound_", selectButtonHoverSound_);
-        ImGuiHelper::OnDrawInputField("selectButtonClickSound_", selectButtonClickSound_);
-        ImGuiHelper::OnDrawInputField("stageData_", stageData_);
-        ImGuiHelper::OnDrawInputField("selectedRowSprite_", selectedRowSprite_);
-        ImGuiHelper::OnDrawInputField("unselectedRowSprite_", unselectedRowSprite_);
-        ImGuiHelper::OnDrawInputField("elementIcon_", elementIcon_);
-        ImGuiHelper::OnDrawInputField("difficultyPips_", difficultyPips_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
-        ImGuiHelper::OnDrawInputField("lockedRowSprite_", lockedRowSprite_);
-        ImGuiHelper::OnDrawInputField("lockedElementSprite_", lockedElementSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameText_", nameText_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectButtonHoverSound_", selectButtonHoverSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectButtonClickSound_", selectButtonClickSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("stageData_", stageData_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedRowSprite_", selectedRowSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedRowSprite_", unselectedRowSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("elementIcon_", elementIcon_);
+        LibCore::ImGuiHelper::OnDrawInputField("difficultyPips_", difficultyPips_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockedRowSprite_", lockedRowSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockedElementSprite_", lockedElementSprite_);
     }
 }
 

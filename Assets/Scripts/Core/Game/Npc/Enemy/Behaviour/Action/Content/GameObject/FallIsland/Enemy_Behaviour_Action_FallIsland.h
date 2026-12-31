@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "../../../Enemy_Behaviour_ActionBase.h"
-#include "../../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -10,8 +10,8 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         TickStatus DoTick(const TickContext& context) override;
         void DoDrawGui() override;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) target_;
-        [[serialize(2)]] FIELD(GameObject::IGameObject) pivotPos_; 
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) target_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) pivotPos_; 
         [[serialize(0)]] glm::vec3 tiltAxis_ = {0.0f, 0.0f, 1.0f};
         [[serialize(0)]] float tiltAngleDeg_ = 12.0f;
         [[serialize(0)]] float tiltSecs_     = 1.5f;

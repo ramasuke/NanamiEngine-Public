@@ -3,13 +3,13 @@
 #include <algorithm>
 #include <cassert>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../../../../../../Data/PlayerAvatar/InitStatus/SwordMan/Data_SwordManInitStatus.h"
-#include "../../../Damage/Game_Damage_IDamage.h"
-#include "Quest/SwordMan_QuestGroup.h"
-#include "Event/SwordManAvatarStatusEvent.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include "Data/PlayerAvatar/InitStatus/SwordMan/Data_SwordManInitStatus.h"
+#include "Scripts/Core/Game/Damage/Game_Damage_IDamage.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Quest/SwordMan_QuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Event/SwordManAvatarStatusEvent.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::PlayerAvatar::SwordMan
 {
@@ -18,19 +18,19 @@ namespace GameCore::PlayerAvatar::SwordMan
         , quests_(std::make_unique<QuestGroup>())
         , wallet_(std::make_shared<PlayerAvatar::Wallet>())
         , maxHealth_(150)
-        , currentHealth_(SyncParamFactory::Create<StatusParameter::Health>(this, maxHealth_))
+        , currentHealth_(NanamiEngine::Core::Network::SyncParamFactory::Create<StatusParameter::Health>(this, maxHealth_))
         , maxStamina_(StatusParameter::Stamina(100.0f))
         , stamina_(StatusParameter::Stamina(100.0f))
         , staminaDrainPerSecond_(10.0f)
         , staminaRegenPerSecond_(30.0f)
         , minStaminaRatioToResumeRun_(0.3f)
         , comboNormalAttack_ {
-            AttackParam(Damage::PhysicsPower(10, Damage::FlinchPower(10)), EnhancePower(1), 0.2673473869f, 0.5028546333f),
-            AttackParam(Damage::PhysicsPower(12, Damage::FlinchPower(10)), EnhancePower(2), 0.7004830918f, 0.9738691261f),
-            AttackParam(Damage::PhysicsPower(18, Damage::FlinchPower(30)), EnhancePower(3), 1.2878787879f, 1.5151515152f)}
+            AttackParam(Damage::PhysicsPower(Damage::DamageAmount(10), Damage::FlinchPower(10)), EnhancePower(1), 0.2673473869f, 0.5028546333f),
+            AttackParam(Damage::PhysicsPower(Damage::DamageAmount(12), Damage::FlinchPower(10)), EnhancePower(2), 0.7004830918f, 0.9738691261f),
+            AttackParam(Damage::PhysicsPower(Damage::DamageAmount(18), Damage::FlinchPower(30)), EnhancePower(3), 1.2878787879f, 1.5151515152f)}
         , comboNormalAttackStateDuration_secs_(1.5151515152f)
         , attackedShockedStateDuration_secs_  (0.9090909091f)
-        , dashAttack_                    (Damage::PhysicsPower(15, Damage::FlinchPower(20)), EnhancePower(10), 0.5303030303f, 0.6060606061f)
+        , dashAttack_                    (Damage::PhysicsPower(Damage::DamageAmount(15), Damage::FlinchPower(20)), EnhancePower(10), 0.5303030303f, 0.6060606061f)
         , dashAttackLungeSpeed_secs_          (55.0f)
         , comboHitFeel_ {
             HitFeelParam(0.3f, 0.1090909091f, 5.0f , 0.5f, 0.12f, 30.0f),
@@ -41,12 +41,12 @@ namespace GameCore::PlayerAvatar::SwordMan
         , chargeAttackHoldThreshold_secs_(0.2f)
         , chargeAttackMaxCharge_secs_    (1.0f)
         , chargeAttackMaxHold_secs_      (3.0f)
-        , chargeAttack_                  (Damage::PhysicsPower(35, Damage::FlinchPower(50)), EnhancePower(15), 0.4333333333f, 0.9083333333f)
+        , chargeAttack_                  (Damage::PhysicsPower(Damage::DamageAmount(35), Damage::FlinchPower(50)), EnhancePower(15), 0.4333333333f, 0.9083333333f)
         , chargeHitFeel_                 (1.2f, 0.18f, 7.0f, 0.8f, 0.25f)
         , chargeAttackLungeStart_secs_   (0.0f)
         , chargeAttackLungeSpeed_        (28.0f)
         , chargeAttackStaminaCost_       (30.0f)
-        , jumpAttack_                    (Damage::PhysicsPower(22, Damage::FlinchPower(40)), EnhancePower(12), 0.1f, 0.6666666667f)
+        , jumpAttack_                    (Damage::PhysicsPower(Damage::DamageAmount(22), Damage::FlinchPower(40)), EnhancePower(12), 0.1f, 0.6666666667f)
         , jumpAttackHitFeel_             (1.0f, 0.15f, 6.5f, 0.8f, 0.22f)
         , jumpAttackWindup_secs_         (0.4f)
         , jumpAttackPlungeSpeed_         (120.0f)
@@ -72,13 +72,13 @@ namespace GameCore::PlayerAvatar::SwordMan
     {
     }
 
-    SwordManAvatarStatus::SwordManAvatarStatus(const Asset::SwordManInitStatus& initStatus)
+    SwordManAvatarStatus::SwordManAvatarStatus(const NanamiEngine::Module::Asset::SwordManInitStatus& initStatus)
         : event_                              (std::make_shared<StatusEvent>())
         , quests_                             (initStatus.Quest().DeepCoy())
         , wallet_                             (std::make_shared<PlayerAvatar::Wallet>(initStatus.InitialMoney()))
         , maxHealth_                          (initStatus.MaxHealth())
         , minHealth_                          (initStatus.MinHealth())
-        , currentHealth_                      (SyncParamFactory::Create<StatusParameter::Health>(this, initStatus.Health()))
+        , currentHealth_                      (NanamiEngine::Core::Network::SyncParamFactory::Create<StatusParameter::Health>(this, initStatus.Health()))
         , maxStamina_                         (initStatus.MaxStamina())
         , stamina_                            (initStatus.MaxStamina())
         , staminaDrainPerSecond_              (initStatus.StaminaDrainPerSecond())
@@ -100,7 +100,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         , chargeAttackLungeStart_secs_        (initStatus.ChargeAttackLungeStart_secs())
         , chargeAttackLungeSpeed_             (initStatus.ChargeAttackLungeSpeed())
         , chargeAttackStaminaCost_            (initStatus.ChargeAttackStaminaCost())
-        , jumpAttack_                         (Damage::PhysicsPower(6, Damage::FlinchPower(40)), EnhancePower(12), 0.1f, 0.6666666667f)
+        , jumpAttack_                         (Damage::PhysicsPower(Damage::DamageAmount(6), Damage::FlinchPower(40)), EnhancePower(12), 0.1f, 0.6666666667f)
         , jumpAttackHitFeel_                  (1.5f, 0.15f, 6.5f, 0.8f, 0.22f)
         , jumpAttackWindup_secs_              (0.4f)
         , jumpAttackPlungeSpeed_              (120.0f)
@@ -138,21 +138,21 @@ namespace GameCore::PlayerAvatar::SwordMan
     {
         if (jumpCooldownRemaining_secs_ > 0.0f)
         {
-            jumpCooldownRemaining_secs_ -= Time::DeltaTime();
+            jumpCooldownRemaining_secs_ -= NanamiEngine::Time::DeltaTime();
             jumpCooldownRemaining_secs_ = (std::max)(jumpCooldownRemaining_secs_, 0.0f);
         }
 
         if (attackBuffRemaining_secs_ > 0.0f)
         {
-            attackBuffRemaining_secs_ -= Time::DeltaTime();
+            attackBuffRemaining_secs_ -= NanamiEngine::Time::DeltaTime();
             attackBuffRemaining_secs_ = (std::max)(attackBuffRemaining_secs_, 0.0f);
         }
 
         if (invincibleRemaining_secs_ > 0.0f)
-            invincibleRemaining_secs_ = (std::max)(invincibleRemaining_secs_ - Time::DeltaTime(), 0.0f);
+            invincibleRemaining_secs_ = (std::max)(invincibleRemaining_secs_ - NanamiEngine::Time::DeltaTime(), 0.0f);
 
         if (counterWindowRemaining_secs_ > 0.0f)
-            counterWindowRemaining_secs_ = (std::max)(counterWindowRemaining_secs_ - Time::DeltaTime(), 0.0f);
+            counterWindowRemaining_secs_ = (std::max)(counterWindowRemaining_secs_ - NanamiEngine::Time::DeltaTime(), 0.0f);
 
         assert(stateMachine_ && "SwordManAvatarStatus: stateMachine_ is not set");
         switch (stateMachine_->GetCurrentStateType())
@@ -160,7 +160,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         case SwordManAvatarStateType::Run:
         case SwordManAvatarStateType::InjuredRun:
         {
-            const auto drained = stamina_.Value() - StatusParameter::Stamina(staminaDrainPerSecond_ * Time::DeltaTime());
+            const auto drained = stamina_.Value() - StatusParameter::Stamina(staminaDrainPerSecond_ * NanamiEngine::Time::DeltaTime());
             if (drained <= StatusParameter::Stamina(0.0f))
             {
                 stamina_.Value(StatusParameter::Stamina(0.0f));
@@ -180,7 +180,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             break;
         default:
         {
-            const auto regened = stamina_.Value() + StatusParameter::Stamina(staminaRegenPerSecond_ * Time::DeltaTime());
+            const auto regened = stamina_.Value() + StatusParameter::Stamina(staminaRegenPerSecond_ * NanamiEngine::Time::DeltaTime());
             if (maxStamina_ <= regened)
             {
                 stamina_.Value(maxStamina_);
@@ -189,7 +189,7 @@ namespace GameCore::PlayerAvatar::SwordMan
             {
                 stamina_.Value(regened);
             }
-            if (isStaminaExhausted_ && stamina_.Value() >= StatusParameter::Stamina(maxStamina_.Value() * minStaminaRatioToResumeRun_))
+            if (isStaminaExhausted_ && stamina_.Value() >= StatusParameter::Stamina(maxStamina_.AsPrimitive() * minStaminaRatioToResumeRun_))
             {
                 isStaminaExhausted_ = false;
             }
@@ -199,17 +199,17 @@ namespace GameCore::PlayerAvatar::SwordMan
 
         const bool currentlyInjured = IsInjured();
         if (currentlyInjured && !wasInjured_)
-            onBecomeInjured_.OnNext(R4::Unit{});
+            onBecomeInjured_.OnNext(NanamiEngine::R4::Unit{});
         else if (!currentlyInjured && wasInjured_)
-            onRecoverFromInjured_.OnNext(R4::Unit{});
+            onRecoverFromInjured_.OnNext(NanamiEngine::R4::Unit{});
         wasInjured_ = currentlyInjured;
     }
 
     bool SwordManAvatarStatus::IsInjured() const
     {
-        const auto maxVal = static_cast<float>(maxHealth_.Value());
+        const auto maxVal = static_cast<float>(maxHealth_.AsPrimitive());
         if (maxVal <= 0.0f) return false;
-        return static_cast<float>(currentHealth_->Get().Value()) / maxVal <= injuredHealthRatio_;
+        return static_cast<float>(currentHealth_->Get().AsPrimitive()) / maxVal <= injuredHealthRatio_;
     }
 
     void SwordManAvatarStatus::AddOnDamageStack(std::unique_ptr<IDamage> damageContext)
@@ -229,7 +229,7 @@ namespace GameCore::PlayerAvatar::SwordMan
         {
             const auto damageContext = std::move(onDamagedStack_.front());
             onDamagedStack_.pop();
-            const int damaged = (std::max)(currentHealth_->Get().Value() - damageContext->DamageValue(), minHealth_.Value());
+            const int damaged = (std::max)(currentHealth_->Get().AsPrimitive() - damageContext->DamageValue().AsPrimitive(), minHealth_.AsPrimitive());
             currentHealth_->Set(StatusParameter::Health(damaged));
             onChangeHealth_.OnNext(currentHealth_->Get());
         }
@@ -257,9 +257,9 @@ namespace GameCore::PlayerAvatar::SwordMan
         ConsumeStamina(jumpStaminaCost_);
     }
 
-    void SwordManAvatarStatus::ConsumeStamina(const float cost)
+    void SwordManAvatarStatus::ConsumeStamina(const StatusParameter::Stamina cost)
     {
-        const auto consumed = stamina_.Value() - StatusParameter::Stamina(cost);
+        const auto consumed = stamina_.Value() - cost;
         if (consumed <= StatusParameter::Stamina(0.0f))
         {
             stamina_.Value(StatusParameter::Stamina(0.0f));
@@ -293,7 +293,7 @@ namespace GameCore::PlayerAvatar::SwordMan
 
     void SwordManAvatarStatus::Revive()
     {
-        currentHealth_->Set(StatusParameter::Health(static_cast<int>(maxHealth_.Value() * reviveHealthRatio_)));
+        currentHealth_->Set(StatusParameter::Health(static_cast<int>(maxHealth_.AsPrimitive() * reviveHealthRatio_)));
         onChangeHealth_.OnNext(currentHealth_->Get());
     }
 
@@ -305,22 +305,22 @@ namespace GameCore::PlayerAvatar::SwordMan
 
     void SwordManAvatarStatus::Heal(const StatusParameter::Health amount)
     {
-        if (amount.Value() <= 0 || IsDeath())
+        if (amount.AsPrimitive() <= 0 || IsDeath())
             return;
 
-        const int healed = (std::min)(currentHealth_->Get().Value() + amount.Value(), maxHealth_.Value());
+        const int healed = (std::min)(currentHealth_->Get().AsPrimitive() + amount.AsPrimitive(), maxHealth_.AsPrimitive());
         currentHealth_->Set(StatusParameter::Health(healed));
         onChangeHealth_.OnNext(currentHealth_->Get());
     }
 
-    void SwordManAvatarStatus::RestoreStamina(const float amount)
+    void SwordManAvatarStatus::RestoreStamina(const StatusParameter::Stamina amount)
     {
-        if (amount <= 0.0f)
+        if (amount <= StatusParameter::Stamina(0.0f))
             return;
 
-        const auto restored = stamina_.Value() + StatusParameter::Stamina(amount);
+        const auto restored = stamina_.Value() + amount;
         stamina_.Value(maxStamina_ <= restored ? maxStamina_ : restored);
-        if (isStaminaExhausted_ && stamina_.Value() >= StatusParameter::Stamina(maxStamina_.Value() * minStaminaRatioToResumeRun_))
+        if (isStaminaExhausted_ && stamina_.Value() >= StatusParameter::Stamina(maxStamina_.AsPrimitive() * minStaminaRatioToResumeRun_))
             isStaminaExhausted_ = false;
     }
 

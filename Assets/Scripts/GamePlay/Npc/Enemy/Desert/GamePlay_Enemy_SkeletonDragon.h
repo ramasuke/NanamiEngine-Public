@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../../../../Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
+#include "Scripts/Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
 
 namespace GamePlay::Npc::Enemy
 {

@@ -1,10 +1,10 @@
 ﻿#include "Friendly_Behaviour_Action_CheckCompleteQuest.h"
 
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "../../../../../../../../PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
-#include "../../../../../../../../PlayerAvatar/Quest/Completed/PlayerAvatar_CompletedQuestGroup.h"
-#include "../../../../../../../../PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_CompletedQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {

@@ -1,9 +1,9 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../Core/Object/IObject.h"
-#include "../../AnimationTree/AnimationTree.h"
-#include "../../LifeCycleCallback/EnableAsset/IEnablableAsset.h"
-#include "../AssetBase.h"
+#include "Engine/Core/Object/IObject.h"
+#include "Engine/Module/AnimationTree/AnimationTree.h"
+#include "Engine/Module/LifeCycleCallback/EnableAsset/IEnablableAsset.h"
+#include "Engine/Module/Asset/AssetBase.h"
 
 constexpr auto ANIMATION_TREE_FILE_EXTENSION_LABEL = ".animTree";
 

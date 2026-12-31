@@ -2,8 +2,8 @@
 
 #include <algorithm>
 
-#include "../Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::PlayerAvatar::Quest::Request
 {

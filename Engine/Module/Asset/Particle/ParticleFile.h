@@ -2,8 +2,9 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <string>
 
-#include "../../LifeCycleCallback/EnableAsset/IEnablableAsset.h"
-#include "../Factory/AssetFactory.h"
+#include "Engine/Module/LifeCycleCallback/EnableAsset/IEnablableAsset.h"
+#include "Engine/Module/Asset/Factory/AssetFactory.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -13,7 +14,7 @@ namespace NanamiEngine::Module::Asset
     public:
         explicit ParticleFile(std::string contentPath = "");
         [[nodiscard]] const Guid& GetGuid() const override;
-        [[nodiscard]] int LoadDxLibHandle() const;
+        [[nodiscard]] Platform::EffectResourceHandle LoadDxLibHandle() const;
         [[nodiscard]] std::string GetContentPath() const override;
 
     private:

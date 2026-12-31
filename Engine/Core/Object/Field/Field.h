@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../../Application/LifeCycle/ApplicationLifeCycle.h"
-#include "Context/FieldContext.h"
+#include "Engine/Core/Application/LifeCycle/ApplicationLifeCycle.h"
+#include "Engine/Core/Object/Field/Context/FieldContext.h"
 
 namespace NanamiEngine
 {

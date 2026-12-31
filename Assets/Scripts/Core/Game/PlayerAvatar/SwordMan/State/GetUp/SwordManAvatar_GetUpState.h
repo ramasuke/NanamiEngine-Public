@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../SwordManAvatarStateBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/SwordManAvatarStateBase.h"
 
 namespace GameCore::PlayerAvatar::SwordMan::State
 {

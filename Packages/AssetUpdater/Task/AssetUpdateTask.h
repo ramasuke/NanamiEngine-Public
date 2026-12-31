@@ -6,9 +6,9 @@
 #include <string>
 #include <thread>
 
-#include "../Install/AssetUpdaterPaths.h"
-#include "../Install/Installer.h"
-#include "../Interface/IAssetUpdater.h"
+#include "Packages/AssetUpdater/Install/AssetUpdaterPaths.h"
+#include "Packages/AssetUpdater/Install/Installer.h"
+#include "Packages/AssetUpdater/Interface/IAssetUpdater.h"
 
 namespace NanamiEngine::AssetUpdater
 {

@@ -1,6 +1,6 @@
 ﻿#include "PlayerAvatar_RecordBook.h"
 
-#include "Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h"
+#include <Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h>
 
 namespace GameCore::PlayerAvatar::Record
 {

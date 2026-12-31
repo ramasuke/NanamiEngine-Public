@@ -1,8 +1,8 @@
 ﻿#include "StageMapMarker.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -19,7 +19,7 @@ namespace GamePlay::Ui
 
     void StageMapMarker::OnAwake()
     {
-        imageRenderer_ = RequireComponent<Component::ImageRenderer>();
+        imageRenderer_ = RequireComponent<NanamiEngine::Module::Component::ImageRenderer>();
         basePos_ = Transform().GetLocalPos();
     }
 
@@ -28,16 +28,16 @@ namespace GamePlay::Ui
         if (!IsEnable())
             return;
 
-        bobTime_ += Time::DeltaTime() * bobSpeed_;
+        bobTime_ += NanamiEngine::Time::DeltaTime() * bobSpeed_;
         Transform().SetLocalPos(basePos_ + glm::vec3(0.0f, sinf(bobTime_) * bobAmplitude_, 0.0f));
     }
 
     void StageMapMarker::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("challengeSprite_", challengeSprite_);
-        ImGuiHelper::OnDrawInputField("clearedSprite_", clearedSprite_);
-        ImGuiHelper::OnDrawInputField("bobAmplitude_", bobAmplitude_);
-        ImGuiHelper::OnDrawInputField("bobSpeed_", bobSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("challengeSprite_", challengeSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("clearedSprite_", clearedSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("bobAmplitude_", bobAmplitude_);
+        LibCore::ImGuiHelper::OnDrawInputField("bobSpeed_", bobSpeed_);
     }
 }
 

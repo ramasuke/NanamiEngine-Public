@@ -1,8 +1,9 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../LibCore/cereal/glm/GlmHelper.h"
-#include "../IAnimationNode.h"
-#include "../LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/LibCore/cereal/glm/GlmHelper.h"
+#include "Engine/Module/AnimationTree/Node/IAnimationNode.h"
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::AnimationTree
 {
@@ -11,9 +12,9 @@ namespace NanamiEngine::Module::AnimationTree
     class NANAMI_API AnimationVisualAnyStateNode final : public IAnimationNode
     {
     public:
-        void           InitForGamePlay  (int   modelHandle ) override;
-        void           OnUpdateAnimation(int   modelHandle, float timeScale) override;
-        void           OnExitNode       (int   modelHandle ) override;
+        void           InitForGamePlay  (Platform::ModelHandle   modelHandle ) override;
+        void           OnUpdateAnimation(Platform::ModelHandle   modelHandle, float timeScale) override;
+        void           OnExitNode       (Platform::ModelHandle   modelHandle ) override;
         void           OnUpdateBlendRate(float blendRate   ) override;
         
         [[nodiscard]] const Guid& GetGuid                 () const override { return guid_;     }

@@ -1,10 +1,10 @@
 ﻿#pragma once
-#include "../IItemEffect.h"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../../Damage/Physics/Game_Damage_PhysicsPower.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/Effect/IItemEffect.h"
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
 
 namespace GameCore::PlayerAvatar::Item
 {
@@ -16,8 +16,8 @@ namespace GameCore::PlayerAvatar::Item
 
     private:
         // NOTE: センサーの SphereCollider と MagicBlast を持つプレハブ
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) bombPrefab_;
-        [[serialize(0)]] Damage::PhysicsPower power_ = Damage::PhysicsPower(80);
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) bombPrefab_;
+        [[serialize(0)]] Damage::PhysicsPower power_ = Damage::PhysicsPower(Damage::DamageAmount(80));
         // NOTE: 置いてから起爆するまで
         [[serialize(0)]] float fuse_secs_ = 3.0f;
         // NOTE: 使い手からどれだけ前に置くか

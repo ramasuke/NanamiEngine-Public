@@ -2,10 +2,10 @@
 #include <coroutine>
 
 #include "Coroutine_IWaitForObservable.h"
-#include "../../../Application/ApplicationBase.h"
-#include "../../../Application/Window/Main/Game/GameWindow.h"
-#include "../../Scheduler/CoroutineScheduler.h"
-#include "../../../../../Packages/R4/R4.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Core/Coroutine/Scheduler/CoroutineScheduler.h"
+#include "Packages/R4/R4.h"
 
 namespace Coroutine
 {
@@ -37,7 +37,7 @@ namespace Coroutine
         {
             parentHandle_ = parentHandle;
 
-            Core::Application::ApplicationBase::GameWindow()
+            NanamiEngine::Core::Application::ApplicationBase::GameWindow()
                 ->LifeCycle().Coroutine()
                 ->RegisterEvent(this);
         }

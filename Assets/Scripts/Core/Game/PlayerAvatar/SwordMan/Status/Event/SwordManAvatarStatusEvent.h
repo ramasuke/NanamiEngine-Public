@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "IObservableStatusEvent.h"
-#include "Packages/R4/R4.h"
-#include "../../../Status/Event/PlayerAvatar_IStatusEvent.h"
-#include "../../State/IStatusEventSubject/SwordMan_State_IStatusEventSubject.h"
+#include <Packages/R4/R4.h>
+#include "Scripts/Core/Game/PlayerAvatar/Status/Event/PlayerAvatar_IStatusEvent.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/IStatusEventSubject/SwordMan_State_IStatusEventSubject.h"
 
 namespace GameCore::PlayerAvatar::SwordMan
 {

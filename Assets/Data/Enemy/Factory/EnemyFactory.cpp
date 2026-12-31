@@ -1,13 +1,13 @@
 ﻿#include "EnemyFactory.h"
 
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../Scripts/Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
-#include "../../../Scripts/GamePlay/Npc/Enemy/Hyena/GamePlay_Enemy_Hyena.h"
-#include "../../../Scripts/GamePlay/Ui/BossHealthGauge/Ui_BossHealthGauge.h"
-#include "../../../Scripts/GamePlay/Ui/BossHealthGauge/Ui_BossHealthGaugePresenter.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/Core/Game/Npc/Enemy/Boss/BossEnemyBase.h"
+#include "Scripts/GamePlay/Npc/Enemy/Hyena/GamePlay_Enemy_Hyena.h"
+#include "Scripts/GamePlay/Ui/BossHealthGauge/Ui_BossHealthGauge.h"
+#include "Scripts/GamePlay/Ui/BossHealthGauge/Ui_BossHealthGaugePresenter.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {
@@ -121,16 +121,16 @@ namespace NanamiEngine::Module::Asset
     void EnemyFactory::OnDrawGui()
     {
         ScriptableObject::OnDrawGui();
-        ImGuiHelper::OnDrawInputField("normalBossPrefab_", normalBossPrefab_);
-        ImGuiHelper::OnDrawInputField("normalPrefab_", normalPrefab_);
-        ImGuiHelper::OnDrawInputField("hyenaPrefab_", hyenaPrefab_);
-        ImGuiHelper::OnDrawInputField("tyrannosaurusPrefab_", tyrannosaurusPrefab_);
-        ImGuiHelper::OnDrawInputField("desertScorpionPrefab_", desertScorpionPrefab_);
-        ImGuiHelper::OnDrawInputField("sandWormPrefab_", sandWormPrefab_);
-        ImGuiHelper::OnDrawInputField("skeletonDragonPrefab_", skeletonDragonPrefab_);
-        ImGuiHelper::OnDrawInputField("ancientDragonPrefab_", ancientDragonPrefab_);
-        ImGuiHelper::OnDrawInputField("bossHealthGaugeUiPrefab_", bossHealthGaugeUiPrefab_);
-        ImGuiHelper::OnDrawInputField("bossHealthGaugePresenterPrefab_", bossHealthGaugePresenterPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("normalBossPrefab_", normalBossPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("normalPrefab_", normalPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("hyenaPrefab_", hyenaPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("tyrannosaurusPrefab_", tyrannosaurusPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("desertScorpionPrefab_", desertScorpionPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("sandWormPrefab_", sandWormPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("skeletonDragonPrefab_", skeletonDragonPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("ancientDragonPrefab_", ancientDragonPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("bossHealthGaugeUiPrefab_", bossHealthGaugeUiPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("bossHealthGaugePresenterPrefab_", bossHealthGaugePresenterPrefab_);
     }
 }
 

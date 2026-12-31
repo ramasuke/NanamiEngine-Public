@@ -3,10 +3,10 @@
 #if NANAMI_DEBUG_SHEET_ENABLED
 #include <string>
 
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
-#include "../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
 
 namespace GamePlay::Debug
 {

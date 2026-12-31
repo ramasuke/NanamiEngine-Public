@@ -1,22 +1,22 @@
 ﻿#pragma once
 #include <memory>
-#include "vec3.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "../../../Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
+#include <glm/vec3.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include "Scripts/Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
 
 namespace GamePlay::Prop
 {
     // NOTE: 骸竜の砂嵐中だけ叩ける光の心臓。requiredHits_ 回叩くと骸竜が気絶して砂嵐が止む
     // NOTE: 同じ GameObject に非 Sensor の Collider と Static な RigidBody が要る
     // WARNING: 無効にしたコライダーも当たるので、砂嵐の外では地面の下へ退ける
-    class StormHeart final : public Component::ComponentBase,
-                             public LifeCycleCallback::IAwakable,
-                             public LifeCycleCallback::IUpdatable,
+    class StormHeart final : public NanamiEngine::Module::Component::ComponentBase,
+                             public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                             public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
                              public GameCore::PlayerAvatar::ITakablePlayerAttack
     {
     public:
@@ -43,10 +43,10 @@ namespace GamePlay::Prop
         // NOTE: 1回の振りで何度も数えないための間隔
         [[serialize(0)]] float hitInterval_secs_ = 0.3f;
         [[serialize(0)]] glm::vec3 effectOffset_ = glm::vec3(0.0f, 9.0f, 0.0f);
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) hitParticle_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) shakenParticle_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) hitSound_;
-        [[serialize(0)]] FIELD(Asset::SoundFile) shakenSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) hitParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) shakenParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) hitSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) shakenSound_;
 
         glm::vec3 homeLocalPos_ = glm::vec3(0.0f);
         bool  isHitBoxActive_ = true;

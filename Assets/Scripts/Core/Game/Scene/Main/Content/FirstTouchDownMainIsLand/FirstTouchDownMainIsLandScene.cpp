@@ -1,19 +1,19 @@
 ﻿#include "FirstTouchDownMainIsLandScene.h"
 
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForTween/Coroutine_WaitForTween.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Follow/VirtualCameraFollowBehaviour.h"
-#include "../../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../../../../../../../Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
-#include "../../../../PlayerAvatar/PlayerAvatar.h"
-#include "../../../../PlayerAvatar/Status/NullPlayerAvatarStatus.h"
-#include "../../../../Story/Story_StoryProgress.h"
-#include "../../../../Game.h"
-#include "../../../Sub/Group/Sub_IGameSceneGroup.h"
-#include "../../../Sub/Type/SubSceneType.h"
-#include "../../Group/Main_GameSceneGroup.h"
-#include "AboardAirShipMovie/AboardAirShipMovie.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Core/Coroutine/Awaitable/WaitForTween/Coroutine_WaitForTween.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Follow/VirtualCameraFollowBehaviour.h>
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/NullPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Sub/Group/Sub_IGameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Sub/Type/SubSceneType.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include "Scripts/Core/Game/Scene/Main/Content/FirstTouchDownMainIsLand/AboardAirShipMovie/AboardAirShipMovie.h"
 
 namespace GameCore::Scene::Main
 {

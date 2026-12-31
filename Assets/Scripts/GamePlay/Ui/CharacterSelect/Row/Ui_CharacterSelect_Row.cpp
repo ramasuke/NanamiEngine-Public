@@ -1,7 +1,7 @@
 ﻿#include "Ui_CharacterSelect_Row.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -10,8 +10,8 @@ namespace GamePlay::Ui
         if (selectButton_ && billRenderer_)
             return;
 
-        selectButton_ = RequireComponent<NanamiUi::Button>();
-        billRenderer_ = RequireComponent<Component::ImageRenderer>();
+        selectButton_ = RequireComponent<NanamiEngine::Module::NanamiUi::Button>();
+        billRenderer_ = RequireComponent<NanamiEngine::Module::Component::ImageRenderer>();
         baseScale_    = Transform().GetLocalScale();
     }
 
@@ -32,7 +32,7 @@ namespace GamePlay::Ui
         }).AddTo(this);
     }
 
-    void CharacterSelectRow::Initialize(const std::shared_ptr<Asset::CharacterData>& character)
+    void CharacterSelectRow::Initialize(const std::shared_ptr<NanamiEngine::Module::Asset::CharacterData>& character)
     {
         EnsureComponents();
         character_ = character;
@@ -48,7 +48,7 @@ namespace GamePlay::Ui
     void CharacterSelectRow::SubscribeOnClickSelectButton(std::function<void()> onClick)
     {
         EnsureComponents();
-        selectButton_->OnClick().Subscribe([onClick](NanamiUi::MouseState)
+        selectButton_->OnClick().Subscribe([onClick](NanamiEngine::Module::NanamiUi::MouseState)
         {
             onClick();
         }).AddTo(this);
@@ -75,17 +75,17 @@ namespace GamePlay::Ui
 
     void CharacterSelectRow::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("nameText_", nameText_);
-        ImGuiHelper::OnDrawInputField("readingText_", readingText_);
-        ImGuiHelper::OnDrawInputField("taglineText_", taglineText_);
-        ImGuiHelper::OnDrawInputField("waxSeal_", waxSeal_);
-        ImGuiHelper::OnDrawInputField("lockedStamp_", lockedStamp_);
-        ImGuiHelper::OnDrawInputField("selectedBillSprite_", selectedBillSprite_);
-        ImGuiHelper::OnDrawInputField("unselectedBillSprite_", unselectedBillSprite_);
-        ImGuiHelper::OnDrawInputField("lockedBillSprite_", lockedBillSprite_);
-        ImGuiHelper::OnDrawInputField("hoverSound_", hoverSound_);
-        ImGuiHelper::OnDrawInputField("selectedScale_", selectedScale_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameText_", nameText_);
+        LibCore::ImGuiHelper::OnDrawInputField("readingText_", readingText_);
+        LibCore::ImGuiHelper::OnDrawInputField("taglineText_", taglineText_);
+        LibCore::ImGuiHelper::OnDrawInputField("waxSeal_", waxSeal_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockedStamp_", lockedStamp_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedBillSprite_", selectedBillSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedBillSprite_", unselectedBillSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("lockedBillSprite_", lockedBillSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("hoverSound_", hoverSound_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedScale_", selectedScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

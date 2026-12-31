@@ -1,8 +1,8 @@
 ﻿#include "Prop_IslandPedestial.h"
 
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Prop
 {
@@ -14,7 +14,7 @@ namespace GamePlay::Prop
     void IslandPedestial::OnStart()
     {
         collisionListener_->OnTriggerEnterAsObservable().Subscribe(
-            [this](const Component::CollisionListener::CollisionEnter collision)
+            [this](const NanamiEngine::Module::Component::CollisionListener::CollisionEnter collision)
         {
             const auto gameObject = collision.second;
             const auto weakPlayerAvatar = gameObject->Components().Catch<GameCore::IPlayerAvatar>();
@@ -23,14 +23,14 @@ namespace GamePlay::Prop
             if (!playerAvatar || !playerAvatar->IsOwner())
                 return;
 
-            Scene::GameObject::Instantiate(stageSelectUiPrefab_.get(), glm::vec3(0.0f, 0.0f, 0.0f));
+            NanamiEngine::Scene::GameObject::Instantiate(stageSelectUiPrefab_.get(), glm::vec3(0.0f, 0.0f, 0.0f));
         }).AddTo(this);
     }
 
     void IslandPedestial::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("stageSelectUiPrefab_", stageSelectUiPrefab_);
-        ImGuiHelper::OnDrawInputField("collisionListener_", collisionListener_);
+        LibCore::ImGuiHelper::OnDrawInputField("stageSelectUiPrefab_", stageSelectUiPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("collisionListener_", collisionListener_);
     }
 }
 

@@ -1,7 +1,7 @@
 ﻿#include "BlendAnmiationRenderer.h"
-#include "../../../Core/Application/Time/Time.h"
+#include "Engine/Core/Application/Time/Time.h"
 #include <algorithm>
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -33,11 +33,13 @@ namespace NanamiEngine::Module::NanamiUi
         {
             Entity().lock()->SetEnable(!IsEnable());
         }
-        ImGuiHelper::OnDrawInputField("currentBlendRate_" , currentBlendRate_);
-        ImGuiHelper::OnDrawInputField("addBlendRate_secs_", addBlendRate_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("currentBlendRate_" , currentBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("addBlendRate_secs_", addBlendRate_secs_);
     }
 }
 
 #pragma region SerializationMacro
+// NOTE: 登録名は保存済みファイルに型名として残るので綴りを変えず、ここで名前を見えるようにする
+namespace NanamiUi = NanamiEngine::Module::NanamiUi;
 ENGINE_REGISTER_COMPONENT(NanamiUi::BlendAnimationRenderer);
 #pragma endregion

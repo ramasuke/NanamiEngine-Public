@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../../../Status/Presenter/PlayerAvatar_StatusPresenterBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/Presenter/PlayerAvatar_StatusPresenterBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {
@@ -26,9 +26,9 @@ namespace GamePlay::PlayerAvatar::MagicCaster
             const std::weak_ptr<MagicCasterAvatar>& magicCasterAvatar);
 
     private:
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) spellPalettePrefab_;
-        [[serialize(1)]] FIELD(Asset::PrefabGameObjectFile) controlGuidePrefab_;
-        [[serialize(2)]] FIELD(Asset::PrefabGameObjectFile) itemBarPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) spellPalettePrefab_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) controlGuidePrefab_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) itemBarPrefab_;
 
 #pragma region Serialization Function
     public:

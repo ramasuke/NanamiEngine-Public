@@ -2,8 +2,8 @@
 
 #include <ranges>
 
-#include "../IObject.h"
-#include "../../Api/NanamiModule.h"
+#include "Engine/Core/Object/IObject.h"
+#include "Engine/Core/Api/NanamiModule.h"
 
 namespace NanamiEngine::Core::FileSystem
 {

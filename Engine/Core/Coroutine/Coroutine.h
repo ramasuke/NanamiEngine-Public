@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "FutureTask/Coroutine_FutureTask.h"
-#include "Task/Task.h"
+#include "Engine/Core/Coroutine/FutureTask/Coroutine_FutureTask.h"
+#include "Engine/Core/Coroutine/Task/Task.h"
 
 namespace Coroutine
 {

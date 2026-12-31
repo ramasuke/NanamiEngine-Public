@@ -1,14 +1,14 @@
 ﻿#include "Engine_Network_NetworkRunner.h"
 
 #include <algorithm>
-#include "../../Core/Network/Engine_Network_INetworkSystem.h"
-#include "../../Core/Network/Discovery/LanSessionAdvertiser.h"
-#include "../../Core/Application/Configuration/Network/ApplicationConfiguration_Network.h"
-#include "../Exception/Engine_Module_Exception.h"
-#include "../Log/NanamiEngine_Module_Log.h"
-#include "../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Network/Engine_Network_INetworkSystem.h"
+#include "Engine/Core/Network/Discovery/LanSessionAdvertiser.h"
+#include "Engine/Core/Application/Configuration/Network/ApplicationConfiguration_Network.h"
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-Network::NetworkRunnerBase* Network::NetworkRunnerBase::s_instance_ = nullptr;
+NanamiEngine::Module::Network::NetworkRunnerBase* NanamiEngine::Module::Network::NetworkRunnerBase::s_instance_ = nullptr;
 
 namespace NanamiEngine::Module::Network
 {
@@ -195,7 +195,7 @@ namespace NanamiEngine::Module::Network
         {
             ImGui::Text("not started");
         }
-        ImGuiHelper::OnDrawInputField("sampleSpawnPrefab_", sampleSpawnPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("sampleSpawnPrefab_", sampleSpawnPrefab_);
         if (ImGui::Button("Sample Spawn Prefab"))
         {
             Spawn(*sampleSpawnPrefab_.get(), glm::vec3(0.0f, 0.0f, 0.0f), glm::quat());
@@ -212,5 +212,7 @@ namespace NanamiEngine::Module::Network
 }
 
 #pragma region SerializationMacro
+// NOTE: 登録名は保存済みファイルに型名として残るので綴りを変えず、ここで名前を見えるようにする
+namespace Network = NanamiEngine::Module::Network;
 ENGINE_REGISTER_COMPONENT(Network::NetworkRunnerBase);
 #pragma endregion

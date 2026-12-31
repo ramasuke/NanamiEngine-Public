@@ -1,11 +1,11 @@
 #pragma once
-#include "../../Animator/PlayerAvatarAnimator.h"
-#include "../../CameraGroup/PlayerAvatarCameraGroupBase.h"
-#include "../State/MagicCasterAvatarStateBase.h"
-#include "../Status/MagicCasterAvatarStatus.h"
-#include "../Animation/MagicCasterAvatarAnimation.h"
-#include "../InputAction/MagicCasterAvatarInputAction.h"
-#include "../State/MagicCasterAvatarStateMachine.h"
+#include "Scripts/Core/Game/PlayerAvatar/Animator/PlayerAvatarAnimator.h"
+#include "Scripts/Core/Game/PlayerAvatar/CameraGroup/PlayerAvatarCameraGroupBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/MagicCasterAvatarStateBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Status/MagicCasterAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Animation/MagicCasterAvatarAnimation.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/InputAction/MagicCasterAvatarInputAction.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/MagicCasterAvatarStateMachine.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {

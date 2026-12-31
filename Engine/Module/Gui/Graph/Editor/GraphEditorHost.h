@@ -3,8 +3,8 @@
 #include <functional>
 #include <memory>
 
-#include "GraphEditor.h"
-#include "../../../../Core/Object/IObject.h"
+#include <GraphEditor.h>
+#include "Engine/Core/Object/IObject.h"
 
 namespace NanamiEngine::Module::Gui::Graph
 {

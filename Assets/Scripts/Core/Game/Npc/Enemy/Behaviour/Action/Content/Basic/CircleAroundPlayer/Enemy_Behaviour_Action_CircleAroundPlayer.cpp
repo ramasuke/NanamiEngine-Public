@@ -2,11 +2,11 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "../Common/Enemy_Behaviour_FaceDirection.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Content/Basic/Common/Enemy_Behaviour_FaceDirection.h"
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -25,12 +25,12 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (!context.NearestPlayerPosition(selfPos, playerPos))
             return TickStatus::Failure;
 
-        const float now = Time::CurrentTime();
+        const float now = NanamiEngine::Time::CurrentTime();
         if (isRunning_ && now - lastTickTime_ > INTERRUPT_GAP_SECS)
             isRunning_ = false;
         lastTickTime_ = now;
 
-        const float delta = Time::DeltaTime();
+        const float delta = NanamiEngine::Time::DeltaTime();
 
         if (!isRunning_)
         {
@@ -48,7 +48,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             // NOTE: 前フレームに指示した速度に対して実際どれだけ進めたか
             glm::vec3 moved = selfPos - lastPosition_;
             moved.y = 0.0f;
-            const float expected = moveSpeed_ * delta;
+            const float expected = moveSpeed_.AsPrimitive() * delta;
             if (expected > 0.0f && glm::length(moved) < expected * stuckProgressRate_)
                 stuck_secs_ += delta;
             else
@@ -98,7 +98,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         moveDir = glm::normalize(moveDir);
 
         auto& rigidBody = context.EnemyRigidBody();
-        glm::vec3 velocity = moveDir * moveSpeed_;
+        glm::vec3 velocity = moveSpeed_ * moveDir;
         velocity.y = rigidBody.LinearVelocity().y;
         rigidBody.SetLinearVelocity(velocity);
 
@@ -122,17 +122,17 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::CircleAroundPlayer::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);
-        ImGuiHelper::OnDrawInputField("rotateSpeed_", rotateSpeed_);
-        ImGuiHelper::OnDrawInputField("minSeconds_", minSeconds_);
-        ImGuiHelper::OnDrawInputField("maxSeconds_", maxSeconds_);
-        ImGuiHelper::OnDrawInputField("desiredRadius_", desiredRadius_);
-        ImGuiHelper::OnDrawInputField("radiusGain_", radiusGain_);
-        ImGuiHelper::OnDrawInputField("animationNumber_", animationNumber_);
-        ImGuiHelper::OnDrawInputField("radiusShrinkPerSec_", radiusShrinkPerSec_);
-        ImGuiHelper::OnDrawInputField("minRadius_", minRadius_);
-        ImGuiHelper::OnDrawInputField("stuckProgressRate_", stuckProgressRate_);
-        ImGuiHelper::OnDrawInputField("stuckThreshold_secs_", stuckThreshold_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("rotateSpeed_", rotateSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("minSeconds_", minSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxSeconds_", maxSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("desiredRadius_", desiredRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("radiusGain_", radiusGain_);
+        LibCore::ImGuiHelper::OnDrawInputField("animationNumber_", animationNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("radiusShrinkPerSec_", radiusShrinkPerSec_);
+        LibCore::ImGuiHelper::OnDrawInputField("minRadius_", minRadius_);
+        LibCore::ImGuiHelper::OnDrawInputField("stuckProgressRate_", stuckProgressRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("stuckThreshold_secs_", stuckThreshold_secs_);
     }
 }
 

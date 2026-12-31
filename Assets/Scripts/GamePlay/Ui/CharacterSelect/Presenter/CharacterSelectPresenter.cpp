@@ -3,15 +3,15 @@
 #include <limits>
 
 
-#include "../UI_CharacterSelect.h"
-#include "../../../Prop/CharacterPodium/Prop_CharacterPodium.h"
-#include "../../../../Core/Game/Game.h"
-#include "../../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../../Core/Game/Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
-#include "../../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Ui/CharacterSelect/UI_CharacterSelect.h"
+#include "Scripts/GamePlay/Prop/CharacterPodium/Prop_CharacterPodium.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/Scene/Main/Content/MainIslandScene/MainIsLandScene.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -42,14 +42,14 @@ namespace GamePlay::Ui
             return;
         }
 
-        screen_ = RequireComponent<UiFlow::UiScreen>();
+        screen_ = RequireComponent<NanamiEngine::UiFlow::UiScreen>();
         // NOTE: 会話のたびに二重に生えるのを防ぐ
         if (!screen_->Open())
         {
             Discard();
             return;
         }
-        screen_->Input().Map().AddKey(UiFlow::UiAction::Submit, Platform::Input::Key::Space);
+        screen_->Input().Map().AddKey(NanamiEngine::UiFlow::UiAction::Submit, NanamiEngine::Platform::Input::Key::Space);
         Sound::UiSoundBank::Play(uiSounds_, Sound::UiSe::Open);
 
         view_  = RequireComponent<CharacterSelectUi>();
@@ -114,7 +114,7 @@ namespace GamePlay::Ui
             return;
         }
 
-        using UiFlow::UiAction;
+        using NanamiEngine::UiFlow::UiAction;
         auto& input = screen_->Input();
 
         const size_t previousIndex = model_->SelectedIndex();
@@ -187,7 +187,7 @@ namespace GamePlay::Ui
 
     void CharacterSelectPresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

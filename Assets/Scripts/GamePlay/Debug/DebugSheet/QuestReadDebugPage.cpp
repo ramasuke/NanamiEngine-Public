@@ -12,12 +12,12 @@
 
 #include <cereal/types/string.hpp>
 #include <cereal/types/unordered_set.hpp>
-#include "../../../../Data/EventNotice/Data_BoardQuest.h"
-#include "../../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_MainStoryQuestBase.h"
-#include "../../Ui/EventBoard/Model/QuestReadLog.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/Object/Registry/ObjectRegistry.h"
-#include "Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h"
+#include "Data/EventNotice/Data_BoardQuest.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_MainStoryQuestBase.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Model/QuestReadLog.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/Object/Registry/ObjectRegistry.h>
+#include <Engine/Module/LocalPrefs/Engine_Module_LocalPrefs.h>
 
 namespace GamePlay::Debug
 {

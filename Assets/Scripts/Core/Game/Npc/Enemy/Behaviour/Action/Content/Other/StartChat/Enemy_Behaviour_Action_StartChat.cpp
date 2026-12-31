@@ -1,9 +1,9 @@
 ﻿#include "Enemy_Behaviour_Action_StartChat.h"
 
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "../../../../../../../../../GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include "Scripts/GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -18,15 +18,15 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::ChatRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, displayName_, chatData_->GetGuid());
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, displayName_, chatData_->GetGuid());
         }
         return TickStatus::Success;
     }
 
     void Action::StartChat::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("displayName_", displayName_);
-        ImGuiHelper::OnDrawInputField("chatData_", chatData_);
+        LibCore::ImGuiHelper::OnDrawInputField("displayName_", displayName_);
+        LibCore::ImGuiHelper::OnDrawInputField("chatData_", chatData_);
     }
 }
 

@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../SyncParameter/Network_SyncParameter.h"
+#include "Engine/Core/Network/Object/SyncParameter/Network_SyncParameter.h"
 
 namespace NanamiEngine::Core::Network
 {

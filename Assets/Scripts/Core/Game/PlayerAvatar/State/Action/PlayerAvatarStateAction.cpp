@@ -3,12 +3,12 @@
 #include <cmath>
 #include <limits>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../CameraGroup/PlayerAvatarCameraGroupBase.h"
-#include "ext/quaternion_geometric.hpp"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/Core/Game/PlayerAvatar/CameraGroup/PlayerAvatarCameraGroupBase.h"
+#include <glm/ext/quaternion_geometric.hpp>
 
 namespace GameCore::PlayerAvatar::State
 {
@@ -66,7 +66,7 @@ namespace GameCore::PlayerAvatar::State
     
         // NOTE: 1 ステップに rotateSpeed 分だけ回る補間率
         const float angleDiff = glm::angle(deltaRot);
-        const float t = angleDiff < 0.0001f ? 1.0f : glm::min(1.0f, rotateSpeed * Time::FixedDeltaTime() / angleDiff);
+        const float t = angleDiff < 0.0001f ? 1.0f : glm::min(1.0f, rotateSpeed * NanamiEngine::Time::FixedDeltaTime() / angleDiff);
         
         playerTransform.SetWorldRot(glm::slerp(currentRot, targetRot, t));
     }
@@ -88,11 +88,11 @@ namespace GameCore::PlayerAvatar::State
         if (glm::length2(horizontalVelocity) < 0.0001f)
             return horizontalVelocity;
 
-        Physics::LayerMask mask = Physics::CreateLayerMask();
-        Physics::AddLayer(mask, Physics::Layer::Default);
+        NanamiEngine::Module::Physics::LayerMask mask = NanamiEngine::Module::Physics::CreateLayerMask();
+        NanamiEngine::Module::Physics::AddLayer(mask, NanamiEngine::Module::Physics::Layer::Default);
 
         const float radius = stateContext_->SlopeCheckRadius();
-        const auto hit = Physics::SphereCast(stateContext_->PlayerAvatarFeatStepPos() + glm::vec3(0.0f, stateContext_->SlopeCheckUpOffset() + radius, 0.0f),
+        const auto hit = NanamiEngine::Module::Physics::SphereCast(stateContext_->PlayerAvatarFeatStepPos() + glm::vec3(0.0f, stateContext_->SlopeCheckUpOffset() + radius, 0.0f),
                                              radius,
                                              horizontalVelocity, stateContext_->SlopeCheckDistance(),
                                              mask);

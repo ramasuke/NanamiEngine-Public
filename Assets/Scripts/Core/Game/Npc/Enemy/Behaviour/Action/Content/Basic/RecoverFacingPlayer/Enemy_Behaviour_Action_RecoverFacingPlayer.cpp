@@ -3,11 +3,11 @@
 #include <algorithm>
 #include <cmath>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
-#include "../Common/Enemy_Behaviour_FaceDirection.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Content/Basic/Common/Enemy_Behaviour_FaceDirection.h"
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -19,7 +19,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     TickStatus Action::RecoverFacingPlayer::DoTick(const TickContext& context)
     {
-        const float now = Time::CurrentTime();
+        const float now = NanamiEngine::Time::CurrentTime();
         if (isRunning_ && now - lastTickTime_ > INTERRUPT_GAP_SECS)
             isRunning_ = false;
         lastTickTime_ = now;
@@ -90,7 +90,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (animation >= 0)
             context.EnemyAnimator().Param<int>(ANIMATOR_PARAM_NAME).Set(animation);
 
-        during_secs_ += Time::DeltaTime();
+        during_secs_ += NanamiEngine::Time::DeltaTime();
         const bool isFacing = hasAngle && faceToleranceDeg_ > 0.0f && absAngle <= faceToleranceDeg_;
         if (!isFacing && during_secs_ < duration_secs_)
             return TickStatus::Running;
@@ -106,20 +106,20 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::RecoverFacingPlayer::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("minSeconds_", minSeconds_);
-        ImGuiHelper::OnDrawInputField("maxSeconds_", maxSeconds_);
-        ImGuiHelper::OnDrawInputField("rotateSpeed_", rotateSpeed_);
-        ImGuiHelper::OnDrawInputField("animationNumber_", animationNumber_);
-        ImGuiHelper::OnDrawInputField("holdSeconds_", holdSeconds_);
-        ImGuiHelper::OnDrawInputField("turnRotateSpeed_", turnRotateSpeed_);
-        ImGuiHelper::OnDrawInputField("turnWalkAngle_", turnWalkAngle_);
-        ImGuiHelper::OnDrawInputField("turnMoveSpeed_", turnMoveSpeed_);
-        ImGuiHelper::OnDrawInputField("turnAnimationNumber_", turnAnimationNumber_);
-        ImGuiHelper::OnDrawInputField("faceToleranceDeg_", faceToleranceDeg_);
-        ImGuiHelper::OnDrawInputField("turnLeftAnimationNumber_", turnLeftAnimationNumber_);
-        ImGuiHelper::OnDrawInputField("turnRightAnimationNumber_", turnRightAnimationNumber_);
-        ImGuiHelper::OnDrawInputField("turnInPlaceAngle_", turnInPlaceAngle_);
-        ImGuiHelper::OnDrawInputField("turnInPlaceEndDeg_", turnInPlaceEndDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("minSeconds_", minSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxSeconds_", maxSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("rotateSpeed_", rotateSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("animationNumber_", animationNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("holdSeconds_", holdSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("turnRotateSpeed_", turnRotateSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("turnWalkAngle_", turnWalkAngle_);
+        LibCore::ImGuiHelper::OnDrawInputField("turnMoveSpeed_", turnMoveSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("turnAnimationNumber_", turnAnimationNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("faceToleranceDeg_", faceToleranceDeg_);
+        LibCore::ImGuiHelper::OnDrawInputField("turnLeftAnimationNumber_", turnLeftAnimationNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("turnRightAnimationNumber_", turnRightAnimationNumber_);
+        LibCore::ImGuiHelper::OnDrawInputField("turnInPlaceAngle_", turnInPlaceAngle_);
+        LibCore::ImGuiHelper::OnDrawInputField("turnInPlaceEndDeg_", turnInPlaceEndDeg_);
     }
 }
 

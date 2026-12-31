@@ -1,8 +1,8 @@
 ﻿#include "Prop_CharacterPodium.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Prop
 {
@@ -27,7 +27,7 @@ namespace GamePlay::Prop
                 continue;
             }
 
-            auto model = Scene::GameObject::Instantiate(prefab, displayRoot->Transform().GetWorldPos(), displayRoot->Transform().GetWorldRot());
+            auto model = NanamiEngine::Scene::GameObject::Instantiate(prefab, displayRoot->Transform().GetWorldPos(), displayRoot->Transform().GetWorldRot());
             if (const auto locked = model.lock())
             {
                 locked->Transform().SetParent(displayRoot);
@@ -55,21 +55,21 @@ namespace GamePlay::Prop
     void CharacterPodium::RestoreCamera() const
     {
         if (const auto camera = podiumCamera_.get())
-            camera->SetPriority(CineMachine::DISABLE_PRIORITY);
+            camera->SetPriority(NanamiEngine::CineMachine::DISABLE_PRIORITY);
     }
 
     void CharacterPodium::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("characterAssets_", characterAssets_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("characterAssets_", characterAssets_, [this]
         {
             if (ImGui::Button("Add"))
             {
                 characterAssets_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("podiumCamera_", podiumCamera_);
-        ImGuiHelper::OnDrawInputField("displayRoot_", displayRoot_);
-        ImGuiHelper::OnDrawInputField("focusPriority_", focusPriority_);
+        LibCore::ImGuiHelper::OnDrawInputField("podiumCamera_", podiumCamera_);
+        LibCore::ImGuiHelper::OnDrawInputField("displayRoot_", displayRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("focusPriority_", focusPriority_);
     }
 }
 

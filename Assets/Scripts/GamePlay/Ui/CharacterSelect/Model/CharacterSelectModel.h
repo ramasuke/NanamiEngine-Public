@@ -2,7 +2,7 @@
 #include <memory>
 #include <vector>
 
-#include "../Row/Ui_CharacterSelect_Row.h"
+#include "Scripts/GamePlay/Ui/CharacterSelect/Row/Ui_CharacterSelect_Row.h"
 
 namespace GamePlay::Ui
 {
@@ -10,11 +10,11 @@ namespace GamePlay::Ui
     class CharacterSelectModel final
     {
     public:
-        explicit CharacterSelectModel(std::vector<std::shared_ptr<Asset::CharacterData>> characters);
+        explicit CharacterSelectModel(std::vector<std::shared_ptr<NanamiEngine::Module::Asset::CharacterData>> characters);
 
-        [[nodiscard]] const std::vector<std::shared_ptr<Asset::CharacterData>>& Characters() const { return characters_; }
+        [[nodiscard]] const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::CharacterData>>& Characters() const { return characters_; }
         [[nodiscard]] size_t SelectedIndex() const { return selectedIndex_; }
-        [[nodiscard]] std::shared_ptr<Asset::CharacterData> Selected() const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::CharacterData> Selected() const;
         // NOTE: 未解放のキャラには切り替えられない
         [[nodiscard]] bool CanConfirm() const;
 
@@ -25,7 +25,7 @@ namespace GamePlay::Ui
         [[nodiscard]] NanamiEngine::R4::Observable<size_t> OnSelectionChanged() const { return onSelectionChanged_.AsObservable(); }
 
     private:
-        std::vector<std::shared_ptr<Asset::CharacterData>> characters_;
+        std::vector<std::shared_ptr<NanamiEngine::Module::Asset::CharacterData>> characters_;
         size_t selectedIndex_ = 0;
         NanamiEngine::R4::Subject<size_t> onSelectionChanged_;
     };

@@ -1,12 +1,12 @@
 ﻿#pragma once
-#include "cereal/archives/json.hpp"
-#include "cereal/types/base_class.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
-#include "../../../Core/Game/Magic/IMagicSpellEffect.h"
-#include "../../../Core/Game/Magic/MagicSpellEffectFactory.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/types/base_class.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
+#include "Scripts/Core/Game/Magic/IMagicSpellEffect.h"
+#include "Scripts/Core/Game/Magic/MagicSpellEffectFactory.h"
 
 namespace GamePlay::Magic
 {
@@ -19,9 +19,9 @@ namespace GamePlay::Magic
 
     private:
         // NOTE: MagicPlacement を持つプレハブ。罠は detonateOnEnter_ の MagicBlast も持つ
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) placementPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) placementPrefab_;
         // NOTE: 罠が起爆した時の威力。壁では使わない
-        [[serialize(0)]] GameCore::Damage::PhysicsPower power_ = GameCore::Damage::PhysicsPower(0);
+        [[serialize(0)]] GameCore::Damage::PhysicsPower power_ = GameCore::Damage::PhysicsPower(GameCore::Damage::DamageAmount(0));
         [[serialize(0)]] float lifeTime_secs_ = 10.0f;
         // NOTE: 撃ち手からどれだけ前に置くか
         [[serialize(0)]] float distance_ = 40.0f;

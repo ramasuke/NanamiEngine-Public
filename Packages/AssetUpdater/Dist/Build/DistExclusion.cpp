@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <string_view>
 
-#include "../../Text/Ascii.h"
+#include "Packages/AssetUpdater/Text/Ascii.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

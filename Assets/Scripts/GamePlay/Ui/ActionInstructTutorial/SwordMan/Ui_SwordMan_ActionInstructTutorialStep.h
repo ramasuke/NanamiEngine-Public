@@ -1,9 +1,8 @@
 ﻿#pragma once
 #include <string>
 
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "Libs/cereal/include/cereal/cereal.hpp"
-#include "Engine/Module/Namespace/EngineNamespace.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include <cereal/cereal.hpp>
 
 namespace GamePlay::Ui
 {
@@ -22,8 +21,8 @@ namespace GamePlay::Ui
     public:
         void OnDrawGui()
         {
-            ImGuiHelper::OnDrawInputField("title_", title_);
-            ImGuiHelper::OnDrawInputField("body_", body_);
+            LibCore::ImGuiHelper::OnDrawInputField("title_", title_);
+            LibCore::ImGuiHelper::OnDrawInputField("body_", body_);
         }
 
         template<class Archive>

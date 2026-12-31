@@ -1,6 +1,6 @@
 #pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../../../../Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h"
+#include "Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h"
 
 namespace NanamiEngine::Module::Network
 {
@@ -29,5 +29,5 @@ namespace NanamiEngine::Module::Network
 }
 
 #pragma region SerializationMacro
-CEREAL_CLASS_VERSION(Network::NetworkAnimator, 0);
+CEREAL_CLASS_VERSION(NanamiEngine::Module::Network::NetworkAnimator, 0);
 #pragma endregion

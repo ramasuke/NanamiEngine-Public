@@ -1,16 +1,17 @@
 ﻿#pragma once
-#include "Engine/Module/ScriptableObject/ScriptableObject.h"
-#include "cereal/types/vector.hpp"
-#include "Packages/R4/R4.h"
-#include "../../../../Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
-#include "../../../../Scripts/Core/Game/PlayerAvatar/Status/BasicParams/AttackParam/AttackParam.h"
-#include "../../../../Scripts/Core/Game/PlayerAvatar/Status/BasicParams/HitFeelParam/HitFeelParam.h"
-#include "../../../../Scripts/Core/Game/PlayerAvatar/Status/EnahancePower/EnhancePower.h"
-#include "../../../../Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Quest/SwordMan_QuestGroup.h"
-#include "../../../../Scripts/Core/Game/StatusParameter/Health/Health.h"
-#include "../../../../Scripts/Core/Game/StatusParameter/Money/Money.h"
-#include "../../../../Scripts/Core/Game/StatusParameter/MoveSpeed/MoveSpeed.h"
-#include "../../../../Scripts/Core/Game/StatusParameter/Stamina/Stamina.h"
+#include <Engine/Module/ScriptableObject/ScriptableObject.h>
+#include <cereal/types/vector.hpp>
+#include <Packages/R4/R4.h>
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/BasicParams/AttackParam/AttackParam.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/BasicParams/HitFeelParam/HitFeelParam.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/EnahancePower/EnhancePower.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Quest/SwordMan_QuestGroup.h"
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/StatusParameter/Money/Money.h"
+#include "Scripts/Core/Game/StatusParameter/MoveSpeed/MoveSpeed.h"
+#include "Scripts/Core/Game/StatusParameter/Stamina/Stamina.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -46,7 +47,7 @@ namespace NanamiEngine::Module::Asset
         [[nodiscard]] const GameCore::PlayerAvatar::HitFeelParam&              ChargeHitFeel() const { return chargeHitFeel_; }
         [[nodiscard]] float                                ChargeAttackLungeStart_secs   () const { return chargeAttackLungeStart_secs_; }
         [[nodiscard]] float                                ChargeAttackLungeSpeed        () const { return chargeAttackLungeSpeed_; }
-        [[nodiscard]] float                                ChargeAttackStaminaCost       () const { return chargeAttackStaminaCost_; }
+        [[nodiscard]] GameCore::StatusParameter::Stamina                                ChargeAttackStaminaCost       () const { return chargeAttackStaminaCost_; }
         [[nodiscard]] GameCore::StatusParameter::MoveSpeed GetWalkSpeed        () const { return walkSpeed_;                }
         [[nodiscard]] GameCore::StatusParameter::MoveSpeed GetRunSpeed         () const { return runSpeed_ ;                }
         [[nodiscard]] float                                GetMoveRotateSpeed  () const { return moveRotateSpeed_;          }
@@ -55,10 +56,10 @@ namespace NanamiEngine::Module::Asset
         [[nodiscard]] float                                GetJumpPower           () const { return jumpPower_;                }
         [[nodiscard]] float                                GetJumpStateDuration_secs() const { return jumpStateDuration_secs_; }
         [[nodiscard]] float                                JumpCooldown_secs      () const { return jumpCooldown_secs_;        }
-        [[nodiscard]] float                                JumpStaminaCost        () const { return jumpStaminaCost_;          }
+        [[nodiscard]] GameCore::StatusParameter::Stamina                                JumpStaminaCost        () const { return jumpStaminaCost_;          }
         [[nodiscard]] float                                DamageStateDuration_secs       () const { return damageStateDuration_secs_; }
         [[nodiscard]] float                                AvoidRollingStateDuration_secs () const { return avoidRollingStateDuration_secs_; }
-        [[nodiscard]] float                                AvoidRollingStaminaCost        () const { return avoidRollingStaminaCost_; }
+        [[nodiscard]] GameCore::StatusParameter::Stamina                                AvoidRollingStaminaCost        () const { return avoidRollingStaminaCost_; }
         /** 回避の出だしからこの秒数までに受け流した被弾をジャスト回避として扱う */
         [[nodiscard]] float                                JustAvoidWindow_secs           () const { return justAvoidWindow_secs_; }
         [[nodiscard]] float                                DeathStateDuration_secs        () const { return deathStateDuration_secs_; }
@@ -92,7 +93,7 @@ namespace NanamiEngine::Module::Asset
         [[serialize(12)]] GameCore::PlayerAvatar::HitFeelParam chargeHitFeel_;
         [[serialize(12)]] float                                chargeAttackLungeStart_secs_;
         [[serialize(12)]] float                                chargeAttackLungeSpeed_;
-        [[serialize(12)]] float                                chargeAttackStaminaCost_;
+        [[serialize(12)]] GameCore::StatusParameter::Stamina chargeAttackStaminaCost_;
         
         [[serialize(0)]] GameCore::StatusParameter::MoveSpeed walkSpeed_;
         [[serialize(0)]] GameCore::StatusParameter::MoveSpeed runSpeed_ ;
@@ -102,10 +103,10 @@ namespace NanamiEngine::Module::Asset
         [[serialize(0)]]  float                               jumpPower_;
         [[serialize(11)]] float                               jumpStateDuration_secs_;
         [[serialize(11)]] float                               jumpCooldown_secs_;
-        [[serialize(15)]] float                               jumpStaminaCost_;
+        [[serialize(15)]] GameCore::StatusParameter::Stamina jumpStaminaCost_;
         [[serialize(0)]] float                                damageStateDuration_secs_;
         [[serialize(0)]] float                                avoidRollingStateDuration_secs_;
-        [[serialize(7)]] float                                avoidRollingStaminaCost_;
+        [[serialize(7)]] GameCore::StatusParameter::Stamina avoidRollingStaminaCost_;
         [[serialize(20)]] float                               justAvoidWindow_secs_ = 0.15f;
         [[serialize(0)]] float                                deathStateDuration_secs_;
         [[serialize(5)]] float                                injuredHealthRatio_ = 0.3f;
@@ -140,7 +141,7 @@ namespace NanamiEngine::Module::Asset
             archive(CEREAL_NVP(chargeHitFeel_));
             archive(CEREAL_NVP(chargeAttackLungeStart_secs_));
             archive(CEREAL_NVP(chargeAttackLungeSpeed_));
-            archive(CEREAL_NVP(chargeAttackStaminaCost_));
+            archive(PRIMITIVE_NVP(chargeAttackStaminaCost_));
             archive(CEREAL_NVP(walkSpeed_));
             archive(CEREAL_NVP(runSpeed_));
             archive(CEREAL_NVP(moveRotateSpeed_));
@@ -149,10 +150,10 @@ namespace NanamiEngine::Module::Asset
             archive(CEREAL_NVP(jumpPower_));
             archive(CEREAL_NVP(jumpStateDuration_secs_));
             archive(CEREAL_NVP(jumpCooldown_secs_));
-            archive(CEREAL_NVP(jumpStaminaCost_));
+            archive(PRIMITIVE_NVP(jumpStaminaCost_));
             archive(CEREAL_NVP(damageStateDuration_secs_));
             archive(CEREAL_NVP(avoidRollingStateDuration_secs_));
-            archive(CEREAL_NVP(avoidRollingStaminaCost_));
+            archive(PRIMITIVE_NVP(avoidRollingStaminaCost_));
             archive(CEREAL_NVP(deathStateDuration_secs_));
             archive(CEREAL_NVP(injuredHealthRatio_));
             archive(CEREAL_NVP(quests_));
@@ -187,7 +188,7 @@ namespace NanamiEngine::Module::Asset
             if (version >= 12) archive(CEREAL_NVP(chargeHitFeel_));
             if (version >= 12) archive(CEREAL_NVP(chargeAttackLungeStart_secs_));
             if (version >= 12) archive(CEREAL_NVP(chargeAttackLungeSpeed_));
-            if (version >= 12) archive(CEREAL_NVP(chargeAttackStaminaCost_));
+            if (version >= 12) archive(PRIMITIVE_NVP(chargeAttackStaminaCost_));
             if (version >= 0) archive(CEREAL_NVP(walkSpeed_));
             if (version >= 0) archive(CEREAL_NVP(runSpeed_));
             float walkAccelerationTime_secs_ = 0.0f;
@@ -200,10 +201,10 @@ namespace NanamiEngine::Module::Asset
             if (version >= 0) archive(CEREAL_NVP(jumpPower_));
             if (version >= 11) archive(CEREAL_NVP(jumpStateDuration_secs_));
             if (version >= 11) archive(CEREAL_NVP(jumpCooldown_secs_));
-            if (version >= 15) archive(CEREAL_NVP(jumpStaminaCost_));
+            if (version >= 15) archive(PRIMITIVE_NVP(jumpStaminaCost_));
             if (version >= 0) archive(CEREAL_NVP(damageStateDuration_secs_));
             if (version >= 3) archive(CEREAL_NVP(avoidRollingStateDuration_secs_));
-            if (version >= 7) archive(CEREAL_NVP(avoidRollingStaminaCost_));
+            if (version >= 7) archive(PRIMITIVE_NVP(avoidRollingStaminaCost_));
             if (version >= 0) archive(CEREAL_NVP(deathStateDuration_secs_));
             if (version >= 5) archive(CEREAL_NVP(injuredHealthRatio_));
             if (version >= 0) archive(CEREAL_NVP(quests_));

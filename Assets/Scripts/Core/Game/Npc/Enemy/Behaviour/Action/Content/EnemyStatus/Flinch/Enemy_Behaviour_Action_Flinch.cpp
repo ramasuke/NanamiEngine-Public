@@ -1,9 +1,9 @@
 ﻿#include "Enemy_Behaviour_Action_Flinch.h"
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../../../../../../../../../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -29,7 +29,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (!isFlinching_)
             return TickStatus::Failure;
 
-        during_secs_ += Time::DeltaTime();
+        during_secs_ += NanamiEngine::Time::DeltaTime();
         if (during_secs_ < flinch_secs_)
             return TickStatus::Running;
 
@@ -47,9 +47,9 @@ namespace GameCore::Npc::Enemy::Behaviour
     void Action::Flinch::DoDrawGui()
     {
         flinchResistance_.OnDrawInputField("flinchResistance_");
-        ImGuiHelper::OnDrawInputField("animatorSetParam_", animatorSetParam_);
-        ImGuiHelper::OnDrawInputField("flinch_secs_", flinch_secs_);
-        ImGuiHelper::OnDrawInputField("isStopHorizontalMove_", isStopHorizontalMove_);
+        LibCore::ImGuiHelper::OnDrawInputField("animatorSetParam_", animatorSetParam_);
+        LibCore::ImGuiHelper::OnDrawInputField("flinch_secs_", flinch_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("isStopHorizontalMove_", isStopHorizontalMove_);
     }
 }
 

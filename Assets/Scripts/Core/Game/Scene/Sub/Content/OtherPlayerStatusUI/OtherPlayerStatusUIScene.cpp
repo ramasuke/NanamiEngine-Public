@@ -16,7 +16,7 @@ namespace GameCore::Scene::Sub
 
     void OtherPlayerStatusUiScene::DoDispose()
     {
-        Core::Application::ApplicationBase::GameWindow()->RemoveContent(scene_.lock());   
+        NanamiEngine::Core::Application::ApplicationBase::GameWindow()->RemoveContent(scene_.lock());   
     }
 
     void OtherPlayerStatusUiScene::DoDrawGui()

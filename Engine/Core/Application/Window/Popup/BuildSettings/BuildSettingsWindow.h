@@ -2,8 +2,8 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <string>
 
-#include "../Interface/IPopupWindow.h"
-#include "../Factory/PopupWindowFactory.h"
+#include "Engine/Core/Application/Window/Popup/Interface/IPopupWindow.h"
+#include "Engine/Core/Application/Window/Popup/Factory/PopupWindowFactory.h"
 
 namespace NanamiEngine::Core::PopupWindow
 {

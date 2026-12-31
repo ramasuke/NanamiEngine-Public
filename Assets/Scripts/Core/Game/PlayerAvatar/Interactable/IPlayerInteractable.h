@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <cstdint>
-#include "vec3.hpp"
-#include "../cereal/include/cereal/cereal.hpp"
+#include <glm/vec3.hpp>
+#include <cereal/cereal.hpp>
 
 namespace NanamiEngine::Module::GameObject
 {

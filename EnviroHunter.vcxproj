@@ -46,6 +46,7 @@
     <ClCompile Include="Assets\Data\Enemy\Factory\EnemyFactory.cpp" />
     <ClCompile Include="Assets\Data\Magic\Data_MagicSpellData.cpp" />
     <ClCompile Include="Assets\Scripts\Core\Game\Damage\Flinch\Game_Damage_FlinchPower.cpp" />
+    <ClCompile Include="Assets\Scripts\Core\Game\Damage\Amount\Game_Damage_DamageAmount.cpp" />
     <ClCompile Include="Assets\Scripts\Core\Game\Damage\Flinch\Game_Damage_FlinchResistance.cpp" />
     <ClCompile Include="Assets\Scripts\Core\Game\Damage\Game_Damage_IDamage.cpp" />
     <ClCompile Include="Assets\Scripts\Core\Game\Damage\Physics\Game_Damage_Physics.cpp" />
@@ -639,6 +640,7 @@
     <ClInclude Include="Assets\Data\Enemy\Factory\EnemyFactory.h" />
     <ClInclude Include="Assets\Data\Magic\Data_MagicSpellData.h" />
     <ClInclude Include="Assets\Scripts\Core\Game\Damage\Flinch\Game_Damage_FlinchPower.h" />
+    <ClInclude Include="Assets\Scripts\Core\Game\Damage\Amount\Game_Damage_DamageAmount.h" />
     <ClInclude Include="Assets\Scripts\Core\Game\Damage\Flinch\Game_Damage_FlinchResistance.h" />
     <ClInclude Include="Assets\Scripts\Core\Game\Damage\Game_Damage_IDamage.h" />
     <ClInclude Include="Assets\Scripts\Core\Game\Damage\Physics\Game_Damage_Physics.h" />
@@ -932,6 +934,7 @@
     <ClInclude Include="Assets\Scripts\Core\Game\StatusParameter\MoveSpeed\MoveSpeed.h" />
     <ClInclude Include="Assets\Scripts\Core\Game\StatusParameter\Stamina\Stamina.h" />
     <ClInclude Include="Assets\Scripts\Core\Game\StatusParameter\Money\Money.h" />
+    <ClInclude Include="Assets\Scripts\Core\Game\StatusParameter\PrimitiveNvp\PrimitiveNvp.h" />
     <ClInclude Include="Assets\Scripts\Core\Network\Packet\Custom_PacketType.h" />
     <ClInclude Include="Assets\Scripts\Core\Network\Packet\Dispatcher\CustomPacketDispatcherBase.h" />
     <ClInclude Include="Assets\Scripts\Core\Network\Packet\Dispatcher\CustomPacketDispatcherGroup.h" />

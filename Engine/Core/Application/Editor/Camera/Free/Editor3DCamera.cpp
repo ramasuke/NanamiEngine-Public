@@ -1,9 +1,9 @@
 ﻿#include "Editor3DCamera.h"
 #include <DxLib.h>
 
-#include "../../../Configuration/ApplicationConfiguration.h"
-#include "ext/quaternion_trigonometric.hpp"
-#include "gtx/euler_angles.hpp"
+#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
+#include <glm/ext/quaternion_trigonometric.hpp>
+#include <glm/gtx/euler_angles.hpp>
 
 namespace NanamiEngine::Module::Component
 {

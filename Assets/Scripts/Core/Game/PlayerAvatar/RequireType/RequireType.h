@@ -1,12 +1,12 @@
 ﻿#pragma once
 #include <type_traits>
 
-#include "../Animator/PlayerAvatarAnimator.h"
-#include "../CameraGroup/PlayerAvatarCameraGroupBase.h"
-#include "../InputAction/PlayerAvatarInputActionBase.h"
-#include "../State/IPlayerAvatarState.h"
-#include "../StateMachine/IPlayerAvatarStateMachine.h"
-#include "../Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/Animator/PlayerAvatarAnimator.h"
+#include "Scripts/Core/Game/PlayerAvatar/CameraGroup/PlayerAvatarCameraGroupBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/InputAction/PlayerAvatarInputActionBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/IPlayerAvatarState.h"
+#include "Scripts/Core/Game/PlayerAvatar/StateMachine/IPlayerAvatarStateMachine.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
 
 namespace GameCore::PlayerAvatar::RequireType
 {

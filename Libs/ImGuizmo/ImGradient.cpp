@@ -25,7 +25,7 @@
 //
 #include "ImGradient.h"
 
-#include "ImGuiHelper.h"
+#include "imgui.h"
 #include "imgui_internal.h"
 
 namespace ImGradient

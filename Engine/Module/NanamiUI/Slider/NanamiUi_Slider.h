@@ -2,10 +2,11 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <array>
 #include <string_view>
-#include "../LibCore/cereal/glm/GlmHelper.h"
-#include "../../Component/ComponentBase.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/Sprite/SpriteFile.h"
+#include "Engine/LibCore/cereal/glm/GlmHelper.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/Sprite/SpriteFile.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -49,7 +50,7 @@ namespace NanamiEngine::Module::NanamiUi
         void SetGaugeSprite(const std::shared_ptr<Asset::SpriteFile>& sprite) { gaugeSprite_ = sprite; }
 
         // NOTE: 与えた画像を塗りと同じ伸縮・クリップで fromRate〜toRate の区間だけ描く。ブレンドモードは呼び出し側の設定のまま
-        void DrawFillRange(int graphHandle, float fromRate, float toRate) const;
+        void DrawFillRange(Platform::GraphHandle graphHandle, float fromRate, float toRate) const;
         // NOTE: along: 伸びる方向に始端からの距離 / across: それと直交する方向の距離
         [[nodiscard]] glm::vec2 FillToScreen(float along, float across) const;
         [[nodiscard]] float CalcFillLength(float fillRate) const;
@@ -88,9 +89,9 @@ namespace NanamiEngine::Module::NanamiUi
         [[nodiscard]] bool IsVerticalFill() const;
         [[nodiscard]] glm::vec2 FillToLocal(float along, float across) const;
         [[nodiscard]] LocalRect FillToLocalRect(float alongMin, float alongMax, float acrossMin, float acrossMax) const;
-        void DrawLayer(const DrawFrame& frame, int graphHandle, float fromRate, float toRate) const;
-        void DrawStretchedLayer(const DrawFrame& frame, int graphHandle, float fromRate, float toRate) const;
-        void DrawUnstretchedLayer(const DrawFrame& frame, int graphHandle, float fromRate, float toRate) const;
+        void DrawLayer(const DrawFrame& frame, Platform::GraphHandle graphHandle, float fromRate, float toRate) const;
+        void DrawStretchedLayer(const DrawFrame& frame, Platform::GraphHandle graphHandle, float fromRate, float toRate) const;
+        void DrawUnstretchedLayer(const DrawFrame& frame, Platform::GraphHandle graphHandle, float fromRate, float toRate) const;
         void DrawMaskedGauge(const DrawFrame& frame) const;
 
         [[serialize(0)]] FIELD(Asset::SpriteFile) gaugeSprite_;
@@ -175,4 +176,4 @@ namespace NanamiEngine::Module::NanamiUi
     };
 }
 
-CEREAL_CLASS_VERSION(NanamiUi::Slider, 4);
+CEREAL_CLASS_VERSION(NanamiEngine::Module::NanamiUi::Slider, 4);

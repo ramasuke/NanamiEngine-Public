@@ -2,9 +2,9 @@
 
 #include <algorithm>
 
-#include "Engine/Module/3DRender/Shapes/Shapes.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/3DRender/Shapes/Shapes.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {
@@ -133,7 +133,7 @@ namespace NanamiEngine::Module::Asset
         };
 
         // ベイク済みは床高さに沿った格子をシアン、未ベイクは samplingHeight_ 平面を白で描画
-        const Color32 color = baked ? Color32(0, 255, 255) : Color32(255, 255, 255);
+        const NanamiEngine::Color32 color = baked ? NanamiEngine::Color32(0, 255, 255) : NanamiEngine::Color32(255, 255, 255);
 
         // 縦横の格子線を描画
         for (int gz = 0; gz <= displayDivisions; ++gz)

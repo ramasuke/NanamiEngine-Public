@@ -2,29 +2,29 @@
 #include <string>
 #include <vector>
 
-#include "cereal/types/vector.hpp"
-#include "vec2.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/Sprite/SpriteFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h"
-#include "Engine/Module/Component/CircleGaugeRenderer/CircleGaugeRenderer.h"
-#include "Engine/Module/Component/ImageRenderer/ImageRenderer.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "../../../../../Data/LoadingRoute/Data_LoadingRouteData.h"
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
-#include "../../../Sound/UiSoundBank.h"
+#include <cereal/types/vector.hpp>
+#include <glm/vec2.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/Sprite/SpriteFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/BlendImageRenderer/BlendImageRenderer.h>
+#include <Engine/Module/Component/CircleGaugeRenderer/CircleGaugeRenderer.h>
+#include <Engine/Module/Component/ImageRenderer/ImageRenderer.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include "Data/LoadingRoute/Data_LoadingRouteData.h"
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: ロード画面の紙の航路図。飛行船が航路を進んだ距離で読み込みの進み具合を見せる
-    class LoadingRouteMap final : public Component::ComponentBase
+    class LoadingRouteMap final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         // NOTE: 航路を切り替える。ロード画面を出すたびに呼ぶ
-        void Begin(const Asset::LoadingRouteData& route, bool isStageCleared);
+        void Begin(const NanamiEngine::Module::Asset::LoadingRouteData& route, bool isStageCleared);
         // NOTE: progress01 は後戻りしない進み具合、clockSecs は増え続ける壁時計の秒、deltaSecs は前回からの秒
         void Tick(float progress01, float clockSecs, float deltaSecs);
         // NOTE: 地図一式の表示を切り替え、航路ごとに出し分ける部品を付け直す
@@ -38,7 +38,7 @@ namespace GamePlay::Ui
         };
 
         // NOTE: 航路を弧長で等間隔に引けるよう、ベジェを細かく刻んで累積長を持つ
-        void BuildRouteSamples(const Asset::LoadingRouteData& route);
+        void BuildRouteSamples(const NanamiEngine::Module::Asset::LoadingRouteData& route);
         [[nodiscard]] RoutePoint RouteAt(float progress01) const;
         [[nodiscard]] RoutePoint HoverAt(float clockSecs) const;
         // NOTE: prefab に置いた位置や大きさを、動かし始める前に一度だけ覚える
@@ -57,23 +57,23 @@ namespace GamePlay::Ui
         void UpdateStamp(float deltaSecs);
         void ApplyElementVisibility() const;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) camera_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) ship_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) shipRightSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) shipLeftSprite_;
-        [[serialize(0)]] FIELD(NanamiUi::BlendImageRenderer) shipShadow_;
-        [[serialize(0)]] std::vector<FIELD(NanamiUi::BlendImageRenderer)> trail_;
-        [[serialize(0)]] std::vector<FIELD(Component::ImageRenderer)> routeDashes_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) dashSprite_;
-        [[serialize(0)]] FIELD(Asset::SpriteFile) dashPassedSprite_;
-        [[serialize(0)]] FIELD(NanamiUi::CircleGaugeRenderer) destCircle_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) clearedStamp_;
-        [[serialize(0)]] std::vector<FIELD(NanamiUi::BlendImageRenderer)> cloudShadows_;
-        [[serialize(0)]] std::vector<FIELD(NanamiUi::BlendImageRenderer)> frontClouds_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) kickerText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) titleText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) fromCaptionText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) toCaptionText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) camera_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) ship_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) shipRightSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) shipLeftSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer) shipShadow_;
+        [[serialize(0)]] std::vector<FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer)> trail_;
+        [[serialize(0)]] std::vector<FIELD(NanamiEngine::Module::Component::ImageRenderer)> routeDashes_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) dashSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SpriteFile) dashPassedSprite_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::CircleGaugeRenderer) destCircle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) clearedStamp_;
+        [[serialize(0)]] std::vector<FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer)> cloudShadows_;
+        [[serialize(0)]] std::vector<FIELD(NanamiEngine::Module::NanamiUi::BlendImageRenderer)> frontClouds_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) kickerText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) titleText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) fromCaptionText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) toCaptionText_;
         // NOTE: 画面中心を基準にした拡大率。少し寄せておくと、追いかけて動かす余地ができる
         [[serialize(0)]] float cameraZoom_ = 1.16f;
         [[serialize(0)]] float cameraZoomWobble_ = 0.012f;
@@ -106,7 +106,7 @@ namespace GamePlay::Ui
         [[serialize(2)]] float dashPop_secs_ = 0.25f;
         // NOTE: 飛行船が潰れて裏返るまでの時間
         [[serialize(2)]] float shipFlip_secs_ = 0.3f;
-        [[serialize(3)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
         // NOTE: 飛行船の後ろに並べる煙の、進み具合でのずらし幅
         [[serialize(4)]] float trailStep_ = 0.035f;
         // NOTE: 揺れの片道の秒。周期が揃わないようにずらしてある
@@ -159,7 +159,7 @@ namespace GamePlay::Ui
         template<class Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(camera_));
             archive(CEREAL_NVP(ship_));
             archive(CEREAL_NVP(shipRightSprite_));
@@ -209,7 +209,7 @@ namespace GamePlay::Ui
         template<class Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(camera_));
             if (version >= 0) archive(CEREAL_NVP(ship_));
             if (version >= 0) archive(CEREAL_NVP(shipRightSprite_));

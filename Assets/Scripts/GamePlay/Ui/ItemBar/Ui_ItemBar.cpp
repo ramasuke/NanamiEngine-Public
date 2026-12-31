@@ -5,14 +5,14 @@
 
 #include "Ui_ItemBarSource.h"
 #include "Ui_ItemSlot.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
-#include "../../Sound/UiSoundBank.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/ComponentGroup/ComponentGroup.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -55,7 +55,7 @@ namespace GamePlay::Ui
         const auto slotsObject = slots_.get();
         while (slotViews_.size() < wantedCount)
         {
-            const auto slotObject = Scene::GameObject::Instantiate(*slotPrefab_.get(), slotsObject).lock();
+            const auto slotObject = NanamiEngine::Scene::GameObject::Instantiate(*slotPrefab_.get(), slotsObject).lock();
             slotViews_.push_back(slotObject ? slotObject->Components().Catch<ItemSlot>() : std::weak_ptr<ItemSlot>{});
         }
         visibleCount_ = wantedCount;
@@ -99,7 +99,7 @@ namespace GamePlay::Ui
 
             const auto& slot = pouch.Slots()[PouchIndexOf(pouch, i)];
             const auto icon = slot.item ? slot.item->IconSprite() : nullptr;
-            view->SetContent(std::weak_ptr<Asset::SpriteFile>(icon), std::to_string(slot.count));
+            view->SetContent(std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>(icon), std::to_string(slot.count));
             view->SetSelected(i == CenterSlotIndex());
         }
 
@@ -212,7 +212,7 @@ namespace GamePlay::Ui
 
     void ItemBar::OnUpdate()
     {
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         auto* const pouchPtr = source_ ? source_->Pouch() : nullptr;
         if (!pouchPtr)
         {
@@ -276,29 +276,29 @@ namespace GamePlay::Ui
 
     void ItemBar::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("slots_", slots_);
-        ImGuiHelper::OnDrawInputField("slotPrefab_", slotPrefab_);
-        ImGuiHelper::OnDrawInputField("namePlate_", namePlate_);
-        ImGuiHelper::OnDrawInputField("nameText_", nameText_);
-        ImGuiHelper::OnDrawInputField("cycleGlyph_", cycleGlyph_);
-        ImGuiHelper::OnDrawInputField("cycleLabel_", cycleLabel_);
-        ImGuiHelper::OnDrawInputField("useGlyph_", useGlyph_);
-        ImGuiHelper::OnDrawInputField("useLabel_", useLabel_);
-        ImGuiHelper::OnDrawInputField("padCycleSprite_", padCycleSprite_);
-        ImGuiHelper::OnDrawInputField("keyCycleSprite_", keyCycleSprite_);
-        ImGuiHelper::OnDrawInputField("padUseSprite_", padUseSprite_);
-        ImGuiHelper::OnDrawInputField("keyUseSprite_", keyUseSprite_);
-        ImGuiHelper::OnDrawInputField("maxVisibleSlots_", maxVisibleSlots_);
-        ImGuiHelper::OnDrawInputField("slotPitch_px_", slotPitch_px_);
-        ImGuiHelper::OnDrawInputField("selectedScale_", selectedScale_);
-        ImGuiHelper::OnDrawInputField("unselectedScale_", unselectedScale_);
-        ImGuiHelper::OnDrawInputField("dimAlpha_", dimAlpha_);
-        ImGuiHelper::OnDrawInputField("emptyAlphaRate_", emptyAlphaRate_);
-        ImGuiHelper::OnDrawInputField("unusableAlphaRate_", unusableAlphaRate_);
-        ImGuiHelper::OnDrawInputField("fadeDuration_secs_", fadeDuration_secs_);
-        ImGuiHelper::OnDrawInputField("selectPulseDuration_secs_", selectPulseDuration_secs_);
-        ImGuiHelper::OnDrawInputField("selectGlowMaxAlpha_", selectGlowMaxAlpha_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("slots_", slots_);
+        LibCore::ImGuiHelper::OnDrawInputField("slotPrefab_", slotPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("namePlate_", namePlate_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameText_", nameText_);
+        LibCore::ImGuiHelper::OnDrawInputField("cycleGlyph_", cycleGlyph_);
+        LibCore::ImGuiHelper::OnDrawInputField("cycleLabel_", cycleLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("useGlyph_", useGlyph_);
+        LibCore::ImGuiHelper::OnDrawInputField("useLabel_", useLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("padCycleSprite_", padCycleSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyCycleSprite_", keyCycleSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("padUseSprite_", padUseSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyUseSprite_", keyUseSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxVisibleSlots_", maxVisibleSlots_);
+        LibCore::ImGuiHelper::OnDrawInputField("slotPitch_px_", slotPitch_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectedScale_", selectedScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("unselectedScale_", unselectedScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("dimAlpha_", dimAlpha_);
+        LibCore::ImGuiHelper::OnDrawInputField("emptyAlphaRate_", emptyAlphaRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("unusableAlphaRate_", unusableAlphaRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("fadeDuration_secs_", fadeDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectPulseDuration_secs_", selectPulseDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("selectGlowMaxAlpha_", selectGlowMaxAlpha_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
     }
 }
 

@@ -1,11 +1,12 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "vec2.hpp"
-#include "../../../Asset/MV1/MV1File.h"
-#include "../../../../Core/Object/Field/Field.h"
-#include "../LibCore/cereal/glm/GlmHelper.h"
-#include "../IAnimationNode.h"
-#include "../LibCore/ImGui/Helper/ImGuiHelper.h"
+#include <glm/vec2.hpp>
+#include "Engine/Module/Asset/MV1/MV1File.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/LibCore/cereal/glm/GlmHelper.h"
+#include "Engine/Module/AnimationTree/Node/IAnimationNode.h"
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::AnimationTree
 {
@@ -14,7 +15,7 @@ namespace NanamiEngine::Module::AnimationTree
     class NANAMI_API AnimatorEntryNode final : public IAnimationNode
     {
     public:
-        void InitForGamePlay(int modelHandle) override;
+        void InitForGamePlay(Platform::ModelHandle modelHandle) override;
         [[nodiscard]] const Guid& GetGuid()  const override { return guid_;         }
         [[nodiscard]] glm::vec2   Position() const override { return position_;     }
         void SetPosition(const glm::vec2& position) override { position_ = position; }
@@ -22,16 +23,16 @@ namespace NanamiEngine::Module::AnimationTree
         [[nodiscard]] std::string GraphNodeDetail() const override { return "開始"; }
         [[nodiscard]] float GetAnimDuration_secs() const override { return 0; }
         void OnUpdateBlendRate(float  blendRate) override;
-        void OnUpdateAnimation(int  modelHandle, float timeScale) override;
+        void OnUpdateAnimation(Platform::ModelHandle  modelHandle, float timeScale) override;
         R4::Observable<UpdateCallbackContext> OnUpdated() override { return onUpdate_.AsObservable(); }
-        void OnExitNode(int modelHandle) override;
+        void OnExitNode(Platform::ModelHandle modelHandle) override;
         
     private:
         glm::vec2 position_;
         Guid guid_;
         float speed_ = 1.0f;
         R4::Subject<UpdateCallbackContext> onUpdate_ = R4::Subject<UpdateCallbackContext>();
-        int animationModelHandle_ = -1;
+        Platform::ModelHandle animationModelHandle_ = Platform::ModelHandle::Invalid();
         bool isDrag_ = false;
 #pragma region Serialization Function
 public:

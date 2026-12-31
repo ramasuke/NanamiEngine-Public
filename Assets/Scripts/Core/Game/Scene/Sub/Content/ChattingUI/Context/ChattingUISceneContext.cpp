@@ -1,5 +1,5 @@
 ﻿#include "ChattingUISceneContext.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Scene::Sub
 {
@@ -10,7 +10,7 @@ namespace GameCore::Scene::Sub
 
     void ChattingUISceneContext::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("npcChatting_", npcChatting_);
+        LibCore::ImGuiHelper::OnDrawInputField("npcChatting_", npcChatting_);
     }
 }
 

@@ -4,18 +4,18 @@
 #include <array>
 #include <cmath>
 
-#include "../../../Engine/Core/Application/Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
-#include "../../../Engine/Core/Application/Time/Time.h"
-#include "../../../Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../../Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "../../../Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
-#include "../../../Libs/LibCore/Tween/Ease/Ease.h"
-#include "../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Application/Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
+#include "Engine/Core/Application/Time/Time.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Physics/Engine_Physics_Physics.h"
+#include "Engine/Module/Physics/Layer/Engine_Physics_PhysicsLayer.h"
+#include "Engine/LibCore/Tween/Ease/Ease.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
-CineMachine::CinemachineCameraBrain* CineMachine::CinemachineCameraBrain::cameraBrain_ = nullptr;
+NanamiEngine::CineMachine::CinemachineCameraBrain* NanamiEngine::CineMachine::CinemachineCameraBrain::cameraBrain_ = nullptr;
 
-CineMachine::CinemachineCameraBrain::~CinemachineCameraBrain()
+NanamiEngine::CineMachine::CinemachineCameraBrain::~CinemachineCameraBrain()
 {
     if (cameraBrain_ == this)
     {
@@ -23,17 +23,17 @@ CineMachine::CinemachineCameraBrain::~CinemachineCameraBrain()
     }
 }
 
-void CineMachine::CinemachineCameraBrain::OnAwake()
+void NanamiEngine::CineMachine::CinemachineCameraBrain::OnAwake()
 {
     
 }
 
-void CineMachine::CinemachineCameraBrain::OnStart()
+void NanamiEngine::CineMachine::CinemachineCameraBrain::OnStart()
 {
     
 }
 
-void CineMachine::CinemachineCameraBrain::OnLateUpdate()
+void NanamiEngine::CineMachine::CinemachineCameraBrain::OnLateUpdate()
 {
     // NOTE: 切り替え時の補間先が古くならないよう、非アクティブなカメラも重複なく1回ずつ更新する
     std::vector<const CineMachineVirtualCamera*> updatedCameras;
@@ -136,7 +136,7 @@ void CineMachine::CinemachineCameraBrain::OnLateUpdate()
     );
 }
 
-float CineMachine::CinemachineCameraBrain::CalculateSafeNear(const glm::vec3& cameraPos, const glm::quat& cameraRot) const
+float NanamiEngine::CineMachine::CinemachineCameraBrain::CalculateSafeNear(const glm::vec3& cameraPos, const glm::quat& cameraRot) const
 {
     int screenWidth, screenHeight;
     GetScreenState(&screenWidth, &screenHeight, nullptr);
@@ -159,14 +159,14 @@ float CineMachine::CinemachineCameraBrain::CalculateSafeNear(const glm::vec3& ca
         forward - right - up,
     };
 
-    const Module::Physics::LayerMask mask = nearClipLayerMask_;
+    const NanamiEngine::Module::Physics::LayerMask mask = nearClipLayerMask_;
 
     // NOTE: 球の重なり判定はメッシュの三角形を枝刈りできず重いため、最近傍で打ち切れるレイで調べる
     float safeNear = cameraNear_;
     for (const glm::vec3& point : nearPlanePoints)
     {
         const float pointDistanceScale = glm::length(point);
-        const Module::Physics::RaycastHit hit = Module::Physics::Raycast(cameraPos, point, cameraNear_ * pointDistanceScale, mask);
+        const NanamiEngine::Module::Physics::RaycastHit hit = NanamiEngine::Module::Physics::Raycast(cameraPos, point, cameraNear_ * pointDistanceScale, mask);
         if (hit.Hit())
             safeNear = std::min(safeNear, hit.Distance() / pointDistanceScale * nearClipMargin_);
     }
@@ -175,18 +175,18 @@ float CineMachine::CinemachineCameraBrain::CalculateSafeNear(const glm::vec3& ca
     return std::clamp(safeNear, lowerNear, cameraNear_);
 }
 
-void CineMachine::CinemachineCameraBrain::OnDestroy()
+void NanamiEngine::CineMachine::CinemachineCameraBrain::OnDestroy()
 {
     // WARNING: static な cameraBrain_ は自動でクリアされないので、ここで外さないとダングリングになる
     if (cameraBrain_ == this)
         cameraBrain_ = nullptr;
 }
 
-void CineMachine::CinemachineCameraBrain::OnDebugRender()
+void NanamiEngine::CineMachine::CinemachineCameraBrain::OnDebugRender()
 {
     if (currentVirtualCamera_)
     {
-        if (!Core::Application::ApplicationBase::GameWindow()->IsPlayMode())
+        if (!NanamiEngine::Core::Application::ApplicationBase::GameWindow()->IsPlayMode())
         {
             smoothedPos_ = currentVirtualCamera_->Transform().GetWorldPos();
             smoothedRot_ = currentVirtualCamera_->Transform().GetWorldRot();
@@ -204,11 +204,11 @@ void CineMachine::CinemachineCameraBrain::OnDebugRender()
         }
     }
 
-    if (Core::Application::Configuration::DebugDrawConfiguration::ShouldDrawMainCameraFrustum())
+    if (NanamiEngine::Core::Application::Configuration::DebugDrawConfiguration::ShouldDrawMainCameraFrustum())
         OnDebugCameraFovRender();
 }
 
-void CineMachine::CinemachineCameraBrain::OnDebugCameraFovRender() const
+void NanamiEngine::CineMachine::CinemachineCameraBrain::OnDebugCameraFovRender() const
 {
     const glm::vec3 eye = Transform().GetWorldPos();
     const glm::quat rot = Transform().GetWorldRot();
@@ -241,7 +241,7 @@ void CineMachine::CinemachineCameraBrain::OnDebugCameraFovRender() const
     DrawTriangle3D({eye.x, eye.y, eye.z}, {p4.x, p4.y, p4.z}, {p1.x, p1.y, p1.z}, color, false);
 }
 
-void CineMachine::CinemachineCameraBrain::OnDrawGui()
+void NanamiEngine::CineMachine::CinemachineCameraBrain::OnDrawGui()
 {
     if (currentVirtualCamera_)
     {
@@ -251,9 +251,9 @@ void CineMachine::CinemachineCameraBrain::OnDrawGui()
     {
         ImGui::Text("currentVirtualCameraPriority: none");
     }
-    ImGuiHelper::OnDrawInputField("currentVirtualCamera_", currentVirtualCamera_);
+    LibCore::ImGuiHelper::OnDrawInputField("currentVirtualCamera_", currentVirtualCamera_);
 
-    ImGuiHelper::OnDrawInputField("virtualCameras_", virtualCameras_, [this]
+    LibCore::ImGuiHelper::OnDrawInputField("virtualCameras_", virtualCameras_, [this]
     {
         if (ImGui::Button("Add"))
         {
@@ -261,32 +261,32 @@ void CineMachine::CinemachineCameraBrain::OnDrawGui()
         }
     });
     
-    ImGuiHelper::OnDrawInputField("positionLerpSpeed_secs_"  , positionLerpSpeed_secs_   );
-    ImGuiHelper::OnDrawInputField("rotationSlerpSpeed_secs_" , rotationSlerpSpeed_secs_  );
-    ImGuiHelper::OnDrawInputField("fovLerpSpeed_secs_"       , fovLerpSpeed_secs_        );
-    ImGuiHelper::OnDrawInputField("cameraBlendDuration_secs_", cameraBlendDuration_secs_ );
-    ImGuiHelper::OnDrawInputField("fov_ (default)"           , fov_                      );
-    ImGuiHelper::OnDrawInputField("cameraNear_"              , cameraNear_               );
-    ImGuiHelper::OnDrawInputField("cameraFar_"               , cameraFar_                );
-    ImGuiHelper::OnDrawInputField("minCameraNear_"           , minCameraNear_            );
-    ImGuiHelper::OnDrawInputField("nearClipMargin_"          , nearClipMargin_           );
-    Module::Physics::PhysicsLayers::DrawMaskGui("nearClipLayerMask_", nearClipLayerMask_);
+    LibCore::ImGuiHelper::OnDrawInputField("positionLerpSpeed_secs_"  , positionLerpSpeed_secs_   );
+    LibCore::ImGuiHelper::OnDrawInputField("rotationSlerpSpeed_secs_" , rotationSlerpSpeed_secs_  );
+    LibCore::ImGuiHelper::OnDrawInputField("fovLerpSpeed_secs_"       , fovLerpSpeed_secs_        );
+    LibCore::ImGuiHelper::OnDrawInputField("cameraBlendDuration_secs_", cameraBlendDuration_secs_ );
+    LibCore::ImGuiHelper::OnDrawInputField("fov_ (default)"           , fov_                      );
+    LibCore::ImGuiHelper::OnDrawInputField("cameraNear_"              , cameraNear_               );
+    LibCore::ImGuiHelper::OnDrawInputField("cameraFar_"               , cameraFar_                );
+    LibCore::ImGuiHelper::OnDrawInputField("minCameraNear_"           , minCameraNear_            );
+    LibCore::ImGuiHelper::OnDrawInputField("nearClipMargin_"          , nearClipMargin_           );
+    NanamiEngine::Module::Physics::PhysicsLayers::DrawMaskGui("nearClipLayerMask_", nearClipLayerMask_);
     ImGui::Text(("appliedNear: " + std::to_string(appliedNear_)).c_str());
     ImGui::Text(("appliedFov: "  + std::to_string(appliedFov_)).c_str());
 }
 
-void CineMachine::CinemachineCameraBrain::ApplyVirtualCameraMatrix() const
+void NanamiEngine::CineMachine::CinemachineCameraBrain::ApplyVirtualCameraMatrix() const
 {
     Transform().SetWorldMatrix(currentVirtualCamera_->Transform().GetWorldMatrix());
 }
 
-void CineMachine::CinemachineCameraBrain::ApplyVirtualCameraMatrix(
+void NanamiEngine::CineMachine::CinemachineCameraBrain::ApplyVirtualCameraMatrix(
     const CineMachineVirtualCamera& virtualCamera) const
 {
     Transform().SetWorldMatrix(virtualCamera.Transform().GetWorldMatrix());
 }
 
-void CineMachine::CinemachineCameraBrain::SnapToVirtualCamera(const CineMachineVirtualCamera& virtualCamera)
+void NanamiEngine::CineMachine::CinemachineCameraBrain::SnapToVirtualCamera(const CineMachineVirtualCamera& virtualCamera)
 {
     // NOTE: Transform だけ書き換えても次の更新で smoothedPos_ から補間し直されるので、起点ごと合わせる
     smoothedPos_ = virtualCamera.Transform().GetWorldPos();
@@ -300,7 +300,7 @@ void CineMachine::CinemachineCameraBrain::SnapToVirtualCamera(const CineMachineV
     Transform().SetWorldRot(smoothedRot_);
 }
 
-void CineMachine::CinemachineCameraBrain::SubscribeVirtualCamera(const std::weak_ptr<CineMachineVirtualCamera>& virtualCamera)
+void NanamiEngine::CineMachine::CinemachineCameraBrain::SubscribeVirtualCamera(const std::weak_ptr<CineMachineVirtualCamera>& virtualCamera)
 {
     const auto camera = virtualCamera.lock();
     if (cameraBrain_ == nullptr || !camera)
@@ -325,7 +325,7 @@ void CineMachine::CinemachineCameraBrain::SubscribeVirtualCamera(const std::weak
             }).AddTo(camera.get());
 }
 
-void CineMachine::CinemachineCameraBrain::UnSubscribeVirtualCamera(
+void NanamiEngine::CineMachine::CinemachineCameraBrain::UnSubscribeVirtualCamera(
     const std::weak_ptr<CineMachineVirtualCamera>& virtualCamera)
 {
     if (cameraBrain_ == nullptr)

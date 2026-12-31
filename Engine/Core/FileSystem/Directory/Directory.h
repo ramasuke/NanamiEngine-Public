@@ -3,8 +3,8 @@
 #include <string>
 #include <vector>
 
-#include "../../Object/IObject.h"
-#include "../File/File.h"
+#include "Engine/Core/Object/IObject.h"
+#include "Engine/Core/FileSystem/File/File.h"
 
 namespace NanamiEngine::Core::FileSystem
 {

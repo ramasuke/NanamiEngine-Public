@@ -1,20 +1,19 @@
 ﻿#pragma once
-#include "Engine/Module/ScriptableObject/ScriptableObject.h"
-#include "Context/Data_Chat.h"
+#include <Engine/Module/ScriptableObject/ScriptableObject.h>
+#include "Data/NpcChatText/Context/Data_Chat.h"
 
 namespace NanamiEngine::Module::Asset
 {
     constexpr auto FRIENDLY_NPC_CHAT_EXTENSION_LABEL = ".npcChat";
-    using namespace GamePlay::Data;
     
     class NpcChat final : public ScriptableObject
     {
     public:
         explicit NpcChat(const std::string& contentPath = "");
-        [[nodiscard]] const std::vector<Chat>& Get() const { return npcChatTexts_; }
+        [[nodiscard]] const std::vector<GamePlay::Data::Chat>& Get() const { return npcChatTexts_; }
         
     private:
-        std::vector<Chat> npcChatTexts_;
+        std::vector<GamePlay::Data::Chat> npcChatTexts_;
         
 #pragma region Serialization Function
     public:

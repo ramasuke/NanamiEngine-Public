@@ -1,9 +1,9 @@
 ﻿#pragma once
 #include <memory>
 
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/NanamiUI/BillBoard3D/DrawBillboard3D.h"
-#include "Libs/LibCore/Tween/Player/TweenPlayer.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/NanamiUI/BillBoard3D/DrawBillboard3D.h>
+#include <Engine/LibCore/Tween/Player/TweenPlayer.h>
 
 namespace GamePlay::Ui
 {
@@ -14,8 +14,8 @@ namespace GamePlay::Ui
     public:
         // NOTE: 有効化の検知とポップの進行。表示中でなければ false
         // NOTE: 非表示中は透明にしておくので、呼び出し側は何も書き込まずに戻ってよい
-        bool Update(const Component::ComponentBase& owner, float popDuration_secs);
-        void Apply(const Component::ComponentBase& owner, const glm::vec3& offset, float scaleRate, float angle) const;
+        bool Update(const NanamiEngine::Module::Component::ComponentBase& owner, float popDuration_secs);
+        void Apply(const NanamiEngine::Module::Component::ComponentBase& owner, const glm::vec3& offset, float scaleRate, float angle) const;
 
         [[nodiscard]] float ShownTime() const { return shownTime_secs_; }
         [[nodiscard]] float PopScale () const { return popScale_.Value(); }
@@ -34,6 +34,6 @@ namespace GamePlay::Ui
 
         LibCore::Tween::TweenPlayer<float> popScale_;
         LibCore::Tween::TweenPlayer<float> popAlpha_;
-        std::weak_ptr<NanamiUi::Billboard3D> billboard_;
+        std::weak_ptr<NanamiEngine::Module::NanamiUi::Billboard3D> billboard_;
     };
 }

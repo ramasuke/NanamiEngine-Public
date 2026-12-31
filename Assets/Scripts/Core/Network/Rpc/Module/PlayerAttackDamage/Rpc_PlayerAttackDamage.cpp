@@ -1,9 +1,9 @@
 ﻿#include "../../Custom_RpcType.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/Network/Engine_Network_NetworkRunner.h"
-#include "Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
-#include "../../../../Game/Damage/Physics/Game_Damage_Physics.h"
-#include "../../../../Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/Network/Engine_Network_NetworkRunner.h>
+#include <Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h>
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_Physics.h"
+#include "Scripts/Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
 
 namespace
 {

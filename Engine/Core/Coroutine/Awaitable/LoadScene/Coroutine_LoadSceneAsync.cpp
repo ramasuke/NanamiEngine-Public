@@ -1,8 +1,8 @@
 ﻿#include "Coroutine_LoadSceneAsync.h"
 
-#include "../WaitUntil/Coroutine_WaitUntil.h"
-#include "../../../Application/ApplicationBase.h"
-#include "../../../Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Core/Coroutine/Awaitable/WaitUntil/Coroutine_WaitUntil.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
 
 namespace Coroutine
 {

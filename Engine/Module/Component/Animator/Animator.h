@@ -2,10 +2,11 @@
 #include "Engine/Core/Api/NanamiApi.h"
 #include <optional>
 
-#include "../ComponentBase.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../AnimationTree/Node/IAnimationNode.h"
-#include "../../Asset/AnimationTree/AnimationTreeFile.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/AnimationTree/Node/IAnimationNode.h"
+#include "Engine/Module/Asset/AnimationTree/AnimationTreeFile.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -22,7 +23,7 @@ namespace NanamiEngine::Module::Component
         void OnLateUpdate() override;
         template<typename T>
         AnimationTree::AnimationParameter<T>& Param(std::string paramName);
-        [[nodiscard]] int AnimationModelHandle() const { return modelDxLibHandle_; }
+        [[nodiscard]] Platform::ModelHandle AnimationModelHandle() const { return modelDxLibHandle_; }
         [[nodiscard]] AnimationTree::AnimationTree* GetAnimationTree() const { return animationTree_.get(); }
 
         // NOTE: 指定名クリップの再生進捗
@@ -39,7 +40,7 @@ namespace NanamiEngine::Module::Component
         [[serialize(0)]] FIELD(Asset::AnimationTreeFile) animationTreeFile_;
         [[serialize(3)]] float timeScale_ = 1.0f;
         std::shared_ptr<AnimationTree::AnimationTree> animationTree_ = nullptr;
-        int modelDxLibHandle_ = -1;
+        Platform::ModelHandle modelDxLibHandle_ = Platform::ModelHandle::Invalid();
         
 #pragma region Serialization Function
     public:

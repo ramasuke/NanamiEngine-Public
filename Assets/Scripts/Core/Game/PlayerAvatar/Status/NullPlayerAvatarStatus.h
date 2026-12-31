@@ -2,14 +2,14 @@
 #include <memory>
 
 #include "IPlayerAvatarStatus.h"
-#include "Event/PlayerAvatar_IStatusEvent.h"
-#include "../Quest/PlayerAvatar_IQuestGroup.h"
-#include "../Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "../Wallet/PlayerAvatar_Wallet.h"
-#include "../Item/ItemPouch.h"
-#include "../../StatusParameter/Health/Health.h"
-#include "../../StatusParameter/MoveSpeed/MoveSpeed.h"
-#include "Packages/R4/R4.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/Event/PlayerAvatar_IStatusEvent.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/ItemPouch.h"
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/StatusParameter/MoveSpeed/MoveSpeed.h"
+#include <Packages/R4/R4.h>
 
 namespace GameCore::PlayerAvatar
 {

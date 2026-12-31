@@ -6,8 +6,8 @@
 #include <unordered_set>
 #include <vector>
 
-#include "Engine/Module/Gui/Graph/Editor/GraphDelegateBase.h"
-#include "../Node/Npc_BehaviourNodeBase.h"
+#include <Engine/Module/Gui/Graph/Editor/GraphDelegateBase.h>
+#include "Scripts/Editor/BehaviourTree/Window/Node/Npc_BehaviourNodeBase.h"
 
 namespace NanamiEngine::Module::Gui::Graph
 {

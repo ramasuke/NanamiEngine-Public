@@ -1,19 +1,19 @@
 ﻿#pragma once
 #include <optional>
 
-#include "vec3.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Asset/Sound/SoundFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "../../Core/Game/PlayerAvatar/Pickable/IPlayerPickable.h"
+#include <glm/vec3.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Asset/Sound/SoundFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include "Scripts/Core/Game/PlayerAvatar/Pickable/IPlayerPickable.h"
 
 namespace GamePlay::Pickup
 {
     // NOTE: 地面に落ちている拾い物の共通部分。少し待ってからこの PC のプレイヤーへ飛んでいき渡す
-    class PickupItemBase : public Component::ComponentBase,
-                           public LifeCycleCallback::IUpdatable,
+    class PickupItemBase : public NanamiEngine::Module::Component::ComponentBase,
+                           public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
                            public GameCore::PlayerAvatar::IPlayerPickable
     {
     protected:
@@ -41,8 +41,8 @@ namespace GamePlay::Pickup
         [[serialize(0)]] float launchSideSpeedMin_ = 8.0f;
         [[serialize(0)]] float launchSideSpeedMax_ = 20.0f;
         [[serialize(0)]] float pickupDelay_secs_   = 0.6f;
-        [[serialize(0)]] FIELD(Asset::SoundFile) pickupSound_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) pickupParticle_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::SoundFile) pickupSound_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) pickupParticle_;
         // NOTE: 島の外へ落ちた拾い物を落とし続けないよう、出た高さからこれだけ落ちたら消す
         [[serialize(1)]] float fallOutDepth_ = 500.0f;
         // NOTE: 隙間や崖下へ落ちても取りに行かずに済むよう、地形をすり抜けてプレイヤーへ飛ばす

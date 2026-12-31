@@ -1,7 +1,7 @@
 ﻿#include "MovieFile.h"
 
-#include "DxLib.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <DxLib.h>
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -16,9 +16,9 @@ namespace NanamiEngine::Module::Asset
         return guid_;
     }
 
-    int MovieFile::LoadDxLibHandle() const
+    Platform::GraphHandle MovieFile::LoadDxLibHandle() const
     {
-        return OpenMovieToGraph(contentPath_.c_str());
+        return Platform::GraphHandle(OpenMovieToGraph(contentPath_.c_str()));
     }
 
     std::string MovieFile::GetContentPath() const

@@ -5,8 +5,8 @@
 #include <string>
 #include <vector>
 
-#include "../Dist/DistJob.h"
-#include "../../../Engine/Core/Application/Window/Toolbar/Widget/IEditorToolbarWidget.h"
+#include "Packages/AssetUpdater/Dist/DistJob.h"
+#include "Engine/Core/Application/Window/Toolbar/Widget/IEditorToolbarWidget.h"
 
 namespace NanamiEngine::AssetUpdater::Editor
 {

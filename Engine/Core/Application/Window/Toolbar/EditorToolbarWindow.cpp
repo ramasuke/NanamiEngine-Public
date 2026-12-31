@@ -1,8 +1,8 @@
 ﻿#include "EditorToolbarWindow.h"
 
-#include "ImGuiHelper.h"
-#include "../../Configuration/ApplicationConfiguration.h"
-#include "Widget/EditorToolbarWidgetRegistry.h"
+#include <imgui.h>
+#include "Engine/Core/Application/Configuration/ApplicationConfiguration.h"
+#include "Engine/Core/Application/Window/Toolbar/Widget/EditorToolbarWidgetRegistry.h"
 
 void NanamiEngine::Core::EditorToolbarWindow::OnDraw(PopupWindow::PopupWindowGroup& popupWindows)
 {

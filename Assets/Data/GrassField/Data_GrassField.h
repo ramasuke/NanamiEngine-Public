@@ -5,13 +5,13 @@
 #include <utility>
 #include <vector>
 
-#include "vec2.hpp"
-#include "vec3.hpp"
-#include "cereal/types/string.hpp"
-#include "cereal/types/vector.hpp"
-#include "Engine/Module/Color/Color32.h"
-#include "Engine/Module/ScriptableObject/ScriptableObject.h"
-#include "Libs/LibCore/cereal/glm/GlmHelper.h"
+#include <glm/vec2.hpp>
+#include <glm/vec3.hpp>
+#include <cereal/types/string.hpp>
+#include <cereal/types/vector.hpp>
+#include <Engine/Module/Color/Color32.h>
+#include <Engine/Module/ScriptableObject/ScriptableObject.h>
+#include <Engine/LibCore/cereal/glm/GlmHelper.h>
 
 namespace Data::GrassField
 {
@@ -116,8 +116,8 @@ namespace NanamiEngine::Module::Asset
         float widthMax_   = 8.0f;
         float bendAmount_ = 0.25f;
 
-        Color32 baseColor_ {31, 82, 20};
-        Color32 tipColor_  {140, 199, 77};
+        NanamiEngine::Color32 baseColor_ {31, 82, 20};
+        NanamiEngine::Color32 tipColor_  {140, 199, 77};
         float                 colorVariation_ = 0.25f;
         float                 ambient_        = 0.4f;
 

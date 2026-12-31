@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../BoneSyncBase.h"
-#include "../../../../../Core/Object/Field/Field.h"
-#include "../../../../GameObject/Interface/IGameObject.h"
+#include "Engine/Module/Component/BoneSync/Sync/BoneSyncBase.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
 
 namespace NanamiEngine::Module::Bone
 {

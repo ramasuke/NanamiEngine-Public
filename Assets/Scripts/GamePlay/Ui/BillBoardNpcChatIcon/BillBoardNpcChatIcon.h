@@ -1,12 +1,12 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "../../Sound/UiSoundBank.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: NPC の頭上アイコンの表示切替。各アイコンの演出は子の ChatIcon*Motion が受け持つ
-    class BillBoardNpcChatIcon final : public Component::ComponentBase
+    class BillBoardNpcChatIcon final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         void Show(
@@ -35,10 +35,10 @@ namespace GamePlay::Ui
         bool requestedChatting_   = false;
         bool requestedSurprise_   = false;
 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) chattableIcon_; 
-        [[serialize(0)]] FIELD(GameObject::IGameObject) chattingIcon_;
-        [[serialize(1)]] FIELD(GameObject::IGameObject) surpriseIcon_;
-        [[serialize(3)]] FIELD(Asset::UiSoundBankData) uiSounds_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) chattableIcon_; 
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) chattingIcon_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) surpriseIcon_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::Asset::UiSoundBankData) uiSounds_;
 
 #pragma region Serialization Function
     public:

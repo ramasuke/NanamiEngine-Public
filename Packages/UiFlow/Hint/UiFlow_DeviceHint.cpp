@@ -1,7 +1,7 @@
 ﻿#include "UiFlow_DeviceHint.h"
 
-#include "../../../Engine/Module/NanamiUI/NanamiUi_IInteractivableRenderer.h"
-#include "../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/NanamiUI/NanamiUi_IInteractivableRenderer.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::UiFlow
 {
@@ -35,8 +35,8 @@ namespace NanamiEngine::UiFlow
 
     void DeviceHint::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("keyboardSprite_", keyboardSprite_);
-        ImGuiHelper::OnDrawInputField("gamepadSprite_", gamepadSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("keyboardSprite_", keyboardSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("gamepadSprite_", gamepadSprite_);
     }
 }
 

@@ -1,16 +1,15 @@
 ﻿#pragma once
 #include <cmath>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
-#include "../glm/gtx/quaternion.hpp"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <glm/gtx/quaternion.hpp>
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
     // NOTE: 水平面上で前方向の -Z から direction への、-180〜180 度の角度。右が正
     // NOTE: DxLib は左手系なので、-Z を向いたときの右は -X
-    inline bool SignedHorizontalAngleDeg(const GameObject::Transform& transform, glm::vec3 direction, float& outDeg)
+    inline bool SignedHorizontalAngleDeg(const NanamiEngine::Module::GameObject::Transform& transform, glm::vec3 direction, float& outDeg)
     {
         direction.y = 0.0f;
         glm::vec3 forward = transform.GetWorldRot() * glm::vec3(0, 0, -1);
@@ -26,7 +25,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
     }
 
     // NOTE: 水平面上で前方向の -Z を direction へ、毎秒最大 rotateSpeedDeg 度で回す
-    inline void RotateTowardsHorizontal(GameObject::Transform& transform, glm::vec3 direction, const float rotateSpeedDeg)
+    inline void RotateTowardsHorizontal(NanamiEngine::Module::GameObject::Transform& transform, glm::vec3 direction, const float rotateSpeedDeg)
     {
         direction.y = 0.0f;
         if (glm::length2(direction) < 1e-6f)
@@ -49,7 +48,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             ? glm::angleAxis(glm::pi<float>(), glm::vec3(0, 1, 0))
             : glm::rotation(forward, direction);
 
-        const float maxStep = glm::radians(rotateSpeedDeg) * Time::DeltaTime();
+        const float maxStep = glm::radians(rotateSpeedDeg) * NanamiEngine::Time::DeltaTime();
         const float t       = glm::min(1.0f, maxStep / angleRad);
         transform.SetWorldRot(glm::slerp(currentRot, deltaRot * currentRot, t));
     }

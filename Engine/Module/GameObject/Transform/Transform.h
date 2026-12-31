@@ -1,16 +1,16 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include <../../Libs/glm/glm.hpp>
-#include <../../Libs/glm/gtc/matrix_transform.hpp>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #define GLM_ENABLE_EXPERIMENTAL
-#include <../../Libs/glm/gtx/quaternion.hpp>
+#include <glm/gtx/quaternion.hpp>
 #include <vector>
 #include <memory>
 
-#include "../../../../Libs/LibCore/Tween/Vec3Tween/Vec3Tween.h"
-#include "../cereal/include/cereal/cereal.hpp"
-#include "../cereal/include/cereal/types/memory.hpp"
-#include "../../Libs/LibCore/cereal/glm/GlmHelper.h"
+#include "Engine/LibCore/Tween/Vec3Tween/Vec3Tween.h"
+#include <cereal/cereal.hpp>
+#include <cereal/types/memory.hpp>
+#include "Engine/LibCore/cereal/glm/GlmHelper.h"
 
 namespace NanamiEngine::Module::GameObject
 {

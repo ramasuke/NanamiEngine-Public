@@ -1,11 +1,11 @@
 ﻿#include "GamePlay_MagicSupport.h"
 
-#include "geometric.hpp"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../Core/Game/PlayerAvatar/Item/Effect/IItemEffectTarget.h"
-#include "../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include <glm/geometric.hpp>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/Effect/IItemEffectTarget.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
 #include "GamePlay_MagicAim.h"
 
 namespace GamePlay::Magic
@@ -20,7 +20,7 @@ namespace GamePlay::Magic
             if (!avatar)
                 continue;
 
-            const auto component = std::dynamic_pointer_cast<Component::ComponentBase>(avatar);
+            const auto component = std::dynamic_pointer_cast<NanamiEngine::Module::Component::ComponentBase>(avatar);
             const auto avatarObject = component ? component->Entity().lock() : nullptr;
             if (!avatarObject || !IsSpellApplicableTarget(*avatarObject))
                 continue;

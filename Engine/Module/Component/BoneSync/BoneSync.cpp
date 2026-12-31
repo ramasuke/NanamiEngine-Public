@@ -2,11 +2,11 @@
 
 #include <cmath>
 
-#include "../ModelRenderer/ModelRenderer.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../../../Libs/LibCore/DxLib/ShiftJis.h"
-#include "../../../../Libs/LibCore/DxLib/DxMath.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Component/ModelRenderer/ModelRenderer.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/LibCore/DxLib/ShiftJis.h"
+#include "Engine/LibCore/DxLib/DxMath.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace
 {
@@ -25,17 +25,17 @@ namespace
     }
 }
 
-void Component::BoneSync::OnPreFixedUpdate()
+void NanamiEngine::Module::Component::BoneSync::OnPreFixedUpdate()
 {
     SyncBones();
 }
 
-void Component::BoneSync::OnLateUpdate()
+void NanamiEngine::Module::Component::BoneSync::OnLateUpdate()
 {
     SyncBones();
 }
 
-void Component::BoneSync::SyncBones()
+void NanamiEngine::Module::Component::BoneSync::SyncBones()
 {
     if (!IsEnable())
         return;
@@ -48,23 +48,23 @@ void Component::BoneSync::SyncBones()
     }
 }
 
-int Component::BoneSync::CurrentModelHandle() const
+NanamiEngine::Platform::ModelHandle NanamiEngine::Module::Component::BoneSync::CurrentModelHandle() const
 {
     const auto modelRenderer = Components().Catch<ModelRenderer>().lock();
     if (!modelRenderer)
-        return -1;
+        return Platform::ModelHandle::Invalid();
 
-    const int modelHandle = modelRenderer->modelDxLibHandle_;
-    if (modelHandle == -1 || CheckHandleASyncLoad(modelHandle) != FALSE)
-        return -1;
+    const Platform::ModelHandle modelHandle = modelRenderer->modelDxLibHandle_;
+    if (!modelHandle.IsValid() || CheckHandleASyncLoad(modelHandle.AsPrimitive()) != FALSE)
+        return Platform::ModelHandle::Invalid();
 
     return modelHandle;
 }
 
-int Component::BoneSync::FindBoneIndex(const std::string& boneName) const
+int NanamiEngine::Module::Component::BoneSync::FindBoneIndex(const std::string& boneName) const
 {
-    const int modelHandle = CurrentModelHandle();
-    if (modelHandle == -1 || boneName.empty())
+    const Platform::ModelHandle modelHandle = CurrentModelHandle();
+    if (!modelHandle.IsValid() || boneName.empty())
         return -1;
 
     if (boneIndexCacheModelHandle_ != modelHandle)
@@ -76,36 +76,36 @@ int Component::BoneSync::FindBoneIndex(const std::string& boneName) const
     if (const auto it = boneIndexCache_.find(boneName); it != boneIndexCache_.end())
         return it->second;
 
-    const int boneIndex = MV1SearchFrame(modelHandle, LibCore::Dxlib::Utf8ToShiftJis(boneName).c_str());
+    const int boneIndex = MV1SearchFrame(modelHandle.AsPrimitive(), LibCore::Dxlib::Utf8ToShiftJis(boneName).c_str());
     boneIndexCache_.emplace(boneName, boneIndex);
     return boneIndex;
 }
 
-std::vector<std::string> Component::BoneSync::GetBoneNames() const
+std::vector<std::string> NanamiEngine::Module::Component::BoneSync::GetBoneNames() const
 {
-    const int modelHandle = CurrentModelHandle();
-    if (modelHandle == -1)
+    const Platform::ModelHandle modelHandle = CurrentModelHandle();
+    if (!modelHandle.IsValid())
         return {};
 
-    const int boneCount = MV1GetFrameNum(modelHandle);
+    const int boneCount = MV1GetFrameNum(modelHandle.AsPrimitive());
     std::vector<std::string> boneNames;
     boneNames.reserve(boneCount > 0 ? boneCount : 0);
     for (int boneIndex = 0; boneIndex < boneCount; ++boneIndex)
     {
-        const char* name = MV1GetFrameName(modelHandle, boneIndex);
+        const char* name = MV1GetFrameName(modelHandle.AsPrimitive(), boneIndex);
         boneNames.push_back(name ? LibCore::Dxlib::ShiftJisToUtf8(name) : std::string());
     }
     return boneNames;
 }
 
-std::optional<glm::mat4> Component::BoneSync::GetBoneWorldMatrix(const int boneIndex) const
+std::optional<glm::mat4> NanamiEngine::Module::Component::BoneSync::GetBoneWorldMatrix(const int boneIndex) const
 {
-    const int modelHandle = CurrentModelHandle();
-    if (modelHandle == -1 || boneIndex < 0 || boneIndex >= MV1GetFrameNum(modelHandle))
+    const Platform::ModelHandle modelHandle = CurrentModelHandle();
+    if (!modelHandle.IsValid() || boneIndex < 0 || boneIndex >= MV1GetFrameNum(modelHandle.AsPrimitive()))
         return std::nullopt;
     
-    const glm::mat4 renderMatrix     = LibCore::Dxlib::FromDxMatrix(MV1GetMatrix(modelHandle));
-    const glm::mat4 boneRenderMatrix = LibCore::Dxlib::FromDxMatrix(MV1GetFrameLocalWorldMatrix(modelHandle, boneIndex));
+    const glm::mat4 renderMatrix     = LibCore::Dxlib::FromDxMatrix(MV1GetMatrix(modelHandle.AsPrimitive()));
+    const glm::mat4 boneRenderMatrix = LibCore::Dxlib::FromDxMatrix(MV1GetFrameLocalWorldMatrix(modelHandle.AsPrimitive(), boneIndex));
     const glm::mat4 boneWorldMatrix  = Transform().GetWorldMatrix() * glm::inverse(renderMatrix) * boneRenderMatrix;
     if (!BoneSyncIsFinite(boneWorldMatrix))
         return std::nullopt;
@@ -113,16 +113,16 @@ std::optional<glm::mat4> Component::BoneSync::GetBoneWorldMatrix(const int boneI
     return boneWorldMatrix;
 }
 
-std::optional<Bone::BonePose> Component::BoneSync::GetBoneWorldPose(const int boneIndex) const
+std::optional<NanamiEngine::Module::Bone::BonePose> NanamiEngine::Module::Component::BoneSync::GetBoneWorldPose(const int boneIndex) const
 {
     const auto boneMatrix = GetBoneWorldMatrix(boneIndex);
     if (!boneMatrix)
         return std::nullopt;
 
-    return Bone::BonePose::FromMatrix(*boneMatrix);
+    return NanamiEngine::Module::Bone::BonePose::FromMatrix(*boneMatrix);
 }
 
-void Component::BoneSync::OnDrawGui()
+void NanamiEngine::Module::Component::BoneSync::OnDrawGui()
 {
     if (!ImGui::TreeNode("syncs_"))
         return;
@@ -157,7 +157,7 @@ void Component::BoneSync::OnDrawGui()
     if (ImGui::TreeNode("Add Syncs"))
     {
         if (ImGui::Button("Transform"))
-            syncs_.push_back(std::make_unique<Bone::TransformSync>());
+            syncs_.push_back(std::make_unique<NanamiEngine::Module::Bone::TransformSync>());
 
         ImGui::TreePop();
     }

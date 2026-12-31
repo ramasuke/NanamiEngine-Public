@@ -1,12 +1,12 @@
 ﻿#include "Reward_IReward.h"
 
 #include "Reward_RewardFactory.h"
-#include "../Condition/Condition_Clock.h"
-#include "../Condition/Condition_ConditionList.h"
-#include "../Decoration/Decoration_DecorationCollection.h"
-#include "../PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
-#include "../Story/Story_StoryProgress.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Scripts/Core/Game/Condition/Condition_Clock.h"
+#include "Scripts/Core/Game/Condition/Condition_ConditionList.h"
+#include "Scripts/Core/Game/Decoration/Decoration_DecorationCollection.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
 
 namespace GameCore::Reward
 {

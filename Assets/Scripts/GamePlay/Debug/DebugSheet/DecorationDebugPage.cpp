@@ -6,10 +6,10 @@
 #include <string>
 #include <vector>
 
-#include "../../../../Data/Decoration/Data_DecorationData.h"
-#include "../../../Core/Game/Decoration/Decoration_DecorationCollection.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/FileSystem/Directory/Directory.h"
+#include "Data/Decoration/Data_DecorationData.h"
+#include "Scripts/Core/Game/Decoration/Decoration_DecorationCollection.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/FileSystem/Directory/Directory.h>
 
 namespace GamePlay::Debug
 {

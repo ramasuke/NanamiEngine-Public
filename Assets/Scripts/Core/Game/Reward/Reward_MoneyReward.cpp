@@ -1,10 +1,10 @@
 ﻿#include "Reward_MoneyReward.h"
 
 #include "Reward_RewardFactory.h"
-#include "../PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
-#include "../../../GamePlay/Ui/Format/Ui_MoneyFormat.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
+#include "Scripts/GamePlay/Ui/Format/Ui_MoneyFormat.h"
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Reward
 {
@@ -15,7 +15,7 @@ namespace GameCore::Reward
 
     Rewards MoneyReward::FromLegacy(const StatusParameter::Money amount)
     {
-        if (amount.Value() <= 0)
+        if (amount.AsPrimitive() <= 0)
             return {};
         return { std::make_shared<MoneyReward>(amount) };
     }
@@ -28,12 +28,12 @@ namespace GameCore::Reward
 
     std::string MoneyReward::DisplayText() const
     {
-        return GamePlay::Ui::FormatMoney(amount_.Value());
+        return GamePlay::Ui::FormatMoney(amount_);
     }
 
     std::string MoneyReward::Describe() const
     {
-        return "Money " + std::to_string(amount_.Value());
+        return "Money " + std::to_string(amount_.AsPrimitive());
     }
 
     void MoneyReward::OnDrawGui()

@@ -1,10 +1,10 @@
 ﻿#pragma once
-#include "../PlayerAvatar_MainStoryQuestBase.h"
-#include "../PlayerAvatar_QuestType.h"
-#include "../../../Npc/Enemy/Type/EnemyKind.h"
-#include "../../../Story/Story_StoryFlag.h"
-#include "Packages/R4/R4.h"
-#include "cereal/types/polymorphic.hpp"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_MainStoryQuestBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
+#include "Scripts/Core/Game/Npc/Enemy/Type/EnemyKind.h"
+#include "Scripts/Core/Game/Story/Story_StoryFlag.h"
+#include <Packages/R4/R4.h>
+#include <cereal/types/polymorphic.hpp>
 
 namespace GameCore::PlayerAvatar::Quest::MainStory
 {

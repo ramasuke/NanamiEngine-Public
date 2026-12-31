@@ -1,6 +1,6 @@
 ﻿#include "ApplicationConfiguration_Network.h"
-#include "../../../../Module/ProjectConfig/Engine_Module_ProjectConfig.h"
-#include "ImGuiHelper.h"
+#include "Engine/Module/ProjectConfig/Engine_Module_ProjectConfig.h"
+#include <imgui.h>
 
 namespace NanamiEngine::Core::Application::Configuration
 {

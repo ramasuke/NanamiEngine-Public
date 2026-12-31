@@ -3,14 +3,14 @@
 #include <string>
 #include <vector>
 
-#include "cereal/types/memory.hpp"
-#include "cereal/types/polymorphic.hpp"
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/ScriptableObject/ScriptableObject.h"
-#include "../../Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
-#include "../../Scripts/Core/Game/Condition/Condition_ICondition.h"
-#include "../Stage/Data_StageData.h"
+#include <cereal/types/memory.hpp>
+#include <cereal/types/polymorphic.hpp>
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/ScriptableObject/ScriptableObject.h>
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
+#include "Scripts/Core/Game/Condition/Condition_ICondition.h"
+#include "Data/Stage/Data_StageData.h"
 #include "Data_EventNotice.h"
 
 namespace NanamiEngine::Module::Asset

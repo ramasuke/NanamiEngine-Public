@@ -1,7 +1,7 @@
 ﻿#include "Friendly_Behaviour_Action_PurposeCamera.h"
-#include "../../../TickContext/Friendly_Behaviour_TickContext.h"
-#include "../../../../../../../PlayerAvatar/ControlLock/PlayerAvatar_ControlLock.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/TickContext/Friendly_Behaviour_TickContext.h"
+#include "Scripts/Core/Game/PlayerAvatar/ControlLock/PlayerAvatar_ControlLock.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {
@@ -28,8 +28,8 @@ namespace GameCore::Npc::Friendly::Behaviour
 
     void Action::PurposeCamera::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("purposeCamera_", purposeCamera_);
-        ImGuiHelper::OnDrawInputField("onPurposeCameraEnable_", onPurposeCameraEnable_);
+        LibCore::ImGuiHelper::OnDrawInputField("purposeCamera_", purposeCamera_);
+        LibCore::ImGuiHelper::OnDrawInputField("onPurposeCameraEnable_", onPurposeCameraEnable_);
     }
 }
 

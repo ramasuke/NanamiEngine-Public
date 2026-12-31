@@ -3,8 +3,8 @@
 #include <cstdio>
 #include <string>
 
-#include "ImGuiHelper.h"
-#include "../../../../../Module/AnimationTree/Node/ClipNode/AnimationClipNode.h"
+#include <imgui.h>
+#include "Engine/Module/AnimationTree/Node/ClipNode/AnimationClipNode.h"
 
 int NanamiEngine::Core::PopupWindow::RunningAnimationTreeWindow::counter_ = 0;
 
@@ -42,7 +42,7 @@ namespace NanamiEngine::Core::PopupWindow
 
                 // NOTE: 末尾がメインで再生中の遷移先、それ以外はブレンドでフェードアウト中
                 const bool isPlaying = i + 1 == currentNodes.size();
-                const auto* clip = dynamic_cast<AnimationTree::AnimationClipNode*>(node.get());
+                const auto* clip = dynamic_cast<Module::AnimationTree::AnimationClipNode*>(node.get());
                 if (!clip)
                 {
                     // NOTE: 開始直後で、まだどのクリップにも遷移していない AnimatorEntryNode
@@ -50,7 +50,7 @@ namespace NanamiEngine::Core::PopupWindow
                     continue;
                 }
 
-                const AnimationTree::ClipProgress progress = clip->GetClipProgress();
+                const Module::AnimationTree::ClipProgress progress = clip->GetClipProgress();
                 ImGui::BulletText("%s (%s)", isPlaying ? "Playing" : "FadeOut", clip->Name().c_str());
 
                 char overlay[64];
@@ -72,7 +72,7 @@ namespace NanamiEngine::Core::PopupWindow
         return isOpen ? PopupWindowState::Open : PopupWindowState::Closed;
     }
 
-    void RunningAnimationTreeWindow::TryAddTarget(const std::weak_ptr<AnimationTree::AnimationTree>& tree)
+    void RunningAnimationTreeWindow::TryAddTarget(const std::weak_ptr<Module::AnimationTree::AnimationTree>& tree)
     {
         if (!isLockedContent_)
             targetTree_ = tree;

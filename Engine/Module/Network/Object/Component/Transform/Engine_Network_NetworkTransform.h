@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../Engine_Network_NetworkComponent.h"
-#include "../../../../../Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
+#include "Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h"
+#include "Engine/Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
 
 namespace NanamiEngine::Module::Network
 {
@@ -29,4 +29,4 @@ namespace NanamiEngine::Module::Network
 #pragma endregion
     };
 }
-CEREAL_CLASS_VERSION(Network::NetworkTransform, 1);
+CEREAL_CLASS_VERSION(NanamiEngine::Module::Network::NetworkTransform, 1);

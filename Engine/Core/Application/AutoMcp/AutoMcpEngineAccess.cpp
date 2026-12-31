@@ -2,16 +2,16 @@
 
 #include <ranges>
 
-#include "DxLib.h"
-#include "../Window/Main/AnimationView/AnimationPreviewSlot.h"
-#include "../Window/Main/AnimationView/AnimationViewWindow.h"
-#include "../Window/Main/Game/GameWindow.h"
-#include "../Window/Main/ModelView/ModelViewWindow.h"
-#include "../Window/Main/Preview/ModelPreviewStage.h"
-#include "../Window/Popup/Group/PopupWindowGroup.h"
-#include "../Window/Popup/Inspector/InspectorWindow.h"
-#include "../Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
-#include "../../../Module/Scene/Scene.h"
+#include <DxLib.h>
+#include "Engine/Core/Application/Window/Main/AnimationView/AnimationPreviewSlot.h"
+#include "Engine/Core/Application/Window/Main/AnimationView/AnimationViewWindow.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Core/Application/Window/Main/ModelView/ModelViewWindow.h"
+#include "Engine/Core/Application/Window/Main/Preview/ModelPreviewStage.h"
+#include "Engine/Core/Application/Window/Popup/Group/PopupWindowGroup.h"
+#include "Engine/Core/Application/Window/Popup/Inspector/InspectorWindow.h"
+#include "Engine/Core/Application/Configuration/DebugDraw/ApplicationConfiguration_DebugDraw.h"
+#include "Engine/Module/Scene/Scene.h"
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {
@@ -174,13 +174,13 @@ namespace NanamiEngine::Core::Application::AutoMcp
         if (wantedGuid != slot.sourceGuid_)
             return false;
 
-        return !slot.sourceGuid_ || (slot.sourceHandle_ != -1 && CheckHandleASyncLoad(slot.sourceHandle_) == FALSE);
+        return !slot.sourceGuid_ || (slot.sourceHandle_.IsValid() && CheckHandleASyncLoad(slot.sourceHandle_.AsPrimitive()) == FALSE);
     }
 
-    int AutoMcpEngineAccess::SlotClipSourceHandle(const MainWindow::AnimationPreviewSlot& slot, const int modelHandle)
+    Platform::ModelHandle AutoMcpEngineAccess::SlotClipSourceHandle(const MainWindow::AnimationPreviewSlot& slot, const Platform::ModelHandle modelHandle)
     {
-        const int handle = slot.ClipSourceHandle(modelHandle);
-        return handle != -1 && CheckHandleASyncLoad(handle) == FALSE ? handle : -1;
+        const Platform::ModelHandle handle = slot.ClipSourceHandle(modelHandle);
+        return handle.IsValid() && CheckHandleASyncLoad(handle.AsPrimitive()) == FALSE ? handle : Platform::ModelHandle::Invalid();
     }
 
     void AutoMcpEngineAccess::SelectSlotClip(MainWindow::AnimationPreviewSlot& slot, const int clipIndex)
@@ -194,7 +194,7 @@ namespace NanamiEngine::Core::Application::AutoMcp
         return slot.attachIndex_ != -1
             && slot.attachedClipIndex_ == slot.clipIndex_
             && IsSlotSourceReady(slot)
-            && slot.attachedSourceHandle_ == (slot.sourceGuid_ ? slot.sourceHandle_ : -1);
+            && slot.attachedSourceHandle_ == (slot.sourceGuid_ ? slot.sourceHandle_ : Platform::ModelHandle::Invalid());
     }
 
     int AutoMcpEngineAccess::SlotClipIndex(const MainWindow::AnimationPreviewSlot& slot)

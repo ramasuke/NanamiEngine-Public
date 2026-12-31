@@ -4,8 +4,7 @@
 #include <vector>
 
 #include "BoardListCursor.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
-#include "../../../../../Data/Restoration/Data_RestorationFacility.h"
+#include "Data/Restoration/Data_RestorationFacility.h"
 
 namespace GameCore::PlayerAvatar
 {
@@ -25,7 +24,7 @@ namespace GamePlay::Ui
     // NOTE: 掲示板の「復興」に並べる普請1件
     struct RestorationBoardEntry
     {
-        std::shared_ptr<Asset::RestorationFacility> facility;
+        std::shared_ptr<NanamiEngine::Module::Asset::RestorationFacility> facility;
         RestorationBoardState state = RestorationBoardState::Open;
         // NOTE: Open のときだけ意味がある。所持金で足りるか
         bool isAffordable = false;
@@ -42,7 +41,7 @@ namespace GamePlay::Ui
     public:
         // NOTE: wallet はプレイヤーがいなければ nullptr。そのときは所持金 0 として出し、直せない
         RestorationBoardModel(
-            const std::vector<std::shared_ptr<Asset::RestorationFacility>>& facilities,
+            const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::RestorationFacility>>& facilities,
             GameCore::PlayerAvatar::Wallet* wallet,
             size_t visibleRowCount);
 
@@ -50,7 +49,7 @@ namespace GamePlay::Ui
         [[nodiscard]] const RestorationBoardEntry* Selected() const;
         [[nodiscard]] BoardListCursor&       Cursor()       { return cursor_; }
         [[nodiscard]] const BoardListCursor& Cursor() const { return cursor_; }
-        [[nodiscard]] int Balance() const;
+        [[nodiscard]] GameCore::StatusParameter::Money Balance() const;
 
         // NOTE: 選んでいる普請にお金を払って直す。直せなければ何もせず false
         bool RestoreSelected();

@@ -9,7 +9,7 @@ namespace GamePlay::Ui
     namespace
     {
         std::vector<NoticeBoardEntry> BuildNoticeBoardEntries(
-            const std::vector<std::shared_ptr<Asset::Announcement>>& announcements,
+            const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::Announcement>>& announcements,
             const std::chrono::sys_seconds now,
             const AnnouncementReadLog& readLog)
         {
@@ -48,7 +48,7 @@ namespace GamePlay::Ui
     }
 
     NoticeBoardModel::NoticeBoardModel(
-        const std::vector<std::shared_ptr<Asset::Announcement>>& announcements,
+        const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::Announcement>>& announcements,
         const std::chrono::sys_seconds now,
         const size_t visibleRowCount)
         : entries_(BuildNoticeBoardEntries(announcements, now, readLog_))

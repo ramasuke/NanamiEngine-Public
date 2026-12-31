@@ -25,7 +25,7 @@ namespace GamePlay::Ui
         }
 
         std::vector<EventBoardEntry> BuildEventBoardEntries(
-            const std::vector<std::shared_ptr<Asset::EventNotice>>& notices,
+            const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::EventNotice>>& notices,
             const std::chrono::sys_seconds now,
             const GameCore::Condition::ConditionContext& unlockContext)
         {
@@ -70,7 +70,7 @@ namespace GamePlay::Ui
     }
 
     EventBoardModel::EventBoardModel(
-        const std::vector<std::shared_ptr<Asset::EventNotice>>& notices,
+        const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::EventNotice>>& notices,
         const std::chrono::sys_seconds now,
         const GameCore::Condition::ConditionContext& unlockContext,
         const size_t visibleRowCount)

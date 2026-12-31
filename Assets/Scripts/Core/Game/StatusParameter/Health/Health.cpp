@@ -1,14 +1,11 @@
 ﻿#include "Health.h"
 
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include <cassert>
+
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
 
 namespace GameCore::StatusParameter
 {
-    Health::Health(const int value)
-        : value_(value)
-    {
-    }
-
     void Health::OnDrawGui()
     {
         LibCore::ImGuiHelper::OnDrawInputField("value_", value_);

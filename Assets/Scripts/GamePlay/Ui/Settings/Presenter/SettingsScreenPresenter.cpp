@@ -2,21 +2,21 @@
 
 #include <algorithm>
 
-#include "../Ui_SettingsScreen.h"
-#include "../Model/SettingsCatalog.h"
-#include "../../../Sound/UiSoundBank.h"
-#include "../../../../Core/Game/Settings/GameSettings.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Ui/Settings/Ui_SettingsScreen.h"
+#include "Scripts/GamePlay/Ui/Settings/Model/SettingsCatalog.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include "Scripts/Core/Game/Settings/GameSettings.h"
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
-    std::weak_ptr<SettingsScreenPresenter> SettingsScreenPresenter::Open(Asset::PrefabGameObjectFile& prefab)
+    std::weak_ptr<SettingsScreenPresenter> SettingsScreenPresenter::Open(NanamiEngine::Module::Asset::PrefabGameObjectFile& prefab)
     {
         if (isOpen_)
             return {};
 
-        const auto ui = Scene::GameObject::Instantiate(prefab, glm::vec3(0.0f, 0.0f, 0.0f)).lock();
+        const auto ui = NanamiEngine::Scene::GameObject::Instantiate(prefab, glm::vec3(0.0f, 0.0f, 0.0f)).lock();
         if (!ui)
             return {};
         
@@ -25,7 +25,7 @@ namespace GamePlay::Ui
 
     void SettingsScreenPresenter::OnStart()
     {
-        screen_ = RequireComponent<UiFlow::UiScreen>();
+        screen_ = RequireComponent<NanamiEngine::UiFlow::UiScreen>();
         if (isOpen_ || !screen_->Open())
         {
             isClosed_ = true;
@@ -35,9 +35,9 @@ namespace GamePlay::Ui
         isOpen_  = true;
         isOwner_ = true;
 
-        using Platform::Input::GamepadButton;
-        using Platform::Input::Key;
-        using UiFlow::UiAction;
+        using NanamiEngine::Platform::Input::GamepadButton;
+        using NanamiEngine::Platform::Input::Key;
+        using NanamiEngine::UiFlow::UiAction;
         screen_->Input().Map()
             .AddKey   (UiAction::Submit, Key::Space)
             .AddKey   (UiAction::Cancel, Key::Back)
@@ -59,7 +59,7 @@ namespace GamePlay::Ui
         if (isClosed_ || !view_)
             return;
 
-        using UiFlow::UiAction;
+        using NanamiEngine::UiFlow::UiAction;
         auto& input = screen_->Input();
 
         if (input.IsPressed(UiAction::Cancel))
@@ -191,7 +191,7 @@ namespace GamePlay::Ui
 
     void SettingsScreenPresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
         ImGui::Text("category: %d  row: %d  first: %d", static_cast<int>(category_),
                     static_cast<int>(selectedRow_), static_cast<int>(firstVisible_));
     }

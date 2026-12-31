@@ -1,11 +1,11 @@
 ﻿#include "Enemy_Behaviour_Action_RadiateProjectile.h"
 
-#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "../../../../../../../../../GamePlay/Npc/Enemy/Projectile/GamePlay_Enemy_IAttackProjectile.h"
-#include "../../../../../../../../../GamePlay/Spawn/GamePlay_PrefabSpawner.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/ComponentGroup/ComponentGroup.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include "Scripts/GamePlay/Npc/Enemy/Projectile/GamePlay_Enemy_IAttackProjectile.h"
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -19,7 +19,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         const glm::vec3 targetPos = targetPosition_.get(context);
 
         const auto projectile = GamePlay::Spawn::SpawnMovingPrefab(
-            *projectilePrefab_.get(), spawnPos, finalRot, targetPos, moveSpeed_, isFinishedProjectileDestroy_);
+            *projectilePrefab_.get(), spawnPos, finalRot, targetPos, moveSpeed_.AsPrimitive(), isFinishedProjectileDestroy_);
 
         GamePlay::Npc::Enemy::IAttackProjectile::TrySetDamage(projectile, physicsDamage_);
 
@@ -27,8 +27,8 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::SpawnMovingPrefabRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable,
-                projectilePrefab_->GetGuid(), spawnPos, finalRot, targetPos, moveSpeed_, isFinishedProjectileDestroy_, physicsDamage_);
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable,
+                projectilePrefab_->GetGuid(), spawnPos, finalRot, targetPos, moveSpeed_.AsPrimitive(), isFinishedProjectileDestroy_, physicsDamage_);
         }
 
         return TickStatus::Success;
@@ -36,12 +36,12 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::RadiateProjectile::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("physicsDamage_" , physicsDamage_);
-        ImGuiHelper::OnDrawInputField("spawnPosition_" , spawnPosition_);
-        ImGuiHelper::OnDrawInputField("targetPosition_", targetPosition_);
-        ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);
-        ImGuiHelper::OnDrawInputField("projectilePrefab_", projectilePrefab_);
-        ImGuiHelper::OnDrawInputField("moveFinishedProjectileDestroy_", isFinishedProjectileDestroy_);
+        LibCore::ImGuiHelper::OnDrawInputField("physicsDamage_" , physicsDamage_);
+        LibCore::ImGuiHelper::OnDrawInputField("spawnPosition_" , spawnPosition_);
+        LibCore::ImGuiHelper::OnDrawInputField("targetPosition_", targetPosition_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveSpeed_", moveSpeed_);
+        LibCore::ImGuiHelper::OnDrawInputField("projectilePrefab_", projectilePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("moveFinishedProjectileDestroy_", isFinishedProjectileDestroy_);
     }
 }
 

@@ -2,17 +2,17 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "../../../Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
-#include "../../Spawn/GamePlay_PrefabSpawner.h"
-#include "../GamePlay_MagicAim.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include "Scripts/Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include "Scripts/GamePlay/Magic/GamePlay_MagicAim.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Magic
 {
-    void MagicChannel::Begin(const std::weak_ptr<GameObject::IGameObject>& caster,
+    void MagicChannel::Begin(const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& caster,
                              const GameCore::Damage::PhysicsPower powerPerTick,
                              const float duration_secs,
                              const float tickInterval_secs)
@@ -32,7 +32,7 @@ namespace GamePlay::Magic
         if (!hasBegun_)
             return;
 
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         remainingDuration_secs_ -= deltaTime;
 
         if (isChanneling_)
@@ -55,9 +55,9 @@ namespace GamePlay::Magic
         }
     }
 
-    void MagicChannel::OnTriggerEnter(const Physics::Manifold& manifold, const std::shared_ptr<GameObject::IGameObject>& gameObject)
+    void MagicChannel::OnTriggerEnter(const NanamiEngine::Module::Physics::Manifold& manifold, const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
     {
-        const auto owner = Physics::FindBodyOwner(gameObject);
+        const auto owner = NanamiEngine::Module::Physics::FindBodyOwner(gameObject);
         if (!owner || owner == caster_.lock())
             return;
         if (owner->Components().Catch<GameCore::PlayerAvatar::ITakablePlayerAttack>().expired())
@@ -68,7 +68,7 @@ namespace GamePlay::Magic
             targets_.push_back(ChannelTarget{ owner, gameObject });
     }
 
-    void MagicChannel::OnTriggerExit(const std::shared_ptr<GameObject::IGameObject>& gameObject)
+    void MagicChannel::OnTriggerExit(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
     {
         std::erase_if(targets_, [&](const ChannelTarget& target)
         {
@@ -103,11 +103,11 @@ namespace GamePlay::Magic
 
     void MagicChannel::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("hitPrefab_", hitPrefab_);
-        ImGuiHelper::OnDrawInputField("hitEffectLifeTime_secs_", hitEffectLifeTime_secs_);
-        ImGuiHelper::OnDrawInputField("hitShakeIntensity_", hitShakeIntensity_);
-        ImGuiHelper::OnDrawInputField("hitShakeDuration_secs_", hitShakeDuration_secs_);
-        ImGuiHelper::OnDrawInputField("linger_secs_", linger_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("hitPrefab_", hitPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("hitEffectLifeTime_secs_", hitEffectLifeTime_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("hitShakeIntensity_", hitShakeIntensity_);
+        LibCore::ImGuiHelper::OnDrawInputField("hitShakeDuration_secs_", hitShakeDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("linger_secs_", linger_secs_);
         ImGui::Text("channeling: %s  remaining: %.2f  targets: %d",
                     isChanneling_ ? "true" : "false", remainingDuration_secs_, static_cast<int>(targets_.size()));
     }

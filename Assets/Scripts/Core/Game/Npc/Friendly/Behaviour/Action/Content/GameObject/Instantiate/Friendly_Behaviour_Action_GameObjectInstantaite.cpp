@@ -1,8 +1,8 @@
 ﻿#include "Friendly_Behaviour_Action_GameObjectInstantaite.h"
 
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../../TickStatus/Friendly_Behaviour_TickStatus.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/TickStatus/Friendly_Behaviour_TickStatus.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {
@@ -18,7 +18,7 @@ namespace GameCore::Npc::Friendly::Behaviour
             ? offset_
             : npcPos + rotatedOffset;
 
-        const auto instance = Scene::GameObject::Instantiate(
+        const auto instance = NanamiEngine::Scene::GameObject::Instantiate(
             prefab_.get(),
             spawnPos
         ).lock();
@@ -36,10 +36,10 @@ namespace GameCore::Npc::Friendly::Behaviour
 
     void Action::GameObjectInstantiate::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("offset_", offset_);
-        ImGuiHelper::OnDrawInputField("useAbsolutePosition_", useAbsolutePosition_);
-        ImGuiHelper::OnDrawInputField("inheritRotation_", inheritRotation_);
-        ImGuiHelper::OnDrawInputField("prefab_", prefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("offset_", offset_);
+        LibCore::ImGuiHelper::OnDrawInputField("useAbsolutePosition_", useAbsolutePosition_);
+        LibCore::ImGuiHelper::OnDrawInputField("inheritRotation_", inheritRotation_);
+        LibCore::ImGuiHelper::OnDrawInputField("prefab_", prefab_);
     }
 
 }

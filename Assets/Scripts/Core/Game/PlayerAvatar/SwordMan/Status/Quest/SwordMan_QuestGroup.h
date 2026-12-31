@@ -4,12 +4,12 @@
 #include <cstdint>
 
 #include "SwordMan_ITakeableSwordManQuest.h"
-#include "../ControlGuideFocus/SwordMan_IControlGuideFocusRequest.h"
-#include "../../../Quest/PlayerAvatar_IQuestGroup.h"
-#include "../../../Quest/PlayerAvatar_QuestList.h"
-#include "../../../Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "../../../Wallet/PlayerAvatar_Wallet.h"
-#include "cereal/cereal.hpp"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/ControlGuideFocus/SwordMan_IControlGuideFocusRequest.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestList.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
+#include <cereal/cereal.hpp>
 
 namespace GameCore::PlayerAvatar::SwordMan
 {

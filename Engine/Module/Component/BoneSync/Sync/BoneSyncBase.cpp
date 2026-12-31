@@ -1,6 +1,6 @@
 ﻿#include "BoneSyncBase.h"
 
-#include "../../../../../Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
+#include "Engine/LibCore/ImGui/Helper/ImGuiHelper.h"
 
 namespace NanamiEngine::Module::Bone
 {

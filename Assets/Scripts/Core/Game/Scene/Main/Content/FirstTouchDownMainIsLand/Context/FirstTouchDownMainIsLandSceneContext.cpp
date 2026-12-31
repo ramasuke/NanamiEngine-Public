@@ -1,5 +1,5 @@
 ﻿#include "FirstTouchDownMainIsLandSceneContext.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Scene
 {
@@ -25,34 +25,34 @@ namespace GameCore::Scene
     
     void FirstTouchDownMainIsLandSceneContext::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("airShip_", airShip_);
-        ImGuiHelper::OnDrawInputField("airShipFirstMoveFromTargetPos_", airShipFirstMoveFromTargetPos_);
-        ImGuiHelper::OnDrawInputField("airShipFirstMoveDuring_msecs_", airShipFirstMoveDuring_msecs_);
-        ImGuiHelper::OnDrawInputField("airShipSecondMoveFromTargetPos_", airShipSecondMoveFromTargetPos_);
-        ImGuiHelper::OnDrawInputField("airShipSecondMoveDuring_msecs_", airShipSecondMoveDuring_msecs_);
-        ImGuiHelper::OnDrawInputField("summonPlayerAvatarPrefab_", summonPlayerAvatarPrefab_);
-        ImGuiHelper::OnDrawInputField("secondVirtualCamera_", secondVirtualCamera_);
-        ImGuiHelper::OnDrawInputField("cameraBrain_", cameraBrain_);
-        ImGuiHelper::OnDrawInputField("playerFirstMoveTargetPos_", playerFirstMoveTargetPos_);
-        ImGuiHelper::OnDrawInputField("playerFirstMoveDuring_msecs_", playerFirstMoveDuring_msecs_);
-        ImGuiHelper::OnDrawInputField("playerArmStretchDuring_msecs_", playerArmStretchDuring_msecs_);
-        ImGuiHelper::OnDrawInputField("titleLogo_", titleLogo_);
-        ImGuiHelper::OnDrawInputField("bgm_", bgm_);
-        ImGuiHelper::OnDrawInputField("boundryAirshipCollider_", boundryAirshipCollider_);
-        ImGuiHelper::OnDrawInputField("firstEventDragonPrefab_", firstEventDragonPrefab_);
-        ImGuiHelper::OnDrawInputField("firstEventDragonSpawnPos_", firstEventDragonSpawnPos_);
-        ImGuiHelper::OnDrawInputField("playerControllabeCanon_", playerControllabeCanon_);
-        ImGuiHelper::OnDrawInputField("swordManCameraGroupPrefab_", swordManCameraGroupPrefab_);
-        ImGuiHelper::OnDrawInputField("openingShots_", openingShots_);
-        ImGuiHelper::OnDrawInputField("openingShotDurations_secs_", openingShotDurations_secs_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("airShip_", airShip_);
+        LibCore::ImGuiHelper::OnDrawInputField("airShipFirstMoveFromTargetPos_", airShipFirstMoveFromTargetPos_);
+        LibCore::ImGuiHelper::OnDrawInputField("airShipFirstMoveDuring_msecs_", airShipFirstMoveDuring_msecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("airShipSecondMoveFromTargetPos_", airShipSecondMoveFromTargetPos_);
+        LibCore::ImGuiHelper::OnDrawInputField("airShipSecondMoveDuring_msecs_", airShipSecondMoveDuring_msecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("summonPlayerAvatarPrefab_", summonPlayerAvatarPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("secondVirtualCamera_", secondVirtualCamera_);
+        LibCore::ImGuiHelper::OnDrawInputField("cameraBrain_", cameraBrain_);
+        LibCore::ImGuiHelper::OnDrawInputField("playerFirstMoveTargetPos_", playerFirstMoveTargetPos_);
+        LibCore::ImGuiHelper::OnDrawInputField("playerFirstMoveDuring_msecs_", playerFirstMoveDuring_msecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("playerArmStretchDuring_msecs_", playerArmStretchDuring_msecs_);
+        LibCore::ImGuiHelper::OnDrawInputField("titleLogo_", titleLogo_);
+        LibCore::ImGuiHelper::OnDrawInputField("bgm_", bgm_);
+        LibCore::ImGuiHelper::OnDrawInputField("boundryAirshipCollider_", boundryAirshipCollider_);
+        LibCore::ImGuiHelper::OnDrawInputField("firstEventDragonPrefab_", firstEventDragonPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("firstEventDragonSpawnPos_", firstEventDragonSpawnPos_);
+        LibCore::ImGuiHelper::OnDrawInputField("playerControllabeCanon_", playerControllabeCanon_);
+        LibCore::ImGuiHelper::OnDrawInputField("swordManCameraGroupPrefab_", swordManCameraGroupPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("openingShots_", openingShots_);
+        LibCore::ImGuiHelper::OnDrawInputField("openingShotDurations_secs_", openingShotDurations_secs_, [this]
         {
             if (ImGui::Button("Add"))
                 openingShotDurations_secs_.push_back(4.0f);
         });
-        ImGuiHelper::OnDrawInputField("airShipDeckProps_", airShipDeckProps_);
-        ImGuiHelper::OnDrawInputField("heroHoldRate_", heroHoldRate_);
-        ImGuiHelper::OnDrawInputField("heroTurnStartRate_", heroTurnStartRate_);
-        ImGuiHelper::OnDrawInputField("heroLookHeight_", heroLookHeight_);
+        LibCore::ImGuiHelper::OnDrawInputField("airShipDeckProps_", airShipDeckProps_);
+        LibCore::ImGuiHelper::OnDrawInputField("heroHoldRate_", heroHoldRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("heroTurnStartRate_", heroTurnStartRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("heroLookHeight_", heroLookHeight_);
     }
 }
 

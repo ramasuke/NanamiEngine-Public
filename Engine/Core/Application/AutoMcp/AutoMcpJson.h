@@ -3,12 +3,12 @@
 #include <stdexcept>
 #include <string>
 
-#include "cereal/archives/json.hpp"
-#include "cereal/external/rapidjson/stringbuffer.h"
-#include "cereal/external/rapidjson/writer.h"
+#include <cereal/archives/json.hpp>
+#include <cereal/external/rapidjson/stringbuffer.h>
+#include <cereal/external/rapidjson/writer.h>
 #define GLM_ENABLE_EXPERIMENTAL
-#include "glm.hpp"
-#include "gtc/quaternion.hpp"
+#include <glm/glm.hpp>
+#include <glm/gtc/quaternion.hpp>
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {

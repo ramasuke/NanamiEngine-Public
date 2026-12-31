@@ -2,16 +2,16 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "../../../Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
-#include "../../Spawn/GamePlay_PrefabSpawner.h"
-#include "../GamePlay_MagicAim.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include "Scripts/Core/Game/PlayerAvatar/ITakablePlayerAttack/ITakablePlayerAttack.h"
+#include "Scripts/GamePlay/Spawn/GamePlay_PrefabSpawner.h"
+#include "Scripts/GamePlay/Magic/GamePlay_MagicAim.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Magic
 {
-    void MagicBlast::Arm(const std::weak_ptr<GameObject::IGameObject>& caster,
+    void MagicBlast::Arm(const std::weak_ptr<NanamiEngine::Module::GameObject::IGameObject>& caster,
                          const GameCore::Damage::PhysicsPower power,
                          const float delay_secs)
     {
@@ -33,14 +33,14 @@ namespace GamePlay::Magic
             return;
         }
 
-        remainingDelay_secs_ -= Time::DeltaTime();
+        remainingDelay_secs_ -= NanamiEngine::Time::DeltaTime();
         if (remainingDelay_secs_ <= 0.0f)
             Detonate();
     }
 
-    void MagicBlast::OnTriggerEnter(const Physics::Manifold& manifold, const std::shared_ptr<GameObject::IGameObject>& gameObject)
+    void MagicBlast::OnTriggerEnter(const NanamiEngine::Module::Physics::Manifold& manifold, const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
     {
-        const auto owner = Physics::FindBodyOwner(gameObject);
+        const auto owner = NanamiEngine::Module::Physics::FindBodyOwner(gameObject);
         if (!owner || owner == caster_.lock())
             return;
         if (owner->Components().Catch<GameCore::PlayerAvatar::ITakablePlayerAttack>().expired())
@@ -51,7 +51,7 @@ namespace GamePlay::Magic
             targets_.push_back(BlastTarget{ owner, gameObject });
     }
 
-    void MagicBlast::OnTriggerExit(const std::shared_ptr<GameObject::IGameObject>& gameObject)
+    void MagicBlast::OnTriggerExit(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
     {
         std::erase_if(targets_, [&](const BlastTarget& target)
         {
@@ -98,12 +98,12 @@ namespace GamePlay::Magic
 
     void MagicBlast::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("detonatePrefab_", detonatePrefab_);
-        ImGuiHelper::OnDrawInputField("detonateEffectLifeTime_secs_", detonateEffectLifeTime_secs_);
-        ImGuiHelper::OnDrawInputField("detonateOnEnter_", detonateOnEnter_);
-        ImGuiHelper::OnDrawInputField("hitShakeIntensity_", hitShakeIntensity_);
-        ImGuiHelper::OnDrawInputField("hitShakeDuration_secs_", hitShakeDuration_secs_);
-        ImGuiHelper::OnDrawInputField("dealDamageTextPrefab_", dealDamageTextPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("detonatePrefab_", detonatePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("detonateEffectLifeTime_secs_", detonateEffectLifeTime_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("detonateOnEnter_", detonateOnEnter_);
+        LibCore::ImGuiHelper::OnDrawInputField("hitShakeIntensity_", hitShakeIntensity_);
+        LibCore::ImGuiHelper::OnDrawInputField("hitShakeDuration_secs_", hitShakeDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("dealDamageTextPrefab_", dealDamageTextPrefab_);
         ImGui::Text("armed: %s  targets: %d", isArmed_ ? "true" : "false", static_cast<int>(targets_.size()));
     }
 }

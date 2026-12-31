@@ -1,12 +1,13 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
 
-#include "../../../Core/Object/Field/Field.h"
-#include "../../Asset/Hlsl/HlslVsFile.h"
-#include "../../Asset/Hlsl/HlslPsFile.h"
-#include "../ComponentBase.h"
-#include "../Shader/IShaderConstantBufferHost.h"
-#include "../Shader/ShaderConstantBufferSlot.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/Module/Asset/Hlsl/HlslVsFile.h"
+#include "Engine/Module/Asset/Hlsl/HlslPsFile.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/Component/Shader/IShaderConstantBufferHost.h"
+#include "Engine/Module/Component/Shader/ShaderConstantBufferSlot.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -17,7 +18,7 @@ namespace NanamiEngine::Module::Component
     {
     public:
         // NOTE: 定数バッファハンドルを返し、未生成なら生成する。vsFile_ / psFile_ が無効なら -1
-        [[nodiscard]] int GetOrCreateShaderConstantBufferHandle() override;
+        [[nodiscard]] Platform::ConstantBufferHandle GetOrCreateShaderConstantBufferHandle() override;
 
     private:
         void OnRender () override;
@@ -32,7 +33,7 @@ namespace NanamiEngine::Module::Component
         FIELD(Asset::HlslVsFile) vsFile_;
         FIELD(Asset::HlslPsFile) psFile_;
 
-        int cbHandle_ = -1;
+        Platform::ConstantBufferHandle cbHandle_ = Platform::ConstantBufferHandle::Invalid();
 
 #pragma region Serialization Function
 public:

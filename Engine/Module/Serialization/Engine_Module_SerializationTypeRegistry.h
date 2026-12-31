@@ -5,9 +5,9 @@
 #include <typeinfo>
 #include <vector>
 
-#include "../../../Libs/cereal/include/cereal/types/polymorphic.hpp"
-#include "../../Core/Api/NanamiApi.h"
-#include "../../Core/Api/NanamiModule.h"
+#include <cereal/types/polymorphic.hpp>
+#include "Engine/Core/Api/NanamiApi.h"
+#include "Engine/Core/Api/NanamiModule.h"
 
 namespace NanamiEngine::Module::Serialization
 {

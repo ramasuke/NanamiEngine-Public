@@ -1,6 +1,6 @@
 ﻿#include "Color32.h"
 #include <cmath>
-#include "DxLib.h"
+#include <DxLib.h>
 
 NanamiEngine::Color32::Color32(const uint8_t r, const uint8_t g, const uint8_t b)
     : r_(r), g_(g), b_(b)

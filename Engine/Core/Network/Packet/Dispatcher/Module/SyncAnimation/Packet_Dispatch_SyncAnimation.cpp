@@ -1,16 +1,16 @@
 ﻿#include "Packet_Dispatch_SyncAnimation.h"
 
-#include "../../../../Object/Registry/INetworkObjectInstanceRegistry.h"
-#include "../../../../../../Module/AnimationTree/AnimationTree.h"
-#include "../../../../../../Module/Component/Animator/Animator.h"
-#include "../../../../../../Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "../../../../../../Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Core/Network/Object/Registry/INetworkObjectInstanceRegistry.h"
+#include "Engine/Module/AnimationTree/AnimationTree.h"
+#include "Engine/Module/Component/Animator/Animator.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
 
 namespace NanamiEngine::Core::Network
 {
     void SyncAnimationDispatcher::DispatchSendPacket(
         const NetworkObjectId id,
-        const AnimationTree::AnimationStateSnapshot& state)
+        const Module::AnimationTree::AnimationStateSnapshot& state)
     {
         Packet packet = Packet::Create(DefaultPacketType::SyncAnimation);
         packet.Data().Write(id);

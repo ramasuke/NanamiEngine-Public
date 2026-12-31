@@ -1,18 +1,18 @@
 ﻿#pragma once
-#include "cereal/types/vector.hpp"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Asset/Scene/SceneFile.h"
-#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
-#include "Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h"
-#include "../../../../../../../../Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
-#include "../../../../../../../../Data/PlayerAvatar/InitStatus/SwordMan/Data_SwordManInitStatus.h"
-#include "../../../../../../../GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
-#include "../../../../../../../GamePlay/Prop/AirShip/Prop_AirShip.h"
-#include "../../../../../../../GamePlay/Prop/Canon/Prop_Canon.h"
-#include "../../../../../../../GamePlay/Ui/PlayerStatus/Ui_PlayerStatus.h"
-#include "../../../../../../../GamePlay/Ui/Sample/UI_SampleTitleLogo.h"
-#include "../../../Context/Main_SceneContextBase.h"
+#include <cereal/types/vector.hpp>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Asset/Scene/SceneFile.h>
+#include <Packages/Cinemachine/Brain/CinemachineCameraBrain.h>
+#include <Packages/Cinemachine/VirtualCamera/CineMachineVirtualCamera.h>
+#include "Data/PlayerAvatar/Factory/PlayerAvatarFactory.h"
+#include "Data/PlayerAvatar/InitStatus/SwordMan/Data_SwordManInitStatus.h"
+#include "Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
+#include "Scripts/GamePlay/Prop/AirShip/Prop_AirShip.h"
+#include "Scripts/GamePlay/Prop/Canon/Prop_Canon.h"
+#include "Scripts/GamePlay/Ui/PlayerStatus/Ui_PlayerStatus.h"
+#include "Scripts/GamePlay/Ui/Sample/UI_SampleTitleLogo.h"
+#include "Scripts/Core/Game/Scene/Main/Context/Main_SceneContextBase.h"
 
 namespace GameCore::Scene
 {
@@ -21,56 +21,56 @@ namespace GameCore::Scene
     public:
         void Init() override;
         std::shared_ptr<GamePlay::Prop::AirShip>                             AirShip()                                           { return airShip_.get(); }
-        [[nodiscard]] GameObject::Transform&                                 AirShipFirstMoveFromTarget()                const   { return airShipFirstMoveFromTargetPos_->Transform(); }
-        [[nodiscard]] GameObject::Transform&                                 AirShipSecondMoveFromTarget()               const   { return airShipSecondMoveFromTargetPos_->Transform(); }
+        [[nodiscard]] NanamiEngine::Module::GameObject::Transform&                                 AirShipFirstMoveFromTarget()                const   { return airShipFirstMoveFromTargetPos_->Transform(); }
+        [[nodiscard]] NanamiEngine::Module::GameObject::Transform&                                 AirShipSecondMoveFromTarget()               const   { return airShipSecondMoveFromTargetPos_->Transform(); }
         [[nodiscard]] int                                                    AirShipFirstMoveDuring_msecs ()             const   { return airShipFirstMoveDuring_msecs_;  }
         [[nodiscard]] int                                                    AirShipSecondMoveDuring_msecs()             const   { return airShipSecondMoveDuring_msecs_; }
-        [[nodiscard]] std::shared_ptr<Asset::PrefabGameObjectFile>           SummonPlayerAvatarPrefab()                          { return summonPlayerAvatarPrefab_.get(); }
-        [[nodiscard]] std::shared_ptr<GameObject::IGameObject>               OpeningShots()                                      { return openingShots_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile>           SummonPlayerAvatarPrefab()                          { return summonPlayerAvatarPrefab_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>               OpeningShots()                                      { return openingShots_.get(); }
         [[nodiscard]] const std::vector<float>&                              OpeningShotDurations_secs()                 const   { return openingShotDurations_secs_; }
         [[nodiscard]] float                                                  HeroHoldRate()                              const   { return heroHoldRate_; }
         [[nodiscard]] float                                                  HeroTurnStartRate()                         const   { return heroTurnStartRate_; }
         [[nodiscard]] float                                                  HeroLookHeight()                            const   { return heroLookHeight_; }
-        [[nodiscard]] std::shared_ptr<GameObject::IGameObject>               AirShipDeckProps()                                  { return airShipDeckProps_.get(); }
-        [[nodiscard]] std::shared_ptr<CineMachine::CineMachineVirtualCamera> SecondVirtualCamera()                               { return secondVirtualCamera_.get(); }
-        [[nodiscard]] std::shared_ptr<CineMachine::CinemachineCameraBrain>   CameraBrain()                                       { return cameraBrain_.get(); }
-        [[nodiscard]] GameObject::Transform&                                 PlayerFirstMoveTarget()                     const   { return playerFirstMoveTargetPos_->Transform(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>               AirShipDeckProps()                                  { return airShipDeckProps_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CineMachineVirtualCamera> SecondVirtualCamera()                               { return secondVirtualCamera_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::CineMachine::CinemachineCameraBrain>   CameraBrain()                                       { return cameraBrain_.get(); }
+        [[nodiscard]] NanamiEngine::Module::GameObject::Transform&                                 PlayerFirstMoveTarget()                     const   { return playerFirstMoveTargetPos_->Transform(); }
         [[nodiscard]] int                                                    PlayerFirstMoveDuring_msecs()               const   { return playerFirstMoveDuring_msecs_; }
         [[nodiscard]] int                                                    PlayerArmStretchDuring_msecs()              const   { return playerArmStretchDuring_msecs_; }
         [[nodiscard]] std::weak_ptr<GamePlay::Ui::SampleTitleLogo>                     TitleLogo()                       const   { return titleLogo_.get(); }
-        [[nodiscard]] std::shared_ptr<Asset::SoundFile>                                BGM() const { return bgm_.get(); }
-        [[nodiscard]] const GameObject::IGameObject&                                   BoundryAirShipCollider() const { return *boundryAirshipCollider_.get(); }
-        [[nodiscard]] const std::weak_ptr<Asset::PrefabGameObjectFile>&                FirstEventDragonPrefab() const { return firstEventDragonPrefab_.get(); }
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::Asset::SoundFile>                                BGM() const { return bgm_.get(); }
+        [[nodiscard]] const NanamiEngine::Module::GameObject::IGameObject&                                   BoundryAirShipCollider() const { return *boundryAirshipCollider_.get(); }
+        [[nodiscard]] const std::weak_ptr<NanamiEngine::Module::Asset::PrefabGameObjectFile>&                FirstEventDragonPrefab() const { return firstEventDragonPrefab_.get(); }
         [[nodiscard]] bool                                                             HasFirstEventDragonSpawnPos() const { return static_cast<bool>(firstEventDragonSpawnPos_); }
         [[nodiscard]] glm::vec3                                                        FirstEventDragonSpawnPos () const { return firstEventDragonSpawnPos_->Transform().GetWorldPos(); }
         [[nodiscard]] GamePlay::Prop::Canon&                                           PlayerControllabeCanon   () const { return *playerControllabeCanon_.get(); }
         [[nodiscard]] bool                                                             HasPlayerControllabeCanon() const { return playerControllabeCanon_.get() != nullptr; }
-        [[nodiscard]] Asset::PrefabGameObjectFile&                                     SwordManCameraGroupPrefab() const { return *swordManCameraGroupPrefab_.get(); }
+        [[nodiscard]] NanamiEngine::Module::Asset::PrefabGameObjectFile&                                     SwordManCameraGroupPrefab() const { return *swordManCameraGroupPrefab_.get(); }
 
     private:
         [[serialize(0)]] FIELD(GamePlay::Prop::AirShip)               airShip_;
-        [[serialize(1)]] FIELD(GameObject::IGameObject)               airShipFirstMoveFromTargetPos_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject)               airShipFirstMoveFromTargetPos_;
         [[serialize(1)]] int                                          airShipFirstMoveDuring_msecs_  = 0.0f;
-        [[serialize(2)]] FIELD(GameObject::IGameObject)               airShipSecondMoveFromTargetPos_;
+        [[serialize(2)]] FIELD(NanamiEngine::Module::GameObject::IGameObject)               airShipSecondMoveFromTargetPos_;
         [[serialize(2)]] int                                          airShipSecondMoveDuring_msecs_ = 0.0f;
-        [[serialize(3)]] FIELD(Asset::PrefabGameObjectFile)           summonPlayerAvatarPrefab_;
-        [[serialize(5)]] FIELD(CineMachine::CineMachineVirtualCamera) secondVirtualCamera_;
-        [[serialize(5)]] FIELD(CineMachine::CinemachineCameraBrain)   cameraBrain_;
-        [[serialize(6)]] FIELD(GameObject::IGameObject)               playerFirstMoveTargetPos_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile)           summonPlayerAvatarPrefab_;
+        [[serialize(5)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) secondVirtualCamera_;
+        [[serialize(5)]] FIELD(NanamiEngine::CineMachine::CinemachineCameraBrain)   cameraBrain_;
+        [[serialize(6)]] FIELD(NanamiEngine::Module::GameObject::IGameObject)               playerFirstMoveTargetPos_;
         [[serialize(7)]] int                                          playerFirstMoveDuring_msecs_ = 0;
         [[serialize(8)]] int                                          playerArmStretchDuring_msecs_ = 0;
         [[serialize(10)]] FIELD(GamePlay::Ui::SampleTitleLogo)        titleLogo_;
-        [[serialize(13)]] FIELD(Asset::SoundFile)                     bgm_;
-        [[serialize(13)]] FIELD(GameObject::IGameObject)              boundryAirshipCollider_;
-        [[serialize(14)]] FIELD(Asset::PrefabGameObjectFile)          firstEventDragonPrefab_;
-        [[serialize(14)]] FIELD(GameObject::IGameObject)              firstEventDragonSpawnPos_;
+        [[serialize(13)]] FIELD(NanamiEngine::Module::Asset::SoundFile)                     bgm_;
+        [[serialize(13)]] FIELD(NanamiEngine::Module::GameObject::IGameObject)              boundryAirshipCollider_;
+        [[serialize(14)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile)          firstEventDragonPrefab_;
+        [[serialize(14)]] FIELD(NanamiEngine::Module::GameObject::IGameObject)              firstEventDragonSpawnPos_;
         [[serialize(16)]] FIELD(GamePlay::Prop::Canon)                playerControllabeCanon_;
-        [[serialize(19)]] FIELD(Asset::PrefabGameObjectFile)          swordManCameraGroupPrefab_;
+        [[serialize(19)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile)          swordManCameraGroupPrefab_;
         // NOTE: 冒頭のカット。子の VirtualCamera を上から順に映し、その子があればその位置・向きへ動かす
-        [[serialize(23)]] FIELD(GameObject::IGameObject)              openingShots_;
+        [[serialize(23)]] FIELD(NanamiEngine::Module::GameObject::IGameObject)              openingShots_;
         [[serialize(23)]] std::vector<float>                          openingShotDurations_secs_;
         // NOTE: 甲板の小物。子孫の RigidBody は航行中 Kinematic で、着いたら Dynamic にする
-        [[serialize(24)]] FIELD(GameObject::IGameObject)              airShipDeckProps_;
+        [[serialize(24)]] FIELD(NanamiEngine::Module::GameObject::IGameObject)              airShipDeckProps_;
         // NOTE: 主人公から追従カメラへ移る最後のカットで、寄り始めるまで溜める割合
         [[serialize(25)]] float                                       heroHoldRate_      = 0.3f;
         // NOTE: 最後のカットで、追従カメラの向きへ振り向き始める割合
@@ -97,7 +97,7 @@ void save(Archive& archive, const std::uint32_t version) const {
     archive(CEREAL_NVP(playerFirstMoveDuring_msecs_));
     archive(CEREAL_NVP(playerArmStretchDuring_msecs_));
     archive(CEREAL_NVP(titleLogo_));
-    [[serialize(11)]] FIELD(GameObject::IGameObject) actionControlWayUi_;
+    [[serialize(11)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) actionControlWayUi_;
     if (version <= 20) archive(CEREAL_NVP(actionControlWayUi_));
     [[serialize(12)]] FIELD(GamePlay::Ui::PlayerStatus) playerStatusUi_;
     if (version <= 19) archive(CEREAL_NVP(playerStatusUi_));
@@ -124,8 +124,8 @@ void load(Archive& archive, const std::uint32_t version) {
     if (version >= 2) archive(CEREAL_NVP(airShipSecondMoveFromTargetPos_));
     if (version >= 2) archive(CEREAL_NVP(airShipSecondMoveDuring_msecs_));
     if (version >= 3) archive(CEREAL_NVP(summonPlayerAvatarPrefab_));
-    [[serialize(4)]] FIELD(CineMachine::CineMachineVirtualCamera) firstVirtualCamera_;
-    [[serialize(4)]] FIELD(GameObject::IGameObject) virtualCameraFirstMoveTarget_;
+    [[serialize(4)]] FIELD(NanamiEngine::CineMachine::CineMachineVirtualCamera) firstVirtualCamera_;
+    [[serialize(4)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) virtualCameraFirstMoveTarget_;
     [[serialize(4)]] int virtualCameraFirstMoveTargetDuring_msecs_ = 0;
     if (version >= 4 && version <= 22) archive(CEREAL_NVP(firstVirtualCamera_));
     if (version >= 4 && version <= 22) archive(CEREAL_NVP(virtualCameraFirstMoveTarget_));
@@ -136,7 +136,7 @@ void load(Archive& archive, const std::uint32_t version) {
     if (version >= 7) archive(CEREAL_NVP(playerFirstMoveDuring_msecs_));
     if (version >= 8) archive(CEREAL_NVP(playerArmStretchDuring_msecs_));
     if (version >= 10) archive(CEREAL_NVP(titleLogo_));
-    [[serialize(11)]] FIELD(GameObject::IGameObject) actionControlWayUi_;
+    [[serialize(11)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) actionControlWayUi_;
     if (version >= 11 && version <= 20) archive(CEREAL_NVP(actionControlWayUi_));
     [[serialize(12)]] FIELD(GamePlay::Ui::PlayerStatus) playerStatusUi_;
     if (version <= 19) archive(CEREAL_NVP(playerStatusUi_));
@@ -144,7 +144,7 @@ void load(Archive& archive, const std::uint32_t version) {
     if (version >= 13) archive(CEREAL_NVP(boundryAirshipCollider_));
     if (version >= 14) archive(CEREAL_NVP(firstEventDragonPrefab_));
     if (version >= 14) archive(CEREAL_NVP(firstEventDragonSpawnPos_));
-    FIELD(Asset::SwordManInitStatus) playerAvatarInitStatus_;
+    FIELD(NanamiEngine::Module::Asset::SwordManInitStatus) playerAvatarInitStatus_;
     if (version <= 21) archive(CEREAL_NVP(playerAvatarInitStatus_));
     if (version >= 16) archive(CEREAL_NVP(playerControllabeCanon_));
     if (version >= 19) archive(CEREAL_NVP(swordManCameraGroupPrefab_));

@@ -1,8 +1,8 @@
 ﻿#include "Data_MagicSpellData.h"
 
-#include "../../Scripts/Core/Game/Magic/IMagicCaster.h"
-#include "../../Scripts/Core/Game/Magic/MagicSpellEffectFactory.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Magic/IMagicCaster.h"
+#include "Scripts/Core/Game/Magic/MagicSpellEffectFactory.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {

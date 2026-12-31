@@ -1,9 +1,9 @@
 ﻿#include "PlayerAvatar_StatusPresenterBase.h"
 
-#include "../IPlayerAvatarStatus.h"
-#include "../../../../../GamePlay/Ui/PlayerStatus/Ui_PlayerStatus.h"
-#include "../Event/PlayerAvatar_IStatusEvent.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/GamePlay/Ui/PlayerStatus/Ui_PlayerStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/Event/PlayerAvatar_IStatusEvent.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::PlayerAvatar
 {
@@ -31,8 +31,8 @@ namespace GamePlay::PlayerAvatar
             }).AddTo(this);
 
         view.OnIsInjured(model.IsInjured());
-        model.OnBecomeInjured().Subscribe([&view](R4::Unit) { view.OnIsInjured(true); }).AddTo(this);
-        model.OnRecoverFromInjured().Subscribe([&view](R4::Unit) { view.OnIsInjured(false); }).AddTo(this);
+        model.OnBecomeInjured().Subscribe([&view](NanamiEngine::R4::Unit) { view.OnIsInjured(true); }).AddTo(this);
+        model.OnRecoverFromInjured().Subscribe([&view](NanamiEngine::R4::Unit) { view.OnIsInjured(false); }).AddTo(this);
     }
 
     void StatusPresenterBase::OnDrawGui()

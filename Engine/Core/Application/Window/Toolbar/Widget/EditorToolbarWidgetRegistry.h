@@ -6,7 +6,7 @@
 #include <type_traits>
 #include <vector>
 
-#include "../../../../../../Libs/Singleton/LibCore_SingletonBase.h"
+#include "Engine/LibCore/Singleton/LibCore_SingletonBase.h"
 #include "IEditorToolbarWidget.h"
 
 namespace NanamiEngine::Core::Toolbar

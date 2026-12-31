@@ -1,10 +1,10 @@
 ﻿#pragma once
 #include <vector>
 
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/LifeCycleCallback/Update/IUpdatable.h"
-#include "Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h"
-#include "Engine/Module/Physics/ContactCallback/SensorExitable/Engine_Physics_ISensorExitable.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/LifeCycleCallback/Update/IUpdatable.h>
+#include <Engine/Module/Physics/ContactCallback/SensorEnterable/Engine_Physics_ISensorEnterable.h>
+#include <Engine/Module/Physics/ContactCallback/SensorExitable/Engine_Physics_ISensorExitable.h>
 
 namespace GameCore::PlayerAvatar
 {
@@ -13,19 +13,18 @@ namespace GameCore::PlayerAvatar
 
 namespace GamePlay::PlayerAvatar
 {
-    using namespace GameCore::PlayerAvatar;
     // NOTE: アバターの子に置く拾い範囲。センサーに入った IPlayerPickable を、拾えるようになった時点で拾う
-    class PickupArea final : public Component::ComponentBase,
-                             public LifeCycleCallback::IUpdatable,
-                             public Physics::Callback::ISensorEnterable,
-                             public Physics::Callback::ISensorExitable
+    class PickupArea final : public NanamiEngine::Module::Component::ComponentBase,
+                             public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
+                             public NanamiEngine::Module::Physics::Callback::ISensorEnterable,
+                             public NanamiEngine::Module::Physics::Callback::ISensorExitable
     {
     private:
         void OnUpdate() override;
-        void OnTriggerEnter(const Physics::Manifold& contactManifold, const std::shared_ptr<GameObject::IGameObject>& gameObject) override;
-        void OnTriggerExit (const std::shared_ptr<GameObject::IGameObject>& gameObject) override;
+        void OnTriggerEnter(const NanamiEngine::Module::Physics::Manifold& contactManifold, const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject) override;
+        void OnTriggerExit (const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject) override;
 
-        std::vector<std::weak_ptr<IPlayerPickable>> pickables_;
+        std::vector<std::weak_ptr<GameCore::PlayerAvatar::IPlayerPickable>> pickables_;
 
 #pragma region Serialization Function
     public:

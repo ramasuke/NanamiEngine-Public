@@ -1,11 +1,11 @@
 ﻿#include "Enemy_Behaviour_Action_HeartStun.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../../../../../../../../../GamePlay/Prop/StormHeart/GamePlay_StormHeart.h"
-#include "../../../../../../../../../GamePlay/Weather/Sandstorm.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include "Scripts/GamePlay/Prop/StormHeart/GamePlay_StormHeart.h"
+#include "Scripts/GamePlay/Weather/Sandstorm.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -23,11 +23,11 @@ namespace GameCore::Npc::Enemy::Behaviour
             if (context.IsNetworkAuthority())
             {
                 GameCore::Network::BossSandstormRpc::Send(
-                    context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, false, true);
+                    context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, false, true);
             }
         }
 
-        elapsed_secs_ += Time::DeltaTime();
+        elapsed_secs_ += NanamiEngine::Time::DeltaTime();
 
         auto& rigidBody = context.EnemyRigidBody();
         rigidBody.SetLinearVelocity(glm::vec3(0.0f, rigidBody.LinearVelocity().y, 0.0f));
@@ -52,12 +52,12 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::HeartStun::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("stunStartState_", stunStartState_);
-        ImGuiHelper::OnDrawInputField("stunIdleState_",  stunIdleState_ );
-        ImGuiHelper::OnDrawInputField("stunOverState_",  stunOverState_ );
-        ImGuiHelper::OnDrawInputField("start_secs_",     start_secs_    );
-        ImGuiHelper::OnDrawInputField("idle_secs_",      idle_secs_     );
-        ImGuiHelper::OnDrawInputField("over_secs_",      over_secs_     );
+        LibCore::ImGuiHelper::OnDrawInputField("stunStartState_", stunStartState_);
+        LibCore::ImGuiHelper::OnDrawInputField("stunIdleState_",  stunIdleState_ );
+        LibCore::ImGuiHelper::OnDrawInputField("stunOverState_",  stunOverState_ );
+        LibCore::ImGuiHelper::OnDrawInputField("start_secs_",     start_secs_    );
+        LibCore::ImGuiHelper::OnDrawInputField("idle_secs_",      idle_secs_     );
+        LibCore::ImGuiHelper::OnDrawInputField("over_secs_",      over_secs_     );
     }
 }
 

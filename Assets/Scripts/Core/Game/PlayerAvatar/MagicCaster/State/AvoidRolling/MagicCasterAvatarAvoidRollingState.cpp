@@ -1,10 +1,10 @@
 ﻿#include "MagicCasterAvatarAvoidRollingState.h"
 
-#include "Engine/Module/Component/ParticleRenderer/ParticleSystem.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../../../../../Data/PlayerAvatar/Resource/Data_MagicCasterAvatarResource.h"
-#include "../../../Input/PlayerAvatarInput_void.h"
-#include "../../../../../../GamePlay/Sound/SoundPlayer.h"
+#include <Engine/Module/Component/ParticleRenderer/ParticleSystem.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Data/PlayerAvatar/Resource/Data_MagicCasterAvatarResource.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
 
 void GameCore::PlayerAvatar::MagicCaster::State::AvoidRollingState::DoEnter()
 {

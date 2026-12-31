@@ -1,8 +1,8 @@
 ﻿#include "Enemy_Behaviour_Action_Lightning.h"
 
-#include "../../../../../../../../../GamePlay/Weather/WeatherService.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Weather/WeatherService.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -19,7 +19,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::LightningRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, intensity_, durationSeconds_);
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, intensity_, durationSeconds_);
         }
 
         return TickStatus::Success;
@@ -27,8 +27,8 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::Lightning::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("intensity_", intensity_);
-        ImGuiHelper::OnDrawInputField("durationSeconds_", durationSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("intensity_", intensity_);
+        LibCore::ImGuiHelper::OnDrawInputField("durationSeconds_", durationSeconds_);
     }
 }
 

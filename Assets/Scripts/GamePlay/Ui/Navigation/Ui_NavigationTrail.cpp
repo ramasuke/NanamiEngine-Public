@@ -2,15 +2,15 @@
 
 #include <algorithm>
 
-#include "glm.hpp"
+#include <glm/glm.hpp>
 #include "Ui_NavigationMemory.h"
 #include "Ui_NavigationPresenter.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "../../../Core/Game/Game.h"
-#include "../../../Core/Game/PathFinding/PathFinding_GridDirections.h"
-#include "../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/PathFinding/PathFinding_GridDirections.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -24,7 +24,7 @@ namespace GamePlay::Ui
 
     void NavigationTrail::OnUpdate()
     {
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
 
         const auto& current = NavigationMemory::Instance().Current();
         const auto targetPosition = current ? current->TargetPosition() : std::nullopt;
@@ -101,12 +101,12 @@ namespace GamePlay::Ui
 
     void NavigationTrail::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("renderer_", renderer_);
-        ImGuiHelper::OnDrawInputField("maxCellRange_", maxCellRange_);
-        ImGuiHelper::OnDrawInputField("maxClimbAngle_deg_", maxClimbAngle_deg_);
-        ImGuiHelper::OnDrawInputField("searchInterval_secs_", searchInterval_secs_);
-        ImGuiHelper::OnDrawInputField("hideDistance_", hideDistance_);
-        ImGuiHelper::OnDrawInputField("fade_secs_", fade_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderer_", renderer_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxCellRange_", maxCellRange_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxClimbAngle_deg_", maxClimbAngle_deg_);
+        LibCore::ImGuiHelper::OnDrawInputField("searchInterval_secs_", searchInterval_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("hideDistance_", hideDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("fade_secs_", fade_secs_);
 
         ImGui::Text("path points: %zu, visibility: %.2f", polyline_.size(), visibility_);
     }

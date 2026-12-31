@@ -1,50 +1,49 @@
 ﻿#pragma once
 #include <utility>
 
-#include "../../Core/Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/Animator/Animator.h"
-#include "Engine/Module/Component/ModelRenderer/ModelRenderer.h"
-#include "Engine/Module/LifeCycleCallback/FixedUpdate/IFixedUpdatable.h"
-#include "Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h"
-#include "Engine/Module/Physics/Component/Collider/Engine_Physics_ICollider.h"
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "../../Core/Game/Damage/Game_Damage_IDamage.h"
-#include "../../Core/Game/Npc/Enemy/ITakableEnemyAttack/ITakableEnemyAttack.h"
-#include "../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../Core/Game/PlayerAvatar/StateMachine/PlayerAvatarStateMachineBase.h"
-#include "../../Core/Game/PlayerAvatar/State/Transition/PlayerAvatarStateTransition.h"
-#include "../../Core/Game/PlayerAvatar/RequireType/RequireType.h"
-#include "../../Core/Game/PlayerAvatar/Status/PlayerAvatarStatus.h"
-#include "../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
-#include "../../Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
-#include "../Ui/NpcChatting/Ui_NpcChatting.h"
-#include "InteractableArea/InteractableArea.h"
-#include "WakeUpArea/WakeUpArea.h"
-#include "../../Core/Game/PlayerAvatar/Wakeable/IPlayerWakeable.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/IVirtualCameraTarget.h"
-#include "Packages/ControlLock/ControlLock.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/Animator/Animator.h>
+#include <Engine/Module/Component/ModelRenderer/ModelRenderer.h>
+#include <Engine/Module/LifeCycleCallback/FixedUpdate/IFixedUpdatable.h>
+#include <Engine/Module/Network/Object/Component/Engine_Network_NetworkComponent.h>
+#include <Engine/Module/Physics/Component/Collider/Engine_Physics_ICollider.h>
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include "Scripts/Core/Game/Damage/Game_Damage_IDamage.h"
+#include "Scripts/Core/Game/Npc/Enemy/ITakableEnemyAttack/ITakableEnemyAttack.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/StateMachine/PlayerAvatarStateMachineBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/Transition/PlayerAvatarStateTransition.h"
+#include "Scripts/Core/Game/PlayerAvatar/RequireType/RequireType.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/PlayerAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_ITakeableQuest.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestJournal.h"
+#include "Scripts/GamePlay/Ui/NpcChatting/Ui_NpcChatting.h"
+#include "Scripts/GamePlay/PlayerAvatar/InteractableArea/InteractableArea.h"
+#include "Scripts/GamePlay/PlayerAvatar/WakeUpArea/WakeUpArea.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wakeable/IPlayerWakeable.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/IVirtualCameraTarget.h>
+#include <Packages/ControlLock/ControlLock.h>
 
 namespace GamePlay::PlayerAvatar
 {
-    using namespace GameCore::PlayerAvatar;
-    template <RequireType::Traits TraitsT>
-    class PlayerAvatarBase : public Module::Network::NetworkComponent,
-                             public LifeCycleCallback::IAwakable,
-                             public LifeCycleCallback::IUpdatable,
-                             public LifeCycleCallback::IFixedUpdatable,
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
+    class PlayerAvatarBase : public NanamiEngine::Module::Network::NetworkComponent,
+                             public NanamiEngine::Module::LifeCycleCallback::IAwakable,
+                             public NanamiEngine::Module::LifeCycleCallback::IUpdatable,
+                             public NanamiEngine::Module::LifeCycleCallback::IFixedUpdatable,
                              public GameCore::IPlayerAvatar,
                              public GameCore::Npc::Enemy::ITakableEnemyAttack,
                              public GameCore::PlayerAvatar::IPlayerWakeable,
-                             public CineMachine::IVirtualCameraTarget
+                             public NanamiEngine::CineMachine::IVirtualCameraTarget
     {
-        using Animator     = RequireType::Animator    <TraitsT>;
-        using StateMachine = RequireType::StateMachine<TraitsT>;
-        using State        = RequireType::State       <TraitsT>;
-        using Status       = RequireType::Status      <TraitsT>;
-        using InputAction  = RequireType::InputAction <TraitsT>;
-        using CameraGroup  = RequireType::CameraGroup <TraitsT>;
+        using Animator     = GameCore::PlayerAvatar::RequireType::Animator    <TraitsT>;
+        using StateMachine = GameCore::PlayerAvatar::RequireType::StateMachine<TraitsT>;
+        using State        = GameCore::PlayerAvatar::RequireType::State       <TraitsT>;
+        using Status       = GameCore::PlayerAvatar::RequireType::Status      <TraitsT>;
+        using InputAction  = GameCore::PlayerAvatar::RequireType::InputAction <TraitsT>;
+        using CameraGroup  = GameCore::PlayerAvatar::RequireType::CameraGroup <TraitsT>;
         
     public:
         virtual ~PlayerAvatarBase() override;
@@ -55,11 +54,11 @@ namespace GamePlay::PlayerAvatar
                   bool isOwner);
 
         [[nodiscard]] bool IsOwner() const override { return isOwner_; }
-        [[nodiscard]] IPlayerAvatarEventSceneStateMachine& GetEventSceneStateMachine() const override { return *stateMachine_; }
+        [[nodiscard]] GameCore::PlayerAvatar::IPlayerAvatarEventSceneStateMachine& GetEventSceneStateMachine() const override { return *stateMachine_; }
         [[nodiscard]] const StateMachine& GetStateMachine() const { return *stateMachine_; }
         [[nodiscard]] const InputAction& GetInputAction() const { return *inputAction_; }
-        [[nodiscard]] Component::RigidBody& RigidBody() const override { return *rigidBody_.lock(); }
-        [[nodiscard]] GameObject::Transform& PlayerTransform() const override { return Transform(); }
+        [[nodiscard]] NanamiEngine::Module::Component::RigidBody& RigidBody() const override { return *rigidBody_.lock(); }
+        [[nodiscard]] NanamiEngine::Module::GameObject::Transform& PlayerTransform() const override { return Transform(); }
         [[nodiscard]] Status& PlayerStatus() const override { return *status_; }
         void SaveStatus() override;
 
@@ -91,12 +90,12 @@ namespace GamePlay::PlayerAvatar
         void OnExitWakeUpRange () override {}
         void RequestWakeUp     () override;
         [[nodiscard]] bool IsDowned() const override { return status_->IsDowned(); }
-        [[nodiscard]] const GameObject::Transform& WakeableTransform() const override { return Transform(); }
+        [[nodiscard]] const NanamiEngine::Module::GameObject::Transform& WakeableTransform() const override { return Transform(); }
         // NOTE: ModelRendererは物理ステップ間を補間した位置に描くので、Transformを追うとカメラとモデルがずれてカクつく
         [[nodiscard]] glm::vec3 CameraTargetPosition() const override;
 
-        std::weak_ptr<Component::Animator> animatorComponent_;
-        std::weak_ptr<Component::ModelRenderer> modelRenderer_;
+        std::weak_ptr<NanamiEngine::Module::Component::Animator> animatorComponent_;
+        std::weak_ptr<NanamiEngine::Module::Component::ModelRenderer> modelRenderer_;
 
         std::unique_ptr<Animator          > animator_     = nullptr;
         std::unique_ptr<StateMachine      > stateMachine_ = nullptr;
@@ -104,10 +103,10 @@ namespace GamePlay::PlayerAvatar
         std::shared_ptr<Status            > status_       = nullptr;
         std::shared_ptr<InputAction       > inputAction_  = nullptr;
         std::weak_ptr  <CameraGroup       > cameraGroup_;
-        std::weak_ptr  <Component::RigidBody> rigidBody_  ;
+        std::weak_ptr  <NanamiEngine::Module::Component::RigidBody> rigidBody_  ;
         bool isOwner_ = false;
         [[serialize(0)]] FIELD(Ui::NpcChatting) chattingUi_;
-        [[serialize(3)]] FIELD(GameObject::IGameObject) featStep_;
+        [[serialize(3)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) featStep_;
         [[serialize(4)]] FIELD(PlayerAvatar::InteractableArea) interactableArea_;
         [[serialize(4)]] FIELD(PlayerAvatar::WakeUpArea) wakeUpArea_;
 
@@ -140,13 +139,13 @@ namespace GamePlay::PlayerAvatar
 #pragma endregion
     };
     
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     PlayerAvatarBase<TraitsT>::~PlayerAvatarBase()
     {
         
     }
     
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::Init(
         std::shared_ptr<Status      > status,
         std::unique_ptr<StateMachine> stateMachine,
@@ -155,11 +154,11 @@ namespace GamePlay::PlayerAvatar
         const bool isOwner)
     {
         isOwner_       = isOwner;
-        modelRenderer_ = RequireComponent<Component::ModelRenderer>();
+        modelRenderer_ = RequireComponent<NanamiEngine::Module::Component::ModelRenderer>();
         PlayerAvatars_().push_back(Components().Catch<IPlayerAvatar>());
         
-        animatorComponent_ = RequireComponent<Component::Animator>();
-        rigidBody_         = Components().Catch<Component::RigidBody>();
+        animatorComponent_ = RequireComponent<NanamiEngine::Module::Component::Animator>();
+        rigidBody_         = Components().Catch<NanamiEngine::Module::Component::RigidBody>();
         
         status_       = std::move(status      );
         RegisterSyncObject(status_);
@@ -173,13 +172,13 @@ namespace GamePlay::PlayerAvatar
         status_->Init();
     }
     
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::OnAwake()
     {
         
     }
     
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::OnUpdate()
     {
         inputAction_ ->OnUpdate();
@@ -188,7 +187,7 @@ namespace GamePlay::PlayerAvatar
         status_      ->OnUpdate();
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::ApplyControlLock(const bool canRelease)
     {
         if (!isOwner_)
@@ -197,20 +196,20 @@ namespace GamePlay::PlayerAvatar
         stateMachine_->ApplyControlLock(NanamiEngine::ControlLock::Service::Instance().IsLocked(), canRelease);
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::NetworkedTick()
     {
         stateMachine_->NetworkTick(GetNetworkObjectId(), HasStateAuthority());
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::OnFixedUpdate()
     {
         ApplyControlLock(false);
         stateMachine_->OnFixedUpdate();
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::OnDestroy()
     {
         const auto ownPtr = Components().Catch<IPlayerAvatar>().lock();
@@ -225,7 +224,7 @@ namespace GamePlay::PlayerAvatar
             );
     }
     
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::SubscribeStateToAnimator()
     {
         stateMachine_->CurrentState()
@@ -245,13 +244,13 @@ namespace GamePlay::PlayerAvatar
         status_->OnRecoverFromInjured().Subscribe(reapply).AddTo(this);
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::ApplySyncState(uint8_t stateValue)
     {
         stateMachine_->ApplySyncState(stateValue);
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::SaveStatus()
     {
         // NOTE: 力尽きたまま保存すると、次に生成した瞬間から倒れている。ゲームオーバー後は出発前の保存から始め直す
@@ -263,7 +262,7 @@ namespace GamePlay::PlayerAvatar
         GameCore::PlayerAvatar::SaveStatus<Status, TraitsT>(status_);
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::BindQuestJournal()
     {
         auto& journal = GameCore::PlayerAvatar::Quest::QuestJournal::Instance();
@@ -276,14 +275,14 @@ namespace GamePlay::PlayerAvatar
             }).AddTo(this);
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     bool PlayerAvatarBase<TraitsT>::IsAcceptingControl() const
     {
         const auto state = stateMachine_ ? stateMachine_->CurrentStateValue() : nullptr;
         return state && state->ControlAcceptance() == GameCore::PlayerAvatar::PlayerAvatarControlAcceptance::Accept;
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::BasedOnDrawgui()
     {
         if (animator_)
@@ -298,7 +297,7 @@ namespace GamePlay::PlayerAvatar
         }
     }
     
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     InteractableArea& PlayerAvatarBase<TraitsT>::InteractableArea() const
     {
         if (!interactableArea_)
@@ -307,7 +306,7 @@ namespace GamePlay::PlayerAvatar
         return *interactableArea_.get();
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     WakeUpArea& PlayerAvatarBase<TraitsT>::WakeUpArea() const
     {
         if (!wakeUpArea_)
@@ -316,13 +315,13 @@ namespace GamePlay::PlayerAvatar
         return *wakeUpArea_.get();
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     void PlayerAvatarBase<TraitsT>::RequestWakeUp()
     {
-        GameCore::Network::WakeUpPlayerRpc::Send(GetNetworkObjectId(), Core::Network::DeliveryMode::Reliable);
+        GameCore::Network::WakeUpPlayerRpc::Send(GetNetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable);
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     glm::vec3 PlayerAvatarBase<TraitsT>::CameraTargetPosition() const
     {
         if (const auto modelRenderer = modelRenderer_.lock())
@@ -330,7 +329,7 @@ namespace GamePlay::PlayerAvatar
         return Transform().GetWorldPos();
     }
 
-    template <RequireType::Traits TraitsT>
+    template <GameCore::PlayerAvatar::RequireType::Traits TraitsT>
     const glm::vec3& PlayerAvatarBase<TraitsT>::FeatStepPosition() const
     {
         if (!featStep_)

@@ -1,11 +1,11 @@
 ﻿#include "Ui_PlayerStatus.h"
 
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "../GaugeEffects/Ui_GaugeEffects.h"
-#include "Engine/Core/Coroutine/Awaitable/WaitForSeconds/Coroutine_WaitForSeconds.h"
-#include "../../../Core/Game/StatusParameter/Health/Health.h"
-#include "../../../Core/Game/StatusParameter/Stamina/Stamina.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include "Scripts/GamePlay/Ui/GaugeEffects/Ui_GaugeEffects.h"
+#include <Engine/Core/Coroutine/Awaitable/WaitForSeconds/Coroutine_WaitForSeconds.h>
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/StatusParameter/Stamina/Stamina.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -28,14 +28,14 @@ namespace GamePlay::Ui
 
         if (hpCurrentText_)
         {
-            hpCurrentText_->SetText(std::to_string(health.Value()));
+            hpCurrentText_->SetText(std::to_string(health.AsPrimitive()));
             hpCurrentText_->SetTextColor(SelectHealthTextColor(healthRate));
         }
         if (hpMaxText_)
-            hpMaxText_->SetText("/" + std::to_string(maxHealth.Value()));
+            hpMaxText_->SetText("/" + std::to_string(maxHealth.AsPrimitive()));
     }
 
-    Color32 PlayerStatus::SelectHealthTextColor(const float healthRate) const
+    NanamiEngine::Color32 PlayerStatus::SelectHealthTextColor(const float healthRate) const
     {
         if (damageFlashCount_ > 0 || healthRate <= dangerHealthRate_)
             return healthTextDangerColor_;
@@ -44,7 +44,7 @@ namespace GamePlay::Ui
         return healthTextNormalColor_;
     }
 
-    std::shared_ptr<Asset::SpriteFile> PlayerStatus::SelectHealthGaugeSprite(const float healthRate) const
+    std::shared_ptr<NanamiEngine::Module::Asset::SpriteFile> PlayerStatus::SelectHealthGaugeSprite(const float healthRate) const
     {
         if (healthRate <= dangerHealthRate_ && healthGaugeDangerSprite_)
             return healthGaugeDangerSprite_.get();
@@ -74,7 +74,7 @@ namespace GamePlay::Ui
             hpCurrentText_->SetTextColor(healthTextDangerColor_);
 
         const bool isSwapFrame = static_cast<bool>(onDamageHealthBarFrame_);
-        const auto previewSprite = isSwapFrame ? healthBarFrame_->GetSprite() : std::weak_ptr<Asset::SpriteFile>();
+        const auto previewSprite = isSwapFrame ? healthBarFrame_->GetSprite() : std::weak_ptr<NanamiEngine::Module::Asset::SpriteFile>();
         if (isSwapFrame)
             healthBarFrame_->SetSprite(onDamageHealthBarFrame_.get());
 
@@ -94,23 +94,23 @@ namespace GamePlay::Ui
 
     void PlayerStatus::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("healthBar_", healthBar_);
-        ImGuiHelper::OnDrawInputField("displayOnDamageHealthBarDuration_secs_", displayOnDamageHealthBarDuration_secs_);
-        ImGuiHelper::OnDrawInputField("onDamageHealthBarFrame_", onDamageHealthBarFrame_);
-        ImGuiHelper::OnDrawInputField("healthBarFrame_", healthBarFrame_);
-        ImGuiHelper::OnDrawInputField("staminaBar_", staminaBar_);
-        ImGuiHelper::OnDrawInputField("staminaBarFrame_", staminaBarFrame_);
-        ImGuiHelper::OnDrawInputField("injuredUiMask_", injuredUiMask_);
-        ImGuiHelper::OnDrawInputField("hpCurrentText_", hpCurrentText_);
-        ImGuiHelper::OnDrawInputField("hpMaxText_", hpMaxText_);
-        ImGuiHelper::OnDrawInputField("healthGaugeNormalSprite_", healthGaugeNormalSprite_);
-        ImGuiHelper::OnDrawInputField("healthGaugeCautionSprite_", healthGaugeCautionSprite_);
-        ImGuiHelper::OnDrawInputField("healthGaugeDangerSprite_", healthGaugeDangerSprite_);
-        ImGuiHelper::OnDrawInputField("cautionHealthRate_", cautionHealthRate_);
-        ImGuiHelper::OnDrawInputField("dangerHealthRate_", dangerHealthRate_);
-        ImGuiHelper::OnDrawInputField("healthTextNormalColor_", healthTextNormalColor_);
-        ImGuiHelper::OnDrawInputField("healthTextCautionColor_", healthTextCautionColor_);
-        ImGuiHelper::OnDrawInputField("healthTextDangerColor_", healthTextDangerColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("healthBar_", healthBar_);
+        LibCore::ImGuiHelper::OnDrawInputField("displayOnDamageHealthBarDuration_secs_", displayOnDamageHealthBarDuration_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("onDamageHealthBarFrame_", onDamageHealthBarFrame_);
+        LibCore::ImGuiHelper::OnDrawInputField("healthBarFrame_", healthBarFrame_);
+        LibCore::ImGuiHelper::OnDrawInputField("staminaBar_", staminaBar_);
+        LibCore::ImGuiHelper::OnDrawInputField("staminaBarFrame_", staminaBarFrame_);
+        LibCore::ImGuiHelper::OnDrawInputField("injuredUiMask_", injuredUiMask_);
+        LibCore::ImGuiHelper::OnDrawInputField("hpCurrentText_", hpCurrentText_);
+        LibCore::ImGuiHelper::OnDrawInputField("hpMaxText_", hpMaxText_);
+        LibCore::ImGuiHelper::OnDrawInputField("healthGaugeNormalSprite_", healthGaugeNormalSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("healthGaugeCautionSprite_", healthGaugeCautionSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("healthGaugeDangerSprite_", healthGaugeDangerSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("cautionHealthRate_", cautionHealthRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("dangerHealthRate_", dangerHealthRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("healthTextNormalColor_", healthTextNormalColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("healthTextCautionColor_", healthTextCautionColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("healthTextDangerColor_", healthTextDangerColor_);
     }
 }
 

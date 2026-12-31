@@ -6,21 +6,21 @@
 #include <limits>
 #include <numbers>
 
-#include "glm.hpp"
+#include <glm/glm.hpp>
 #include "Ui_NavigationMemory.h"
 #include "Ui_NavigationPresenter.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Platform/Draw2D/Draw2D.h"
-#include "Engine/Core/Platform/Render/Camera.h"
-#include "../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Platform/Draw2D/Draw2D.h>
+#include <Engine/Core/Platform/Render/Camera.h>
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
     namespace
     {
         using LibCore::Dxlib::BlendMode;
-        namespace Camera = Platform::Render::Camera;
+        namespace Camera = NanamiEngine::Platform::Render::Camera;
 
         constexpr float TAU = std::numbers::pi_v<float> * 2.0f;
 
@@ -44,7 +44,7 @@ namespace GamePlay::Ui
 
     void NavigationMarker::OnUpdate()
     {
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         time_secs_ += deltaTime;
 
         const auto& current = NavigationMemory::Instance().Current();
@@ -72,8 +72,8 @@ namespace GamePlay::Ui
         if (!orbSprite_)
             return;
 
-        Platform::Draw2D::SetBlendModeAlpha(BlendMode::Add, alpha);
-        Platform::Draw2D::DrawRotaGraph(position, scale, 0.0, orbSprite_->GetDxLibHandle());
+        NanamiEngine::Platform::Draw2D::SetBlendModeAlpha(BlendMode::Add, alpha);
+        NanamiEngine::Platform::Draw2D::DrawRotaGraph(position, scale, 0.0, orbSprite_->GetDxLibHandle());
     }
 
     void NavigationMarker::DrawEdge(const glm::vec2& position, const glm::vec2& direction, const float alpha) const
@@ -90,22 +90,22 @@ namespace GamePlay::Ui
             const float flicker = 0.7f + 0.3f * std::sin(TAU * (phase + rank));
             const glm::vec2 at  = position - direction * (edgeFireflySpacing_px_ * static_cast<float>(i));
 
-            Platform::Draw2D::SetBlendModeAlpha(BlendMode::Add, alpha * (1.0f - rank * 0.6f) * flicker);
-            Platform::Draw2D::DrawRotaGraph(at, edgeFireflyScale_ * (1.0f - rank * 0.3f), 0.0, fireflySprite_->GetDxLibHandle());
+            NanamiEngine::Platform::Draw2D::SetBlendModeAlpha(BlendMode::Add, alpha * (1.0f - rank * 0.6f) * flicker);
+            NanamiEngine::Platform::Draw2D::DrawRotaGraph(at, edgeFireflyScale_ * (1.0f - rank * 0.3f), 0.0, fireflySprite_->GetDxLibHandle());
         }
     }
 
     void NavigationMarker::DrawLabel(const glm::vec2& position, const std::string& name, const std::string& distance, const bool alignRight, const float alpha) const
     {
-        const int fontHandle = font_->DxLibHandle();
-        const auto drawLine = [&](const std::string& text, const glm::vec2& at, const float scale, const Color32& color)
+        const NanamiEngine::Platform::FontHandle fontHandle = font_->DxLibHandle();
+        const auto drawLine = [&](const std::string& text, const glm::vec2& at, const float scale, const NanamiEngine::Color32& color)
         {
             if (text.empty())
                 return;
-            const float width = static_cast<float>(Platform::Draw2D::StringWidth(scale, text, fontHandle));
+            const float width = static_cast<float>(NanamiEngine::Platform::Draw2D::StringWidth(scale, text, fontHandle));
             const glm::vec2 origin(alignRight ? at.x - width : at.x, at.y);
-            Platform::Draw2D::SetBlendModeAlpha(BlendMode::Alpha, alpha);
-            Platform::Draw2D::DrawString(origin, glm::vec2(scale, scale), text, color, fontHandle, font_->EdgeColor());
+            NanamiEngine::Platform::Draw2D::SetBlendModeAlpha(BlendMode::Alpha, alpha);
+            NanamiEngine::Platform::Draw2D::DrawString(origin, glm::vec2(scale, scale), text, color, fontHandle, font_->EdgeColor());
         };
 
         drawLine(name, position, nameScale_, nameColor_);
@@ -127,10 +127,10 @@ namespace GamePlay::Ui
         if (alpha <= 0.0f)
             return;
 
-        const Platform::Draw2D::ScopedDrawState drawState;
-        Platform::Draw2D::SetFilterMode(Platform::Draw2D::FilterMode::Bilinear);
+        const NanamiEngine::Platform::Draw2D::ScopedDrawState drawState;
+        NanamiEngine::Platform::Draw2D::SetFilterMode(NanamiEngine::Platform::Draw2D::FilterMode::Bilinear);
 
-        const glm::vec2 screen = glm::vec2(Platform::Draw2D::ScreenSize());
+        const glm::vec2 screen = glm::vec2(NanamiEngine::Platform::Draw2D::ScreenSize());
         const glm::vec2 centre = screen * 0.5f;
         const glm::vec3 projected = Camera::WorldToScreen(*markerPosition);
         const bool isOnScreen = projected.z > 0.0f && projected.z < 1.0f
@@ -167,30 +167,30 @@ namespace GamePlay::Ui
 
     void NavigationMarker::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
-        ImGuiHelper::OnDrawInputField("orbSprite_", orbSprite_);
-        ImGuiHelper::OnDrawInputField("fireflySprite_", fireflySprite_);
-        ImGuiHelper::OnDrawInputField("font_", font_);
-        ImGuiHelper::OnDrawInputField("metersPerUnit_", metersPerUnit_);
-        ImGuiHelper::OnDrawInputField("hideDistance_", hideDistance_);
-        ImGuiHelper::OnDrawInputField("fadeDistance_", fadeDistance_);
-        ImGuiHelper::OnDrawInputField("orbReferenceDistance_", orbReferenceDistance_);
-        ImGuiHelper::OnDrawInputField("orbMinScale_", orbMinScale_);
-        ImGuiHelper::OnDrawInputField("orbMaxScale_", orbMaxScale_);
-        ImGuiHelper::OnDrawInputField("orbPulsePeriod_secs_", orbPulsePeriod_secs_);
-        ImGuiHelper::OnDrawInputField("orbPulseRate_", orbPulseRate_);
-        ImGuiHelper::OnDrawInputField("labelOffset_px_", labelOffset_px_);
-        ImGuiHelper::OnDrawInputField("nameScale_", nameScale_);
-        ImGuiHelper::OnDrawInputField("distanceScale_", distanceScale_);
-        ImGuiHelper::OnDrawInputField("lineGap_px_", lineGap_px_);
-        ImGuiHelper::OnDrawInputField("nameColor_", nameColor_);
-        ImGuiHelper::OnDrawInputField("distanceColor_", distanceColor_);
-        ImGuiHelper::OnDrawInputField("edgeMargin_px_", edgeMargin_px_);
-        ImGuiHelper::OnDrawInputField("edgeFireflyCount_", edgeFireflyCount_);
-        ImGuiHelper::OnDrawInputField("edgeFireflySpacing_px_", edgeFireflySpacing_px_);
-        ImGuiHelper::OnDrawInputField("edgeFireflyScale_", edgeFireflyScale_);
-        ImGuiHelper::OnDrawInputField("edgeFlowPeriod_secs_", edgeFlowPeriod_secs_);
-        ImGuiHelper::OnDrawInputField("fade_secs_", fade_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
+        LibCore::ImGuiHelper::OnDrawInputField("orbSprite_", orbSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("fireflySprite_", fireflySprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("font_", font_);
+        LibCore::ImGuiHelper::OnDrawInputField("metersPerUnit_", metersPerUnit_);
+        LibCore::ImGuiHelper::OnDrawInputField("hideDistance_", hideDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("fadeDistance_", fadeDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("orbReferenceDistance_", orbReferenceDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("orbMinScale_", orbMinScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("orbMaxScale_", orbMaxScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("orbPulsePeriod_secs_", orbPulsePeriod_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("orbPulseRate_", orbPulseRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("labelOffset_px_", labelOffset_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameScale_", nameScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("distanceScale_", distanceScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("lineGap_px_", lineGap_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("nameColor_", nameColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("distanceColor_", distanceColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("edgeMargin_px_", edgeMargin_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("edgeFireflyCount_", edgeFireflyCount_);
+        LibCore::ImGuiHelper::OnDrawInputField("edgeFireflySpacing_px_", edgeFireflySpacing_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("edgeFireflyScale_", edgeFireflyScale_);
+        LibCore::ImGuiHelper::OnDrawInputField("edgeFlowPeriod_secs_", edgeFlowPeriod_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("fade_secs_", fade_secs_);
     }
 }
 

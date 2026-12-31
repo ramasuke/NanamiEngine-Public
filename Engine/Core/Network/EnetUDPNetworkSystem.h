@@ -5,15 +5,15 @@
 #include <queue>
 
 #include "Engine_Network_INetworkSystem.h"
-#include "Mode/NetworkSystem_NetworkStartSettings.h"
+#include "Engine/Core/Network/Mode/NetworkSystem_NetworkStartSettings.h"
 #include "EnetPeerSupport.h"
-#include "Packet/NetworkSystem_Packet.h"
-#include "Object/Registry/NetworkObjectInstanceRegistry.h"
+#include "Engine/Core/Network/Packet/NetworkSystem_Packet.h"
+#include "Engine/Core/Network/Object/Registry/NetworkObjectInstanceRegistry.h"
 
 #pragma comment(lib, "Ws2_32.lib")
 #pragma comment(lib, "winmm.lib")
-#include "enet/enet.h"
-#include "../../../Packages/R4/R4.h"
+#include <enet/enet.h>
+#include "Packages/R4/R4.h"
 
 struct _ENetHost;
 struct _ENetPeer;

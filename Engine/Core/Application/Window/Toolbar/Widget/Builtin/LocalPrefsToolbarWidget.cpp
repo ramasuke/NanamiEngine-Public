@@ -4,9 +4,9 @@
 #include <string>
 #include <vector>
 
-#include "ImGuiHelper.h"
-#include "../EditorToolbarWidgetRegistry.h"
-#include "../../../../../../Module/LocalPrefs/Editor/Engine_Module_LocalPrefs_Editor_ToolBar.h"
+#include <imgui.h>
+#include "Engine/Core/Application/Window/Toolbar/Widget/EditorToolbarWidgetRegistry.h"
+#include "Engine/Module/LocalPrefs/Editor/Engine_Module_LocalPrefs_Editor_ToolBar.h"
 
 namespace NanamiEngine::Core::Toolbar
 {

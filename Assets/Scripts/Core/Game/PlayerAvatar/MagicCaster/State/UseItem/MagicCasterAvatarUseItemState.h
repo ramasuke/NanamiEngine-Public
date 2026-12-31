@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../MagicCasterAvatarStateBase.h"
-#include "../../../Item/ItemUseAction.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/MagicCasterAvatarStateBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/ItemUseAction.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster::State
 {

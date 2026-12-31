@@ -7,8 +7,8 @@
 #include <vector>
 
 #include "Rclone.h"
-#include "../DistStepContext.h"
-#include "../../Text/ByteSize.h"
+#include "Packages/AssetUpdater/Dist/DistStepContext.h"
+#include "Packages/AssetUpdater/Text/ByteSize.h"
 
 namespace NanamiEngine::AssetUpdater::Dist
 {

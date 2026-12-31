@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "../TickContext/Enemy_Behaviour_TickContext.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/TickContext/Enemy_Behaviour_TickContext.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -25,20 +25,20 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             switch (mode_)
             {
             case Mode::OwnObject:
-                if constexpr (std::is_base_of_v<GameObject::IGameObject, T>)
+                if constexpr (std::is_base_of_v<NanamiEngine::Module::GameObject::IGameObject, T>)
                 {
                     return context.EnemyTransform().GetGameObject();
                 }
-                else if constexpr (std::is_base_of_v<Component::ComponentBase, T>)
+                else if constexpr (std::is_base_of_v<NanamiEngine::Module::Component::ComponentBase, T>)
                 {
                     return context.EnemyGameObject().Components().Catch<T>().lock();
                 }
             case Mode::PrefabObject:
-                if constexpr (std::is_base_of_v<GameObject::IGameObject, T>)
+                if constexpr (std::is_base_of_v<NanamiEngine::Module::GameObject::IGameObject, T>)
                 {
                     return context.EnemyTransform().CatchChild(prefabObjectName_);
                 }
-                else if constexpr (std::is_base_of_v<Component::ComponentBase, T>)
+                else if constexpr (std::is_base_of_v<NanamiEngine::Module::Component::ComponentBase, T>)
                 {
                     return context.EnemyTransform().CatchChild(prefabObjectName_)->Components().Catch<T>().lock();
                 }
@@ -73,10 +73,10 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
             case Mode::OwnObject:
                 break;
             case Mode::PrefabObject:
-                ImGuiHelper::OnDrawInputField("prefabObjectName_", prefabObjectName_);
+                LibCore::ImGuiHelper::OnDrawInputField("prefabObjectName_", prefabObjectName_);
                 break;
             case Mode::SceneObject:
-                ImGuiHelper::OnDrawInputField("sceneGameObject_", sceneGameObject_);
+                LibCore::ImGuiHelper::OnDrawInputField("sceneGameObject_", sceneGameObject_);
                 break;
             default:
                 break;

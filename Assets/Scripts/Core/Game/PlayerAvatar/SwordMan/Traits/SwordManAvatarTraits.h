@@ -1,11 +1,11 @@
 ﻿#pragma once
-#include "../../Animator/PlayerAvatarAnimator.h"
-#include "../State/SwordManAvatarStateBase.h"
-#include "../Status/SwordManAvatarStatus.h"
-#include "../Animation/SwordManAvatarAnimation.h"
-#include "../CameraGroup/SwordManAvatarCameraGroup.h"
-#include "../InputAction/SwordManAvatarInputAction.h"
-#include "../State/SwordManAvatarStateMachine.h"
+#include "Scripts/Core/Game/PlayerAvatar/Animator/PlayerAvatarAnimator.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/SwordManAvatarStateBase.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/SwordManAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Animation/SwordManAvatarAnimation.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/CameraGroup/SwordManAvatarCameraGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/InputAction/SwordManAvatarInputAction.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/State/SwordManAvatarStateMachine.h"
 
 namespace GameCore::PlayerAvatar::SwordMan
 {

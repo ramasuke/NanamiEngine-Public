@@ -6,8 +6,8 @@
 #include <thread>
 #include <vector>
 
-#include "../Scene.h"
-#include "../../Asset/Preload/Engine_Asset_AssetPreloader.h"
+#include "Engine/Module/Scene/Scene.h"
+#include "Engine/Module/Asset/Preload/Engine_Asset_AssetPreloader.h"
 
 namespace NanamiEngine::Scene
 {

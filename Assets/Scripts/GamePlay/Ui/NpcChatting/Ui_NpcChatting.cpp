@@ -1,13 +1,13 @@
 ﻿#include "Ui_NpcChatting.h"
 
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "../../../../Data/NpcChatText/Data_NpcChat.h"
-#include "../../../Core/Game/Settings/GameSettings.h"
-#include "../../Sound/UiSoundBank.h"
-#include "../../../Core/Input/InputAliases.h"
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include "Data/NpcChatText/Data_NpcChat.h"
+#include "Scripts/Core/Game/Settings/GameSettings.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include "Scripts/Core/Input/InputAliases.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -15,11 +15,11 @@ namespace GamePlay::Ui
     {
         bool IsAdvanceInputDown()
         {
-            if (Keyboard::IsDown(Key::E))
+            if (GameCore::InputAliases::Keyboard::IsDown(GameCore::InputAliases::Key::E))
                 return true;
 
-            const GamepadState pad = Gamepad::Get();
-            return pad.connected && pad.IsDown(GamepadButton::Y);
+            const GameCore::InputAliases::GamepadState pad = GameCore::InputAliases::Gamepad::Get();
+            return pad.connected && pad.IsDown(GameCore::InputAliases::GamepadButton::Y);
         }
 
         // NOTE: 話しかけた時の押しっぱなしで送らないよう、押し始めだけを拾う
@@ -56,7 +56,7 @@ namespace GamePlay::Ui
 
     Coroutine::Task<void> NpcChatting::OnDisplayChatAsync(
         const std::string& npcName,
-        const Asset::NpcChat& npcChat,
+        const NanamiEngine::Module::Asset::NpcChat& npcChat,
         const bool followsAdvanceSetting) const
     {
         if (!npcNameTextBox_)
@@ -106,7 +106,7 @@ namespace GamePlay::Ui
                     break;
 
                 co_await Coroutine::WaitYield();
-                elapsed_secs += Time::DeltaTime();
+                elapsed_secs += NanamiEngine::Time::DeltaTime();
             }
 
             if (!textRenderer_)
@@ -119,7 +119,7 @@ namespace GamePlay::Ui
                 co_await Coroutine::WaitYield();
                 if (advance.IsPressed())
                     break;
-                elapsed_secs += Time::DeltaTime();
+                elapsed_secs += NanamiEngine::Time::DeltaTime();
             }
         }
 
@@ -153,10 +153,10 @@ namespace GamePlay::Ui
             Entity().lock()->SetEnable(!IsEnable());
         }
         
-        ImGuiHelper::OnDrawInputField("textRenderer_", textRenderer_);
-        ImGuiHelper::OnDrawInputField("npcNameTextBox_", npcNameTextBox_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
-        ImGuiHelper::OnDrawInputField("pageText_", pageText_);
+        LibCore::ImGuiHelper::OnDrawInputField("textRenderer_", textRenderer_);
+        LibCore::ImGuiHelper::OnDrawInputField("npcNameTextBox_", npcNameTextBox_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("pageText_", pageText_);
     }
 }
 

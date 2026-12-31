@@ -1,7 +1,7 @@
 ﻿#include "Friendly_Behaviour_Action_Position.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../TickContext/Friendly_Behaviour_TickContext.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/TickContext/Friendly_Behaviour_TickContext.h"
 
 namespace GameCore::Npc::Friendly::Behaviour::Action
 {
@@ -36,10 +36,10 @@ namespace GameCore::Npc::Friendly::Behaviour::Action
             mode_ = static_cast<Mode>(current);
         }
 
-        ImGuiHelper::OnDrawInputField("offset_", offset_);
+        LibCore::ImGuiHelper::OnDrawInputField("offset_", offset_);
         if (mode_ == Mode::TargetObject)
         {
-            ImGuiHelper::OnDrawInputField("targetObject_", targetObject_);
+            LibCore::ImGuiHelper::OnDrawInputField("targetObject_", targetObject_);
         }
     }
 }

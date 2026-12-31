@@ -7,9 +7,9 @@
 
 #include <cereal/archives/json.hpp>
 
-#include "../Exception/Engine_Module_Exception.h"
-#include "../Log/NanamiEngine_Module_Log.h"
-#include "../Serialization/Engine_Module_Serialization.h"
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Serialization/Engine_Module_Serialization.h"
 
 namespace NanamiEngine::Module::ProjectConfig
 {

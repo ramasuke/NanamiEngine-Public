@@ -1,9 +1,9 @@
 ﻿#pragma once
-#include "../../../../Module/Guid/Guid.h"
-#include "../../../Object/IObject.h"
-#include "../LifeCycle/WindowLifeCycle.h"
-#include "DrawGuiContext/MainWindowDrawGuiContext.h"
-#include "Interface/IMainWindow.h"
+#include "Engine/Module/Guid/Guid.h"
+#include "Engine/Core/Object/IObject.h"
+#include "Engine/Core/Application/Window/LifeCycle/WindowLifeCycle.h"
+#include "Engine/Core/Application/Window/Main/DrawGuiContext/MainWindowDrawGuiContext.h"
+#include "Engine/Core/Application/Window/Main/Interface/IMainWindow.h"
 
 namespace NanamiEngine::Core::MainWindow
 {

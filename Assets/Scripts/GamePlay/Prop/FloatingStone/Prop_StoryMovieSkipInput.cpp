@@ -1,6 +1,6 @@
 ﻿#include "Prop_StoryMovieSkipInput.h"
 
-#include "Engine/Core/Platform/Input/Input.h"
+#include <Engine/Core/Platform/Input/Input.h>
 
 namespace GamePlay::Prop::StoryMovie
 {

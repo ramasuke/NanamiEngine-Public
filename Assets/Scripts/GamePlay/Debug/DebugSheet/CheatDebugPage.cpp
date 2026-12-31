@@ -6,14 +6,14 @@
 #include <string>
 #include <vector>
 
-#include "../../../../Data/Item/Data_ItemData.h"
-#include "../../../Core/Game/PlayerAvatar/IPlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "../../../Core/Game/PlayerAvatar/Item/ItemPouch.h"
-#include "../../../Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
-#include "../../../Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Core/FileSystem/Directory/Directory.h"
+#include "Data/Item/Data_ItemData.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/ItemPouch.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Core/FileSystem/Directory/Directory.h>
 
 namespace GamePlay::Debug
 {
@@ -53,7 +53,7 @@ namespace GamePlay::Debug
             using GameCore::StatusParameter::Money;
 
             auto& wallet = avatar.PlayerStatus().Wallet();
-            Widgets::Label("所持金", std::to_string(wallet.Balance().Value()));
+            Widgets::Label("所持金", std::to_string(wallet.Balance().AsPrimitive()));
 
             static int amount = 5000;
             const int pressed = Widgets::ButtonRow("増やす", { "+100", "+1000", "+10000" });

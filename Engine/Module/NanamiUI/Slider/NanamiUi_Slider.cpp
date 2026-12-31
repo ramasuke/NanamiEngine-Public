@@ -2,9 +2,9 @@
 #include <algorithm>
 #include <cmath>
 
-#include "DxLib.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <DxLib.h>
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace
 {
@@ -45,7 +45,7 @@ namespace NanamiEngine::Module::NanamiUi
         value_ = std::clamp(value, 0.0f, 1.0f);
     }
 
-    void Slider::DrawFillRange(const int graphHandle, const float fromRate, const float toRate) const
+    void Slider::DrawFillRange(const Platform::GraphHandle graphHandle, const float fromRate, const float toRate) const
     {
         const DrawFrame frame = CalcDrawFrame();
         const ScopedDrawState drawState(isStretchToDrawSize_ && frame.isRotated);
@@ -134,7 +134,7 @@ namespace NanamiEngine::Module::NanamiUi
         SetDrawArea(x, y, x + static_cast<int>(frame.size.x), y + static_cast<int>(frame.size.y));
     }
 
-    void Slider::DrawLayer(const DrawFrame& frame, const int graphHandle, const float fromRate, const float toRate) const
+    void Slider::DrawLayer(const DrawFrame& frame, const Platform::GraphHandle graphHandle, const float fromRate, const float toRate) const
     {
         if (toRate <= fromRate)
             return;
@@ -144,7 +144,7 @@ namespace NanamiEngine::Module::NanamiUi
             DrawUnstretchedLayer(frame, graphHandle, fromRate, toRate);
     }
 
-    void Slider::DrawStretchedLayer(const DrawFrame& frame, const int graphHandle, const float fromRate, const float toRate) const
+    void Slider::DrawStretchedLayer(const DrawFrame& frame, const Platform::GraphHandle graphHandle, const float fromRate, const float toRate) const
     {
         const float startLength = CalcFillLength(fromRate);
         const float fillLength  = CalcFillLength(toRate);
@@ -171,14 +171,14 @@ namespace NanamiEngine::Module::NanamiUi
                 static_cast<float>(y),
                 static_cast<float>(x + static_cast<int>(frame.size.x)),
                 static_cast<float>(y + static_cast<int>(frame.size.y)),
-                graphHandle,
+                graphHandle.AsPrimitive(),
                 TRUE);
             return;
         }
 
         int imageW = 0;
         int imageH = 0;
-        GetGraphSize(graphHandle, &imageW, &imageH);
+        GetGraphSize(graphHandle.AsPrimitive(), &imageW, &imageH);
         if (imageW <= 0 || imageH <= 0 || frame.size.x <= 0.0f || frame.size.y <= 0.0f)
             return;
 
@@ -209,11 +209,11 @@ namespace NanamiEngine::Module::NanamiUi
         DrawRectModiGraphF(
             p1.x, p1.y, p2.x, p2.y, p3.x, p3.y, p4.x, p4.y,
             srcLeft, srcTop, srcRight - srcLeft, srcBottom - srcTop,
-            graphHandle,
+            graphHandle.AsPrimitive(),
             TRUE);
     }
 
-    void Slider::DrawUnstretchedLayer(const DrawFrame& frame, const int graphHandle, const float fromRate, const float toRate) const
+    void Slider::DrawUnstretchedLayer(const DrawFrame& frame, const Platform::GraphHandle graphHandle, const float fromRate, const float toRate) const
     {
         const int x = static_cast<int>(frame.origin.x);
         const int y = static_cast<int>(frame.origin.y);
@@ -230,7 +230,7 @@ namespace NanamiEngine::Module::NanamiUi
             static_cast<float>(y) + drawPosition_.y,
             Transform().GetWorldScale().x,
             Transform().GetWorldRot().z,
-            graphHandle,
+            graphHandle.AsPrimitive(),
             TRUE);
     }
 
@@ -260,10 +260,10 @@ namespace NanamiEngine::Module::NanamiUi
         // NOTE: 非同期読み込みが有効なまま作ると読み込み中のハンドルになり、直後の SetDrawScreen で完了待ちに入る
         const int useASyncLoad = GetUseASyncLoadFlag();
         SetUseASyncLoadFlag(FALSE);
-        const int maskedScreen = MakeScreen(w, h, true);
+        const Platform::GraphHandle maskedScreen = Platform::GraphHandle(MakeScreen(w, h, true));
         SetUseASyncLoadFlag(useASyncLoad);
 
-        SetDrawScreen(maskedScreen);
+        SetDrawScreen(maskedScreen.AsPrimitive());
         ClsDrawScreen();
 
         const auto renderRot   = Transform().GetWorldRot  ();
@@ -278,7 +278,7 @@ namespace NanamiEngine::Module::NanamiUi
             drawPosition_.y,
             scale,
             angle,
-            gaugeSprite_->GetDxLibHandle(),
+            gaugeSprite_->GetDxLibHandle().AsPrimitive(),
             TRUE
         );
 
@@ -287,12 +287,12 @@ namespace NanamiEngine::Module::NanamiUi
         DrawBox(w - lostWidth, 0, w, h, GetColor(0, 0, 0), TRUE);
 
         // NOTE: 黒を透過
-        GraphFilter(maskedScreen, DX_GRAPH_FILTER_BRIGHT_CLIP, DX_CMP_LESS, 20, TRUE, GetColor(0, 255, 0), 0);
+        GraphFilter(maskedScreen.AsPrimitive(), DX_GRAPH_FILTER_BRIGHT_CLIP, DX_CMP_LESS, 20, TRUE, GetColor(0, 255, 0), 0);
         SetDrawScreen(DX_SCREEN_BACK);
 
-        GraphFilter(maskedScreen, DX_GRAPH_FILTER_BRIGHT_CLIP, DX_CMP_GREATER, 128, TRUE, GetColor(0, 255, 0), 0);
-        DrawGraph(static_cast<int>(frame.origin.x), static_cast<int>(frame.origin.y), maskedScreen, TRUE);
-        DeleteGraph(maskedScreen);
+        GraphFilter(maskedScreen.AsPrimitive(), DX_GRAPH_FILTER_BRIGHT_CLIP, DX_CMP_GREATER, 128, TRUE, GetColor(0, 255, 0), 0);
+        DrawGraph(static_cast<int>(frame.origin.x), static_cast<int>(frame.origin.y), maskedScreen.AsPrimitive(), TRUE);
+        DeleteGraph(maskedScreen.AsPrimitive());
 
     }
 
@@ -317,14 +317,14 @@ namespace NanamiEngine::Module::NanamiUi
             drawSize_.y = size[1];
         }
 
-        ImGuiHelper::OnDrawInputField("gaugeSprite_", gaugeSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("gaugeSprite_", gaugeSprite_);
         value_ = std::clamp(value_, 0.0f, 1.0f);
-        ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
-        ImGuiHelper::OnDrawInputField("isStretchToDrawSize_", isStretchToDrawSize_);
-        ImGuiHelper::OnDrawEnumField("fillDirection_", fillDirection_, SLIDER_FILL_DIRECTIONS, ToString);
-        ImGuiHelper::OnDrawInputField("fillStartInset_", fillStartInset_);
-        ImGuiHelper::OnDrawInputField("fillEndInset_", fillEndInset_);
-        ImGuiHelper::OnDrawInputField("backgroundSprite_", backgroundSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
+        LibCore::ImGuiHelper::OnDrawInputField("isStretchToDrawSize_", isStretchToDrawSize_);
+        LibCore::ImGuiHelper::OnDrawEnumField("fillDirection_", fillDirection_, SLIDER_FILL_DIRECTIONS, ToString);
+        LibCore::ImGuiHelper::OnDrawInputField("fillStartInset_", fillStartInset_);
+        LibCore::ImGuiHelper::OnDrawInputField("fillEndInset_", fillEndInset_);
+        LibCore::ImGuiHelper::OnDrawInputField("backgroundSprite_", backgroundSprite_);
 
         const DrawFrame frame = CalcDrawFrame();
         const glm::vec2 p1 = frame.ToScreen(glm::vec2(0.0f, 0.0f));
@@ -336,5 +336,7 @@ namespace NanamiEngine::Module::NanamiUi
 }
 
 #pragma region SerializationMacro
+// NOTE: 登録名は保存済みファイルに型名として残るので綴りを変えず、ここで名前を見えるようにする
+namespace NanamiUi = NanamiEngine::Module::NanamiUi;
 ENGINE_REGISTER_COMPONENT(NanamiUi::Slider);
 #pragma endregion

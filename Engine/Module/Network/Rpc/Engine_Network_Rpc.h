@@ -8,12 +8,12 @@
 #include "Engine_Network_RpcHandlerRegistry.h"
 #include "Engine_Network_RpcOwnershipFilter.h"
 #include "Engine/Core/Api/NanamiModule.h"
-#include "../Engine_Network_NetworkRunner.h"
-#include "../../GameObject/Interface/IGameObject.h"
-#include "../../GameObject/ComponentGroup/ComponentGroup.h"
-#include "../../../Core/Network/RpcId/Engine_Network_RpcId.h"
-#include "../../../Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
-#include "../../../Core/Network/Packet/NetworkSystem_Packet.h"
+#include "Engine/Module/Network/Engine_Network_NetworkRunner.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Core/Network/RpcId/Engine_Network_RpcId.h"
+#include "Engine/Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
+#include "Engine/Core/Network/Packet/NetworkSystem_Packet.h"
 
 namespace NanamiEngine::Module::Network
 {

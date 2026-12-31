@@ -2,8 +2,8 @@
 #include <cstdint>
 #include <memory>
 
-#include "../glm/vec3.hpp"
-#include "StateMachine/EventScene/IPlayerAvatarEventSceneStateMachine.h"
+#include <glm/vec3.hpp>
+#include "Scripts/Core/Game/PlayerAvatar/StateMachine/EventScene/IPlayerAvatarEventSceneStateMachine.h"
 
 
 namespace NanamiEngine::Module::Component

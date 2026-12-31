@@ -1,14 +1,14 @@
 ﻿#include "GamePlay_PlacementSpellEffect.h"
 
-#include "geometric.hpp"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../../Core/Game/Magic/IMagicCaster.h"
-#include "../Component/GamePlay_MagicBlast.h"
-#include "../Component/GamePlay_MagicPlacement.h"
-#include "../GamePlay_MagicAim.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <glm/geometric.hpp>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/Core/Game/Magic/IMagicCaster.h"
+#include "Scripts/GamePlay/Magic/Component/GamePlay_MagicBlast.h"
+#include "Scripts/GamePlay/Magic/Component/GamePlay_MagicPlacement.h"
+#include "Scripts/GamePlay/Magic/GamePlay_MagicAim.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Magic
 {
@@ -35,7 +35,7 @@ namespace GamePlay::Magic
         if (!placementPrefab_)
             return;
 
-        const auto placed = Scene::GameObject::Instantiate(*placementPrefab_.get(), target.targetPos, target.rotation).lock();
+        const auto placed = NanamiEngine::Scene::GameObject::Instantiate(*placementPrefab_.get(), target.targetPos, target.rotation).lock();
         if (!placed)
             return;
 
@@ -47,10 +47,10 @@ namespace GamePlay::Magic
 
     void PlacementSpellEffect::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("placementPrefab_", placementPrefab_);
-        ImGuiHelper::OnDrawInputField("power_", power_);
-        ImGuiHelper::OnDrawInputField("lifeTime_secs_", lifeTime_secs_);
-        ImGuiHelper::OnDrawInputField("distance_", distance_);
+        LibCore::ImGuiHelper::OnDrawInputField("placementPrefab_", placementPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("power_", power_);
+        LibCore::ImGuiHelper::OnDrawInputField("lifeTime_secs_", lifeTime_secs_);
+        LibCore::ImGuiHelper::OnDrawInputField("distance_", distance_);
     }
 }
 

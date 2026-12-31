@@ -1,14 +1,14 @@
 ﻿#include "RestorationBoardModel.h"
 
-#include "../../Format/Ui_MoneyFormat.h"
-#include "../../../../Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
-#include "../../../../Core/Game/Story/Story_StoryProgress.h"
+#include "Scripts/GamePlay/Ui/Format/Ui_MoneyFormat.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
+#include "Scripts/Core/Game/Story/Story_StoryProgress.h"
 
 namespace GamePlay::Ui
 {
     namespace
     {
-        RestorationBoardState ResolveRestorationBoardState(const Asset::RestorationFacility& facility)
+        RestorationBoardState ResolveRestorationBoardState(const NanamiEngine::Module::Asset::RestorationFacility& facility)
         {
             const auto& story = GameCore::Story::StoryProgress::Instance();
             if (story.IsRestored(facility.Facility()))
@@ -26,7 +26,7 @@ namespace GamePlay::Ui
         }
 
         std::vector<RestorationBoardEntry> BuildRestorationBoardEntries(
-            const std::vector<std::shared_ptr<Asset::RestorationFacility>>& facilities)
+            const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::RestorationFacility>>& facilities)
         {
             if (!GameCore::Story::StoryProgress::Instance().IsSet(GameCore::Story::StoryFlag::RestorationStarted))
                 return {};
@@ -44,7 +44,7 @@ namespace GamePlay::Ui
     }
 
     RestorationBoardModel::RestorationBoardModel(
-        const std::vector<std::shared_ptr<Asset::RestorationFacility>>& facilities,
+        const std::vector<std::shared_ptr<NanamiEngine::Module::Asset::RestorationFacility>>& facilities,
         GameCore::PlayerAvatar::Wallet* wallet,
         const size_t visibleRowCount)
         : entries_(BuildRestorationBoardEntries(facilities))
@@ -62,9 +62,9 @@ namespace GamePlay::Ui
         return &entries_[cursor_.SelectedIndex()];
     }
 
-    int RestorationBoardModel::Balance() const
+    GameCore::StatusParameter::Money RestorationBoardModel::Balance() const
     {
-        return wallet_ ? wallet_->Balance().Value() : 0;
+        return wallet_ ? wallet_->Balance() : GameCore::StatusParameter::Money(0);
     }
 
     bool RestorationBoardModel::RestoreSelected()
@@ -73,7 +73,7 @@ namespace GamePlay::Ui
         if (!entry || !wallet_ || entry->state != RestorationBoardState::Open)
             return false;
 
-        if (!wallet_->TrySpend(GameCore::StatusParameter::Money(entry->facility->Cost())))
+        if (!wallet_->TrySpend(entry->facility->Cost()))
             return false;
 
         GameCore::Story::StoryProgress::Instance().Restore(entry->facility->Facility());
@@ -83,7 +83,7 @@ namespace GamePlay::Ui
 
     void RestorationBoardModel::Reevaluate()
     {
-        const int balance = Balance();
+        const auto balance = Balance();
         for (auto& entry : entries_)
         {
             entry.state        = ResolveRestorationBoardState(*entry.facility);

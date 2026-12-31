@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include <cstdint>
 
-#include "../MagicCasterAvatarStateType.h"
-#include "../../../State/Transition/PlayerAvatarStateTransition.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/MagicCasterAvatarStateType.h"
+#include "Scripts/Core/Game/PlayerAvatar/State/Transition/PlayerAvatarStateTransition.h"
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {

@@ -1,8 +1,8 @@
 ﻿#include "SwordManAvatar_HurtState.h"
 
-#include "Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h"
-#include "../../../../../../GamePlay/Ui/PlayerStatus/Ui_DamageFlash.h"
-#include "../../../Input/PlayerAvatarInput_void.h"
+#include <Packages/Cinemachine/VirtualCamera/Behaviour/Shake/ShakeCameraBehaviour.h>
+#include "Scripts/GamePlay/Ui/PlayerStatus/Ui_DamageFlash.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput_void.h"
 
 void GameCore::PlayerAvatar::SwordMan::State::HurtState::DoEnter()
 {

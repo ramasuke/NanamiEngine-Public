@@ -1,7 +1,7 @@
 ﻿#include "../../Custom_RpcType.h"
-#include "Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h"
-#include "../../../../Game/Game.h"
-#include "../../../../Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include <Engine/Module/Network/Object/Component/GameObject/Engine_Network_NetworkGameObject.h>
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
 
 namespace
 {

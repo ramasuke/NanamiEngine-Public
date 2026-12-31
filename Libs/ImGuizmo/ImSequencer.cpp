@@ -24,7 +24,7 @@
 // SOFTWARE.
 //
 #include "ImSequencer.h"
-#include "ImGuiHelper.h"
+#include "imgui.h"
 #include "imgui_internal.h"
 #include <cstdlib>
 

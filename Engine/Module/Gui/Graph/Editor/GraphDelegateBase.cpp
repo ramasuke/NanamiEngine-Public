@@ -3,7 +3,7 @@
 #include <cmath>
 #include <vector>
 
-#include "imgui_internal.h"
+#include <imgui_internal.h>
 #include "GraphEditorHost.h"
 
 namespace NanamiEngine::Module::Gui::Graph

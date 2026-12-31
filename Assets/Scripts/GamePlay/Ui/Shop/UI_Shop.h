@@ -4,20 +4,21 @@
 #include <string>
 #include <vector>
 
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/Component/ImageRenderer/ImageRenderer.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/NanamiUI/TextRenderer/TextRenderer.h"
-#include "Model/ShopModel.h"
-#include "Receipt/Ui_ShopReceipt.h"
-#include "Row/Ui_ShopRow.h"
-#include "../EventBoard/Row/EventBoardRowPool.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/Component/ImageRenderer/ImageRenderer.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/NanamiUI/TextRenderer/TextRenderer.h>
+#include "Scripts/GamePlay/Ui/Shop/Model/ShopModel.h"
+#include "Scripts/GamePlay/Ui/Shop/Receipt/Ui_ShopReceipt.h"
+#include "Scripts/GamePlay/Ui/Shop/Row/Ui_ShopRow.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Row/EventBoardRowPool.h"
+#include "Scripts/Core/Game/StatusParameter/Money/Money.h"
 
 namespace GamePlay::Ui
 {
-    class ShopUi final : public Component::ComponentBase
+    class ShopUi final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         void BuildRows(size_t count);
@@ -25,20 +26,20 @@ namespace GamePlay::Ui
         [[nodiscard]] size_t MaxVisibleRows() const { return static_cast<size_t>(maxVisibleRows_); }
 
         void SetTitle(const std::string& title) const;
-        void SetMoney(int balance) const;
+        void SetMoney(GameCore::StatusParameter::Money balance) const;
         void Bind(const ShopModel& model) const;
         void PlayPaidStamp() const;
 
     private:
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) rowPrefab_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) rowsRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) rowPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) rowsRoot_;
         [[serialize(0)]] float rowSpacing_px_ = 168.0f;
         [[serialize(0)]] int maxVisibleRows_ = 4;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) moreAboveMark_;
-        [[serialize(0)]] FIELD(Component::ImageRenderer) moreBelowMark_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) titleText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) restockText_;
-        [[serialize(0)]] FIELD(NanamiUi::TextRenderer) moneyText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) moreAboveMark_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Component::ImageRenderer) moreBelowMark_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) titleText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) restockText_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::NanamiUi::TextRenderer) moneyText_;
         [[serialize(0)]] FIELD(ShopReceipt) receipt_;
 
         EventBoardRowPool<ShopRow> rows_;
@@ -51,7 +52,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(rowPrefab_));
             archive(CEREAL_NVP(rowsRoot_));
             archive(CEREAL_NVP(rowSpacing_px_));
@@ -67,7 +68,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(rowPrefab_));
             if (version >= 0) archive(CEREAL_NVP(rowsRoot_));
             if (version >= 0) archive(CEREAL_NVP(rowSpacing_px_));

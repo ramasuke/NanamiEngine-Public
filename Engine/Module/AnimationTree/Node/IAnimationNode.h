@@ -1,11 +1,11 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../Namespace/EngineNamespace.h"
-#include "vec2.hpp"
+#include <glm/vec2.hpp>
 #include <string>
 
-#include "../../../Core/Object/IObject.h"
-#include "../../../../Packages/R4/R4.h"
+#include "Engine/Core/Object/IObject.h"
+#include "Packages/R4/R4.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::AnimationTree
 {
@@ -47,11 +47,11 @@ namespace NanamiEngine::Module::AnimationTree
         }
         
         virtual ~IAnimationNode() override = default;
-        virtual void  InitForGamePlay    (int modelHandle   ) = 0;
+        virtual void  InitForGamePlay    (Platform::ModelHandle modelHandle   ) = 0;
         
         virtual void  OnUpdateBlendRate(float blendRate   ) = 0;
-        virtual void  OnUpdateAnimation(int modelHandle, float timeScale) = 0;
-        virtual void  OnExitNode       (int modelHandle   ) = 0;
+        virtual void  OnUpdateAnimation(Platform::ModelHandle modelHandle, float timeScale) = 0;
+        virtual void  OnExitNode       (Platform::ModelHandle modelHandle   ) = 0;
         
         virtual R4::Observable<UpdateCallbackContext> OnUpdated() = 0;
         [[nodiscard]] virtual glm::vec2 Position()         const = 0;

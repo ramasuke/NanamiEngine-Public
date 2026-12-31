@@ -1,0 +1,157 @@
+﻿// SPDX-License-Identifier: MIT
+#ifndef AUTO_SERIAL_AUTO_SERIAL_H_
+#define AUTO_SERIAL_AUTO_SERIAL_H_
+
+#include <cstddef>
+#include <optional>
+#include <span>
+#include <string>
+#include <string_view>
+#include <type_traits>
+#include <utility>
+#include <vector>
+
+#include "auto_serial/error.h"
+#include "auto_serial/evolving.h"
+#include "auto_serial/expected.h"
+#include "auto_serial/fields.h"
+#include "auto_serial/fixed.h"
+#include "auto_serial/json.h"
+#include "auto_serial/marker.h"
+#include "auto_serial/traits.h"
+#include "auto_serial/version.h"
+#include "auto_serial/wrapper.h"
+
+namespace auto_serial
+{
+
+// 値だけを詰める。型の定義が同じものどうしでだけ読める。
+struct Fixed
+{
+};
+
+// メンバーごとに名前を付ける。メンバーを足し引きしても読める。
+struct Evolving
+{
+};
+
+template <typename Format = Evolving, typename T>
+Expected<std::vector<std::byte>> Write(const T& value)
+{
+	std::vector<std::byte> bytes;
+	std::optional<Error> error;
+	if constexpr (std::is_same_v<Format, Fixed>)
+	{
+		internal::ByteOutput(bytes).PutLittle(internal::ShapeOf<T>());
+		internal::FixedWriter writer(bytes);
+		writer.Value(value);
+		error = std::move(writer.error());
+	}
+	else
+	{
+		static_assert(std::is_same_v<Format, Evolving>,
+		              "auto_serial: Format must be Fixed or Evolving.");
+		error = internal::WriteEvolving(bytes, value);
+	}
+	if (error.has_value())
+	{
+		return Unexpected(std::move(*error));
+	}
+	return bytes;
+}
+
+// value に読み込む。失敗したとき、value は途中まで書き換わっている。
+template <typename Format = Evolving, typename T>
+Expected<void> ReadInto(std::span<const std::byte> bytes, T& value)
+{
+	std::optional<Error> error;
+	if constexpr (std::is_same_v<Format, Fixed>)
+	{
+		internal::FixedReader reader(bytes);
+		std::uint64_t shape = 0;
+		if (!reader.input().GetLittle(shape))
+		{
+			return Unexpected(Error{ErrorCode::kUnexpectedEnd, {}, {}});
+		}
+		if (shape != internal::ShapeOf<T>())
+		{
+			return Unexpected(Error{ErrorCode::kShapeMismatch, {}, {}});
+		}
+		reader.Value(value);
+		if (!reader.failed() && !reader.input().AtEnd())
+		{
+			reader.Fail(ErrorCode::kTrailingData);
+		}
+		error = reader.error();
+	}
+	else
+	{
+		static_assert(std::is_same_v<Format, Evolving>,
+		              "auto_serial: Format must be Fixed or Evolving.");
+		error = internal::ReadEvolving(bytes, value);
+	}
+	if (error.has_value())
+	{
+		return Unexpected(std::move(*error));
+	}
+	return {};
+}
+
+template <typename T, typename Format = Evolving>
+Expected<T> Read(std::span<const std::byte> bytes)
+{
+	T value = internal::Make<T>();
+	auto result = ReadInto<Format>(bytes, value);
+	if (!result.has_value())
+	{
+		return Unexpected(std::move(result).error());
+	}
+	return value;
+}
+
+template <typename T>
+Expected<std::string> ToJson(const T& value)
+{
+	std::string text;
+	internal::JsonWriter writer(text);
+	writer.Value(value);
+	if (writer.failed())
+	{
+		return Unexpected(std::move(*writer.error()));
+	}
+	return text;
+}
+
+// value に読み込む。JSON にないメンバーは、元の値のまま。
+template <typename T>
+Expected<void> FromJsonInto(std::string_view text, T& value)
+{
+	internal::JsonValue root;
+	if (auto error = internal::JsonParser(text).Parse(root); error.has_value())
+	{
+		return Unexpected(std::move(*error));
+	}
+	internal::JsonBinder binder;
+	binder.Value(root, value);
+	if (binder.failed())
+	{
+		return Unexpected(std::move(*binder.error()));
+	}
+	return {};
+}
+
+template <typename T>
+Expected<T> FromJson(std::string_view text)
+{
+	T value = internal::Make<T>();
+	auto result = FromJsonInto(text, value);
+	if (!result.has_value())
+	{
+		return Unexpected(std::move(result).error());
+	}
+	return value;
+}
+
+}  // namespace auto_serial
+
+#endif  // AUTO_SERIAL_AUTO_SERIAL_H_

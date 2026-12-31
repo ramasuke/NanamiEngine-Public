@@ -2,9 +2,9 @@
 
 #include <DxLib.h>
 
-#include "../../GameObject/Transform/Transform.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
-#include "../../../../Libs/LibCore/DxLib/DxMath.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/LibCore/DxLib/DxMath.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -25,11 +25,11 @@ namespace NanamiEngine::Module::Component
 
     void SphereRenderer::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("radius_"   , radius_   );
-        ImGuiHelper::OnDrawInputField("divNum_"   , divNum_   );
-        ImGuiHelper::OnDrawInputField("color_"    , color_    );
-        ImGuiHelper::OnDrawInputField("edgeColor_", edgeColor_);
-        ImGuiHelper::OnDrawInputField("fill_"     , fill_     );
+        LibCore::ImGuiHelper::OnDrawInputField("radius_"   , radius_   );
+        LibCore::ImGuiHelper::OnDrawInputField("divNum_"   , divNum_   );
+        LibCore::ImGuiHelper::OnDrawInputField("color_"    , color_    );
+        LibCore::ImGuiHelper::OnDrawInputField("edgeColor_", edgeColor_);
+        LibCore::ImGuiHelper::OnDrawInputField("fill_"     , fill_     );
     }
 }
 

@@ -1,15 +1,15 @@
 #include "WakeUpArea.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../Core/Game/PlayerAvatar/Wakeable/IPlayerWakeable.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/Core/Game/PlayerAvatar/Wakeable/IPlayerWakeable.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::PlayerAvatar
 {
-    std::weak_ptr<IPlayerWakeable>
+    std::weak_ptr<GameCore::PlayerAvatar::IPlayerWakeable>
     WakeUpArea::CatchWakeUpTarget()
     {
-        std::shared_ptr<IPlayerWakeable> nearest = nullptr;
+        std::shared_ptr<GameCore::PlayerAvatar::IPlayerWakeable> nearest = nullptr;
         float nearestDistSq = std::numeric_limits<float>::max();
 
         for (auto it = wakeableTargets_.begin(); it != wakeableTargets_.end();)
@@ -38,10 +38,10 @@ namespace GamePlay::PlayerAvatar
     }
 
     void WakeUpArea::OnTriggerEnter(
-        const Physics::Manifold& contactManifold,
-        const std::shared_ptr<GameObject::IGameObject>& gameObject)
+        const NanamiEngine::Module::Physics::Manifold& contactManifold,
+        const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
     {
-        const auto playerWakeable = gameObject->Components().Catch<IPlayerWakeable>();
+        const auto playerWakeable = gameObject->Components().Catch<GameCore::PlayerAvatar::IPlayerWakeable>();
         if (playerWakeable.expired())
             return;
 
@@ -49,16 +49,16 @@ namespace GamePlay::PlayerAvatar
         playerWakeable.lock()->OnEnterWakeUpRange();
     }
 
-    void WakeUpArea::OnTriggerExit(const std::shared_ptr<GameObject::IGameObject>& gameObject)
+    void WakeUpArea::OnTriggerExit(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& gameObject)
     {
         if (!gameObject)
             return;
 
-        const auto leaving = gameObject->Components().Catch<IPlayerWakeable>().lock();
+        const auto leaving = gameObject->Components().Catch<GameCore::PlayerAvatar::IPlayerWakeable>().lock();
         if (!leaving)
             return;
 
-        std::erase_if(wakeableTargets_, [&](const std::weak_ptr<IPlayerWakeable>& w){
+        std::erase_if(wakeableTargets_, [&](const std::weak_ptr<GameCore::PlayerAvatar::IPlayerWakeable>& w){
             return w.lock() == leaving;
         });
         leaving->OnExitWakeUpRange();

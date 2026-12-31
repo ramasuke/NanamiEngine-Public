@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../../../Module/Guid/Guid.h"
-#include "../DrawGuiContext/PopupWindowDrawGuiContext.h"
+#include "Engine/Module/Guid/Guid.h"
+#include "Engine/Core/Application/Window/Popup/DrawGuiContext/PopupWindowDrawGuiContext.h"
 #include "PopupWindowState.h"
 
 namespace NanamiEngine::Core::PopupWindow

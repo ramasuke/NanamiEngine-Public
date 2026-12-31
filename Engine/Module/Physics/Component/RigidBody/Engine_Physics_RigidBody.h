@@ -3,13 +3,13 @@
 #include <optional>
 #include <utility>
 
-#include "vec3.hpp"
-#include "../../../Component/ComponentBase.h"
-#include "../../../LifeCycleCallback/Awake/IAwakable.h"
-#include "../../../LifeCycleCallback/BeginPhysics/IBeginPhysics.h"
-#include "../../../LifeCycleCallback/UpdatedPhysics/IEndPhysics.h"
-#include "../Collider/Engine_Physics_Constraints.h"
-#include "../../MotionType/Engine_Physics_MotionType.h"
+#include <glm/vec3.hpp>
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/LifeCycleCallback/Awake/IAwakable.h"
+#include "Engine/Module/LifeCycleCallback/BeginPhysics/IBeginPhysics.h"
+#include "Engine/Module/LifeCycleCallback/UpdatedPhysics/IEndPhysics.h"
+#include "Engine/Module/Physics/Component/Collider/Engine_Physics_Constraints.h"
+#include "Engine/Module/Physics/MotionType/Engine_Physics_MotionType.h"
 
 namespace NanamiEngine::Module::Component
 {

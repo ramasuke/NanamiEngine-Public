@@ -1,8 +1,8 @@
 ﻿#include "UI_Shop.h"
 
-#include "../Format/Ui_MoneyFormat.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Ui/Format/Ui_MoneyFormat.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -33,7 +33,7 @@ namespace GamePlay::Ui
             text->SetText(title);
     }
 
-    void ShopUi::SetMoney(const int balance) const
+    void ShopUi::SetMoney(const GameCore::StatusParameter::Money balance) const
     {
         if (const auto text = moneyText_.get())
             text->SetText(FormatMoney(balance));
@@ -88,16 +88,16 @@ namespace GamePlay::Ui
 
     void ShopUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
-        ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
-        ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
-        ImGuiHelper::OnDrawInputField("maxVisibleRows_", maxVisibleRows_);
-        ImGuiHelper::OnDrawInputField("moreAboveMark_", moreAboveMark_);
-        ImGuiHelper::OnDrawInputField("moreBelowMark_", moreBelowMark_);
-        ImGuiHelper::OnDrawInputField("titleText_", titleText_);
-        ImGuiHelper::OnDrawInputField("restockText_", restockText_);
-        ImGuiHelper::OnDrawInputField("moneyText_", moneyText_);
-        ImGuiHelper::OnDrawInputField("receipt_", receipt_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowPrefab_", rowPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowsRoot_", rowsRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("rowSpacing_px_", rowSpacing_px_);
+        LibCore::ImGuiHelper::OnDrawInputField("maxVisibleRows_", maxVisibleRows_);
+        LibCore::ImGuiHelper::OnDrawInputField("moreAboveMark_", moreAboveMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("moreBelowMark_", moreBelowMark_);
+        LibCore::ImGuiHelper::OnDrawInputField("titleText_", titleText_);
+        LibCore::ImGuiHelper::OnDrawInputField("restockText_", restockText_);
+        LibCore::ImGuiHelper::OnDrawInputField("moneyText_", moneyText_);
+        LibCore::ImGuiHelper::OnDrawInputField("receipt_", receipt_);
     }
 }
 

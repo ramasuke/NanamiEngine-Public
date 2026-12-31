@@ -5,10 +5,10 @@
 #include <string>
 #include <utility>
 
-#include <../cereal/include/cereal/archives/json.hpp>
-#include <../cereal/include/cereal/archives/portable_binary.hpp>
+#include <cereal/archives/json.hpp>
+#include <cereal/archives/portable_binary.hpp>
 
-#include "../Exception/Engine_Module_Exception.h"
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
 
 // NOTE: cereal での読み書きのヘルパー。cereal / iostream の例外は必ず SerializationException 系に変換して投げる
 namespace NanamiEngine::Module::Serialization

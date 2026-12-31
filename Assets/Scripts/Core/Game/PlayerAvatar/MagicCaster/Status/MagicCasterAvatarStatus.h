@@ -2,29 +2,30 @@
 #include <array>
 #include <queue>
 
-#include "../../../StatusParameter/Health/Health.h"
-#include "../../../StatusParameter/Mana/Mana.h"
-#include "../../../StatusParameter/MoveSpeed/MoveSpeed.h"
-#include "../../../StatusParameter/Stamina/Stamina.h"
-#include "../../Item/Effect/IItemEffectTarget.h"
-#include "../../Item/IItemReceiver.h"
-#include "../../Item/ItemPouch.h"
-#include "../../Status/IPlayerAvatarStatus.h"
-#include "../Spell/MagicCasterSpellSlot.h"
-#include "cereal/types/polymorphic.hpp"
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/StatusParameter/Mana/Mana.h"
+#include "Scripts/Core/Game/StatusParameter/MoveSpeed/MoveSpeed.h"
+#include "Scripts/Core/Game/StatusParameter/Stamina/Stamina.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/Effect/IItemEffectTarget.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/IItemReceiver.h"
+#include "Scripts/Core/Game/PlayerAvatar/Item/ItemPouch.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/IPlayerAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Spell/MagicCasterSpellSlot.h"
+#include <cereal/types/polymorphic.hpp>
 
-#include "Engine/Core/Network/Object/NetworkObjectBase.h"
-#include "Engine/Core/Network/Object/Creator/NetworkParamCreator.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Packages/R4/R4.h"
-#include "../../../Damage/Physics/Game_Damage_PhysicsPower.h"
-#include "../../StateMachine/IReadOnlyPlayerAvatarStateMachine.h"
-#include "../State/MagicCasterAvatarStateType.h"
-#include "../../Quest/PlayerAvatar_IQuestGroup.h"
-#include "../../Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
-#include "../../Status/Event/PlayerAvatar_IStatusEvent.h"
-#include "Quest/MagicCaster_QuestGroup.h"
-#include "../../Wallet/PlayerAvatar_Wallet.h"
+#include <Engine/Core/Network/Object/NetworkObjectBase.h>
+#include <Engine/Core/Network/Object/Creator/NetworkParamCreator.h>
+#include <Engine/Core/Object/Field/Field.h>
+#include <Packages/R4/R4.h>
+#include "Scripts/Core/Game/Damage/Physics/Game_Damage_PhysicsPower.h"
+#include "Scripts/Core/Game/PlayerAvatar/StateMachine/IReadOnlyPlayerAvatarStateMachine.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/State/MagicCasterAvatarStateType.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_IQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Quest/Completed/PlayerAvatar_IComplteQuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/Event/PlayerAvatar_IStatusEvent.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Status/Quest/MagicCaster_QuestGroup.h"
+#include "Scripts/Core/Game/PlayerAvatar/Wallet/PlayerAvatar_Wallet.h"
+#include "Scripts/Core/Game/StatusParameter/PrimitiveNvp/PrimitiveNvp.h"
 
 namespace GameCore::Magic
 {
@@ -33,7 +34,7 @@ namespace GameCore::Magic
 
 namespace GameCore::PlayerAvatar::MagicCaster
 {
-    class MagicCasterAvatarStatus final : public NetworkObjectBase,
+    class MagicCasterAvatarStatus final : public NanamiEngine::Core::Network::NetworkObjectBase,
                                           public IPlayerAvatarStatus,
                                           public Item::IItemEffectTarget,
                                           public Item::IItemReceiver
@@ -52,8 +53,8 @@ namespace GameCore::PlayerAvatar::MagicCaster
         [[nodiscard]] PlayerAvatar::Wallet       & Wallet        () const override { return *wallet_;        }
         [[nodiscard]] ItemPouch                  & Pouch         ()       override { return pouch_;          }
         [[nodiscard]] const ItemPouch            & Pouch         () const override { return pouch_;          }
-        [[nodiscard]] int ReceivableCount(const Asset::ItemData& item) const override { return pouch_.ReceivableCount(item); }
-        int ReceiveItem(const std::shared_ptr<Asset::ItemData>& item, const int count) override { return pouch_.Add(item, count); }
+        [[nodiscard]] int ReceivableCount(const NanamiEngine::Module::Asset::ItemData& item) const override { return pouch_.ReceivableCount(item); }
+        int ReceiveItem(const std::shared_ptr<NanamiEngine::Module::Asset::ItemData>& item, const int count) override { return pouch_.Add(item, count); }
 
         [[nodiscard]] const StatusParameter::Health&                     MaxHealth() const override { return maxHealth_; }
         [[nodiscard]] NanamiEngine::R4::Observable<StatusParameter::Health> OnChangeHealth() const override { return onChangeHealth_.AsObservable(); }
@@ -77,11 +78,11 @@ namespace GameCore::PlayerAvatar::MagicCaster
 
         void SetStateMachine(const IReadOnlyPlayerAvatarStateMachine<MagicCasterAvatarStateType>& stateMachine) { stateMachine_ = &stateMachine; }
 
-        [[nodiscard]] bool CanJump() const { return jumpCooldownRemaining_secs_ <= 0.0f && stamina_.Value() >= StatusParameter::Stamina(jumpStaminaCost_); }
+        [[nodiscard]] bool CanJump() const { return jumpCooldownRemaining_secs_ <= 0.0f && stamina_.Value() >= jumpStaminaCost_; }
         void StartJumpCooldown() { jumpCooldownRemaining_secs_ = jumpCooldown_secs_; }
         void ConsumeJumpStamina() { ConsumeStamina(jumpStaminaCost_); }
 
-        [[nodiscard]] bool  CanAvoidRolling() const { return stamina_.Value() >= StatusParameter::Stamina(avoidRollingStaminaCost_); }
+        [[nodiscard]] bool  CanAvoidRolling() const { return stamina_.Value() >= avoidRollingStaminaCost_; }
         [[nodiscard]] float AvoidRollingStateDuration_secs() const { return avoidRollingStateDuration_secs_; }
         // NOTE: 回避の出だしからこの秒数までに受け流した被弾をジャスト回避として扱う
         [[nodiscard]] float JustAvoidWindow_secs() const { return justAvoidWindow_secs_; }
@@ -103,7 +104,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
 
         // NOTE: 体力を amount だけ戻す。最大値で頭打ち、死亡中は何もしない
         void Heal(StatusParameter::Health amount) override;
-        void RestoreStamina(float amount) override;
+        void RestoreStamina(StatusParameter::Stamina amount) override;
         // NOTE: 魔法の威力の倍率を duration_secs のあいだ差し替える。重ねがけは上書き
         void ApplyAttackBuff(float rate, float duration_secs) override;
         [[nodiscard]] float AttackPowerRate() const { return attackBuffRemaining_secs_ > 0.0f ? attackBuffRate_ : 1.0f; }
@@ -133,7 +134,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
         [[serialize(0)]] StatusParameter::Health maxHealth_;
         [[serialize(0)]] StatusParameter::Health minHealth_;
         NanamiEngine::R4::Subject<StatusParameter::Health> onChangeHealth_;
-        [[serialize(0)]] SyncParam<StatusParameter::Health> currentHealth_ = SyncParamFactory::Create<StatusParameter::Health>(this, StatusParameter::Health(100));
+        [[serialize(0)]] NanamiEngine::Core::Network::SyncParam<StatusParameter::Health> currentHealth_ = NanamiEngine::Core::Network::SyncParamFactory::Create<StatusParameter::Health>(this, StatusParameter::Health(100));
 
         [[serialize(0)]] StatusParameter::Stamina maxStamina_;
         [[serialize(0)]] NanamiEngine::R4::SerializableReactiveProperty<StatusParameter::Stamina> stamina_;
@@ -151,12 +152,12 @@ namespace GameCore::PlayerAvatar::MagicCaster
         [[serialize(0)]] float jumpPower_;
         [[serialize(0)]] float jumpStateDuration_secs_;
         [[serialize(0)]] float jumpCooldown_secs_;
-        [[serialize(0)]] float jumpStaminaCost_;
+        [[serialize(0)]] StatusParameter::Stamina jumpStaminaCost_;
         float jumpCooldownRemaining_secs_ = 0.0f;
         [[serialize(5)]] float avoidRollingStateDuration_secs_;
-        [[serialize(5)]] float avoidRollingStaminaCost_;
+        [[serialize(5)]] StatusParameter::Stamina avoidRollingStaminaCost_;
         [[serialize(7)]] float justAvoidWindow_secs_ = 0.15f;
-        float justAvoidStaminaRestore_ = 100.0f;
+        StatusParameter::Stamina justAvoidStaminaRestore_ = StatusParameter::Stamina(100.0f);
         float counterWindow_secs_ = 0.5f; // ジャスト回避からカウンターを受け付ける時間
         float counterWindowRemaining_secs_ = 0.0f;
 
@@ -182,7 +183,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
 
         std::queue<std::unique_ptr<IDamage>> onDamagedStack_;
 
-        void ConsumeStamina(float cost);
+        void ConsumeStamina(StatusParameter::Stamina cost);
         [[nodiscard]] static bool IsValidSpellSlot(int slot) { return slot >= 0 && slot < SPELL_SLOT_COUNT; }
 
 #pragma region Serialization Function
@@ -207,7 +208,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
             archive(CEREAL_NVP(jumpPower_));
             archive(CEREAL_NVP(jumpStateDuration_secs_));
             archive(CEREAL_NVP(jumpCooldown_secs_));
-            archive(CEREAL_NVP(jumpStaminaCost_));
+            archive(PRIMITIVE_NVP(jumpStaminaCost_));
             archive(CEREAL_NVP(damageStateDuration_secs_));
             archive(CEREAL_NVP(deathStateDuration_secs_));
             archive(CEREAL_NVP(wallet_));
@@ -217,7 +218,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
             archive(CEREAL_NVP(quests_));
             archive(CEREAL_NVP(pouch_));
             archive(CEREAL_NVP(avoidRollingStateDuration_secs_));
-            archive(CEREAL_NVP(avoidRollingStaminaCost_));
+            archive(PRIMITIVE_NVP(avoidRollingStaminaCost_));
             archive(CEREAL_NVP(injuredHealthRatio_));
             archive(CEREAL_NVP(justAvoidWindow_secs_));
         }
@@ -240,7 +241,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
             archive(CEREAL_NVP(jumpPower_));
             archive(CEREAL_NVP(jumpStateDuration_secs_));
             archive(CEREAL_NVP(jumpCooldown_secs_));
-            archive(CEREAL_NVP(jumpStaminaCost_));
+            archive(PRIMITIVE_NVP(jumpStaminaCost_));
             if (version <= 1)
             {
                 // NOTE: 旧版の魔法弾のパラメータ。今は使わないので読み捨てる
@@ -260,7 +261,7 @@ namespace GameCore::PlayerAvatar::MagicCaster
             if (version >= 3) archive(CEREAL_NVP(quests_));
             if (version >= 4) archive(CEREAL_NVP(pouch_));
             if (version >= 5) archive(CEREAL_NVP(avoidRollingStateDuration_secs_));
-            if (version >= 5) archive(CEREAL_NVP(avoidRollingStaminaCost_));
+            if (version >= 5) archive(PRIMITIVE_NVP(avoidRollingStaminaCost_));
             if (version >= 6) archive(CEREAL_NVP(injuredHealthRatio_));
             if (version >= 7) archive(CEREAL_NVP(justAvoidWindow_secs_));
         }

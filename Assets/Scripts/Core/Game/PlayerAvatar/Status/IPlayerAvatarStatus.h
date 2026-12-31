@@ -1,10 +1,10 @@
 ﻿#pragma once
 #include <cstdint>
 
-#include "Packages/R4/R4.h"
-#include "../../StatusParameter/Health/Health.h"
-#include "../../StatusParameter/Stamina/Stamina.h"
-#include "../cereal/include/cereal/cereal.hpp"
+#include <Packages/R4/R4.h>
+#include "Scripts/Core/Game/StatusParameter/Health/Health.h"
+#include "Scripts/Core/Game/StatusParameter/Stamina/Stamina.h"
+#include <cereal/cereal.hpp>
 
 namespace GameCore::PlayerAvatar::Quest
 {

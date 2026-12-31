@@ -1,7 +1,7 @@
 ﻿#include "Enemy_Behaviour_Action_SetLinearVelocity.h"
 
-#include "Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Physics/Component/RigidBody/Engine_Physics_RigidBody.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -17,8 +17,8 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::SetLinearVelocity::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("velocity_", velocity_);
-        ImGuiHelper::OnDrawInputField("isGravity_", isGravity_);
+        LibCore::ImGuiHelper::OnDrawInputField("velocity_", velocity_);
+        LibCore::ImGuiHelper::OnDrawInputField("isGravity_", isGravity_);
     }
 }
 

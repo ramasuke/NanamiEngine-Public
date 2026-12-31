@@ -1,8 +1,8 @@
 ﻿#include "DestructibleObject.h"
 
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../../Pickup/GamePlay_LootDrop.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/GamePlay/Pickup/GamePlay_LootDrop.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Prop
 {
@@ -14,10 +14,10 @@ namespace GamePlay::Prop
         if (isBroken_)
             return;
 
-        currentHealth_ = GameCore::StatusParameter::Health(currentHealth_.Value() - context->DamageValue());
+        currentHealth_ = GameCore::StatusParameter::Health(currentHealth_.AsPrimitive() - context->DamageValue().AsPrimitive());
         if (onDamageParticle_)
         {
-            Scene::GameObject::Instantiate(onDamageParticle_.get(), Transform().GetWorldPos());
+            NanamiEngine::Scene::GameObject::Instantiate(onDamageParticle_.get(), Transform().GetWorldPos());
         }
 
         if (currentHealth_ <= MIN_HEALTH)
@@ -25,7 +25,7 @@ namespace GamePlay::Prop
             isBroken_ = true;
             if (destroyParticle_)
             {
-                Scene::GameObject::Instantiate(destroyParticle_.get(), BreakPosition());
+                NanamiEngine::Scene::GameObject::Instantiate(destroyParticle_.get(), BreakPosition());
             }
             if (dropTable_)
             {
@@ -48,11 +48,11 @@ namespace GamePlay::Prop
 
     void DestructibleObject::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("currentHealth_", currentHealth_);
-        ImGuiHelper::OnDrawInputField("onDamageParticle_", onDamageParticle_);
-        ImGuiHelper::OnDrawInputField("destroyParticle_", destroyParticle_);
-        ImGuiHelper::OnDrawInputField("particlePos_", particlePos_);
-        ImGuiHelper::OnDrawInputField("dropTable_", dropTable_);
+        LibCore::ImGuiHelper::OnDrawInputField("currentHealth_", currentHealth_);
+        LibCore::ImGuiHelper::OnDrawInputField("onDamageParticle_", onDamageParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("destroyParticle_", destroyParticle_);
+        LibCore::ImGuiHelper::OnDrawInputField("particlePos_", particlePos_);
+        LibCore::ImGuiHelper::OnDrawInputField("dropTable_", dropTable_);
     }
 }
 

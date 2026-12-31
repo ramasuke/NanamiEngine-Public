@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <type_traits>
 
-#include "../../../Core/Object/IObject.h"
+#include "Engine/Core/Object/IObject.h"
 
 namespace NanamiEngine::Core::Application
 {

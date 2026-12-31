@@ -1,8 +1,7 @@
 ﻿#pragma once
 #include "Game_Damage_PhysicsPower.h"
-#include "vec3.hpp"
-#include "../Game_Damage_IDamage.h"
-#include "Engine/Module/Namespace/EngineNamespace.h"
+#include <glm/vec3.hpp>
+#include "Scripts/Core/Game/Damage/Game_Damage_IDamage.h"
 
 namespace NanamiEngine::Module::GameObject
 {
@@ -13,10 +12,10 @@ namespace GameCore::Damage
 {
     struct Physics final : IDamage
     {
-        Physics(GameObject::IGameObject& from,
-                GameObject::IGameObject& to,
+        Physics(NanamiEngine::Module::GameObject::IGameObject& from,
+                NanamiEngine::Module::GameObject::IGameObject& to,
                 PhysicsPower damageValue);
-        int DamageValue() override;
+        Damage::DamageAmount DamageValue() override;
         [[nodiscard]] glm::vec3 DamageDirection() const override;
         [[nodiscard]] Damage::FlinchPower FlinchPower() const override { return damageValue_.FlinchPower(); }
 

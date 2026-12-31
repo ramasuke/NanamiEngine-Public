@@ -1,17 +1,17 @@
 ﻿#include "PlayerAvatarFactory.h"
 
-#include "../../../Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../Scripts/Core/Game/Game.h"
-#include "../../../Scripts/GamePlay/PlayerAvatar/PlayerAvatarBase.h"
-#include "../../../Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
-#include "../../../Scripts/GamePlay/PlayerAvatar/MagicCaster/MagicCasterAvatar.h"
-#include "../../../Scripts/Core/Game/PlayerAvatar/Status/PlayerAvatarStatus.h"
-#include "../../../Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Presenter/PlayerAvatar_SwordMan_StatusPresenter.h"
-#include "../../../Scripts/Core/Game/PlayerAvatar/MagicCaster/Status/Presenter/PlayerAvatar_MagicCaster_StatusPresenter.h"
-#include "../../../Scripts/GamePlay/Ui/PlayerStatus/Ui_PlayerStatus.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/PlayerAvatar/PlayerAvatar.h"
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/GamePlay/PlayerAvatar/PlayerAvatarBase.h"
+#include "Scripts/GamePlay/PlayerAvatar/SwordMan/SwordManAvatar.h"
+#include "Scripts/GamePlay/PlayerAvatar/MagicCaster/MagicCasterAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/Status/PlayerAvatarStatus.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Presenter/PlayerAvatar_SwordMan_StatusPresenter.h"
+#include "Scripts/Core/Game/PlayerAvatar/MagicCaster/Status/Presenter/PlayerAvatar_MagicCaster_StatusPresenter.h"
+#include "Scripts/GamePlay/Ui/PlayerStatus/Ui_PlayerStatus.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace NanamiEngine::Module::Asset
 {
@@ -163,14 +163,14 @@ namespace NanamiEngine::Module::Asset
     void PlayerAvatarFactory::OnDrawGui()
     {
         ScriptableObject::OnDrawGui();
-        ImGuiHelper::OnDrawInputField("swordManPrefab_", swordManPrefab_);
-        ImGuiHelper::OnDrawInputField("swordManCameraGroupPrefab_", swordManCameraGroupPrefab_);
-        ImGuiHelper::OnDrawInputField("swordManStatusUiPrefab_", swordManStatusUiPrefab_);
-        ImGuiHelper::OnDrawInputField("swordManStatusPresenterPrefab_", swordManStatusPresenterPrefab_);
-        ImGuiHelper::OnDrawInputField("magicCasterPrefab_", magicCasterPrefab_);
-        ImGuiHelper::OnDrawInputField("magicCasterCameraGroupPrefab_", magicCasterCameraGroupPrefab_);
-        ImGuiHelper::OnDrawInputField("magicCasterStatusUiPrefab_", magicCasterStatusUiPrefab_);
-        ImGuiHelper::OnDrawInputField("magicCasterStatusPresenterPrefab_", magicCasterStatusPresenterPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("swordManPrefab_", swordManPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("swordManCameraGroupPrefab_", swordManCameraGroupPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("swordManStatusUiPrefab_", swordManStatusUiPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("swordManStatusPresenterPrefab_", swordManStatusPresenterPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("magicCasterPrefab_", magicCasterPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("magicCasterCameraGroupPrefab_", magicCasterCameraGroupPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("magicCasterStatusUiPrefab_", magicCasterStatusUiPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("magicCasterStatusPresenterPrefab_", magicCasterStatusPresenterPrefab_);
     }
 }
 

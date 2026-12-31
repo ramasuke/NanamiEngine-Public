@@ -1,5 +1,5 @@
 ﻿#include "Friendly_Behaviour_Action_GameObjectSetEnable.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Friendly::Behaviour
 {
@@ -12,8 +12,8 @@ namespace GameCore::Npc::Friendly::Behaviour
 
     void Action::GameObjectSetEnable::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("enableGameObject_", enableGameObject_);
-        ImGuiHelper::OnDrawInputField("isEnable_", isEnable_);
+        LibCore::ImGuiHelper::OnDrawInputField("enableGameObject_", enableGameObject_);
+        LibCore::ImGuiHelper::OnDrawInputField("isEnable_", isEnable_);
     }
 }
 

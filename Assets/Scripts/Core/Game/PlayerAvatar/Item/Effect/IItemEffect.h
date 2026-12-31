@@ -2,7 +2,7 @@
 #include <cstdint>
 #include <memory>
 
-#include "cereal/cereal.hpp"
+#include <cereal/cereal.hpp>
 
 namespace NanamiEngine::Module::GameObject
 {

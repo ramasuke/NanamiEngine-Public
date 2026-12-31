@@ -1,8 +1,8 @@
 ﻿#include "Coroutine_WaitForSeconds.h"
 
-#include "../../../Application/ApplicationBase.h"
-#include "../../../../../Engine/Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../Scheduler/CoroutineScheduler.h"
+#include "Engine/Core/Application/ApplicationBase.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Core/Coroutine/Scheduler/CoroutineScheduler.h"
 
 namespace Coroutine
 {
@@ -20,7 +20,7 @@ namespace Coroutine
     {
         parentHandle_ = parentHandle;
 
-        Core::Application::ApplicationBase::GameWindow()
+        NanamiEngine::Core::Application::ApplicationBase::GameWindow()
             ->LifeCycle().Coroutine()
             ->RegisterTickable(this);
     }

@@ -4,14 +4,14 @@
 #include <optional>
 #include <vector>
 
-#include "geometric.hpp"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Physics/Engine_Physics_Physics.h"
-#include "Engine/Module/Physics/Component/Collider/Engine_Physics_ICollider.h"
-#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
-#include "../../../../GamePlay/PlayerAvatar/LockOnDetectionArea/LockOnDetectionArea.h"
-#include "../CameraGroup/PlayerAvatarCameraGroupBase.h"
+#include <glm/geometric.hpp>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Physics/Engine_Physics_Physics.h>
+#include <Engine/Module/Physics/Component/Collider/Engine_Physics_ICollider.h>
+#include <Packages/Cinemachine/Brain/CinemachineCameraBrain.h>
+#include "Scripts/GamePlay/PlayerAvatar/LockOnDetectionArea/LockOnDetectionArea.h"
+#include "Scripts/Core/Game/PlayerAvatar/CameraGroup/PlayerAvatarCameraGroupBase.h"
 #include "ILockOnTarget.h"
 
 namespace GameCore::PlayerAvatar
@@ -20,7 +20,7 @@ namespace GameCore::PlayerAvatar
     {
         struct AimCandidate
         {
-            std::shared_ptr<GameObject::IGameObject> target;
+            std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> target;
             float screenX;
         };
     }
@@ -72,9 +72,9 @@ namespace GameCore::PlayerAvatar
         return false; // 索敵範囲外に出た
     }
 
-    std::shared_ptr<GameObject::IGameObject> LockOnController::FindNearestTarget(const glm::vec3& playerPos) const
+    std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> LockOnController::FindNearestTarget(const glm::vec3& playerPos) const
     {
-        std::shared_ptr<GameObject::IGameObject> nearestTarget;
+        std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> nearestTarget;
         float nearestDistanceSq = -1.0f;
 
         for (const auto& weakCandidate : detectionArea_.Candidates())
@@ -99,7 +99,7 @@ namespace GameCore::PlayerAvatar
     void LockOnController::SwitchTarget(const int direction) const
     {
         const auto currentTarget = cameraGroup_.LockOnTarget().lock();
-        const auto* brain        = CineMachine::CinemachineCameraBrain::Instance();
+        const auto* brain        = NanamiEngine::CineMachine::CinemachineCameraBrain::Instance();
         if (!currentTarget || !brain || direction == 0)
             return;
 
@@ -153,18 +153,18 @@ namespace GameCore::PlayerAvatar
         cameraGroup_.EngageLockOn(next->target);
     }
 
-    bool LockOnController::HasLineOfSight(const std::shared_ptr<GameObject::IGameObject>& target)
+    bool LockOnController::HasLineOfSight(const std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject>& target)
     {
-        const auto targetCollider = target->Components().Catch<Physics::ICollider>().lock();
+        const auto targetCollider = target->Components().Catch<NanamiEngine::Module::Physics::ICollider>().lock();
         const glm::vec3 targetPos = targetCollider
             ? targetCollider->CenterOfMassPosition().value_or(target->Transform().GetWorldPos())
             : target->Transform().GetWorldPos();
         return HasLineOfSight(targetPos, *target);
     }
 
-    bool LockOnController::HasLineOfSight(const glm::vec3& point, const GameObject::IGameObject& target)
+    bool LockOnController::HasLineOfSight(const glm::vec3& point, const NanamiEngine::Module::GameObject::IGameObject& target)
     {
-        const glm::vec3 origin = CineMachine::CinemachineCameraBrain::Instance()->Transform().GetWorldPos();
+        const glm::vec3 origin = NanamiEngine::CineMachine::CinemachineCameraBrain::Instance()->Transform().GetWorldPos();
 
         const glm::vec3 diff = point - origin;
         const float distance = glm::length(diff);
@@ -172,10 +172,10 @@ namespace GameCore::PlayerAvatar
             return true;
 
         // NOTE: 敵は遮蔽物に含めない
-        Physics::LayerMask mask = Physics::CreateLayerMask();
-        Physics::AddLayer(mask, Physics::Layer::Default);
+        NanamiEngine::Module::Physics::LayerMask mask = NanamiEngine::Module::Physics::CreateLayerMask();
+        NanamiEngine::Module::Physics::AddLayer(mask, NanamiEngine::Module::Physics::Layer::Default);
 
-        const auto hit = Physics::Raycast(origin, diff, distance, mask);
+        const auto hit = NanamiEngine::Module::Physics::Raycast(origin, diff, distance, mask);
         return !hit.Hit() || &hit.HitObject() == &target;
     }
 }

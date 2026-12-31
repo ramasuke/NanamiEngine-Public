@@ -1,9 +1,9 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../Core/Object/Field/Field.h"
-#include "../../../../Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "../Node/IAnimationNode.h"
-#include "AdditionConditionGroup/AnimationNodePathAdditionConditionGroup.h"
+#include "Engine/Core/Object/Field/Field.h"
+#include "Engine/LibCore/BlackBoard/Group/ParameterGroup.h"
+#include "Engine/Module/AnimationTree/Node/IAnimationNode.h"
+#include "Engine/Module/AnimationTree/NodePath/AdditionConditionGroup/AnimationNodePathAdditionConditionGroup.h"
 
 namespace NanamiEngine::Module::AnimationTree
 {

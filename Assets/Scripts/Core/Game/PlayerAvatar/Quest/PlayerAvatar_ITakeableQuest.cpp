@@ -3,9 +3,9 @@
 #include <sstream>
 
 #include "PlayerAvatar_QuestType.h"
-#include "cereal/archives/json.hpp"
-#include "cereal/types/memory.hpp"
-#include "cereal/types/polymorphic.hpp"
+#include <cereal/archives/json.hpp>
+#include <cereal/types/memory.hpp>
+#include <cereal/types/polymorphic.hpp>
 
 namespace GameCore::PlayerAvatar::Quest
 {

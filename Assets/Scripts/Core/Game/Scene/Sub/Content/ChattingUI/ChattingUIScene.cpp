@@ -1,6 +1,6 @@
 ﻿#include "ChattingUIScene.h"
 
-#include "Context/ChattingUISceneContext.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/ChattingUI/Context/ChattingUISceneContext.h"
 
 namespace GameCore::Scene::Sub
 {
@@ -18,7 +18,7 @@ namespace GameCore::Scene::Sub
 
     void ChattingUIScene::DoDispose()
     {
-        Core::Application::ApplicationBase::GameWindow()->RemoveContent(scene_.lock());   
+        NanamiEngine::Core::Application::ApplicationBase::GameWindow()->RemoveContent(scene_.lock());   
     }
 
     void ChattingUIScene::DoDrawGui()

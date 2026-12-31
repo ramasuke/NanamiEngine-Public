@@ -2,17 +2,17 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/ApplicationBase.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "Engine/Module/Scene/GameObject/Helper/GameObject.h"
-#include "../Ui_TitleScreen.h"
-#include "../../AssetUpdate/Presenter/AssetUpdatePresenter.h"
-#include "../../Settings/Presenter/SettingsScreenPresenter.h"
-#include "../../../Sound/UiSoundBank.h"
-#include "../../../../Core/Game/Game.h"
-#include "../../../../Core/Game/MainProgression/MainProgression.h"
-#include "../../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/ApplicationBase.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include <Engine/Module/Scene/GameObject/Helper/GameObject.h>
+#include "Scripts/GamePlay/Ui/Title/Ui_TitleScreen.h"
+#include "Scripts/GamePlay/Ui/AssetUpdate/Presenter/AssetUpdatePresenter.h"
+#include "Scripts/GamePlay/Ui/Settings/Presenter/SettingsScreenPresenter.h"
+#include "Scripts/GamePlay/Sound/UiSoundBank.h"
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/MainProgression/MainProgression.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -20,16 +20,16 @@ namespace GamePlay::Ui
     {
         view_ = RequireComponent<TitleScreenUi>();
 
-        using UiFlow::UiAction;
-        using Platform::Input::GamepadButton;
-        using Platform::Input::Key;
-        screen_ = RequireComponent<UiFlow::UiScreen>();
+        using NanamiEngine::UiFlow::UiAction;
+        using NanamiEngine::Platform::Input::GamepadButton;
+        using NanamiEngine::Platform::Input::Key;
+        screen_ = RequireComponent<NanamiEngine::UiFlow::UiScreen>();
         screen_->Open();
         screen_->Input().Map()
             .AddKey   (UiAction::Submit, Key::Space)
             .AddButton(UiAction::Submit, GamepadButton::Start)
             .AddKey   (UiAction::Cancel, Key::Back);
-        screen_->OnRevealed().Subscribe([this](R4::Unit)
+        screen_->OnRevealed().Subscribe([this](NanamiEngine::R4::Unit)
         {
             if (phase_ != Phase::Settings)
                 return;
@@ -47,14 +47,14 @@ namespace GamePlay::Ui
             if (!button)
                 continue;
 
-            button->OnHover().Subscribe([this, index](R4::Unit)
+            button->OnHover().Subscribe([this, index](NanamiEngine::R4::Unit)
             {
                 if (phase_ == Phase::Menu && view_->IsMenuReady())
                 {
                     Select(index);
                 }
             }).AddTo(this);
-            button->OnClick().Subscribe([this, index](NanamiUi::MouseState)
+            button->OnClick().Subscribe([this, index](NanamiEngine::Module::NanamiUi::MouseState)
             {
                 if (phase_ == Phase::Menu && view_->IsMenuReady())
                 {
@@ -66,11 +66,11 @@ namespace GamePlay::Ui
         const auto prefab = assetUpdatePrefab_.get();
         if (!prefab)
         {
-            Module::LogWarning("[AssetUpdater] assetUpdatePrefab_ が未設定なので、配信の更新は確認しません");
+            NanamiEngine::Module::LogWarning("[AssetUpdater] assetUpdatePrefab_ が未設定なので、配信の更新は確認しません");
             return;
         }
 
-        if (const auto ui = Scene::GameObject::Instantiate(prefab, glm::vec3(0.0f, 0.0f, 0.0f)).lock())
+        if (const auto ui = NanamiEngine::Scene::GameObject::Instantiate(prefab, glm::vec3(0.0f, 0.0f, 0.0f)).lock())
             assetUpdate_ = ui->Components().Catch<AssetUpdatePresenter>();
     }
 
@@ -79,7 +79,7 @@ namespace GamePlay::Ui
         if (!view_)
             return;
 
-        using UiFlow::UiAction;
+        using NanamiEngine::UiFlow::UiAction;
         auto& input = screen_->Input();
 
         switch (phase_)
@@ -152,7 +152,7 @@ namespace GamePlay::Ui
         const auto prefab = settingsPrefab_.get();
         if (!prefab)
         {
-            Module::LogWarning("[Title] settingsPrefab_ が未設定なので、設定画面を開けません");
+            NanamiEngine::Module::LogWarning("[Title] settingsPrefab_ が未設定なので、設定画面を開けません");
             return;
         }
 
@@ -179,7 +179,7 @@ namespace GamePlay::Ui
             GameCore::Game::Instance().Scenes().RequestChangeScene(GameCore::Scene::Main::SceneType::MainIsland);
             break;
         default:
-            Module::LogError("Gameの進行状況に応じたScene遷移が定義されていません。");
+            NanamiEngine::Module::LogError("Gameの進行状況に応じたScene遷移が定義されていません。");
             phase_ = Phase::Menu;
             break;
         }
@@ -189,14 +189,14 @@ namespace GamePlay::Ui
     {
         Sound::UiSoundBank::Play(uiSounds_, Sound::UiSe::Close);
         phase_ = Phase::Leaving;
-        Core::Application::ApplicationBase::RequestClose();
+        NanamiEngine::Core::Application::ApplicationBase::RequestClose();
     }
 
     void TitleScreenPresenter::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("assetUpdatePrefab_", assetUpdatePrefab_);
-        ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
-        ImGuiHelper::OnDrawInputField("settingsPrefab_", settingsPrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("assetUpdatePrefab_", assetUpdatePrefab_);
+        LibCore::ImGuiHelper::OnDrawInputField("uiSounds_", uiSounds_);
+        LibCore::ImGuiHelper::OnDrawInputField("settingsPrefab_", settingsPrefab_);
         ImGui::Text("phase: %d  selection: %d", static_cast<int>(phase_), selection_);
     }
 }

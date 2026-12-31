@@ -2,12 +2,12 @@
 #include <cassert>
 #include <memory>
 
-#include "../Content/ChattingUI/ChattingUIScene.h"
-#include "../Content/ChattingUI/Context/ChattingUISceneContext.h"
-#include "../Content/OtherPlayerStatusUI/OtherPlayerStatusUIScene.h"
-#include "../Content/OtherPlayerStatusUI/Context/OtherPlayerStatusUiSceneContext.h"
-#include "../Content/StageReturnUI/StageReturnUiScene.h"
-#include "../Content/StageReturnUI/Context/StageReturnUiSceneContext.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/ChattingUI/ChattingUIScene.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/ChattingUI/Context/ChattingUISceneContext.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/OtherPlayerStatusUI/OtherPlayerStatusUIScene.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/OtherPlayerStatusUI/Context/OtherPlayerStatusUiSceneContext.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/StageReturnUI/StageReturnUiScene.h"
+#include "Scripts/Core/Game/Scene/Sub/Content/StageReturnUI/Context/StageReturnUiSceneContext.h"
 
 namespace GameCore::Scene::Sub
 {

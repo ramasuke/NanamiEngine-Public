@@ -2,12 +2,12 @@
 
 #include <vector>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "../../../../../../../../../GamePlay/Prop/FloatingStone/Prop_StoryMovieParts.h"
-#include "../../../../../../../../../../../Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include "Scripts/GamePlay/Prop/FloatingStone/Prop_StoryMovieParts.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -47,7 +47,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         while (elapsed_secs < end_secs)
         {
             co_await Coroutine::WaitYield();
-            elapsed_secs += Time::DeltaTime();
+            elapsed_secs += NanamiEngine::Time::DeltaTime();
 
             if (!isLaunched && elapsed_secs >= flyStart_secs)
             {
@@ -105,13 +105,13 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::ScatterFloatingStones::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("stonesRoot_", stonesRoot_);
-        ImGuiHelper::OnDrawInputField("riseHeight_", riseHeight_);
-        ImGuiHelper::OnDrawInputField("riseSeconds_", riseSeconds_);
-        ImGuiHelper::OnDrawInputField("hoverSeconds_", hoverSeconds_);
-        ImGuiHelper::OnDrawInputField("flySeconds_", flySeconds_);
-        ImGuiHelper::OnDrawInputField("flyDistance_", flyDistance_);
-        ImGuiHelper::OnDrawInputField("flyRise_", flyRise_);
+        LibCore::ImGuiHelper::OnDrawInputField("stonesRoot_", stonesRoot_);
+        LibCore::ImGuiHelper::OnDrawInputField("riseHeight_", riseHeight_);
+        LibCore::ImGuiHelper::OnDrawInputField("riseSeconds_", riseSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("hoverSeconds_", hoverSeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("flySeconds_", flySeconds_);
+        LibCore::ImGuiHelper::OnDrawInputField("flyDistance_", flyDistance_);
+        LibCore::ImGuiHelper::OnDrawInputField("flyRise_", flyRise_);
     }
 }
 

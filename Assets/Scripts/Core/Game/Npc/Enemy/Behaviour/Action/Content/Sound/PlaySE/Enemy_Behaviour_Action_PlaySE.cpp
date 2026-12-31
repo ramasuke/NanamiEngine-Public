@@ -1,8 +1,8 @@
 ﻿#include "Enemy_Behaviour_Action_PlaySE.h"
 
-#include "../../../../../../../../../GamePlay/Sound/SoundPlayer.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Sound/SoundPlayer.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -17,7 +17,7 @@ namespace GameCore::Npc::Enemy::Behaviour
             if (context.IsNetworkAuthority())
             {
                 GameCore::Network::PlaySeRpc::Send(
-                    context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, sound_->GetGuid(), position);
+                    context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, sound_->GetGuid(), position);
             }
         }
 
@@ -26,7 +26,7 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::PlaySE::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("sound_", sound_);
+        LibCore::ImGuiHelper::OnDrawInputField("sound_", sound_);
     }
 }
 

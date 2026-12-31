@@ -3,7 +3,7 @@
 #include <string>
 
 #include "AssetUpdaterPaths.h"
-#include "../Interface/IAssetUpdater.h"
+#include "Packages/AssetUpdater/Interface/IAssetUpdater.h"
 
 namespace NanamiEngine::AssetUpdater
 {

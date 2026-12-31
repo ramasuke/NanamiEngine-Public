@@ -1,9 +1,9 @@
 ﻿#include "NetworkObjectInstanceRegistry.h"
 
-#include "../../../../Module/Component/ComponentBase.h"
-#include "../../../../Module/GameObject/Interface/IGameObject.h"
-#include "../../../../Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "../Tickable/INetworkTickable.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Core/Network/Object/Tickable/INetworkTickable.h"
 
 namespace NanamiEngine::Core::Network
 {
@@ -13,7 +13,7 @@ namespace NanamiEngine::Core::Network
         const OwnerLeavePolicy policy,
         const PlayerId owner)
     {
-        Entry& entry   = entries_[id.Value()];
+        Entry& entry   = entries_[id.AsPrimitive()];
         entry.instance = object;
         entry.policy   = policy;
         // NOTE: 所有者が既に入っているのは OwnershipSnapshot が先に届いた移譲済みオブジェクト。巻き戻さない
@@ -25,7 +25,7 @@ namespace NanamiEngine::Core::Network
 
     void NetworkObjectInstanceRegistry::Unregister(const NetworkObjectId id)
     {
-        entries_.erase(id.Value());
+        entries_.erase(id.AsPrimitive());
     }
 
     void NetworkObjectInstanceRegistry::UnregisterObject(const std::shared_ptr<Module::GameObject::IGameObject>& object)
@@ -42,7 +42,7 @@ namespace NanamiEngine::Core::Network
     std::weak_ptr<Module::GameObject::IGameObject> NetworkObjectInstanceRegistry::Find(
         const NetworkObjectId id) const
     {
-        const auto it = entries_.find(id.Value());
+        const auto it = entries_.find(id.AsPrimitive());
         if (it == entries_.end())
             return {};
         return it->second.instance;
@@ -50,7 +50,7 @@ namespace NanamiEngine::Core::Network
 
     PlayerId NetworkObjectInstanceRegistry::OwnerOf(const NetworkObjectId id) const
     {
-        const auto it = entries_.find(id.Value());
+        const auto it = entries_.find(id.AsPrimitive());
         if (it == entries_.end())
             return PlayerId::Invalid();
         return it->second.owner;
@@ -58,7 +58,7 @@ namespace NanamiEngine::Core::Network
 
     void NetworkObjectInstanceRegistry::SetOwner(const NetworkObjectId id, const PlayerId owner)
     {
-        entries_[id.Value()].owner = owner;
+        entries_[id.AsPrimitive()].owner = owner;
     }
 
     std::vector<OwnedEntry> NetworkObjectInstanceRegistry::CollectOwnedBy(const PlayerId owner) const

@@ -1,7 +1,7 @@
 ﻿#include "Main_SceneContextBase.h"
 
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Scene
 {
@@ -49,10 +49,10 @@ namespace GameCore::Scene
 
     void SceneContextBase::BasedOnDrawgui()
     {
-        ImGuiHelper::OnDrawInputField("loadSceneFile_", loadSceneFile_);
-        ImGuiHelper::OnDrawInputField("playerSpawnPoint_", playerSpawnPoint_);
-        ImGuiHelper::OnDrawInputField("playerAvatarFactory_", playerAvatarFactory_);
-        ImGuiHelper::OnDrawInputField("navigationGrid_", navigationGrid_);
+        LibCore::ImGuiHelper::OnDrawInputField("loadSceneFile_", loadSceneFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("playerSpawnPoint_", playerSpawnPoint_);
+        LibCore::ImGuiHelper::OnDrawInputField("playerAvatarFactory_", playerAvatarFactory_);
+        LibCore::ImGuiHelper::OnDrawInputField("navigationGrid_", navigationGrid_);
         if (ImGui::TreeNode("navigationTargets_"))
         {
             for (std::size_t i = 0; i < navigationTargets_.size(); ++i)

@@ -1,12 +1,12 @@
 ﻿#pragma once
-#include "Engine/Module/Component/ComponentBase.h"
+#include <Engine/Module/Component/ComponentBase.h>
 #include "ChatIconPopMotion.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: 会話中の NPC の目印。呼吸するように拡大縮小する
-    class ChatIconChattingMotion final : public Component::ComponentBase,
-                                         public LifeCycleCallback::IUpdatable
+    class ChatIconChattingMotion final : public NanamiEngine::Module::Component::ComponentBase,
+                                         public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     private:
         void OnUpdate() override;

@@ -1,12 +1,12 @@
 ﻿#pragma once
-#include "Engine/Module/Component/ComponentBase.h"
+#include <Engine/Module/Component/ComponentBase.h>
 #include "ChatIconPopMotion.h"
 
 namespace GamePlay::Ui
 {
     // NOTE: 話しかけられる NPC の目印。下向きに弾む
-    class ChatIconChattableMotion final : public Component::ComponentBase,
-                                          public LifeCycleCallback::IUpdatable
+    class ChatIconChattableMotion final : public NanamiEngine::Module::Component::ComponentBase,
+                                          public NanamiEngine::Module::LifeCycleCallback::IUpdatable
     {
     private:
         void OnUpdate() override;

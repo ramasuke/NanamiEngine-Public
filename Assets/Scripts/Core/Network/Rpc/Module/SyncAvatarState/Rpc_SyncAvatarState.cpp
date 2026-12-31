@@ -1,5 +1,5 @@
-#include "../../Custom_RpcType.h"
-#include "../../../../Game/PlayerAvatar/IPlayerAvatar.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
 
 namespace
 {

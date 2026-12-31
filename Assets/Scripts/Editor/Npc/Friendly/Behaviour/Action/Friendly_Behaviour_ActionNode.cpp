@@ -3,13 +3,13 @@
 #include "Friendly_Behaviour_ActionFactory.h"
 #include <typeinfo>
 
-#include "../../../../BehaviourTree/Window/Node/Npc_Behaviour_NodeHeaders.h"
-#include "../cereal/include/cereal/archives/json.hpp"
+#include "Scripts/Editor/BehaviourTree/Window/Node/Npc_Behaviour_NodeHeaders.h"
+#include <cereal/archives/json.hpp>
 #include "Friendly_Behaviour_ActionHeaders.h"
-#include "Engine/Module/Gui/StaticReflection/Engine_Module_StaticReflection.h"
-#include "../../../../../Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
-#include "cereal/archives/portable_binary.hpp"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Gui/StaticReflection/Engine_Module_StaticReflection.h>
+#include "Scripts/Core/Game/Npc/Friendly/Behaviour/Action/Friendly_Behaviour_ActionBase.h"
+#include <cereal/archives/portable_binary.hpp>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace Editor::Npc::Friendly::Behaviour
 {
@@ -36,7 +36,7 @@ namespace Editor::Npc::Friendly::Behaviour
             return;
 
         const auto& actions = ActionFactory::Instance().CreatableActions();
-        auto tree = StaticReflection::BuildTree<GameCore::Npc::Friendly::Behaviour::ActionBase>(actions);
+        auto tree = NanamiEngine::Module::StaticReflection::BuildTree<GameCore::Npc::Friendly::Behaviour::ActionBase>(actions);
         DrawTreeGui(tree, action_);
         ImGui::EndMenu();
     }
@@ -59,7 +59,7 @@ namespace Editor::Npc::Friendly::Behaviour
 
     void ActionNode::DoOnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("name_", name_);
+        LibCore::ImGuiHelper::OnDrawInputField("name_", name_);
         if (action_)
             action_->OnDrawGui();
     }

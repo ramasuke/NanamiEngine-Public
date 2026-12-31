@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "vec3.hpp"
-#include "../../Core/Game/StatusParameter/Money/Money.h"
+#include <glm/vec3.hpp>
+#include "Scripts/Core/Game/StatusParameter/Money/Money.h"
 #include "GamePlay_PickupItemBase.h"
 
 namespace GamePlay::Pickup

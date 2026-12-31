@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <memory>
 
-#include "../../../../BehaviourTree/Window/Node/Npc_BehaviourNodeBase.h"
+#include "Scripts/Editor/BehaviourTree/Window/Node/Npc_BehaviourNodeBase.h"
 
 namespace GameCore::Npc::Friendly::Behaviour
 {

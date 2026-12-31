@@ -3,15 +3,15 @@
 #include <algorithm>
 #include <random>
 
-#include "Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/LibCore/BlackBoard/Group/ParameterGroup.h>
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
     void RandomWriteBlackBoard::Choice::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("value_", value_);
-        ImGuiHelper::OnDrawInputField("weight_", weight_);
+        LibCore::ImGuiHelper::OnDrawInputField("value_", value_);
+        LibCore::ImGuiHelper::OnDrawInputField("weight_", weight_);
     }
 
     TickStatus RandomWriteBlackBoard::DoTick(const TickContext& context)
@@ -34,8 +34,8 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
 
     void RandomWriteBlackBoard::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("keyName_", keyName_);
-        ImGuiHelper::OnDrawInputField("choices_", choices_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("keyName_", keyName_);
+        LibCore::ImGuiHelper::OnDrawInputField("choices_", choices_, [this]
         {
             if (ImGui::Button("Add"))
                 choices_.emplace_back();

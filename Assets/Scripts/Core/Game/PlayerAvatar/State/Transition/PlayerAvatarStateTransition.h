@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <functional>
 
-#include "../../Input/PlayerAvatarInput.h"
+#include "Scripts/Core/Game/PlayerAvatar/Input/PlayerAvatarInput.h"
 #include "PlayerAvatarControlAcceptance.h"
 #include "PlayerAvatarInputPhase.h"
 

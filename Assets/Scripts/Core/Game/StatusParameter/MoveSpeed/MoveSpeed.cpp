@@ -1,11 +1,5 @@
 ﻿#include "MoveSpeed.h"
-#include "Libs/LibCore/ImGui/Helper/ImGuiHelper.h"
-
-GameCore::StatusParameter::MoveSpeed::MoveSpeed(const float value)
-    : value_(value)
-{
-    
-}
+#include <Engine/LibCore/ImGui/Helper/ImGuiHelper.h>
 
 void GameCore::StatusParameter::MoveSpeed::OnDrawGui()
 {

@@ -1,7 +1,7 @@
 ﻿#include "Enemy_Behaviour_Action_BossSandstorm.h"
-#include "../../../../../../../../../GamePlay/Weather/Sandstorm.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/GamePlay/Weather/Sandstorm.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -17,14 +17,14 @@ namespace GameCore::Npc::Enemy::Behaviour
         if (context.IsNetworkAuthority())
         {
             GameCore::Network::BossSandstormRpc::Send(
-                context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable, isSummon_, false);
+                context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable, isSummon_, false);
         }
         return TickStatus::Success;
     }
 
     void Action::BossSandstorm::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("isSummon_", isSummon_);
+        LibCore::ImGuiHelper::OnDrawInputField("isSummon_", isSummon_);
     }
 }
 

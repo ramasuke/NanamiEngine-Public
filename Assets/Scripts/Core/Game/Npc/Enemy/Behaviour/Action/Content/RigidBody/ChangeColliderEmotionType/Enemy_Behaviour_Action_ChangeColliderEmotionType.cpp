@@ -1,5 +1,5 @@
 ﻿#include "Enemy_Behaviour_Action_ChangeColliderEmotionType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -15,13 +15,13 @@ namespace GameCore::Npc::Enemy::Behaviour
 
     void Action::ChangeColliderEmotionType::DoDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("rigidBodies", colliders_, [this]()
+        LibCore::ImGuiHelper::OnDrawInputField("rigidBodies", colliders_, [this]()
         {
             if (ImGui::Button("Add"))
                 colliders_.emplace_back();
         });
 
-        Physics::DrawChoiceMotionTypeGui("Motion Type", emotionType_);
+        NanamiEngine::Module::Physics::DrawChoiceMotionTypeGui("Motion Type", emotionType_);
     }
 }
 

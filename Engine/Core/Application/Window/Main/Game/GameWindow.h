@@ -1,10 +1,10 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../MainWindowBase.h"
-#include "../../../Editor/Camera/Free/Editor3DCamera.h"
-#include "../Factory/MainWindowFactory.h"
-#include "../../../../../Module/Scene/Scene.h"
-#include "../../../../../Module/Scene/AsyncLoader/Engine_Scene_AsyncSceneLoader.h"
+#include "Engine/Core/Application/Window/Main/MainWindowBase.h"
+#include "Engine/Core/Application/Editor/Camera/Free/Editor3DCamera.h"
+#include "Engine/Core/Application/Window/Main/Factory/MainWindowFactory.h"
+#include "Engine/Module/Scene/Scene.h"
+#include "Engine/Module/Scene/AsyncLoader/Engine_Scene_AsyncSceneLoader.h"
 
 namespace NanamiEngine::Core::Application::AutoMcp
 {
@@ -41,8 +41,8 @@ namespace NanamiEngine::Core::MainWindow
 
         [[nodiscard]] bool IsPlayMode() const { return isPlayMode_; }
         [[nodiscard]] bool IsPlaying () const { return isPlaying_; }
-        [[nodiscard]] bool TryReplaceGameObject(const Guid& replaceGameObjectGuid, const std::shared_ptr<GameObject::IGameObject>& newGameObject) const;
-        void RemoveGameObject(const std::weak_ptr<GameObject::IGameObject>& removeGameObject);
+        [[nodiscard]] bool TryReplaceGameObject(const Guid& replaceGameObjectGuid, const std::shared_ptr<Module::GameObject::IGameObject>& newGameObject) const;
+        void RemoveGameObject(const std::weak_ptr<Module::GameObject::IGameObject>& removeGameObject);
 
         // NOTE: シーンをワーカースレッドで読み込み始め、完了したフレームでメインシーンへ差し替える
         // NOTE: 別のシーンを読み込み中なら何もせず false
@@ -86,10 +86,10 @@ namespace NanamiEngine::Core::MainWindow
         // NOTE: シーンの差し替え・削除のあと、開いているどのシーンからも参照されない画像・モデルを解放する
         void ReleaseUnusedAssetsIfPending();
 
-        std::queue<std::weak_ptr<GameObject::IGameObject>> removeGameObjectQueue_;
+        std::queue<std::weak_ptr<Module::GameObject::IGameObject>> removeGameObjectQueue_;
         Scene::AsyncSceneLoader sceneLoader_;
         std::weak_ptr<Scene::Scene> lastAsyncLoadedScene_;
-        Component::Editor3DCamera editorCamera_;
+        Module::Component::Editor3DCamera editorCamera_;
         std::weak_ptr<Scene::Scene> mainScene_;
         char hierarchySearchBuffer_[128] = {};
         bool isPlayMode_ = false;

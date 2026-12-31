@@ -3,10 +3,10 @@
 #include <ranges>
 #include <utility>
 
-#include "Engine/Module/Exception/Engine_Module_Exception.h"
-#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
-#include "../Sub_IGameScene.h"
-#include "../Factory/SubSceneFactory.h"
+#include <Engine/Module/Exception/Engine_Module_Exception.h>
+#include <Engine/Module/Log/NanamiEngine_Module_Log.h>
+#include "Scripts/Core/Game/Scene/Sub/Sub_IGameScene.h"
+#include "Scripts/Core/Game/Scene/Sub/Factory/SubSceneFactory.h"
 
 namespace GameCore::Scene::Sub
 {

@@ -1,10 +1,10 @@
 ﻿#include "GuidRemap.h"
 
 #include <utility>
-#include "../../../../Module/Component/ComponentBase.h"
-#include "../../../../Module/GameObject/ComponentGroup/ComponentGroup.h"
-#include "../../../../Module/GameObject/Interface/IGameObject.h"
-#include "../../../../Module/GameObject/Transform/Transform.h"
+#include "Engine/Module/Component/ComponentBase.h"
+#include "Engine/Module/GameObject/ComponentGroup/ComponentGroup.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
 
 namespace NanamiEngine::Core::Object
 {

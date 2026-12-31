@@ -1,12 +1,12 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../Packet_Dispatch_PacketDispatcherBase.h"
-#include "../../../../ObjectId/Engine_Network_NetworkObjectId.h"
-#include "../glm/vec3.hpp"
-#include "../glm/detail/type_quat.hpp"
+#include "Engine/Core/Network/Packet/Dispatcher/Packet_Dispatch_PacketDispatcherBase.h"
+#include "Engine/Core/Network/ObjectId/Engine_Network_NetworkObjectId.h"
+#include <glm/vec3.hpp>
+#include <glm/detail/type_quat.hpp>
 #include <deque>
 #include <unordered_map>
-#include "../glm/fwd.hpp"
+#include <glm/fwd.hpp>
 
 namespace NanamiEngine::Core::Network
 {

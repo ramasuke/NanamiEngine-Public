@@ -1,9 +1,9 @@
 ﻿#include "CameraFollowTransform.h"
 
-#include "../../../Core/Application/Window/Main/Game/GameWindow.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../../../Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Core/Application/Window/Main/Game/GameWindow.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Packages/Cinemachine/Brain/CinemachineCameraBrain.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -46,10 +46,10 @@ namespace NanamiEngine::Module::Component
 
     void CameraFollowTransform::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("offset_",  offset_ );
-        ImGuiHelper::OnDrawInputField("followX_", followX_);
-        ImGuiHelper::OnDrawInputField("followY_", followY_);
-        ImGuiHelper::OnDrawInputField("followZ_", followZ_);
+        LibCore::ImGuiHelper::OnDrawInputField("offset_",  offset_ );
+        LibCore::ImGuiHelper::OnDrawInputField("followX_", followX_);
+        LibCore::ImGuiHelper::OnDrawInputField("followY_", followY_);
+        LibCore::ImGuiHelper::OnDrawInputField("followZ_", followZ_);
     }
 }
 

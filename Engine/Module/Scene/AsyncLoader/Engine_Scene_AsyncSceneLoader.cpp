@@ -4,8 +4,8 @@
 #include <exception>
 #include <utility>
 
-#include "../../Asset/Asset.h"
-#include "../../Log/NanamiEngine_Module_Log.h"
+#include "Engine/Module/Asset/Asset.h"
+#include "Engine/Module/Log/NanamiEngine_Module_Log.h"
 
 namespace NanamiEngine::Scene
 {

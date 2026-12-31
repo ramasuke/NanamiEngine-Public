@@ -1,6 +1,6 @@
 ﻿#include "NetworkPrefabObjectRegistry.h"
 
-#include "../../../../Module/GameObject/PrefabGameObject/PrefabGameObject.h"
+#include "Engine/Module/GameObject/PrefabGameObject/PrefabGameObject.h"
 
 namespace NanamiEngine::Core::Network
 {

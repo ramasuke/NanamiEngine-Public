@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Engine/Core/Api/NanamiApi.h"
-#include "../../../../../../Libs/LibCore/BlackBoard/Group/ParameterGroup.h"
-#include "cereal/cereal.hpp"
+#include "Engine/LibCore/BlackBoard/Group/ParameterGroup.h"
+#include <cereal/cereal.hpp>
 
 namespace NanamiEngine::Module::AnimationTree
 {

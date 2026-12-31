@@ -1,10 +1,10 @@
 ﻿#include "UI_StageSelect.h"
 
-#include "Engine/Core/Coroutine/Coroutine.h"
-#include "Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h"
-#include "../../../Core/Game/Game.h"
-#include "../../../Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include <Engine/Core/Coroutine/Coroutine.h>
+#include <Engine/Core/Coroutine/Awaitable/Yield/Coroutine_WaitYield.h>
+#include "Scripts/Core/Game/Game.h"
+#include "Scripts/Core/Game/Scene/Main/Group/Main_GameSceneGroup.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GamePlay::Ui
 {
@@ -40,7 +40,7 @@ namespace GamePlay::Ui
     void StageSelectUi::SetWorldEnterButtonEnabled(const bool isEnabled)
     {
         const auto& sprite = isEnabled ? worldEnterButtonActiveSprite_ : worldEnterButtonDisabledSprite_;
-        if (const auto renderer = worldEnterButton_->Components().Catch<NanamiUi::IInteractivableRenderer>().lock())
+        if (const auto renderer = worldEnterButton_->Components().Catch<NanamiEngine::Module::NanamiUi::IInteractivableRenderer>().lock())
         {
             renderer->SetSprite(sprite.get());
         }
@@ -65,7 +65,7 @@ namespace GamePlay::Ui
         }
     }
 
-    void StageSelectUi::ShowStageDetail(const Asset::StageData& stage)
+    void StageSelectUi::ShowStageDetail(const NanamiEngine::Module::Asset::StageData& stage)
     {
         detailPreview_->SetSprite(stage.ThumbnailSprite());
         detailPreview_->SetEnable(true);
@@ -84,7 +84,7 @@ namespace GamePlay::Ui
         }
     }
 
-    void StageSelectUi::ShowLockedStageDetail(const Asset::StageData& stage)
+    void StageSelectUi::ShowLockedStageDetail(const NanamiEngine::Module::Asset::StageData& stage)
     {
         detailPreview_->SetEnable(false);
         detailElement_->SetEnable(false);
@@ -145,7 +145,7 @@ namespace GamePlay::Ui
     }
 
     Coroutine::Task<void> StageSelectUi::FadeBlendRateAsync(
-        const std::weak_ptr<NanamiUi::BlendImageRenderer> renderer, const int from, const int to)
+        const std::weak_ptr<NanamiEngine::Module::NanamiUi::BlendImageRenderer> renderer, const int from, const int to)
     {
         const int step = to > from ? 1 : -1;
         for (int rate = from; rate != to; rate += step)
@@ -166,7 +166,7 @@ namespace GamePlay::Ui
     }
 
     Coroutine::Task<void> StageSelectUi::FadeBlendRateAsync(
-        const std::weak_ptr<NanamiUi::MovieRenderer> renderer, const int from, const int to)
+        const std::weak_ptr<NanamiEngine::Module::NanamiUi::MovieRenderer> renderer, const int from, const int to)
     {
         const int step = to > from ? 1 : -1;
         for (int rate = from; rate != to; rate += step)
@@ -188,40 +188,40 @@ namespace GamePlay::Ui
 
     void StageSelectUi::OnDrawGui()
     {
-        ImGuiHelper::OnDrawInputField("bgm_", bgm_);
-        ImGuiHelper::OnDrawInputField("backGroundMask_", backGroundMask_);
-        ImGuiHelper::OnDrawInputField("backGroundMaskBlendRate_", backGroundMaskBlendRate_);
-        ImGuiHelper::OnDrawInputField("stageSelectButtons_", stageSelectButtons_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("bgm_", bgm_);
+        LibCore::ImGuiHelper::OnDrawInputField("backGroundMask_", backGroundMask_);
+        LibCore::ImGuiHelper::OnDrawInputField("backGroundMaskBlendRate_", backGroundMaskBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("stageSelectButtons_", stageSelectButtons_, [this]
         {
             if (ImGui::Button("Add"))
             {
                 stageSelectButtons_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("stageSelectBackGroundMask_", stageSelectBackGroundMask_);
-        ImGuiHelper::OnDrawInputField("stageSelectBackGroundMaskBlendRate_", stageSelectBackGroundMaskBlendRate_);
-        ImGuiHelper::OnDrawInputField("worldMovieRenderer_", worldMovieRenderer_);
-        ImGuiHelper::OnDrawInputField("worldEnterButton_", worldEnterButton_);
-        ImGuiHelper::OnDrawInputField("worldEnterButtonGlow_", worldEnterButtonGlow_);
-        ImGuiHelper::OnDrawInputField("backGround_", backGround_);
-        ImGuiHelper::OnDrawInputField("worldEnterButtonActiveSprite_", worldEnterButtonActiveSprite_);
-        ImGuiHelper::OnDrawInputField("worldEnterButtonDisabledSprite_", worldEnterButtonDisabledSprite_);
-        ImGuiHelper::OnDrawInputField("mapMarker_", mapMarker_);
-        ImGuiHelper::OnDrawInputField("detailPreview_", detailPreview_);
-        ImGuiHelper::OnDrawInputField("detailElement_", detailElement_);
-        ImGuiHelper::OnDrawInputField("detailLabel_", detailLabel_);
-        ImGuiHelper::OnDrawInputField("detailTitle_", detailTitle_);
-        ImGuiHelper::OnDrawInputField("detailTag_", detailTag_);
-        ImGuiHelper::OnDrawInputField("detailDifficulty_", detailDifficulty_);
-        ImGuiHelper::OnDrawInputField("detailDescriptionLines_", detailDescriptionLines_, [this]
+        LibCore::ImGuiHelper::OnDrawInputField("stageSelectBackGroundMask_", stageSelectBackGroundMask_);
+        LibCore::ImGuiHelper::OnDrawInputField("stageSelectBackGroundMaskBlendRate_", stageSelectBackGroundMaskBlendRate_);
+        LibCore::ImGuiHelper::OnDrawInputField("worldMovieRenderer_", worldMovieRenderer_);
+        LibCore::ImGuiHelper::OnDrawInputField("worldEnterButton_", worldEnterButton_);
+        LibCore::ImGuiHelper::OnDrawInputField("worldEnterButtonGlow_", worldEnterButtonGlow_);
+        LibCore::ImGuiHelper::OnDrawInputField("backGround_", backGround_);
+        LibCore::ImGuiHelper::OnDrawInputField("worldEnterButtonActiveSprite_", worldEnterButtonActiveSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("worldEnterButtonDisabledSprite_", worldEnterButtonDisabledSprite_);
+        LibCore::ImGuiHelper::OnDrawInputField("mapMarker_", mapMarker_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailPreview_", detailPreview_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailElement_", detailElement_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailLabel_", detailLabel_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailTitle_", detailTitle_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailTag_", detailTag_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailDifficulty_", detailDifficulty_);
+        LibCore::ImGuiHelper::OnDrawInputField("detailDescriptionLines_", detailDescriptionLines_, [this]
         {
             if (ImGui::Button("Add Description Line"))
             {
                 detailDescriptionLines_.emplace_back();
             }
         });
-        ImGuiHelper::OnDrawInputField("noSelectionTitle_", noSelectionTitle_);
-        ImGuiHelper::OnDrawInputField("roomUi_", roomUi_);
+        LibCore::ImGuiHelper::OnDrawInputField("noSelectionTitle_", noSelectionTitle_);
+        LibCore::ImGuiHelper::OnDrawInputField("roomUi_", roomUi_);
     }
 }
 

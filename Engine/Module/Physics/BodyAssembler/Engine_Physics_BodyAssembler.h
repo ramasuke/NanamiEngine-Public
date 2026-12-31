@@ -6,13 +6,13 @@
 #include <utility>
 #include <vector>
 
-#include "vec3.hpp"
-#include "Jolt/Jolt.h"
-#include "Jolt/Core/Reference.h"
-#include "Jolt/Physics/Body/BodyID.h"
-#include "Jolt/Physics/Collision/CollisionGroup.h"
+#include <glm/vec3.hpp>
+#include <Jolt/Jolt.h>
+#include <Jolt/Core/Reference.h>
+#include <Jolt/Physics/Body/BodyID.h>
+#include <Jolt/Physics/Collision/CollisionGroup.h>
 // NOTE: export されたクラスは暗黙のデストラクタも実体化されるので、unique_ptr<UserData> には完全型が要る
-#include "../UserData/Engine_Physics_UserData.h"
+#include "Engine/Module/Physics/UserData/Engine_Physics_UserData.h"
 
 namespace JPH
 {

@@ -6,8 +6,8 @@
 #include <tuple>
 #include <vector>
 
-#include "../cereal/include/cereal/archives/portable_binary.hpp"
-#include "../../../../Module/Exception/Engine_Module_Exception.h"
+#include <cereal/archives/portable_binary.hpp>
+#include "Engine/Module/Exception/Engine_Module_Exception.h"
 
 namespace NanamiEngine::Core::Network
 {

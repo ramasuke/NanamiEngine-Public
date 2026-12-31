@@ -3,10 +3,11 @@
 #include <string>
 #include <unordered_map>
 
-#include "../../../Color/Color32.h"
-#include "../../../LifeCycleCallback/EnableAsset/IEnablableAsset.h"
-#include "../../AssetBase.h"
-#include "../../Factory/AssetFactory.h"
+#include "Engine/Module/Color/Color32.h"
+#include "Engine/Module/LifeCycleCallback/EnableAsset/IEnablableAsset.h"
+#include "Engine/Module/Asset/AssetBase.h"
+#include "Engine/Module/Asset/Factory/AssetFactory.h"
+#include "Engine/Core/Platform/Handle/DxHandle.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -21,11 +22,11 @@ namespace NanamiEngine::Module::Asset
 
         [[nodiscard]] const Guid& GetGuid       () const override { return guid_; }
         [[nodiscard]] std::string GetContentPath() const override { return contentPath_; }
-        [[nodiscard]] int         DxLibHandle   () const          { return dxLibHandle_;    }
+        [[nodiscard]] Platform::FontHandle DxLibHandle   () const          { return dxLibHandle_;    }
         [[nodiscard]] int         Size          () const          { return size_;           }
         [[nodiscard]] const Color32& EdgeColor  () const          { return edgeColor_;      }
         // NOTE: 同じ書体を pixelSize で作ったハンドル。縮小描画だと細い線が欠けるので、画面上の大きさで作って原寸で描く
-        [[nodiscard]] int HandleForPixelSize(int pixelSize);
+        [[nodiscard]] Platform::FontHandle HandleForPixelSize(int pixelSize);
 
     private:
         void OnEnableAsset() override;
@@ -41,8 +42,8 @@ namespace NanamiEngine::Module::Asset
         Color32 edgeColor_;
 
         Guid guid_;
-        int dxLibHandle_ = -1;
-        std::unordered_map<int, int> sizedHandles_;
+        Platform::FontHandle dxLibHandle_ = Platform::FontHandle::Invalid();
+        std::unordered_map<int, Platform::FontHandle> sizedHandles_;
         // NOTE: AddFontResourceExA に成功したパスで、空なら未登録。Rename 後も同じパスで解除するため別に持つ
         std::string addedFontResourcePath_;
 
@@ -57,7 +58,7 @@ namespace NanamiEngine::Module::Asset
             LibCore::ImGuiHelper::OnDrawInputField("edgeSize_", edgeSize_);
             LibCore::ImGuiHelper::OnDrawInputField("edgeColor_", edgeColor_);
             LibCore::ImGuiHelper::OnDrawInputField("guid_", guid_);
-            LibCore::ImGuiHelper::OnDrawInputField("dxLibHandle_", dxLibHandle_);
+            ImGui::Text("dxLibHandle_: %d", dxLibHandle_.AsPrimitive());
         }
         
         template<class Archive>

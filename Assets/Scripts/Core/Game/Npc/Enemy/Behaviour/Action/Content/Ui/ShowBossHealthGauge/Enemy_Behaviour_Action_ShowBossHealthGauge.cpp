@@ -1,8 +1,8 @@
 ﻿#include "Enemy_Behaviour_Action_ShowBossHealthGauge.h"
 
-#include "../../../../../ShowHealthGaugeProvider/IShowHealthGaugeProvider.h"
-#include "../../../../../../../../Network/Rpc/Custom_RpcType.h"
-#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
+#include "Scripts/Core/Game/Npc/Enemy/ShowHealthGaugeProvider/IShowHealthGaugeProvider.h"
+#include "Scripts/Core/Network/Rpc/Custom_RpcType.h"
+#include <Engine/Module/Serialization/Engine_Module_SerializationRegistration.h>
 
 namespace GameCore::Npc::Enemy::Behaviour
 {
@@ -15,7 +15,7 @@ namespace GameCore::Npc::Enemy::Behaviour
         provider->ShowBossHealthGauge();
 
         if (context.IsNetworkAuthority())
-            GameCore::Network::ShowBossHealthGaugeRpc::Send(context.NetworkObjectId(), Core::Network::DeliveryMode::Reliable);
+            GameCore::Network::ShowBossHealthGaugeRpc::Send(context.NetworkObjectId(), NanamiEngine::Core::Network::DeliveryMode::Reliable);
         return TickStatus::Success;
     }
 }

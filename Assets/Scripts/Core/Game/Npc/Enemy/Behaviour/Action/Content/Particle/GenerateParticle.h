@@ -1,8 +1,8 @@
 ﻿#pragma once
-#include "../../Enemy_Behaviour_ActionBase.h"
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../../../../../../../Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
+#include "Scripts/Core/Game/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionBase.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Editor/Npc/Enemy/Behaviour/Action/Enemy_Behaviour_ActionFactory.h"
 
 namespace GameCore::Npc::Enemy::Behaviour::Action
 {
@@ -15,7 +15,7 @@ namespace GameCore::Npc::Enemy::Behaviour::Action
         [[serialize(0)]] glm::vec3 offset_ = {};
         [[serialize(0)]] float lifeTime_ = 1.5f;
         [[serialize(0)]] bool isUseAbsolutePosition_ = false;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) particlePrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) particlePrefab_;
 
     public:
         template<class Archive>

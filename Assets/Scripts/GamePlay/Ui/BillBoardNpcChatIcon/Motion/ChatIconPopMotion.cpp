@@ -2,9 +2,9 @@
 
 #include <algorithm>
 
-#include "Engine/Core/Application/Time/Time.h"
-#include "Engine/Module/GameObject/Transform/Transform.h"
-#include "Libs/LibCore/Tween/Ease/Ease.h"
+#include <Engine/Core/Application/Time/Time.h>
+#include <Engine/Module/GameObject/Transform/Transform.h>
+#include <Engine/LibCore/Tween/Ease/Ease.h>
 
 namespace GamePlay::Ui
 {
@@ -13,12 +13,12 @@ namespace GamePlay::Ui
         constexpr float MIN_SCALE_RATE = 0.001f;
     }
 
-    bool ChatIconPopMotion::Update(const Component::ComponentBase& owner, const float popDuration_secs)
+    bool ChatIconPopMotion::Update(const NanamiEngine::Module::Component::ComponentBase& owner, const float popDuration_secs)
     {
         // NOTE: 演出を書き込む前でないと、揺れた後の値を基準にしてしまう
         if (!isCaptured_)
         {
-            const auto billboard = owner.Components().Catch<NanamiUi::Billboard3D>().lock();
+            const auto billboard = owner.Components().Catch<NanamiEngine::Module::NanamiUi::Billboard3D>().lock();
             if (!billboard)
                 return false;
 
@@ -55,14 +55,14 @@ namespace GamePlay::Ui
             return false;
         }
 
-        const float deltaTime = Time::DeltaTime();
+        const float deltaTime = NanamiEngine::Time::DeltaTime();
         shownTime_secs_ += deltaTime;
         popScale_.Tick(deltaTime);
         popAlpha_.Tick(deltaTime);
         return true;
     }
 
-    void ChatIconPopMotion::Apply(const Component::ComponentBase& owner, const glm::vec3& offset, const float scaleRate, const float angle) const
+    void ChatIconPopMotion::Apply(const NanamiEngine::Module::Component::ComponentBase& owner, const glm::vec3& offset, const float scaleRate, const float angle) const
     {
         const auto billboard = billboard_.lock();
         if (!billboard)

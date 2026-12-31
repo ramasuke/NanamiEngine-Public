@@ -1,11 +1,11 @@
 ﻿#include "TextRenderer.h"
-#include "../../GameObject/Transform/Transform.h"
-#include "../../../../Libs/LibCore/DxLib/ShiftJis.h"
+#include "Engine/Module/GameObject/Transform/Transform.h"
+#include "Engine/LibCore/DxLib/ShiftJis.h"
 #include <algorithm>
 #include <cmath>
 #include <sstream>
 #include <vector>
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::NanamiUi
 {
@@ -23,10 +23,10 @@ namespace NanamiEngine::Module::NanamiUi
 
     void TextRenderer::ReleaseTextScreen()
     {
-        if (textScreen_ != -1)
+        if (textScreen_.IsValid())
         {
-            DeleteGraph(textScreen_);
-            textScreen_ = -1;
+            DeleteGraph(textScreen_.AsPrimitive());
+            textScreen_ = Platform::GraphHandle::Invalid();
         }
     }
 
@@ -72,8 +72,8 @@ namespace NanamiEngine::Module::NanamiUi
         const auto font = fontFile_.get();
         if (!font || text_.empty())
             return 0.0f;
-        const int fontHandle = font->HandleForPixelSize(std::max(1, font->Size()));
-        if (fontHandle == -1)
+        const Platform::FontHandle fontHandle = font->HandleForPixelSize(std::max(1, font->Size()));
+        if (!fontHandle.IsValid())
             return 0.0f;
 
         std::istringstream ss(Utf8ToShiftJis(text_));
@@ -84,7 +84,7 @@ namespace NanamiEngine::Module::NanamiUi
             if (!line.empty() && line.back() == '\r')
                 line.pop_back();
             
-            maxWidth = std::max(maxWidth, GetDrawStringWidthToHandle(line.c_str(), static_cast<int>(line.size()), fontHandle));
+            maxWidth = std::max(maxWidth, GetDrawStringWidthToHandle(line.c_str(), static_cast<int>(line.size()), fontHandle.AsPrimitive()));
         }
         return static_cast<float>(maxWidth);
     }
@@ -96,8 +96,8 @@ namespace NanamiEngine::Module::NanamiUi
 
         cachedSjis_ = Utf8ToShiftJis(text_);
 
-        const int fontHandle = fontFile_->DxLibHandle();
-        const int lineHeight = GetFontSizeToHandle(fontHandle);
+        const Platform::FontHandle fontHandle = fontFile_->DxLibHandle();
+        const int lineHeight = GetFontSizeToHandle(fontHandle.AsPrimitive());
 
         std::vector<std::string> lines;
         std::vector<int> lineWidths;
@@ -108,7 +108,7 @@ namespace NanamiEngine::Module::NanamiUi
         {
             if (!line.empty() && line.back() == '\r')
                 line.pop_back();
-            const int lineW = GetDrawStringWidthToHandle(line.c_str(), static_cast<int>(line.size()), fontHandle);
+            const int lineW = GetDrawStringWidthToHandle(line.c_str(), static_cast<int>(line.size()), fontHandle.AsPrimitive());
             newW = std::max(newW, lineW);
             lineWidths.push_back(lineW);
             lines.push_back(std::move(line));
@@ -119,28 +119,28 @@ namespace NanamiEngine::Module::NanamiUi
             lineWidths.push_back(0);
         }
         // NOTE: 縁取りがはみ出して切れないよう上下左右に余白を取る
-        const int edge = std::max(GetFontEdgeSizeToHandle(fontHandle), 0);
+        const int edge = std::max(GetFontEdgeSizeToHandle(fontHandle.AsPrimitive()), 0);
         const int newH = std::max(lineHeight * static_cast<int>(lines.size()), 1) + edge * 2;
         newW = std::max(newW, 1) + edge * 2;
 
-        if (textScreen_ != -1 && (screenW_ != newW || screenH_ != newH))
+        if (textScreen_.IsValid() && (screenW_ != newW || screenH_ != newH))
         {
-            DeleteGraph(textScreen_);
-            textScreen_ = -1;
+            DeleteGraph(textScreen_.AsPrimitive());
+            textScreen_ = Platform::GraphHandle::Invalid();
         }
         screenW_ = newW;
         screenH_ = newH;
 
-        if (textScreen_ == -1)
+        if (!textScreen_.IsValid())
         {
             // NOTE: 非同期読み込みが有効なまま作ると読み込み中のハンドルになり、直後の SetDrawScreen で完了待ちに入る
             const int useASyncLoad = GetUseASyncLoadFlag();
             SetUseASyncLoadFlag(FALSE);
-            textScreen_ = MakeScreen(screenW_, screenH_, TRUE);
+            textScreen_ = Platform::GraphHandle(MakeScreen(screenW_, screenH_, TRUE));
             SetUseASyncLoadFlag(useASyncLoad);
         }
 
-        SetDrawScreen(textScreen_);
+        SetDrawScreen(textScreen_.AsPrimitive());
         ClearDrawScreen();
         const float alignFactor = ToAlignFactor(textAlign_);
         const int contentW = newW - edge * 2;
@@ -148,7 +148,7 @@ namespace NanamiEngine::Module::NanamiUi
         {
             const int lineX = edge + static_cast<int>((contentW - lineWidths[i]) * alignFactor);
             const int lineY = edge + static_cast<int>(i) * lineHeight;
-            DrawStringToHandle(lineX, lineY, lines[i].c_str(), textColor_.ToDxColor(), fontHandle, fontFile_->EdgeColor().ToDxColor());
+            DrawStringToHandle(lineX, lineY, lines[i].c_str(), textColor_.ToDxColor(), fontHandle.AsPrimitive(), fontFile_->EdgeColor().ToDxColor());
         }
         SetDrawScreen(DX_SCREEN_BACK);
 
@@ -163,8 +163,8 @@ namespace NanamiEngine::Module::NanamiUi
         }
         ImGui::Checkbox("isWorldPos_", &isWorldPos_);
 
-        ImGuiHelper::OnDrawInputField("fontFile_", fontFile_);
-        ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
+        LibCore::ImGuiHelper::OnDrawInputField("fontFile_", fontFile_);
+        LibCore::ImGuiHelper::OnDrawInputField("renderOrder_", renderOrder_);
 
         std::vector<char> buffer(1024);
         strncpy_s(buffer.data(), buffer.size(), text_.c_str(), _TRUNCATE);
@@ -175,8 +175,8 @@ namespace NanamiEngine::Module::NanamiUi
             isDirty_ = true;
         }
 
-        ImGuiHelper::OnDrawInputField("textColor_", textColor_);
-        ImGuiHelper::OnDrawEnumField("textAlign_", textAlign_, TEXT_ALIGNS, ToString);
+        LibCore::ImGuiHelper::OnDrawInputField("textColor_", textColor_);
+        LibCore::ImGuiHelper::OnDrawEnumField("textAlign_", textAlign_, TEXT_ALIGNS, ToString);
 
         if (isWorldPos_)
         {
@@ -195,10 +195,10 @@ namespace NanamiEngine::Module::NanamiUi
         const float pixelSizeY = fontSize * Transform().GetWorldScale().y;
         if (pixelSizeY <= 0.0f)
             return;
-        const int fontHandle = font->HandleForPixelSize(std::max(1, static_cast<int>(std::lround(pixelSizeY))));
-        if (fontHandle == -1)
+        const Platform::FontHandle fontHandle = font->HandleForPixelSize(std::max(1, static_cast<int>(std::lround(pixelSizeY))));
+        if (!fontHandle.IsValid())
             return;
-        const float handleSize = static_cast<float>(GetFontSizeToHandle(fontHandle));
+        const float handleSize = static_cast<float>(GetFontSizeToHandle(fontHandle.AsPrimitive()));
         const float scaleX = fontSize * Transform().GetWorldScale().x / handleSize;
         const float scaleY = pixelSizeY / handleSize;
         const int dxColor = textColor_.ToDxColor();
@@ -212,7 +212,7 @@ namespace NanamiEngine::Module::NanamiUi
                 scaleX, scaleY,
                 sjis.c_str(),
                 dxColor,
-                fontHandle,
+                fontHandle.AsPrimitive(),
                 edgeDxColor
             );
             return;
@@ -229,7 +229,7 @@ namespace NanamiEngine::Module::NanamiUi
             if (!line.empty() && line.back() == '\r')
                 line.pop_back();
 
-            const int lineW = GetDrawExtendStringWidthToHandle(scaleX, line.c_str(), static_cast<int>(line.size()), fontHandle);
+            const int lineW = GetDrawExtendStringWidthToHandle(scaleX, line.c_str(), static_cast<int>(line.size()), fontHandle.AsPrimitive());
             const float lineX = x - static_cast<float>(lineW) * alignFactor;
             const float lineY = y + static_cast<float>(lineIndex) * lineHeight;
 
@@ -238,7 +238,7 @@ namespace NanamiEngine::Module::NanamiUi
                 scaleX, scaleY,
                 line.c_str(),
                 dxColor,
-                fontHandle,
+                fontHandle.AsPrimitive(),
                 edgeDxColor
             );
             ++lineIndex;
@@ -275,7 +275,7 @@ namespace NanamiEngine::Module::NanamiUi
                 0.5f, 0.5f,
                 Transform().GetWorldScale().z,
                 0.0f,
-                textScreen_,
+                textScreen_.AsPrimitive(),
                 TRUE
             );
 

@@ -2,7 +2,7 @@
 
 #include <cstdlib>
 
-#include "DxLib.h"
+#include <DxLib.h>
 
 namespace NanamiEngine::Platform::Input
 {

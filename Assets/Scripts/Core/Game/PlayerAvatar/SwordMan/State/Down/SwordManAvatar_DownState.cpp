@@ -1,6 +1,6 @@
 #include "SwordManAvatar_DownState.h"
 
-#include "../../../IPlayerAvatar.h"
+#include "Scripts/Core/Game/PlayerAvatar/IPlayerAvatar.h"
 
 void GameCore::PlayerAvatar::SwordMan::State::DownState::DoEnter()
 {

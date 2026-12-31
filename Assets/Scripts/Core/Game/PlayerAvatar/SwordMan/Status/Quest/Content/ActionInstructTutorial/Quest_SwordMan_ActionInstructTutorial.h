@@ -1,12 +1,12 @@
 ﻿#pragma once
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "../../SwordMan_ITakeableSwordManQuest.h"
-#include "../../SwordMan_QuestContext.h"
-#include "../../SwordMan_QuestFactory.h"
-#include "Engine/Core/Coroutine/Task/Task.h"
-#include "../../../../../Quest/PlayerAvatar_QuestType.h"
-#include "cereal/types/polymorphic.hpp"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Quest/SwordMan_ITakeableSwordManQuest.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Quest/SwordMan_QuestContext.h"
+#include "Scripts/Core/Game/PlayerAvatar/SwordMan/Status/Quest/SwordMan_QuestFactory.h"
+#include <Engine/Core/Coroutine/Task/Task.h>
+#include "Scripts/Core/Game/PlayerAvatar/Quest/PlayerAvatar_QuestType.h"
+#include <cereal/types/polymorphic.hpp>
 
 namespace GameCore::PlayerAvatar::Quest
 {
@@ -34,7 +34,7 @@ namespace GameCore::PlayerAvatar::SwordMan::Quest
 
         Coroutine::Task<void> StartQuestAsync(PlayerAvatar::Quest::ICompleteQuestGroup& completedQuestGroup);
 
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) questUiPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) questUiPrefab_;
         std::unique_ptr<ActionInstructTutorialPresenter> presenter_;
         
 #pragma region Serialization Function

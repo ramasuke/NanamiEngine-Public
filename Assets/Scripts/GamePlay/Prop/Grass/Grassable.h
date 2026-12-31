@@ -1,10 +1,10 @@
 ﻿#pragma once
-#include "Engine/Module/Component/ComponentBase.h"
+#include <Engine/Module/Component/ComponentBase.h>
 
 namespace GamePlay::Prop
 {
     // NOTE: 草を生やせる地面の目印。Raycast が当たるようコライダーと同じ GameObject に付ける
-    class Grassable final : public Component::ComponentBase
+    class Grassable final : public NanamiEngine::Module::Component::ComponentBase
     {
 #pragma region Serialization Function
     public:

@@ -3,15 +3,15 @@
 #include <memory>
 #include <string_view>
 
-#include "Engine/Core/Object/Field/Field.h"
-#include "Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h"
-#include "Engine/Module/Component/ComponentBase.h"
-#include "Engine/Module/GameObject/Interface/IGameObject.h"
-#include "Page/Ui_EventBoard_EventPage.h"
-#include "Page/Ui_EventBoard_NoticePage.h"
-#include "Page/Ui_EventBoard_QuestPage.h"
-#include "Page/Ui_EventBoard_RestorationPage.h"
-#include "Tab/Ui_EventBoard_Tab.h"
+#include <Engine/Core/Object/Field/Field.h>
+#include <Engine/Module/Asset/PrefabGameObject/PrefabGameObjectFile.h>
+#include <Engine/Module/Component/ComponentBase.h>
+#include <Engine/Module/GameObject/Interface/IGameObject.h>
+#include "Scripts/GamePlay/Ui/EventBoard/Page/Ui_EventBoard_EventPage.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Page/Ui_EventBoard_NoticePage.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Page/Ui_EventBoard_QuestPage.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Page/Ui_EventBoard_RestorationPage.h"
+#include "Scripts/GamePlay/Ui/EventBoard/Tab/Ui_EventBoard_Tab.h"
 
 namespace GamePlay::Ui
 {
@@ -37,7 +37,7 @@ namespace GamePlay::Ui
     [[nodiscard]] std::string_view ToEventBoardTabLabel(EventBoardTabType type);
 
     // NOTE: 掲示板の見出しと頁を prefab から生成し、選んだ見出しの頁だけを出す
-    class EventBoardUi final : public Component::ComponentBase
+    class EventBoardUi final : public NanamiEngine::Module::Component::ComponentBase
     {
     public:
         // NOTE: 見出しと頁を作る。2回目以降は何もしない
@@ -57,21 +57,21 @@ namespace GamePlay::Ui
 
     private:
         template<typename PageT>
-        std::weak_ptr<PageT> InstantiatePage(const FIELD(Asset::PrefabGameObjectFile)& prefab) const;
-        [[nodiscard]] std::shared_ptr<GameObject::IGameObject> PageObject(EventBoardTabType type) const;
+        std::weak_ptr<PageT> InstantiatePage(const FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile)& prefab) const;
+        [[nodiscard]] std::shared_ptr<NanamiEngine::Module::GameObject::IGameObject> PageObject(EventBoardTabType type) const;
 
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) tabPrefab_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) tabsRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) tabPrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) tabsRoot_;
         [[serialize(0)]] float tabSpacing_px_ = 178.0f;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) questPagePrefab_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) eventPagePrefab_;
-        [[serialize(0)]] FIELD(Asset::PrefabGameObjectFile) noticePagePrefab_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) pagesRoot_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) hintsWithAccept_;
-        [[serialize(0)]] FIELD(GameObject::IGameObject) hintsWithoutAccept_;
-        [[serialize(1)]] FIELD(Asset::PrefabGameObjectFile) restorationPagePrefab_;
-        [[serialize(1)]] FIELD(GameObject::IGameObject) hintsWithRestore_;
-        [[serialize(1)]] FIELD(GameObject::IGameObject) veil_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) questPagePrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) eventPagePrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) noticePagePrefab_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) pagesRoot_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) hintsWithAccept_;
+        [[serialize(0)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) hintsWithoutAccept_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::Asset::PrefabGameObjectFile) restorationPagePrefab_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) hintsWithRestore_;
+        [[serialize(1)]] FIELD(NanamiEngine::Module::GameObject::IGameObject) veil_;
 
         std::array<std::weak_ptr<EventBoardTab>, EVENT_BOARD_TAB_COUNT> tabs_;
         std::weak_ptr<EventBoardQuestPage>  questPage_;
@@ -87,7 +87,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void save(Archive& archive, const std::uint32_t version) const
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             archive(CEREAL_NVP(tabPrefab_));
             archive(CEREAL_NVP(tabsRoot_));
             archive(CEREAL_NVP(tabSpacing_px_));
@@ -105,7 +105,7 @@ namespace GamePlay::Ui
         template<typename Archive>
         void load(Archive& archive, const std::uint32_t version)
         {
-            archive(cereal::base_class<Component::ComponentBase>(this));
+            archive(cereal::base_class<NanamiEngine::Module::Component::ComponentBase>(this));
             if (version >= 0) archive(CEREAL_NVP(tabPrefab_));
             if (version >= 0) archive(CEREAL_NVP(tabsRoot_));
             if (version >= 0) archive(CEREAL_NVP(tabSpacing_px_));

@@ -2,13 +2,12 @@
 #include <memory>
 #include <type_traits>
 
-#include "../../../../Module/GameObject/Interface/IGameObject.h"
-#include "../../../Application/Editor/EditorApplication.h"
-#include "../../../Application/Window/Popup/Project/ProjectWindow.h"
-#include "../../../Application/Window/Popup/Group/PopupWindowGroup.h"
-#include "../../Registry/ObjectRegistry.h"
-#include "../Interface/IFieldContext.h"
-#include "../../Engine/Module/Namespace/EngineNamespace.h"
+#include "Engine/Module/GameObject/Interface/IGameObject.h"
+#include "Engine/Core/Application/Editor/EditorApplication.h"
+#include "Engine/Core/Application/Window/Popup/Project/ProjectWindow.h"
+#include "Engine/Core/Application/Window/Popup/Group/PopupWindowGroup.h"
+#include "Engine/Core/Object/Registry/ObjectRegistry.h"
+#include "Engine/Core/Object/Field/Interface/IFieldContext.h"
 
 namespace NanamiEngine::Module::Component
 {
@@ -79,7 +78,7 @@ namespace NanamiEngine::Core::Object
         {
             if (auto content = content_.lock())
             {
-                if constexpr (std::is_base_of_v<Asset::AssetBase, T>)
+                if constexpr (std::is_base_of_v<Module::Asset::AssetBase, T>)
                 {
                     if (ImGui::Selectable(("Asset: " + content->GetContentPath()).c_str()))
                     {
@@ -89,11 +88,11 @@ namespace NanamiEngine::Core::Object
                         }
                     }
                 }
-                else if constexpr (std::is_base_of_v<GameObject::IGameObject, T>)
+                else if constexpr (std::is_base_of_v<Module::GameObject::IGameObject, T>)
                 {
                     ImGui::Text("GameObject: %s", content->Name().c_str());
                 }
-                else if constexpr (std::is_base_of_v<Component::ComponentBase, T>)
+                else if constexpr (std::is_base_of_v<Module::Component::ComponentBase, T>)
                 {
                     if (const auto entity = content->Entity().lock())
                     {
@@ -152,7 +151,7 @@ namespace NanamiEngine::Core::Object
         }
 
         template<typename U = T>
-        requires (!std::derived_from<U, Component::ComponentBase>)
+        requires (!std::derived_from<U, Module::Component::ComponentBase>)
         void AssignFromDraggedObject(const class Guid guid)
         {
             content_ = Application::ApplicationBase::ObjectRegistry().Catch<U>(guid);

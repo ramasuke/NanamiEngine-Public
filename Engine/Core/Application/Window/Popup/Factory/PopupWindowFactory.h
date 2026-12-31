@@ -6,8 +6,8 @@
 #include <functional>
 #include <memory>
 
-#include "../../../../../../Libs/Singleton/LibCore_SingletonBase.h"
-#include "../Interface/IPopupWindow.h"
+#include "Engine/LibCore/Singleton/LibCore_SingletonBase.h"
+#include "Engine/Core/Application/Window/Popup/Interface/IPopupWindow.h"
 
 
 namespace NanamiEngine::Core::PopupWindow

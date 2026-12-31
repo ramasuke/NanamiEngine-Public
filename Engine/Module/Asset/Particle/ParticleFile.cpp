@@ -1,7 +1,7 @@
 ﻿#include "ParticleFile.h"
 
-#include "EffekseerForDXLib.h"
-#include "../../Serialization/Engine_Module_SerializationRegistration.h"
+#include <EffekseerForDXLib.h>
+#include "Engine/Module/Serialization/Engine_Module_SerializationRegistration.h"
 
 namespace NanamiEngine::Module::Asset
 {
@@ -23,11 +23,11 @@ namespace NanamiEngine::Module::Asset
     }
 
     const Guid& ParticleFile::GetGuid        () const { return guid_; }
-    int         ParticleFile::LoadDxLibHandle() const
+    Platform::EffectResourceHandle ParticleFile::LoadDxLibHandle() const
     {
         const int useASyncLoad = GetUseASyncLoadFlag();
         SetUseASyncLoadFlag(FALSE);
-        const int handle = LoadEffekseerEffect(contentPath_.c_str());
+        const Platform::EffectResourceHandle handle = Platform::EffectResourceHandle(LoadEffekseerEffect(contentPath_.c_str()));
         SetUseASyncLoadFlag(useASyncLoad);
         return handle;
     }
