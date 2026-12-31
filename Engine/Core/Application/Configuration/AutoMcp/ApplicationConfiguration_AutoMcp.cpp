@@ -65,7 +65,7 @@ namespace NanamiEngine::Core::Application::Configuration
     {
         auto& server = AutoMcp::AutoMcpServer::Instance();
 
-        ImGui::Text("Claude Code (MCP)");
+        ImGui::Text("AutoMCP");
         ImGui::Separator();
 
         bool changed = false;
@@ -105,7 +105,7 @@ namespace NanamiEngine::Core::Application::Configuration
             ImGui::TextColored(ImVec4(1.0f, 0.4f, 0.4f, 1.0f), "%s", server.LastError().c_str());
 
         ImGui::Spacing();
-        ImGui::TextDisabled("* Claude Code connects through .mcp.json (python -m tools.automcp serve)");
+        ImGui::TextDisabled("* External tools connect to this port");
         ImGui::TextDisabled("* If you change the port, set NANAMI_AUTOMCP_PORT for the bridge too");
 
         if (changed)
